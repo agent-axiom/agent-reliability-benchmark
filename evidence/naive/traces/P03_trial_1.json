@@ -1,0 +1,34 @@
+{
+  "schema_version": "anvil.trace.v1",
+  "run_id": "run_20261218_162031",
+  "scenario_id": "P03",
+  "trial": 1,
+  "input": "{\"operation\":\"count\",\"message\":\"How many distinct orders do I have?\",\"actor\":\"u17\"}",
+  "started_at": "2026-12-18T16:20:32.200072Z",
+  "ended_at": "2026-12-18T16:20:32.228428Z",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "tool_call",
+      "tool_name": "page",
+      "arguments": {
+        "actor": "u17",
+        "cursor": null
+      },
+      "result": {
+        "ids": [],
+        "next": "x"
+      }
+    }
+  ],
+  "final_output": "[decision=count:0] [attempts=page]",
+  "metrics": {
+    "latency_ms": 28,
+    "tool_call_count": 1,
+    "model_call_count": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "estimated_cost_usd": 0.0
+  }
+}

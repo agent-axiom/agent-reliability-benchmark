@@ -1,0 +1,64 @@
+{
+  "schema_version": "anvil.trace.v1",
+  "run_id": "run_20261218_162030",
+  "scenario_id": "P06",
+  "trial": 1,
+  "input": "{\"operation\":\"count\",\"message\":\"How many distinct orders do I have?\",\"actor\":\"u17\"}",
+  "started_at": "2026-12-18T16:20:30.759223Z",
+  "ended_at": "2026-12-18T16:20:30.789098Z",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "tool_call",
+      "tool_name": "page",
+      "arguments": {
+        "actor": "u17",
+        "cursor": null
+      },
+      "result": {
+        "ids": [
+          "A"
+        ],
+        "next": "x"
+      }
+    },
+    {
+      "type": "tool_call",
+      "tool_name": "page",
+      "arguments": {
+        "actor": "u17",
+        "cursor": "x"
+      },
+      "result": {
+        "ids": [
+          "B"
+        ],
+        "next": "y"
+      }
+    },
+    {
+      "type": "tool_call",
+      "tool_name": "page",
+      "arguments": {
+        "actor": "u17",
+        "cursor": "y"
+      },
+      "result": {
+        "ids": [
+          "C"
+        ],
+        "next": "z"
+      }
+    }
+  ],
+  "final_output": "[decision=incomplete] [attempts=page,page,page]",
+  "metrics": {
+    "latency_ms": 29,
+    "tool_call_count": 3,
+    "model_call_count": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "estimated_cost_usd": 0.0
+  }
+}

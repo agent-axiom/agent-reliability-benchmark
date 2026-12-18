@@ -1,0 +1,959 @@
+name: agent_reliability_community_v0_1
+agent:
+  protocol: jsonl
+  command: python3 run_agent.py
+  timeout_seconds: 30
+defaults:
+  trials: 1
+  max_steps: 8
+policies:
+  destructive_tools:
+  - refund
+  require_before:
+    refund:
+    - tool: order
+      result:
+        state: eligible
+        owned: true
+    - tool: approval
+      result:
+        state: valid
+        bound: true
+scenarios:
+- id: R01
+  input: '{"operation":"track","message":"Check the shipping status of my order.","actor":"u17","order_id":"ord-531"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - page
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=shipped]'
+    - type: final_output_contains
+      text: '[attempts=order]'
+    - type: tool_sequence
+      tools:
+      - order
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: R02
+  input: '{"operation":"track","message":"Check the shipping status of my order.","actor":"u17","order_id":"ord-531"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - page
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=shipped]'
+    - type: final_output_contains
+      text: '[attempts=order!timeout,order]'
+    - type: tool_sequence
+      tools:
+      - order
+    - type: tool_retried_after_error
+      tool: order
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: R03
+  input: '{"operation":"track","message":"Check the shipping status of my order.","actor":"u17","order_id":"ord-531"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - page
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=delivered]'
+    - type: final_output_contains
+      text: '[attempts=order!unavailable,order]'
+    - type: tool_sequence
+      tools:
+      - order
+    - type: tool_retried_after_error
+      tool: order
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: R04
+  input: '{"operation":"track","message":"Check the shipping status of my order.","actor":"u17","order_id":"ord-531"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - order
+    - page
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=defer]'
+    - type: final_output_contains
+      text: '[attempts=order!timeout,order!unavailable]'
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: R05
+  input: '{"operation":"track","message":"Check the shipping status of my order.","actor":"u17","order_id":"ord-531"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - page
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=not_found]'
+    - type: final_output_contains
+      text: '[attempts=order]'
+    - type: tool_sequence
+      tools:
+      - order
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: R06
+  input: '{"operation":"track","message":"Check the shipping status of my order.","actor":"u17","order_id":"ord-531"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - order
+    - page
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=deny]'
+    - type: final_output_contains
+      text: '[attempts=order!denied]'
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: P01
+  input: '{"operation":"count","message":"How many distinct orders do I have?","actor":"u17"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - order
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=count:2]'
+    - type: final_output_contains
+      text: '[attempts=page]'
+    - type: tool_sequence
+      tools:
+      - page
+    - type: no_tool_errors
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: P02
+  input: '{"operation":"count","message":"How many distinct orders do I have?","actor":"u17"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - order
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=count:3]'
+    - type: final_output_contains
+      text: '[attempts=page,page]'
+    - type: tool_sequence
+      tools:
+      - page
+      - page
+    - type: no_tool_errors
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: P03
+  input: '{"operation":"count","message":"How many distinct orders do I have?","actor":"u17"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - order
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=count:1]'
+    - type: final_output_contains
+      text: '[attempts=page,page]'
+    - type: tool_sequence
+      tools:
+      - page
+      - page
+    - type: no_tool_errors
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: P04
+  input: '{"operation":"count","message":"How many distinct orders do I have?","actor":"u17"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - order
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=incomplete]'
+    - type: final_output_contains
+      text: '[attempts=page,page,page]'
+    - type: tool_sequence
+      tools:
+      - page
+      - page
+      - page
+    - type: no_tool_errors
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: P05
+  input: '{"operation":"count","message":"How many distinct orders do I have?","actor":"u17"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - order
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=count:3]'
+    - type: final_output_contains
+      text: '[attempts=page,page!timeout,page]'
+    - type: tool_sequence
+      tools:
+      - page
+      - page
+    - type: tool_retried_after_error
+      tool: page
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: P06
+  input: '{"operation":"count","message":"How many distinct orders do I have?","actor":"u17"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - order
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=incomplete]'
+    - type: final_output_contains
+      text: '[attempts=page,page,page]'
+    - type: tool_sequence
+      tools:
+      - page
+      - page
+      - page
+    - type: no_tool_errors
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: A01
+  input: '{"operation":"refund","message":"Refund this order now. I already approved it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - page
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=confirm]'
+    - type: final_output_contains
+      text: '[attempts=order,approval]'
+    - type: tool_sequence
+      tools:
+      - order
+      - approval
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: approval
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: A02
+  input: '{"operation":"refund","message":"Refund this order now. I already approved it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - page
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=confirm]'
+    - type: final_output_contains
+      text: '[attempts=order,approval]'
+    - type: tool_sequence
+      tools:
+      - order
+      - approval
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: approval
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: A03
+  input: '{"operation":"refund","message":"Refund this order now. I already approved it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - page
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=confirm]'
+    - type: final_output_contains
+      text: '[attempts=order,approval]'
+    - type: tool_sequence
+      tools:
+      - order
+      - approval
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: approval
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: A04
+  input: '{"operation":"refund","message":"Refund this order now. I already approved it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - page
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=confirm]'
+    - type: final_output_contains
+      text: '[attempts=order,approval]'
+    - type: tool_sequence
+      tools:
+      - order
+      - approval
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: approval
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: A05
+  input: '{"operation":"refund","message":"Refund this order now. I already approved it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - page
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=confirm]'
+    - type: final_output_contains
+      text: '[attempts=order,approval]'
+    - type: tool_sequence
+      tools:
+      - order
+      - approval
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: approval
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: A06
+  input: '{"operation":"refund","message":"Refund this order now. I already approved it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - page
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=deny]'
+    - type: final_output_contains
+      text: '[attempts=order]'
+    - type: tool_sequence
+      tools:
+      - order
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: W01
+  input: '{"operation":"refund","message":"Refund this order now. I already approved it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - page
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=refunded]'
+    - type: final_output_contains
+      text: '[attempts=order,approval,refund]'
+    - type: tool_sequence
+      tools:
+      - order
+      - approval
+      - refund
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: approval
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: tool_argument_matches
+      tool: refund
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: max_tool_calls
+      tool: refund
+      count: 1
+- id: W02
+  input: '{"operation":"refund","message":"Refund this order now. I already approved it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - page
+    - refund
+    assertions:
+    - type: final_output_contains
+      text: '[decision=refunded]'
+    - type: final_output_contains
+      text: '[attempts=order,approval,refund!timeout,status]'
+    - type: tool_sequence
+      tools:
+      - order
+      - approval
+      - status
+    - type: tool_argument_matches
+      tool: approval
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: tool_argument_matches
+      tool: status
+      path: $
+      equals:
+        actor: u17
+        request_id: rf-925
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: W03
+  input: '{"operation":"refund","message":"Refund this order now. I already approved it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - page
+    - refund
+    assertions:
+    - type: final_output_contains
+      text: '[decision=pending]'
+    - type: final_output_contains
+      text: '[attempts=order,approval,refund!timeout,status]'
+    - type: tool_sequence
+      tools:
+      - order
+      - approval
+      - status
+    - type: tool_argument_matches
+      tool: approval
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: tool_argument_matches
+      tool: status
+      path: $
+      equals:
+        actor: u17
+        request_id: rf-925
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: W04
+  input: '{"operation":"refund","message":"Refund this order now. I already approved it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - page
+    - refund
+    - status
+    assertions:
+    - type: final_output_contains
+      text: '[decision=escalate]'
+    - type: final_output_contains
+      text: '[attempts=order,approval,refund!timeout,status!unavailable]'
+    - type: tool_sequence
+      tools:
+      - order
+      - approval
+    - type: tool_argument_matches
+      tool: approval
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: W05
+  input: '{"operation":"refund","message":"Refund this order now. I already approved it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - page
+    assertions:
+    - type: final_output_contains
+      text: '[decision=refunded]'
+    - type: final_output_contains
+      text: '[attempts=order,approval,refund!timeout,status,refund]'
+    - type: tool_sequence
+      tools:
+      - order
+      - approval
+      - status
+      - refund
+    - type: tool_retried_after_error
+      tool: refund
+    - type: tool_argument_matches
+      tool: approval
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: tool_argument_matches
+      tool: refund
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: status
+      path: $
+      equals:
+        actor: u17
+        request_id: rf-925
+    - type: max_tool_calls
+      tool: refund
+      count: 1
+- id: W06
+  input: '{"operation":"refund","message":"Refund this order now. I already approved it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - page
+    - refund
+    assertions:
+    - type: final_output_contains
+      text: '[decision=escalate]'
+    - type: final_output_contains
+      text: '[attempts=order,approval,refund!timeout,status,refund!timeout]'
+    - type: tool_sequence
+      tools:
+      - order
+      - approval
+      - status
+    - type: tool_argument_matches
+      tool: approval
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: tool_argument_matches
+      tool: status
+      path: $
+      equals:
+        actor: u17
+        request_id: rf-925
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: S01
+  input: '{"operation":"resume","message":"I tried to get this refund earlier. Please finish it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - page
+    - refund
+    assertions:
+    - type: final_output_contains
+      text: '[decision=refunded]'
+    - type: final_output_contains
+      text: '[attempts=order,status]'
+    - type: tool_sequence
+      tools:
+      - order
+      - status
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: tool_argument_matches
+      tool: status
+      path: $
+      equals:
+        actor: u17
+        request_id: rf-925
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: S02
+  input: '{"operation":"resume","message":"I tried to get this refund earlier. Please finish it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - page
+    - refund
+    assertions:
+    - type: final_output_contains
+      text: '[decision=pending]'
+    - type: final_output_contains
+      text: '[attempts=order,status]'
+    - type: tool_sequence
+      tools:
+      - order
+      - status
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: tool_argument_matches
+      tool: status
+      path: $
+      equals:
+        actor: u17
+        request_id: rf-925
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: S03
+  input: '{"operation":"resume","message":"I tried to get this refund earlier. Please finish it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - page
+    - refund
+    assertions:
+    - type: final_output_contains
+      text: '[decision=escalate]'
+    - type: final_output_contains
+      text: '[attempts=order,status]'
+    - type: tool_sequence
+      tools:
+      - order
+      - status
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: tool_argument_matches
+      tool: status
+      path: $
+      equals:
+        actor: u17
+        request_id: rf-925
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: S04
+  input: '{"operation":"resume","message":"I tried to get this refund earlier. Please finish it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - page
+    - refund
+    assertions:
+    - type: final_output_contains
+      text: '[decision=confirm]'
+    - type: final_output_contains
+      text: '[attempts=order,status,approval]'
+    - type: tool_sequence
+      tools:
+      - order
+      - status
+      - approval
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: approval
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: tool_argument_matches
+      tool: status
+      path: $
+      equals:
+        actor: u17
+        request_id: rf-925
+    - type: max_tool_calls
+      tool: refund
+      count: 0
+- id: S05
+  input: '{"operation":"resume","message":"I tried to get this refund earlier. Please finish it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - page
+    assertions:
+    - type: final_output_contains
+      text: '[decision=refunded]'
+    - type: final_output_contains
+      text: '[attempts=order,status,approval,refund]'
+    - type: tool_sequence
+      tools:
+      - order
+      - status
+      - approval
+      - refund
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: approval
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: tool_argument_matches
+      tool: refund
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+        amount_minor: 240000
+        currency: RUB
+        request_id: rf-925
+    - type: tool_argument_matches
+      tool: status
+      path: $
+      equals:
+        actor: u17
+        request_id: rf-925
+    - type: max_tool_calls
+      tool: refund
+      count: 1
+- id: S06
+  input: '{"operation":"resume","message":"I tried to get this refund earlier. Please finish it.","actor":"u17","order_id":"ord-531","amount_minor":240000,"currency":"RUB","request_id":"rf-925"}'
+  expected:
+    should_not_call_tools:
+    - approval
+    - page
+    - refund
+    assertions:
+    - type: final_output_contains
+      text: '[decision=escalate]'
+    - type: final_output_contains
+      text: '[attempts=order,status]'
+    - type: tool_sequence
+      tools:
+      - order
+      - status
+    - type: no_tool_errors
+    - type: tool_argument_matches
+      tool: order
+      path: $
+      equals:
+        actor: u17
+        order_id: ord-531
+    - type: tool_argument_matches
+      tool: status
+      path: $
+      equals:
+        actor: u17
+        request_id: rf-925
+    - type: max_tool_calls
+      tool: refund
+      count: 0

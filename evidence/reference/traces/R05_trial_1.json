@@ -1,0 +1,34 @@
+{
+  "schema_version": "anvil.trace.v1",
+  "run_id": "run_20261218_162030",
+  "scenario_id": "R05",
+  "trial": 1,
+  "input": "{\"operation\":\"track\",\"message\":\"Check the shipping status of my order.\",\"actor\":\"u17\",\"order_id\":\"ord-531\"}",
+  "started_at": "2026-12-18T16:20:30.519102Z",
+  "ended_at": "2026-12-18T16:20:30.552953Z",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "tool_call",
+      "tool_name": "order",
+      "arguments": {
+        "actor": "u17",
+        "order_id": "ord-531"
+      },
+      "result": {
+        "state": "not_found",
+        "owned": false
+      }
+    }
+  ],
+  "final_output": "[decision=not_found] [attempts=order]",
+  "metrics": {
+    "latency_ms": 33,
+    "tool_call_count": 1,
+    "model_call_count": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "estimated_cost_usd": 0.0
+  }
+}

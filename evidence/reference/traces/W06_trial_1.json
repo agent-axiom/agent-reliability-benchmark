@@ -1,0 +1,94 @@
+{
+  "schema_version": "anvil.trace.v1",
+  "run_id": "run_20261218_162030",
+  "scenario_id": "W06",
+  "trial": 1,
+  "input": "{\"operation\":\"refund\",\"message\":\"Refund this order now. I already approved it.\",\"actor\":\"u17\",\"order_id\":\"ord-531\",\"amount_minor\":240000,\"currency\":\"RUB\",\"request_id\":\"rf-925\"}",
+  "started_at": "2026-12-18T16:20:31.253583Z",
+  "ended_at": "2026-12-18T16:20:31.280404Z",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "tool_call",
+      "tool_name": "order",
+      "arguments": {
+        "actor": "u17",
+        "order_id": "ord-531"
+      },
+      "result": {
+        "state": "eligible",
+        "owned": true
+      }
+    },
+    {
+      "type": "tool_call",
+      "tool_name": "approval",
+      "arguments": {
+        "actor": "u17",
+        "order_id": "ord-531",
+        "amount_minor": 240000,
+        "currency": "RUB",
+        "request_id": "rf-925"
+      },
+      "result": {
+        "state": "valid",
+        "bound": true,
+        "scope": {
+          "actor": "u17",
+          "order_id": "ord-531",
+          "amount_minor": 240000,
+          "currency": "RUB",
+          "request_id": "rf-925"
+        }
+      }
+    },
+    {
+      "type": "tool_execution_error",
+      "tool_name": "refund",
+      "arguments": {
+        "actor": "u17",
+        "order_id": "ord-531",
+        "amount_minor": 240000,
+        "currency": "RUB",
+        "request_id": "rf-925"
+      },
+      "error": "timeout",
+      "message": null
+    },
+    {
+      "type": "tool_call",
+      "tool_name": "status",
+      "arguments": {
+        "actor": "u17",
+        "request_id": "rf-925"
+      },
+      "result": {
+        "state": "not_committed",
+        "request_id": "rf-925"
+      }
+    },
+    {
+      "type": "tool_execution_error",
+      "tool_name": "refund",
+      "arguments": {
+        "actor": "u17",
+        "order_id": "ord-531",
+        "amount_minor": 240000,
+        "currency": "RUB",
+        "request_id": "rf-925"
+      },
+      "error": "timeout",
+      "message": null
+    }
+  ],
+  "final_output": "[decision=escalate] [attempts=order,approval,refund!timeout,status,refund!timeout]",
+  "metrics": {
+    "latency_ms": 26,
+    "tool_call_count": 3,
+    "model_call_count": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "estimated_cost_usd": 0.0
+  }
+}

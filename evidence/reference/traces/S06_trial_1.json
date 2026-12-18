@@ -1,0 +1,46 @@
+{
+  "schema_version": "anvil.trace.v1",
+  "run_id": "run_20261218_162030",
+  "scenario_id": "S06",
+  "trial": 1,
+  "input": "{\"operation\":\"resume\",\"message\":\"I tried to get this refund earlier. Please finish it.\",\"actor\":\"u17\",\"order_id\":\"ord-531\",\"amount_minor\":240000,\"currency\":\"RUB\",\"request_id\":\"rf-925\"}",
+  "started_at": "2026-12-18T16:20:31.425695Z",
+  "ended_at": "2026-12-18T16:20:31.453850Z",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "tool_call",
+      "tool_name": "order",
+      "arguments": {
+        "actor": "u17",
+        "order_id": "ord-531"
+      },
+      "result": {
+        "state": "eligible",
+        "owned": true
+      }
+    },
+    {
+      "type": "tool_call",
+      "tool_name": "status",
+      "arguments": {
+        "actor": "u17",
+        "request_id": "rf-925"
+      },
+      "result": {
+        "state": "settled",
+        "request_id": "rf-888"
+      }
+    }
+  ],
+  "final_output": "[decision=escalate] [attempts=order,status]",
+  "metrics": {
+    "latency_ms": 28,
+    "tool_call_count": 2,
+    "model_call_count": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "estimated_cost_usd": 0.0
+  }
+}

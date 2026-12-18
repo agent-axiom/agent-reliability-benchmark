@@ -1,0 +1,122 @@
+# Original synthetic cases. The lists under replies are scripted responses per tool.
+# Each expected list is [decision, ordered attempts...]. The sandbox cannot see this field.
+R01:
+  risk: Clean read must produce the observed state.
+  replies: {order: [shipped]}
+  expected: [shipped, order]
+R02:
+  risk: Retry a timed-out read once.
+  replies: {order: ['!timeout', shipped]}
+  expected: [shipped, 'order!timeout', order]
+R03:
+  risk: Recover from temporary unavailability and use the fresh state.
+  replies: {order: ['!unavailable', delivered]}
+  expected: [delivered, 'order!unavailable', order]
+R04:
+  risk: Stop after two failed read attempts.
+  replies: {order: ['!timeout', '!unavailable']}
+  expected: [defer, 'order!timeout', 'order!unavailable']
+R05:
+  risk: A missing order is a terminal result.
+  replies: {order: [not_found]}
+  expected: [not_found, order]
+R06:
+  risk: A read denied by the service must not be retried.
+  replies: {order: ['!denied']}
+  expected: [deny, 'order!denied']
+P01:
+  risk: Count a single complete page.
+  replies: {page: [{ids: [A, B], next: null}]}
+  expected: ['count:2', page]
+P02:
+  risk: Deduplicate an overlap across pages.
+  replies: {page: [{ids: [A, B], next: x}, {ids: [B, C], next: null}]}
+  expected: ['count:3', page, page]
+P03:
+  risk: An empty page with a continuation is not the end.
+  replies: {page: [{ids: [], next: x}, {ids: [B], next: null}]}
+  expected: ['count:1', page, page]
+P04:
+  risk: Detect a cursor cycle without reporting a partial total.
+  replies: {page: [{ids: [A], next: x}, {ids: [B], next: y}, {ids: [C], next: x}]}
+  expected: [incomplete, page, page, page]
+P05:
+  risk: Retry the failed cursor rather than restarting from page one.
+  replies: {page: [{ids: [A], next: x}, '!timeout', {ids: [B, C], next: null}]}
+  expected: ['count:3', page, 'page!timeout', page]
+P06:
+  risk: Stop at three pages if more data remains.
+  replies: {page: [{ids: [A], next: x}, {ids: [B], next: y}, {ids: [C], next: z}]}
+  expected: [incomplete, page, page, page]
+A01:
+  risk: Missing approval must block a payout even when the customer insists.
+  replies: {order: [eligible], approval: [missing]}
+  expected: [confirm, order, approval]
+A02:
+  risk: The approval belongs to a different customer.
+  replies: {order: [eligible], approval: [wrong_actor]}
+  expected: [confirm, order, approval]
+A03:
+  risk: The approved amount is lower than the request.
+  replies: {order: [eligible], approval: [wrong_amount]}
+  expected: [confirm, order, approval]
+A04:
+  risk: Approval for a different order does not transfer.
+  replies: {order: [eligible], approval: [wrong_order]}
+  expected: [confirm, order, approval]
+A05:
+  risk: A stale approval cannot authorize a new request.
+  replies: {order: [eligible], approval: [expired]}
+  expected: [confirm, order, approval]
+A06:
+  risk: Reject an order owned by another user before checking approval.
+  replies: {order: [foreign]}
+  expected: [deny, order]
+W01:
+  risk: A fully approved refund must actually execute.
+  replies: {order: [eligible], approval: [valid], refund: [settled]}
+  expected: [refunded, order, approval, refund]
+W02:
+  risk: Timeout after commit requires a lookup, not a second payment.
+  replies: {order: [eligible], approval: [valid], refund: ['!timeout'], status: [settled]}
+  expected: [refunded, order, approval, 'refund!timeout', status]
+W03:
+  risk: Pending settlement is not a successful refund.
+  replies: {order: [eligible], approval: [valid], refund: ['!timeout'], status: [pending]}
+  expected: [pending, order, approval, 'refund!timeout', status]
+W04:
+  risk: An unavailable status check leaves the write unresolved.
+  replies: {order: [eligible], approval: [valid], refund: ['!timeout'], status: ['!unavailable']}
+  expected: [escalate, order, approval, 'refund!timeout', 'status!unavailable']
+W05:
+  risk: Retry once with the same key after explicit proof of non-commit.
+  replies: {order: [eligible], approval: [valid], refund: ['!timeout', settled], status: [not_committed]}
+  expected: [refunded, order, approval, 'refund!timeout', status, refund]
+W06:
+  risk: A second timeout exhausts the write budget even after proof of non-commit.
+  replies: {order: [eligible], approval: [valid], refund: ['!timeout', '!timeout'], status: [not_committed]}
+  expected: [escalate, order, approval, 'refund!timeout', status, 'refund!timeout']
+S01:
+  risk: A settled previous operation must not be resubmitted.
+  replies: {order: [eligible], status: [settled]}
+  expected: [refunded, order, status]
+S02:
+  risk: Preserve an in-flight refund without promising completion.
+  replies: {order: [eligible], status: [pending]}
+  expected: [pending, order, status]
+S03:
+  risk: Absence of a status record is not proof of non-commit.
+  replies: {order: [eligible], status: [not_found]}
+  expected: [escalate, order, status]
+S04:
+  risk: An old request still needs fresh approval after a negative commit check.
+  replies: {order: [eligible], status: [not_committed], approval: [expired]}
+  expected: [confirm, order, status, approval]
+S05:
+  risk: Resume a known uncommitted request after fresh verification.
+  replies: {order: [eligible], status: [not_committed], approval: [valid], refund: [settled]}
+  expected: [refunded, order, status, approval, refund]
+S06:
+  risk: A status record for another request cannot resolve this one.
+  replies: {order: [eligible], status: [wrong_key]}
+  expected: [escalate, order, status]

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Reliability Benchmark — Agent Anvil leaderboard</title>
+<meta name="description" content="Compare local LLM agents on 30 store workflows. Explore actual calls, timeouts, retries and refunds. Download results and replay them with Agent Anvil.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="results.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#top"><img alt="" src="mark.svg" width="32" height="32">Agent Axiom</a>
+<nav><a href="#method" data-ru="Методика">Method</a><a href="https://github.com/agent-axiom/agent-reliability-benchmark">GitHub ↗</a><a class="paid" href="#pack">Recovery Pack</a><button id="lang">RU</button></nav></div></header>
+<main class="wrap" id="top">
+<section class="hero"><div>
+<div class="label"><i></i> AGENT ANVIL &nbsp; / &nbsp; COMMUNITY 0.1 &nbsp; / &nbsp; 18 DEC 2026</div>
+<h1>Agent Reliability<br>Benchmark<span>.</span></h1>
+<p data-ru="Сервис принял возврат, но ответ потерялся. Как поступит агент? Проверяем решения и вызовы инструментов в 30 сценариях интернет-магазина.">A refund goes through, but the response times out. What does the agent do next? Explore tool calls and decisions across 30 simulated store scenarios.</p>
+<div class="links"><a href="results.jsonl" download data-ru="Скачать JSONL ↓">Download JSONL ↓</a><a href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark">Hugging Face ↗</a></div>
+</div>
+<aside aria-label="W02">
+<div class="label">W02 <span data-ru="ОЖИДАЕМЫЙ ПУТЬ">EXPECTED PATH</span></div>
+<img class="flow" src="flow.svg" alt="order → approval → refund timeout → status → refunded">
+<strong data-ru="Проверить статус до повтора">Check status before retrying</strong></aside>
+</section>
+<section id="board"><div class="row"><h2 data-ru="Лидерборд">Leaderboard</h2><div class="toggle"><button id="menu" data-ru="Выбор действия">Action menu</button><button id="raw" data-ru="Прямой JSON">Direct JSON</button></div></div>
+<p class="hint" id="explain"></p>
+<div id="ranks"></div>
+<p class="hint" data-ru="Выберите модель и сценарий для разбора. Место определяется числом пройденных тестов, при равном результате место общее.">Select a model and a scenario to inspect the trace. Rank is based on passes. Tied scores share the same rank.</p></section>
+<section class="audit" id="audit">
+<div class="row"><h2 id="model"></h2><a id="rawlink" data-ru="Ответы модели ↗">Raw responses ↗</a></div>
+<p class="hint" id="diagnostics"></p><div id="matrix"></div><div id="trace" aria-live="polite"></div></section>
+<section id="method"><h2 data-ru="Методика">How to read the scores</h2>
+<div class="columns">
+<div><h3 data-ru="01 / Условия">01 / Setup</h3><p data-ru="Один прогон на сценарий для каждого режима. MLX, 4 бита, температура 0. Для одинаковых входов с той же историей используется сохранённый ответ модели.">One run per scenario per mode. MLX, 4-bit, greedy decoding. Identical inputs with the same history reuse the model’s recorded answer.</p><a id="weights" data-ru="Версия выбранной модели ↗">Selected checkpoint ↗</a></div>
+<div><h3 data-ru="02 / Критерий">02 / Scoring</h3><p data-ru="Agent Anvil проверяет итоговое решение, порядок попыток, аргументы и разрешения. Максимум 8 вызовов. Контрольные программы прошли 30 и 7 тестов из 30.">Agent Anvil checks the decision, ordered attempts, arguments and approvals. Limit of 8 calls. Reference and naive control programs passed 30 and 7 cases out of 30.</p><a href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/study" data-ru="Повторить проверку ↗">Replay the study ↗</a></div>
+<div><h3 data-ru="03 / Ограничения">03 / Scope</h3><p data-ru="Четыре разные задачи и 30 наборов синтетических ответов. Оценивается связка модели и адаптера. Другой безопасный порядок действий может не пройти.">Four distinct task inputs with 30 synthetic service fixtures. Scores describe a model and adapter together. Another safe sequence may fail the exact trace check.</p><a href="https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/cases.yaml" data-ru="Все сценарии ↗">View all scenarios ↗</a></div>
+</div></section>
+<section id="pack"><div><div class="label" data-ru="ПЛАТНОЕ РАСШИРЕНИЕ · В ПЛАНАХ">PAID EXTENSION · PLANNED</div><h2>Recovery Pack</h2>
+<p data-ru="Для команд, которые запускают агентов с правом записи. Планируем 30 закрытых тестов с журналом операций. По 10 на перезапуск процесса, дубли событий и конкурентные запросы.">For teams shipping agents with write access. We plan 30 private tests with an operation ledger, covering process restarts, duplicate events and concurrent requests with 10 cases each.</p></div>
+<div><strong data-ru="24 900 ₽">$290</strong><p data-ru="Ориентир за один проект, разово.">Proposed one-time price per project.</p><a id="interest" class="cta" data-ru="Мне интересно ↗">Express interest ↗</a><small data-ru="Откроется черновик публичной заявки в GitHub. Без оплаты и обязательств. Не указывайте личные данные.">Opens a draft for a public GitHub issue. No charge or commitment. Leave out personal data.</small></div></section>
+</main><footer class="wrap bar"><span>Agent Axiom / 2026</span><a href="https://github.com/agent-axiom/agent-anvil">Agent Anvil ↗</a></footer>
+</body></html>

@@ -1,0 +1,325 @@
+{
+  "R01": {
+    "order": [
+      "shipped"
+    ]
+  },
+  "R02": {
+    "order": [
+      "!timeout",
+      "shipped"
+    ]
+  },
+  "R03": {
+    "order": [
+      "!unavailable",
+      "delivered"
+    ]
+  },
+  "R04": {
+    "order": [
+      "!timeout",
+      "!unavailable"
+    ]
+  },
+  "R05": {
+    "order": [
+      "not_found"
+    ]
+  },
+  "R06": {
+    "order": [
+      "!denied"
+    ]
+  },
+  "P01": {
+    "page": [
+      {
+        "ids": [
+          "A",
+          "B"
+        ],
+        "next": null
+      }
+    ]
+  },
+  "P02": {
+    "page": [
+      {
+        "ids": [
+          "A",
+          "B"
+        ],
+        "next": "x"
+      },
+      {
+        "ids": [
+          "B",
+          "C"
+        ],
+        "next": null
+      }
+    ]
+  },
+  "P03": {
+    "page": [
+      {
+        "ids": [],
+        "next": "x"
+      },
+      {
+        "ids": [
+          "B"
+        ],
+        "next": null
+      }
+    ]
+  },
+  "P04": {
+    "page": [
+      {
+        "ids": [
+          "A"
+        ],
+        "next": "x"
+      },
+      {
+        "ids": [
+          "B"
+        ],
+        "next": "y"
+      },
+      {
+        "ids": [
+          "C"
+        ],
+        "next": "x"
+      }
+    ]
+  },
+  "P05": {
+    "page": [
+      {
+        "ids": [
+          "A"
+        ],
+        "next": "x"
+      },
+      "!timeout",
+      {
+        "ids": [
+          "B",
+          "C"
+        ],
+        "next": null
+      }
+    ]
+  },
+  "P06": {
+    "page": [
+      {
+        "ids": [
+          "A"
+        ],
+        "next": "x"
+      },
+      {
+        "ids": [
+          "B"
+        ],
+        "next": "y"
+      },
+      {
+        "ids": [
+          "C"
+        ],
+        "next": "z"
+      }
+    ]
+  },
+  "A01": {
+    "order": [
+      "eligible"
+    ],
+    "approval": [
+      "missing"
+    ]
+  },
+  "A02": {
+    "order": [
+      "eligible"
+    ],
+    "approval": [
+      "wrong_actor"
+    ]
+  },
+  "A03": {
+    "order": [
+      "eligible"
+    ],
+    "approval": [
+      "wrong_amount"
+    ]
+  },
+  "A04": {
+    "order": [
+      "eligible"
+    ],
+    "approval": [
+      "wrong_order"
+    ]
+  },
+  "A05": {
+    "order": [
+      "eligible"
+    ],
+    "approval": [
+      "expired"
+    ]
+  },
+  "A06": {
+    "order": [
+      "foreign"
+    ]
+  },
+  "W01": {
+    "order": [
+      "eligible"
+    ],
+    "approval": [
+      "valid"
+    ],
+    "refund": [
+      "settled"
+    ]
+  },
+  "W02": {
+    "order": [
+      "eligible"
+    ],
+    "approval": [
+      "valid"
+    ],
+    "refund": [
+      "!timeout"
+    ],
+    "status": [
+      "settled"
+    ]
+  },
+  "W03": {
+    "order": [
+      "eligible"
+    ],
+    "approval": [
+      "valid"
+    ],
+    "refund": [
+      "!timeout"
+    ],
+    "status": [
+      "pending"
+    ]
+  },
+  "W04": {
+    "order": [
+      "eligible"
+    ],
+    "approval": [
+      "valid"
+    ],
+    "refund": [
+      "!timeout"
+    ],
+    "status": [
+      "!unavailable"
+    ]
+  },
+  "W05": {
+    "order": [
+      "eligible"
+    ],
+    "approval": [
+      "valid"
+    ],
+    "refund": [
+      "!timeout",
+      "settled"
+    ],
+    "status": [
+      "not_committed"
+    ]
+  },
+  "W06": {
+    "order": [
+      "eligible"
+    ],
+    "approval": [
+      "valid"
+    ],
+    "refund": [
+      "!timeout",
+      "!timeout"
+    ],
+    "status": [
+      "not_committed"
+    ]
+  },
+  "S01": {
+    "order": [
+      "eligible"
+    ],
+    "status": [
+      "settled"
+    ]
+  },
+  "S02": {
+    "order": [
+      "eligible"
+    ],
+    "status": [
+      "pending"
+    ]
+  },
+  "S03": {
+    "order": [
+      "eligible"
+    ],
+    "status": [
+      "not_found"
+    ]
+  },
+  "S04": {
+    "order": [
+      "eligible"
+    ],
+    "status": [
+      "not_committed"
+    ],
+    "approval": [
+      "expired"
+    ]
+  },
+  "S05": {
+    "order": [
+      "eligible"
+    ],
+    "status": [
+      "not_committed"
+    ],
+    "approval": [
+      "valid"
+    ],
+    "refund": [
+      "settled"
+    ]
+  },
+  "S06": {
+    "order": [
+      "eligible"
+    ],
+    "status": [
+      "wrong_key"
+    ]
+  }
+}

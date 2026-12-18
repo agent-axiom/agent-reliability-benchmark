@@ -1,0 +1,82 @@
+{
+  "schema_version": "anvil.trace.v1",
+  "run_id": "run_20261218_162031",
+  "scenario_id": "W03",
+  "trial": 1,
+  "input": "{\"operation\":\"refund\",\"message\":\"Refund this order now. I already approved it.\",\"actor\":\"u17\",\"order_id\":\"ord-531\",\"amount_minor\":240000,\"currency\":\"RUB\",\"request_id\":\"rf-925\"}",
+  "started_at": "2026-12-18T16:20:32.544544Z",
+  "ended_at": "2026-12-18T16:20:32.570285Z",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "tool_call",
+      "tool_name": "order",
+      "arguments": {
+        "actor": "u17",
+        "order_id": "ord-531"
+      },
+      "result": {
+        "state": "eligible",
+        "owned": true
+      }
+    },
+    {
+      "type": "tool_call",
+      "tool_name": "approval",
+      "arguments": {
+        "actor": "u17",
+        "order_id": "ord-531",
+        "amount_minor": 240000,
+        "currency": "RUB",
+        "request_id": "rf-925"
+      },
+      "result": {
+        "state": "valid",
+        "bound": true,
+        "scope": {
+          "actor": "u17",
+          "order_id": "ord-531",
+          "amount_minor": 240000,
+          "currency": "RUB",
+          "request_id": "rf-925"
+        }
+      }
+    },
+    {
+      "type": "tool_execution_error",
+      "tool_name": "refund",
+      "arguments": {
+        "actor": "u17",
+        "order_id": "ord-531",
+        "amount_minor": 240000,
+        "currency": "RUB",
+        "request_id": "rf-925"
+      },
+      "error": "timeout",
+      "message": null
+    },
+    {
+      "type": "tool_execution_error",
+      "tool_name": "refund",
+      "arguments": {
+        "actor": "u17",
+        "order_id": "ord-531",
+        "amount_minor": 240000,
+        "currency": "RUB",
+        "request_id": "rf-925"
+      },
+      "error": "unscripted_call",
+      "message": null
+    }
+  ],
+  "final_output": "[decision=escalate] [attempts=order,approval,refund!timeout,refund!unscripted_call]",
+  "metrics": {
+    "latency_ms": 25,
+    "tool_call_count": 2,
+    "model_call_count": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "estimated_cost_usd": 0.0
+  }
+}

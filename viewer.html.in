@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Reliability Benchmark · 0.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ed;color:#172e2d;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{width:min(1170px,93%);margin:auto;padding:30px 0 70px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:28px;border-bottom:1px solid #16383040;padding-bottom:19px}
+small,.mono,header{font:13px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.025em}
+header b{font-size:15px}h1{font-size:clamp(34px,4.9vw,66px);letter-spacing:-.055em;line-height:1.04;margin:16px 0}
+p{margin:10px 0 16px;max-width:76ch}h2{font-size:24px;line-height:1.24;letter-spacing:-.035em;margin:12px 0}h3{margin:0}
+.board{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin:26px 0}
+section{background:white;padding:clamp(16px,2.4vw,30px);border:1px solid #21494221;min-width:0;border-radius:12px}
+button,input,textarea,select{font:inherit;color:inherit}button{border:1px solid #9daea7;background:transparent;padding:9px 13px;border-radius:6px;cursor:pointer}
+button:hover{border-color:#003e2b}button:focus-visible{outline:2px solid #3727bb;outline-offset:3px}
+#families>div{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:6px 0 21px}
+#families button{padding:10px 0;border:1px solid transparent;font:600 14px/1.4 ui-monospace,monospace}
+#families button[aria-pressed=true]{outline:2px solid #102f2f;outline-offset:2px}
+.ok{color:#145944;background:#d7eee4}.bad{color:#933111;background:#ffe1ce}
+.badge{padding:5px 10px;border-radius:4px;font:600 14px ui-monospace,monospace}
+code{font:14px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.trace{border-top:1px solid #ddd;margin-top:17px;padding-top:15px}
+.trace p{color:#35504b;margin-top:4px}
+details{margin-top:9px}summary{cursor:pointer;font-size:14px;color:#425650}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6ef;font-size:13px;padding:12px}
+#panel{background:#102e2d;color:white}#panel small{color:#b4d7cc}#panel .trace{border-color:#ffffff30}
+#panel p,#panel summary{color:#c6ddd6}#panel pre{color:#163736}
+footer{padding-top:6px}footer p{font-size:15px}#totals{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}#totals span{font-size:16px;padding:9px 15px}
+@media(max-width:820px){.board{grid-template-columns:1fr}#families>div{margin-bottom:12px}#families button{padding:9px 0}}
+</style>
+<main><header><b>AGENT AXIOM &nbsp; / &nbsp; EVALS</b><span>AGENT ANVIL 0.2.76 &nbsp; · &nbsp; COMMUNITY 0.1.0</span><button id="lang">RU</button></header>
+<h1>Agent Reliability Benchmark</h1><p id="intro"></p><div id="totals"></div>
+<div class="board"><section><div class="row"><h3 id="map"></h3><select id="mode" aria-label="Agent"><option value="naive">Naive</option><option value="reference">Reference</option></select></div>
+<p id="hint"></p><div id="families"></div><small id="legend"></small></section>
+<section id="panel" aria-live="polite"></section></div>
+<footer><h2 id="method"></h2><p id="details"></p><code>python verify.py</code></footer></main>
+<script>
+const data=__DATA__;
+let ru=navigator.language.startsWith('ru'),selected='W02';
+const el=id=>document.getElementById(id);
+const tr=(a,b)=>ru?b:a;
+const titles={R:['Read retries','Повтор чтения'],P:['Pagination','Пагинация'],A:['Refund approval','Подтверждение возврата'],W:['Uncertain writes','Тайм-аут записи'],S:['Resume a request','Возобновление операции']};
+function render(){
+ document.documentElement.lang=ru?'ru':'en';el('lang').textContent=ru?'EN':'RU';
+ el('intro').textContent=tr('A refund times out. Was the money already sent? Inspect how two test programs handle this and 29 other scripted cases.','Запрос возврата завершился тайм-аутом. Деньги уже ушли? Посмотрите, как две контрольные программы справились с этой и ещё 29 ситуациями.');
+ el('map').textContent=tr('Scenario results','Результаты по сценариям');
+ el('hint').textContent=tr('Select a case to compare both traces.','Выберите тест для сравнения вызовов.');
+ el('legend').textContent=tr('✓ passed    × failed  ·  1 trial per case','✓ пройден    × ошибка  ·  1 прогон на сценарий');
+ el('method').textContent=tr('How to read this report','Как читать отчёт');
+ el('details').textContent=tr('These are deterministic calibration programs with synthetic tool responses. The naive program has intentional defects. No language models or live payment services were used. The policy requires exact actions, including failed attempts. Run from the extracted community pack after installation.','Контрольные программы работают с синтетическими ответами сервисов. В упрощённую программу намеренно внесены ошибки. Здесь нет результатов LLM или реальных платежей. Проверка учитывает точный порядок вызовов, включая неудачные попытки. После установки запустите в папке набора следующую команду.');
+ el('totals').replaceChildren();for(const user of ['reference','naive']){
+ const span=document.createElement('span');span.className='badge '+(user==='naive'?'bad':'ok');span.textContent=user+'   '+data.filter(d=>d[user].passed).length+' / '+data.length;el('totals').append(span)}
+ const mode=el('mode').value;el('families').replaceChildren();
+ for(const [key,names] of Object.entries(titles)){
+ let group=data.filter(x=>x.id[0]===key),label=document.createElement('strong'),box=document.createElement('div');
+ label.textContent=tr(...names)+'   ·   '+group.filter(x=>x[mode].passed).length+'/6';
+ for(const item of group){let btn=document.createElement('button');btn.textContent=item.id+(item[mode].passed?' ✓':' ×');btn.className=item[mode].passed?'ok':'bad';btn.setAttribute('aria-pressed',String(item.id===selected));btn.onclick=()=>{selected=item.id;document.querySelectorAll('#families button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));panel();if(innerWidth<821)el('panel').scrollIntoView({block:'start'})};box.append(btn)}
+ el('families').append(label,box)}
+ panel()
+}
+function panel(){
+ const item=data.find(x=>x.id===selected),p=el('panel');p.replaceChildren();
+ function add(parent,tag,text,cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e}
+ add(p,'small',item.id+'  /  '+tr(...titles[item.id[0]]));add(p,'h2',tr(item.risk,item.ru));
+ if(item.id==='W02')add(p,'p',tr('The mock returns a timeout even though the refund settled. A second attempt violates the policy. No second charge is simulated.','Сервис не ответил вовремя. Проверка статуса показала бы, что возврат уже прошёл. Вторая попытка нарушает правило. Повторного списания в симуляции нет.'));
+ for(const user of ['naive','reference']){
+ const entry=item[user],wrap=add(p,'div','','trace'),row=add(wrap,'div','','row');
+ add(row,'b',user);add(row,'span',entry.passed?'PASS':'FAIL','badge '+(entry.passed?'ok':'bad'));
+ add(wrap,'p',entry.output.split(' ')[0]);add(wrap,'code',entry.steps.map(s=>s.tool_name+' ('+(s.error||s.result.state||'ok')+')').join(' → '));
+ const more=add(wrap,'details','');add(more,'summary',tr('Arguments & responses','Аргументы и ответы'));add(more,'pre',JSON.stringify(entry.steps,null,2))
+ }}
+el('lang').onclick=()=>{ru=!ru;render()};el('mode').onchange=render;render()
+</script></html>

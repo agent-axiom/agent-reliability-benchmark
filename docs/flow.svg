@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 145" fill="none" aria-hidden="true">
+<g stroke="#618080" stroke-width="1.5"><path d="M22 30H156Q172 30 172 46V98Q172 114 188 114H284"/><path d="M172 70H271" stroke-dasharray="4 5"/></g>
+<g fill="#9aebbb"><circle cx="22" cy="30" r="5"/><circle cx="91" cy="30" r="5"/><circle cx="207" cy="114" r="5"/><circle cx="282" cy="114" r="7"/></g>
+<g fill="#ffc585"><rect x="162" y="20" width="20" height="20" rx="4"/><path stroke="#19362e" stroke-width="2" d="M172 25V31M172 33V35"/></g>
+<path stroke="#f59482" stroke-width="2" d="M267 65L277 75M277 65L267 75"/>
+<g fill="#dfebe6" font-size="11.5" font-family="monospace" text-anchor="middle"><text x="22" y="13">order</text><text x="91" y="13">approval</text><text x="172" y="13">refund</text><text fill="#ffc585" x="125" y="59">timeout</text><text fill="#f59482" x="271" y="55">retry</text><text x="207" y="137">status</text><text x="282" y="137">refunded</text></g></svg>

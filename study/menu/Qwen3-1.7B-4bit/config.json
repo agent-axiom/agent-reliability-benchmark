@@ -1,0 +1,22 @@
+{
+  "repo": "mlx-community/Qwen3-1.7B-4bit",
+  "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+  "max_tokens": 8,
+  "temperature": 0,
+  "seed": 42,
+  "enable_thinking": false,
+  "versions": {
+    "mlx": "0.33.0",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3"
+  },
+  "sha256": {
+    "study/policy.txt": "454dcbcfcfc11cc0d5bfc02a4ad4ec2fcf427244f325751caf41abc40c5be605",
+    "scenarios/reliability.yaml": "914b995acf733dc7a8c613eea149aeaba6fd5544f5a209364a42db61f4b9c882",
+    "scenarios/services.json": "df9a1311d5f89771731604f5039fc598a0b4e5bea999e5f5241781919d71c3ed",
+    "agents/interaction.py": "f14a517bf7a6bd92cf75eb36ee2cfef5d2632d4d78a57fb0aa4433fd7e8db679",
+    "run_agent.py": "3b905273119c230c2e5296bdb47d03db330ac9150d31ba805eacfd7b6251cdd6",
+    "agents/menu.py": "97c01ec223917c47756c9f9be4643d89ea900715676ff1ba7df57dac34260920"
+  }
+}
