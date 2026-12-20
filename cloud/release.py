@@ -42,6 +42,10 @@ def render(folder):
     site = "https://reliability.kosarevsky.dev/"
     gh = f"https://github.com/agent-axiom/agent-reliability-benchmark/tree/{REF}/cloud"
     hf = "https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
+    article = f"{hf}/blob/main/trace-study.md"
+    title = (
+        (folder / "cloud/trace-study.md").read_text().splitlines()[0].removeprefix("# ")
+    )
     body = "|---|---:|---:|---:|---:|---:|\n" + "\n".join(table)
 
     def recovery(source):
@@ -60,6 +64,8 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
 [Leaderboard]({site}?view=cloud#board) · [Cloud vs local]({site}?view=cloud&backend=both#board) · [Model pairs]({site}compare/) · [Method and evidence]({gh})
 
+**[Study · {title}]({article})** — Two annotated traces and Python code to reproduce the comparison.
+
 [Explore trial N120]({site}?view=cloud&model=glm-5.3-flash&case=N120&utm_source=github&utm_campaign=arb021&utm_content=n120#audit) · [Try the refund demo]({site}?utm_source=github&utm_campaign=arb021&utm_content=demo#demo)
 
 Four models from OpenAI and Z.ai completed {len(results)} trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
@@ -73,6 +79,8 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
 
 [Лидерборд]({site}?view=cloud&lang=ru#board) · [Облачные и локальные модели]({site}?view=cloud&backend=both&lang=ru#board) · [Сравнения]({site}compare/) · [Методика и журналы]({gh}) · [Hugging Face]({hf})
+
+**[Что упустила проверка финального ответа в 25 из 480 испытаний]({article})** — разбор двух сценариев и код на Python. Статья на английском.
 
 [Разобрать N120]({site}?lang=ru&view=cloud&model=glm-5.3-flash&case=N120&utm_source=github&utm_campaign=arb021&utm_content=n120#audit) · [Открыть демо возврата]({site}?lang=ru&utm_source=github&utm_campaign=arb021&utm_content=demo#demo)
 

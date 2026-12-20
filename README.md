@@ -2,6 +2,8 @@
 
 [Leaderboard](https://reliability.kosarevsky.dev/?view=cloud#board) · [Cloud vs local](https://reliability.kosarevsky.dev/?view=cloud&backend=both#board) · [Model pairs](https://reliability.kosarevsky.dev/compare/) · [Method and evidence](https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1/cloud)
 
+**[Study · What a final-answer check missed in 25 of 480 agent trials](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/blob/main/trace-study.md)** — Two annotated traces and Python code to reproduce the comparison.
+
 [Explore trial N120](https://reliability.kosarevsky.dev/?view=cloud&model=glm-5.3-flash&case=N120&utm_source=github&utm_campaign=arb021&utm_content=n120#audit) · [Try the refund demo](https://reliability.kosarevsky.dev/?utm_source=github&utm_campaign=arb021&utm_content=demo#demo)
 
 Four models from OpenAI and Z.ai completed 600 trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
