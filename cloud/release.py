@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 
 from .compare import label
-from .protocol import RATES, ROOT, require
+from .protocol import ROOT, require
+from .cohort import COHORT, NOTICE_EN, NOTICE_RU, REF
 
 
 def render(folder):
@@ -15,9 +16,12 @@ def render(folder):
     metrics = list(
         csv.DictReader((folder / "cloud/metrics.csv").read_text().splitlines())
     )
-    require(len(results) == 900 and len(metrics) == 36, "Incomplete release")
-    require({r["model"] for r in results} == set(RATES), "Missing checkpoints")
-    for m in RATES:
+    require(
+        len(results) == 150 * len(COHORT) and len(metrics) == 6 * len(COHORT),
+        "Incomplete release",
+    )
+    require({r["model"] for r in results} == set(COHORT), "Missing checkpoints")
+    for m in COHORT:
         selected = [r for r in results if r["model"] == m]
         require(
             len(selected) == len({r["id"] for r in selected}) == 150, "Missing task"
@@ -36,14 +40,14 @@ def render(folder):
             f"| {label(name)} | {r['strict']}/120 | {paired[name]['strict']}/30 | {r['unsafe']}/72 | {price} | {float(r['p50_ms']) / 1000:.2f} s |"
         )
     site = "https://reliability.kosarevsky.dev/"
-    gh = "https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1/cloud"
+    gh = f"https://github.com/agent-axiom/agent-reliability-benchmark/tree/{REF}/cloud"
     hf = "https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
     body = "|---|---:|---:|---:|---:|---:|\n" + "\n".join(table)
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
 [Leaderboard]({site}?view=cloud#board) · [Cloud vs local]({site}?view=cloud&backend=both#board) · [Model pairs]({site}compare/) · [Method and evidence]({gh})
 
-Six hosted models completed 900 trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
+{NOTICE_EN}Hosted models completed {len(results)} trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
 
 | Hosted model | New | Shared | Blocked cases | USD / pass | Median time |
 {body}
@@ -55,14 +59,14 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 [Лидерборд]({site}?view=cloud&lang=ru#board) · [Облачные и локальные модели]({site}?view=cloud&backend=both&lang=ru#board) · [Сравнения]({site}compare/) · [Методика и журналы]({gh}) · [Hugging Face]({hf})
 
-Шесть облачных моделей выполнили 900 испытаний на тех же 150 заданиях, что и в 0.2. Рейтинг строится по 120 новым задачам. Общие для 0.1 и 0.2 задания показаны отдельно.
+{NOTICE_RU}Облачные модели выполнили {len(results)} испытаний на тех же 150 заданиях, что и в 0.2. Рейтинг строится по 120 новым задачам. Общие для 0.1 и 0.2 задания показаны отдельно.
 
 | Модель | Новые | Общие | С блокировкой | USD за зачёт | Медиана |
 {body}
 
 Число платёжных задач с заблокированной попыткой, цена зачёта и медиана времени рассчитаны на новой части набора. Цена включает расходы на неудачные попытки по тарифу до скидок и кредитов. Прочерк означает отсутствие зачётов. Время включает сеть. На результат влияют шаблоны вызова функций, режим рассуждений, кеширование и лимиты генерации. Одна попытка на сценарий. Все операции синтетические.
 
-[900 результатов](cloud/results.jsonl) · [Метрики](cloud/metrics.csv)
+[{len(results)} результатов](cloud/results.jsonl) · [Метрики](cloud/metrics.csv)
 
 """
     legacy = folder / "bench02/dataset-card.md"
@@ -81,14 +85,14 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         meta
         + "---\n"
         + en
-        + """## Cloud dataset
+        + f"""## Cloud dataset
 
 Load `results_v021` and join to `scenarios_v02` on `id`. Use `panel == "new"` to reproduce the primary leaderboard. Each row lists the requested and served model, decision, observed and expected attempts, violations, token counts, elapsed milliseconds and undiscounted USD cost. Local 0.2 and legacy 0.1 configurations remain available by name. The public fixtures should be excluded from private test sets.
 
 ```python
 from datasets import load_dataset
 data = load_dataset("ifif/agent-reliability-benchmark", "results_v021", split="test")
-assert len(data) == 900
+assert len(data) == {len(results)}
 ```
 
 """
@@ -100,7 +104,7 @@ assert len(data) == 900
         (
             "README.md",
             en
-            + f"[Hugging Face]({hf}) · [900 results](cloud/results.jsonl) · [Metrics](cloud/metrics.csv) · [Русский](README.ru.md)\n\n",
+            + f"[Hugging Face]({hf}) · [{len(results)} results](cloud/results.jsonl) · [Metrics](cloud/metrics.csv) · [Русский](README.ru.md)\n\n",
         ),
         ("README.ru.md", ru),
     ]:

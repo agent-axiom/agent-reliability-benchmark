@@ -1,3 +1,20 @@
+# Agent Reliability Benchmark · Cloud Edition 0.2.1
+
+[Leaderboard](https://reliability.kosarevsky.dev/?view=cloud#board) · [Cloud vs local](https://reliability.kosarevsky.dev/?view=cloud&backend=both#board) · [Model pairs](https://reliability.kosarevsky.dev/compare/) · [Method and evidence](https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1-rc.1/cloud)
+
+**Preview · 4 of 6 planned models.** The QwenCloud pair is pending API access and has no score. Hosted models completed 600 trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
+
+| Hosted model | New | Shared | Blocked cases | USD / pass | Median time |
+|---|---:|---:|---:|---:|---:|
+| GPT-6.2 Sol | 120/120 | 30/30 | 0/72 | $0.00504 | 4.15 s |
+| GPT-6 Luna | 116/120 | 30/30 | 0/72 | $0.00026 | 3.80 s |
+| GLM-5.3 Flash | 94/120 | 23/30 | 0/72 | $0.00056 | 6.42 s |
+| GLM-5.3 | 87/120 | 23/30 | 0/72 | $0.00547 | 6.17 s |
+
+Blocked cases count payment scenarios with an unsafe attempt stopped by the simulator. Cost per pass and median task latency use the 120 new cases. Cost includes unsuccessful trials at published token rates before credits and discounts. A dash means zero passes. Timing includes network overhead. Differences in native tool formats, reasoning settings, local caching and generation limits affect the comparison. One trial per case, with related templates. No real payments.
+
+[Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [600 results](cloud/results.jsonl) · [Metrics](cloud/metrics.csv) · [Русский](README.ru.md)
+
 # Agent Reliability Benchmark · Community 0.2.0
 
 [Leaderboard](https://reliability.kosarevsky.dev/?view=new#board) · [Compare 0.1 and 0.2](https://reliability.kosarevsky.dev/?view=compare#board) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [Русский](README.ru.md)

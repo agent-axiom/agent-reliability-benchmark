@@ -3,7 +3,8 @@
 const fields=['panel','backend','order'];
 function cloudAvailable(){
   const rows=window.cloudTrials;
-  if(!Array.isArray(rows)||rows.length!==900)return false;
+  const names=window.cloudCohort;
+  if(!Array.isArray(names)||names.length<1||!Array.isArray(rows)||rows.length!==150*names.length)return false;
   const hosted=new Map();
   const caseIds=new Set(window.bench02.rows.map(r=>r.id));
   for(const r of rows){
@@ -11,7 +12,7 @@ function cloudAvailable(){
     if(!hosted.has(r.model))hosted.set(r.model,new Set());
     hosted.get(r.model).add(r.id);
   }
-  return hosted.size===6 && [...hosted.values()].every(ids=>ids.size===150);
+  return hosted.size===names.length && names.every(n=>hosted.has(n)) && [...hosted.values()].every(ids=>ids.size===150);
 }
 function initCloud(params){
   for(const key of fields){
@@ -57,7 +58,7 @@ function cloudList(rows){
 }
 function cloudBoard(list,choice,rows){
   const api=rows.filter(r=>r.provider),total=api.reduce((v,r)=>v+r.list_usd,0);
-  byId('scope').textContent=list.length+t(' models × ',' моделей × ')+choice.trials.length+t(' tasks · One attempt per case',' задач · Одна попытка на сценарий');
+  byId('scope').textContent=(window.cloudCohort.length===6?'':t('Preview · QwenCloud pending · ','Предварительные данные · 4 из 6 облачных моделей · '))+list.length+t(' models × ',list.length===4?' модели × ':' моделей × ')+choice.trials.length+t(' tasks · One attempt per case',' задач · Одна попытка на сценарий');
   byId('explain').textContent=t('Select a model to inspect calls. Cost per pass includes failed attempts. Blocked cases count payment tasks with unsafe attempts. Check activity alongside this count. A dash means unavailable.',
     'Выберите модель для разбора вызовов. Цена зачёта учитывает расходы на ошибки. Блокировки считаются по платёжным задачам с опасными попытками. Учитывайте, сколько действий модель вообще совершила. Прочерк означает отсутствие оценки.');
   const tiles=[

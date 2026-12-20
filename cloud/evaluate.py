@@ -30,6 +30,7 @@ from .protocol import (
     normalize,
 )
 from .run import DB, MAX_COST
+from .cohort import COHORT
 
 HERE = Path(__file__).resolve().parent
 SITE = ROOT / "docs"
@@ -167,8 +168,8 @@ def build(journals, grader=verify):
             metrics.append(statistics(model, panel, group))
         print(model, passes, "/ 150", metrics[-6]["list_usd"], "USD at list rates")
     require(
-        len(rows) == 900 and set(journals) == set(RATES),
-        "Full six-model release required",
+        len(rows) == 150 * len(COHORT) and set(journals) == set(COHORT),
+        "Incomplete release cohort",
     )
     require(
         sum(m["list_usd"] for m in metrics if m["panel"] == "all") <= 15,
@@ -187,7 +188,14 @@ def artifacts(journals, rows, metrics):
     for folder, suffix in [(HERE, ""), (SITE, "-0.2.1")]:
         yield folder / ("results" + suffix + ".jsonl"), lines(rows)
         yield folder / ("metrics" + suffix + ".csv"), out.getvalue()
-    yield SITE / "cloud-data.js", "window.cloudTrials = " + dump(rows) + ";\n"
+    yield (
+        SITE / "cloud-data.js",
+        "window.cloudCohort = "
+        + dump(COHORT)
+        + ";\nwindow.cloudTrials = "
+        + dump(rows)
+        + ";\n",
+    )
 
 
 def main():
@@ -202,7 +210,7 @@ def main():
     )
     opts = parser.parse_args()
     journals = {}
-    for m in [opts.single] if opts.single else RATES:
+    for m in [opts.single] if opts.single else COHORT:
         if opts.from_ledger:
             journals[m] = extract(DB, m)
         else:

@@ -8,6 +8,7 @@ import argparse
 import json
 
 from .protocol import ROOT, RATES, require
+from .cohort import COHORT
 
 NAMES = {
     "gpt-6-luna": "GPT-6 Luna",
@@ -118,11 +119,14 @@ def pages(folder):
     data = {}
     for filename_in in ["results-0.2.1.jsonl", "results-0.2.jsonl"]:
         rows = [json.loads(s) for s in (folder / filename_in).read_text().splitlines()]
-        require(len(rows) == 900, "Expected 900 scores per release")
+        require(
+            len(rows) == (150 * len(COHORT) if "0.2.1" in filename_in else 900),
+            "Missing results",
+        )
         for row in rows:
             if row["panel"] == "new":
                 data.setdefault(row["model"], {})[row["id"]] = row
-    require(len(data) == 12 and set(RATES) <= set(data), "Missing model")
+    require(len(data) == 6 + len(COHORT) and set(COHORT) <= set(data), "Missing model")
     keys = set(next(iter(data.values())))
     require(
         len(keys) == 120 and all(set(r) == keys for r in data.values()),
@@ -137,7 +141,7 @@ def pages(folder):
         "index.html",
         page(
             "Compare two agents",
-            "<p>Six hosted models and six local checkpoints on the same 120 tasks.</p><ul>"
+            f"<p>{len(COHORT)} hosted models and six local checkpoints on the same 120 tasks.</p><ul>"
             + "".join(links)
             + "</ul>",
         ),

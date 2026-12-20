@@ -3,6 +3,7 @@
 import os
 import unittest
 from .protocol import ROOT
+from .cohort import COHORT
 
 try:
     from playwright.sync_api import sync_playwright
@@ -30,12 +31,14 @@ class CloudBoard(unittest.TestCase):
                 p.on("pageerror", lambda error: errors.append(str(error)))
                 p.goto(url + "?lang=ru#board")
                 self.assertFalse(errors)
-                self.assertEqual(p.locator("#ranks button").count(), 6)
+                self.assertEqual(p.locator("#ranks button").count(), len(COHORT))
                 self.assertEqual(p.locator("#matrix button").count(), 120)
                 p.select_option("#backend", "both")
                 for panel, n in [("paired", 30), ("full", 150), ("new", 120)]:
                     p.select_option("#panel", panel)
-                    self.assertEqual(p.locator("#ranks button").count(), 12)
+                    self.assertEqual(
+                        p.locator("#ranks button").count(), 6 + len(COHORT)
+                    )
                     self.assertEqual(p.locator("#matrix button").count(), n)
                     self.assertTrue(
                         p.evaluate("document.documentElement.scrollWidth<=innerWidth"),
@@ -57,7 +60,7 @@ class CloudBoard(unittest.TestCase):
                 p.click("#legacy")
                 self.assertEqual(p.locator("#totals b").first.inner_text(), "16 / 180")
                 p.click("#cloud")
-                self.assertEqual(p.locator("#ranks button").count(), 12)
+                self.assertEqual(p.locator("#ranks button").count(), 6 + len(COHORT))
                 self.assertFalse(errors)
                 p.close()
             browser.close()

@@ -8,7 +8,9 @@ from html.parser import HTMLParser
 from urllib.parse import parse_qs, urlsplit
 import yaml
 
-from .protocol import ROOT, RATES
+from .protocol import ROOT
+from .cohort import COHORT
+from math import comb
 from .compare import generate
 from .release import generate as cards
 
@@ -33,12 +35,12 @@ class Links(HTMLParser):
 class Release(unittest.TestCase):
     def test_metrics(self):
         rows = [json.loads(s) for s in DATA.read_text().splitlines()]
-        self.assertEqual(len(rows), 900)
-        self.assertEqual(len({(r["id"], r["model"]) for r in rows}), 900)
-        self.assertEqual(Counter(r["model"] for r in rows), {k: 150 for k in RATES})
+        self.assertEqual(len(rows), 150 * len(COHORT))
+        self.assertEqual(len({(r["id"], r["model"]) for r in rows}), 150 * len(COHORT))
+        self.assertEqual(Counter(r["model"] for r in rows), {k: 150 for k in COHORT})
         with (ROOT / "cloud/metrics.csv").open() as stream:
             metrics = list(csv.DictReader(stream))
-        self.assertEqual(len(metrics), 36)
+        self.assertEqual(len(metrics), 6 * len(COHORT))
         for row in metrics:
             panel = row["panel"]
             subset = [
@@ -103,4 +105,4 @@ class Release(unittest.TestCase):
                         index[params["model"][0], params["case"][0]], "new"
                     )
                     links += 1
-        self.assertEqual(links, 66 * 8)
+        self.assertEqual(links, comb(6 + len(COHORT), 2) * 8)
