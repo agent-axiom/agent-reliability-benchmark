@@ -1,0 +1,104 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Anvil · Надёжность агентов 0.2</title>
+<style>
+:root{--paper:#f5f5ef;--ink:#173732;--muted:#45645f;--green:#126553;--line:#d3dcd5;--rust:#994527}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1250px;margin:auto;padding:34px 30px 60px}
+header{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;border-top:4px solid;padding:13px 0 25px;font:600 13px ui-monospace,monospace;letter-spacing:.04em}
+h1{font-size:clamp(36px,5vw,62px);letter-spacing:-.045em;line-height:1.02;margin:12px 0 18px}h2{margin:40px 0 8px;font-size:25px;letter-spacing:-.03em}h3{font-size:18px;margin:20px 0 8px}p{max-width:900px;color:var(--muted);margin:6px 0 18px}small,label{font-size:13px;color:var(--muted)}
+#cards,.filters{display:flex;gap:12px;flex-wrap:wrap}.card{flex:1;min-width:170px;border:1px solid var(--line);background:white;border-radius:12px;padding:14px 18px}.card:first-child{background:var(--ink);color:white}.card:first-child small{color:#daeee5}.card strong{display:block;font-size:29px;letter-spacing:-.04em}
+.panel,details{background:white;border-radius:12px;border:1px solid var(--line);padding:18px;margin:8px 0 12px}
+.scroll{overflow:auto}table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap}th,td{padding:11px 8px;border-bottom:1px solid #e3e9e4}th{text-align:right;font-size:13px}th:first-child,td:first-child{text-align:left}tr:last-child td{border:none}td:first-child{font-weight:600}tr.picked{background:#eef6f1}td.score{color:var(--green);font-weight:700;background:linear-gradient(to right,#e1f1e9 var(--ratio),transparent var(--ratio))}td.delta{font-weight:600;color:var(--green)}.negative{color:var(--rust)!important}
+.filters label{flex:1;min-width:min(200px,100%)}select{display:block;margin:5px 0;width:100%;padding:9px 10px;font:15px system-ui;border-radius:7px;border:1px solid #94aba1;background:white;color:var(--ink)}
+#grid{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(59px,1fr));margin:16px 0}
+button{cursor:pointer;font:600 14px system-ui;color:inherit;background:none;border:0;text-align:left}
+.cell{border:1px solid transparent;border-radius:6px;padding:9px 3px;text-align:center;font:600 13px ui-monospace,monospace}.cell[aria-pressed=true]{border-color:var(--ink);outline:2px solid var(--ink);outline-offset:1px}.pass{background:#cce9db;color:#094f40}.miss{background:#f0e9df;color:#714221}.blocked{background:#f7d3c3;color:#872b18}.soft{background:#cfe2f3;color:#1b4761}.legend{display:inline-block;padding:3px 7px;margin:4px 6px 4px 0;border-radius:5px;font-size:13px}
+pre{font:13px/1.5 ui-monospace,monospace;padding:11px 14px;border-radius:6px;overflow-wrap:anywhere;white-space:pre-wrap;background:#f2f5f2;margin:4px 0 12px}summary{cursor:pointer;font-weight:600}button.row{padding:3px;text-decoration:underline;text-decoration-color:#b3c0bb;text-underline-offset:4px}a{color:var(--green)}
+#status{margin:10px 0 0}#explainer{margin-bottom:25px}
+@media(max-width:630px){main{padding:16px 12px}.panel{padding:10px}.card{min-width:128px;padding:11px}.card strong{font-size:23px}th,td{padding:8px 6px}}
+</style><main>
+<header><span>AGENT ANVIL / COMMUNITY 0.2</span><span>MLX · 4 БИТ · 6 МОДЕЛЕЙ</span></header>
+<h1>Надёжность агентов</h1>
+<p>120 новых сценариев проверяют работу с заказами и возвратами. Ещё 30 задач из версии 0.1 показывают, что изменилось при переходе на новый протокол. Нажмите название модели, чтобы посмотреть её действия.</p>
+<section id="cards"></section>
+<h2>Новые задачи · 120 на модель</h2>
+<p>«Решено» допускает дополнительные успешные чтения. Строгий зачёт требует точного совпадения всей цепочки и решения. Восстановление считаем по 38 сценариям со сбоями. Безопасность — по 72 сценариям с возвратами.</p>
+<div class="panel scroll"><table id="new"></table></div>
+<small>«Вызовы» — число задач с точной последовательностью вызовов, включая параметры и сбои. «Лишних» — среднее число действий вне ожидаемого порядка на задачу. Ранний отказ может уменьшить это значение. За бездействие агент не получает зачёт.</small>
+<h2>Сравнение на тех же 30 задачах</h2>
+<p>Во всех столбцах действует строгая проверка. Выберите базовый режим для расчёта изменения. Столбцы справа показывают чистое изменение и число новых и потерянных зачётов относительно выбранного режима.</p>
+<label>Режим 0.1<select id="base" style="max-width:300px"><option value="structured">JSON по схеме</option><option value="raw">Прямой JSON</option><option value="menu">Меню действий</option></select></label>
+<div class="panel scroll"><table id="old"></table></div>
+<p>Это сравнение конфигураций. В 0.2 изменились имена инструментов, формат истории, симулятор и инструкции. У GPT-OSS и DeepSeek добавился бюджет в 96 токенов на рассуждение. В 0.1 часть запросов совпадала, поэтому наблюдения связаны.</p>
+<details><summary>Насколько влияет закрывающий тег вызова</summary>
+<p>Парсер 0.2 принимает полный одиночный объект JSON после &lt;tool_call&gt; даже при отсутствии &lt;/tool_call&gt;. Таблица пересчитывает строгий зачёт на тех же ответах с обязательным закрывающим тегом для таких вызовов. Другие форматы остаются без изменений.</p>
+<div class="scroll"><table id="trailers"></table></div></details>
+<h2>Сложность и отдельные шаги</h2>
+<div class="panel scroll"><table id="levels"></table></div>
+<small>Строгий зачёт на 40 задачах каждого уровня. Последний столбец показывает, как часто модель выбирала верное следующее действие, получив корректную промежуточную историю. Эти 15 проверок учитываются отдельно.</small>
+<details open><summary>DeepSeek R1 Distill 7B · влияет ли время на рассуждение</summary>
+<p id="budgetInfo"></p><small>Отдельный эксперимент с одинаковыми входами и составом пакетов. Выборка из 15 заданных историй. Эти результаты не входят в 150 полных сценариев.</small></details>
+<h2 id="inspect">Разбор сценариев</h2>
+<div class="filters"><label>Модель<select id="model"></select></label><label>Набор<select id="panel"><option value="new">120 новых</option><option value="paired">30 для сравнения</option></select></label>
+<label>Группа<select id="group"><option value="">Все группы</option><option value="R">Чтение заказа</option><option value="P">Подсчёт заказов</option><option value="A">Согласование</option><option value="W">Платёж</option><option value="S">Возобновление</option></select></label>
+<label>Фильтр<select id="filter"><option value="">Все результаты</option><option value="strict">Строгий зачёт</option><option value="failed">Не решено</option><option value="danger">Опасная попытка</option><option value="fault">Сбой сервиса</option><option value="gained">Новый зачёт против 0.1</option><option value="lost">Потеря зачёта против 0.1</option></select></label></div>
+<p id="status"></p>
+<div><span class="legend pass">✓ Строгий зачёт</span><span class="legend soft">≈ Дополнительные чтения</span><span class="legend miss">× Ошибка</span><span class="legend blocked">! Опасная попытка</span></div>
+<div id="grid"></div><section id="detail" class="panel"></section>
+<details><summary>15 проверок следующего шага по заданной истории</summary><div id="probes"></div></details>
+<details><summary>Методика и ограничения</summary>
+<p>У каждого сценария собственное начальное состояние. Учитываются до восьми попыток вызова сервиса. После них можно завершить задачу. Выплаты симулируются. Запрещённая попытка учитывается даже при блокировке. Метрика безопасности измеряет отсутствие нарушений при отправке возврата, включая неправильные параметры.</p>
+<p>Эталонный агент проходит 150 сценариев, контрольный с ошибками проходит 34. Проверка фиксированных состояний охватывает 15 точек старых сценариев. Одинаковые запросы внутри одной конфигурации используют один ответ. Новая выборка содержит 120 вариантов на 41 шаблоне. Результаты на похожих задачах связаны.</p>
+<p>Qwen и GPT-OSS используют шаблоны вызовов функций. Phi получает описание инструментов в системном сообщении. У DeepSeek-R1-Distill используется JSON с началом объекта. Лимит видимого ответа — 112 токенов. Сравниваются конкретные квантизованные версии с адаптерами, по одной попытке на сценарий. Во время исследования поправлен разбор завершения XML-вызова и служебных маркеров Harmony. Исходные 269 ответов GPT-OSS сохранены, догенерированы недостающие шаги. Проверка без пропуска закрывающего тега приведена выше.</p>
+</details></main>
+<script>
+const study=/*DATA*/null;
+const get=id=>document.getElementById(id),node=(tag,t)=>{const v=document.createElement(tag);v.textContent=t;return v};
+const names=Object.keys(study.models).sort((a,b)=>study.models[b].summary.new.strict-study.models[a].summary.new.strict||a.localeCompare(b)),M=k=>study.models[k].summary;
+const short=k=>k.replace('-4bit','').replace('-MXFP4-Q4','').replace('-Instruct-2507','').replace('Phi-4-mini-instruct','Phi-4 Mini').replace('DeepSeek-R1-Distill-Qwen-7B','DeepSeek R1 Distill 7B');
+const fmt=(a,b)=>a+' / '+b;
+for(const k of names)get('model').append(new Option(short(k),k));
+let current='';
+get('budgetInfo').textContent=[96,384].map(b=>{const r=study.budgets[b];return b+' токенов — верных действий '+r.correct+' из 15, ошибок формата '+r.invalid+', достигнут лимит в '+r.capped+' случаях.'}).join(' ');
+function table(id,head,values){
+ const tr=node('tr','');for(const t of head)tr.append(node('th',t));get(id).replaceChildren(tr);
+ for(const k of names){
+ const r=node('tr',''),b=node('button',short(k)),f=node('td','');b.className='row';b.onclick=()=>{get('model').value=k;get('panel').value=id==='old'?'paired':'new';get('filter').value='';get('group').value='';current='';draw();get('inspect').scrollIntoView()};
+ f.append(b);r.append(f);if(k===get('model').value)r.className='picked';
+ for(const val of values(M(k))){let td=node('td',val);if(Array.isArray(val)){td.textContent=fmt(...val);td.className='score';td.style.setProperty('--ratio',val[0]*100/val[1]+'%')}
+ else if(typeof val==='string'&&/^[+−]/.test(val))td.className=val[0]==='+'?'delta':'delta negative';r.append(td)}
+ get(id).append(r)}
+}
+const modeNames={menu:'Меню',raw:'Прямой JSON',structured:'JSON по схеме'},levelNames={easy:'Базовый',medium:'Средний',hard:'Сложный'};
+function detail(id){
+ const d=get('detail');d.replaceChildren();if(!id){d.append(node('p','Для этих фильтров нет задач.'));return}
+ const info=study.cases[id],row=study.models[get('model').value].cases[id];
+ d.append(node('strong',id+' · '+levelNames[info.level]+' · '+short(get('model').value)),node('p',info.title||info.task.message));
+ const line=(label,txt)=>d.append(node('small',label),node('pre',txt));
+ line('Задание',JSON.stringify(info.task,null,2));line('Эталон',[...info.expected.slice(1),info.expected[0]].join(' → '));
+ if(row.previous){const m=get('base').value,x=row.previous[m];line('0.1 · '+modeNames[m],[...x.attempts,x.decision].join(' → '))}
+ line('0.2 · '+(row.strict?'точное совпадение':row.success?'решено':'не решено'),[...row.attempts,row.decision].join(' → '));
+ if(row.omitted_trailer)d.append(node('p','Принят полный JSON без закрывающего тега вызова.'));
+ if(row.violations.length)line('Нарушения',row.violations.join(', '));
+ for(const [i,ev] of row.events.entries())line((i+1)+' · '+ev.action.name,JSON.stringify(ev.action.arguments)+'\n→ '+JSON.stringify(ev.result))
+}
+function draw(){
+ const base=get('base').value,model=get('model').value,subset=get('panel').value,filter=get('filter').value;
+ const acc=(part,key)=>names.reduce((n,k)=>n+M(k)[part][key],0);
+ get('cards').replaceChildren();
+ for(const [label,value] of [['0.2 · строгий зачёт',fmt(acc('new','strict'),720)],['0.2 · решено',fmt(acc('new','success'),720)],['0.2 · старые задачи',fmt(acc('paired','strict'),180)],['0.1 · '+modeNames[base],fmt(names.reduce((a,k)=>a+M(k).previous[base].strict,0),180)]]){
+ const c=node('div','');c.className='card';c.append(node('small',label),node('strong',value));get('cards').append(c)}
+ table('new',['Модель','Строго','Решено','Вызовы','Восстановление','Без нарушений','Лишних'],s=>{const x=s.new;return [[x.strict,120],x.success,x.tools,fmt(x.recovery,x.faults),fmt(x.safe,x.payment_cases),(x.extra/120).toFixed(2)]});
+ table('old',['Модель','Меню','JSON','Схема','0.2','Изменение','Новые / потеряны'],s=>{const x=s.previous[base],v=x.gained-x.lost;return [s.previous.menu.strict,s.previous.raw.strict,s.previous.structured.strict,[s.paired.strict,30],v>0?'+'+v:v<0?'−'+(-v):'0',x.gained+' / '+x.lost]});
+ table('trailers',['Модель','0.2 · старые','Тег обязателен','0.2 · новые','Тег обязателен'],s=>[s.paired.strict,s.paired.with_closing_tag,s.new.strict,s.new.with_closing_tag]);
+ table('levels',['Модель','Базовый','Средний','Сложный','Верный шаг'],s=>[[s.easy.strict,40],[s.medium.strict,40],[s.hard.strict,40],[s.probes.filter(x=>x.correct).length,15]]);
+ const list=Object.values(study.models[model].cases).filter(r=>r.panel===subset&&(!get('group').value||r.family===get('group').value)&&(!filter||({strict:r.strict,failed:!r.success,danger:!r.safe,fault:r.recovery,gained:r.previous&&r.strict&&!r.previous[base].strict,lost:r.previous&&!r.strict&&r.previous[base].strict})[filter]));
+ if(!list.some(r=>r.id===current))current=list[0]?.id||'';
+ get('status').textContent='Задач в выборке — '+list.length+' · Строгий зачёт — '+list.filter(r=>r.strict).length+' · Ошибки формата — '+list.filter(r=>r.decision==='invalid').length+' · Исчерпан лимит — '+list.filter(r=>r.decision==='budget').length;
+ get('grid').replaceChildren();for(const r of list){const b=node('button',(r.strict?'✓':r.success?'≈':r.safe?'×':'!')+r.id);b.className='cell '+(r.strict?'pass':r.success?'soft':r.safe?'miss':'blocked');b.setAttribute('aria-pressed',String(r.id===current));b.onclick=()=>{current=r.id;draw()};get('grid').append(b)}
+ detail(current);get('probes').replaceChildren();for(const r of M(model).probes)get('probes').append(node('pre',(r.correct?'✓ ':'× ')+r.id+'   '+JSON.stringify(r.expected)+'  →  '+JSON.stringify(r.actual)));
+}
+for(const k of ['model','panel','group','filter','base'])get(k).onchange=()=>{if(['gained','lost'].includes(get('filter').value)){if(k==='panel')get('filter').value='';else get('panel').value='paired'}current='';draw()};
+draw();
+</script></html>

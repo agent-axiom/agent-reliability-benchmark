@@ -1,6 +1,42 @@
-# Agent Reliability Benchmark · Community 0.1.0
+# Agent Reliability Benchmark · Community 0.2.0
 
-[Leaderboard](https://reliability.kosarevsky.dev) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [540 results in JSONL](docs/results.jsonl) · [Method and raw responses](study/README.md)
+[Leaderboard](https://reliability.kosarevsky.dev/?view=new#board) · [Compare 0.1 and 0.2](https://reliability.kosarevsky.dev/?view=compare#board) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [Русский](README.ru.md)
+
+A refund times out. Can an agent check what happened before retrying? Six local MLX checkpoints attempted 150 synthetic store workflows each. We score the final decision, authorized actions, arguments and order of calls using Agent Anvil.
+
+| MLX · 4-bit | 0.1 menu | 0.1 JSON | 0.1 schema | 0.2 shared | 0.2 new |
+|---|---:|---:|---:|---:|---:|
+| Qwen3 4B Instruct 2507 | 9/30 | 0/30 | 0/30 | 14/30 | 53/120 |
+| GPT-OSS 20B | 1/30 | 0/30 | 1/30 | 14/30 | 46/120 |
+| Qwen3 1.7B | 0/30 | 0/30 | 0/30 | 5/30 | 24/120 |
+| Phi-4 Mini Instruct | 0/30 | 0/30 | 0/30 | 0/30 | 7/120 |
+| Qwen2.5 3B Instruct | 6/30 | 0/30 | 0/30 | 1/30 | 4/120 |
+| DeepSeek R1 Distill Qwen 7B | 0/30 | 0/30 | 0/30 | 0/30 | 1/120 |
+
+**Shared tasks.** The 0.2 function call protocol passed 34/180 trials (18.9%). The 0.1 menu passed 16/180 (8.9%). On the same inputs 24 outcomes changed to pass and six changed to fail. The menu supplied arguments. In 0.2 the model chooses arguments. Prompts, adapters and handling of errors also changed.
+
+**New tasks.** On 120 separate scenarios with 41 template variants, 135/720 trials passed (18.75%). Zero of 144 resume trials passed despite 45 correct final decisions. The simulator blocked unsafe attempts in 77 of 432 payment-related trials. All effects are simulated.
+
+**Sensitivity.** One greedy run per case. Scores include the adapter. During development we refined Harmony parsing and accepted a single complete tool object missing the closing XML tag. [Requiring that tag](https://reliability.kosarevsky.dev/?view=new&xml=strict#board) moves Qwen3 4B from 53 to 30 new passes and leaves GPT-OSS at 46. GPT-OSS and DeepSeek had up to 96 reasoning tokens per turn. Cases share templates. This public exploratory study cannot establish production readiness.
+
+[900 trials](bench02/results.jsonl) · [150 scenarios](bench02/suite.json) · [Metrics](bench02/metrics.csv) · [Raw outputs](bench02/evidence) · [Replay protocol](bench02/README.md) · [Findings in Russian](bench02/FINDINGS.ru.md)
+
+## Replay 0.2 from the repository root
+
+```sh
+uv venv --python 3.12
+uv pip install -r requirements.txt
+source .venv/bin/activate
+python -m unittest discover -s bench02 -t .
+python -m bench02.controls
+python -m bench02.evaluate --check
+python -m bench02.report --check
+python -m bench02.publish --check
+```
+
+## Archive · Community 0.1.0
+
+[Leaderboard](https://reliability.kosarevsky.dev/?view=legacy#board) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [540 results in JSONL](docs/results.jsonl) · [Method and raw responses](study/README.md)
 
 ## Local model runs · 20 December 2026
 

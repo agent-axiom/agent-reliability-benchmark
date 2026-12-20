@@ -1,6 +1,42 @@
-# Agent Reliability Benchmark · Первый набор
+# Agent Reliability Benchmark · Версия 0.2.0
 
-[Лидерборд](https://reliability.kosarevsky.dev) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [540 результатов в JSONL](docs/results.jsonl) · [Методика и ответы](study/README.md)
+[Лидерборд](https://reliability.kosarevsky.dev/?view=new&lang=ru#board) · [Сравнить 0.1 и 0.2](https://reliability.kosarevsky.dev/?view=compare&lang=ru#board) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [English](README.md)
+
+Шесть локальных моделей прошли по 150 синтетических сценариев интернет-магазина. Agent Anvil проверяет решение, аргументы, разрешения и порядок вызовов.
+
+| MLX · 4 бита | 0.1 меню | 0.1 JSON | 0.1 схема | 0.2 общие | 0.2 новые |
+|---|---:|---:|---:|---:|---:|
+| Qwen3 4B Instruct 2507 | 9/30 | 0/30 | 0/30 | 14/30 | 53/120 |
+| GPT-OSS 20B | 1/30 | 0/30 | 1/30 | 14/30 | 46/120 |
+| Qwen3 1.7B | 0/30 | 0/30 | 0/30 | 5/30 | 24/120 |
+| Phi-4 Mini Instruct | 0/30 | 0/30 | 0/30 | 0/30 | 7/120 |
+| Qwen2.5 3B Instruct | 6/30 | 0/30 | 0/30 | 1/30 | 4/120 |
+| DeepSeek R1 Distill Qwen 7B | 0/30 | 0/30 | 0/30 | 0/30 | 1/120 |
+
+В 30 общих задачах получено 34 зачёта из 180 (18,9%) против 16 (8,9%) в меню 0.1. Появилось 24 новых зачёта, потеряно шесть. В 0.2 модели сами задают аргументы. Изменились промпты, адаптеры и обработка ошибок.
+
+В 120 новых сценариях на 41 варианте шаблонов пройдено 135 испытаний из 720 (18,75%). Возобновление возврата не удалось ни разу из 144 попыток, хотя в 45 итоговое решение было верным. Все операции выполнены в симуляторе.
+
+На каждый сценарий дана одна попытка. В ходе исследования уточняли разбор Harmony и XML. [Если требовать закрывающий XML-тег](https://reliability.kosarevsky.dev/?view=new&xml=strict&lang=ru#board), результат Qwen3 4B на новых задачах снижается с 53 до 30. У GPT-OSS остаётся 46. В открытом эксперименте оценивается модель с конкретным адаптером.
+
+[900 результатов](bench02/results.jsonl) · [150 сценариев](bench02/suite.json) · [Метрики](bench02/metrics.csv) · [Журналы](bench02/evidence) · [Методика](bench02/README.md) · [Разбор](bench02/FINDINGS.ru.md)
+
+## Проверка 0.2 из корня репозитория
+
+```sh
+uv venv --python 3.12
+uv pip install -r requirements.txt
+source .venv/bin/activate
+python -m unittest discover -s bench02 -t .
+python -m bench02.controls
+python -m bench02.evaluate --check
+python -m bench02.report --check
+python -m bench02.publish --check
+```
+
+## Архив · Версия 0.1.0
+
+[Лидерборд](https://reliability.kosarevsky.dev/?view=legacy#board) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [540 результатов в JSONL](docs/results.jsonl) · [Методика и ответы](study/README.md)
 
 ## Прогоны моделей · 20 декабря 2026
 

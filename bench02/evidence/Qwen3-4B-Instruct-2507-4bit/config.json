@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "repo": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "seed": 42,
+  "temperature": 0,
+  "batch": 10,
+  "adapter": "qwen",
+  "reasoning": 0,
+  "limit": 112,
+  "inputs": {
+    "protocol.py": "46845550c339387263dfd565b44c8317f0dfd961e4c74eb4e3c0e7f423871912",
+    "core.py": "b94d6ae7ffff6d886394ac6775a0fdb7f20f65a809fcf78883d0cbc95c952bfa",
+    "dialog.py": "6d7c622fa96b98b822ffa31c2902d39210da091b1f499edee6a644a86ce28e3e",
+    "cases.py": "4974433e436c19cdfd922ed7842ce9bc133f5ef06dd6a44c2f9681208a2b9e20",
+    "suite.json": "c2b52b0f910cbb2c4c16f43b19de078fd5d44cc97a49fcb983727a8e6fcbb8b7",
+    "store.py": "40c685525edc17c723057995cf7861ad820f7e6d7e68f7a566d5b873833371b6",
+    "run.py": "cbf945e22b07558e82236b342b693412a47b163db60df4f33ae8813491fb1f0d"
+  },
+  "packages": {
+    "mlx": "0.33.0",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3"
+  },
+  "started": "2026-12-20T14:47:19.320293+00:00"
+}

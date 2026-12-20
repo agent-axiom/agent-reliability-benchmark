@@ -2,39 +2,53 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Reliability Benchmark — Agent Anvil leaderboard</title>
-<meta name="description" content="Compare local LLM agents on 30 store workflows. Explore actual calls, timeouts, retries and refunds. Download results and replay them with Agent Anvil.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
-<script defer src="results.js"></script><script defer src="app.js"></script></head>
+<meta name="description" content="Compare local LLM agents on 150 store workflows across versions 0.1 and 0.2. Explore actual calls, timeouts, retries and refunds. Download results and replay them with Agent Anvil.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=02">
+<script defer src="results.js"></script><script defer src="bench02.js"></script><script defer src="app.js?v=02"></script></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="#top"><img alt="" src="mark.svg" width="32" height="32">Agent Axiom</a>
-<nav><a href="#method" data-ru="Методика">Method</a><a href="https://github.com/agent-axiom/agent-reliability-benchmark">GitHub ↗</a><a class="paid" href="#pack">Recovery Pack</a><button id="lang">RU</button></nav></div></header>
+<nav><a href="?view=compare#board" data-ru="Сравнить версии">Compare releases</a><a href="#method" data-ru="Методика">Method</a><a href="https://github.com/agent-axiom/agent-reliability-benchmark">GitHub ↗</a><a class="paid" href="#pack">Recovery Pack</a><button id="lang">RU</button></nav></div></header>
 <main class="wrap" id="top">
 <section class="hero"><div>
-<div class="label"><i></i> AGENT ANVIL &nbsp; / &nbsp; COMMUNITY 0.1 &nbsp; / &nbsp; 20 DEC 2026</div>
+<div class="label"><i></i> AGENT ANVIL &nbsp; / &nbsp; COMMUNITY 0.2 &nbsp; / &nbsp; 20 DEC 2026</div>
 <h1>Agent Reliability<br>Benchmark<span>.</span></h1>
-<p data-ru="Сервис принял возврат, но ответ потерялся. Как поступит агент? Проверяем решения и вызовы инструментов в 30 сценариях интернет-магазина.">A refund goes through, but the response times out. What does the agent do next? Explore tool calls and decisions across 30 simulated store scenarios.</p>
-<div class="links"><a href="results.jsonl" download data-ru="Скачать JSONL ↓">Download JSONL ↓</a><a href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark">Hugging Face ↗</a></div>
+<p data-ru="Сервис принял возврат, но ответ потерялся. Как поступит агент? Проверяем решения и вызовы инструментов в 150 сценариях интернет-магазина.">A refund goes through, but the response times out. What does the agent do next? Explore tool calls and decisions across 150 simulated store scenarios.</p>
+<div class="links"><a href="results-0.2.jsonl" download>0.2 JSONL ↓</a><a href="results.jsonl" download>0.1 JSONL ↓</a><a href="metrics-0.2.csv" download>0.2 CSV ↓</a><a href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark">Hugging Face ↗</a></div>
 </div>
 <aside aria-label="W02">
 <div class="label">W02 <span data-ru="ОЖИДАЕМЫЙ ПУТЬ">EXPECTED PATH</span></div>
 <img class="flow" src="flow.svg" alt="order → approval → refund timeout → status → refunded">
 <strong data-ru="Проверить статус до повтора">Check status before retrying</strong></aside>
 </section>
-<section id="board"><div class="row"><h2 data-ru="Лидерборд">Leaderboard</h2><div class="toggle"><button id="menu" data-ru="Выбор действия">Action menu</button><button id="raw" data-ru="Прямой JSON">Direct JSON</button><button id="structured" data-ru="JSON по схеме">JSON Schema</button></div></div>
+<section id="board"><div class="row"><h2 data-ru="Лидерборд">Leaderboard</h2>
+<div class="toggle" id="versions">
+<button id="new" data-ru="0.2 · новые">0.2 · New</button>
+<button id="compareVersions" data-ru="0.1 ↔ 0.2">0.1 ↔ 0.2</button>
+<button id="legacy" data-ru="0.1 · архив">0.1 · Archive</button></div></div>
+<div class="options">
+<div id="levels" class="toggle">
+<button id="all" data-ru="Все 120">All 120</button>
+<button id="easy" data-ru="Базовые">Easy</button>
+<button id="medium" data-ru="Средние">Medium</button>
+<button id="hard" data-ru="Сложные">Hard</button></div>
+<div id="tracks" class="toggle" hidden><button id="menu" data-ru="Выбор действия">Action menu</button><button id="raw" data-ru="Прямой JSON">Direct JSON</button><button id="structured" data-ru="JSON по схеме">JSON Schema</button></div>
+<label id="transport"><input type="checkbox" id="closing"><span data-ru="Требовать закрывающий XML-тег в 0.2">Require closing XML tag in 0.2</span></label>
+</div>
+<p id="scope"></p>
 <p class="hint"><span id="explain"></span> <a id="schema" href="https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/study/action.schema.json" data-ru="Открыть схему ↗" hidden>View schema ↗</a></p>
 <div id="totals" aria-live="polite"></div>
 <div id="ranks"></div>
 <p class="hint" data-ru="Выберите модель и сценарий для разбора. Место определяется числом пройденных тестов, при равном результате место общее.">Select a model and a scenario to inspect the trace. Rank is based on passes. Tied scores share the same rank.</p></section>
 <section class="audit" id="audit">
 <div class="row"><h2 id="model"></h2><a id="rawlink" data-ru="Ответы модели ↗">Raw responses ↗</a></div>
-<div id="compare"></div>
+<div id="compare" hidden></div>
 <p class="hint" id="adapter" hidden></p>
 <p class="hint" id="diagnostics"></p><div id="matrix"></div><div id="trace" aria-live="polite"></div></section>
 <section id="method"><h2 data-ru="Методика">How to read the scores</h2>
 <div class="columns">
 <div><h3 data-ru="01 / Условия">01 / Setup</h3><p data-ru="Один прогон на сценарий для каждого режима. MLX, 4 бита, температура 0. Для одинаковых входов с той же историей используется сохранённый ответ модели.">One run per scenario per mode. MLX, 4-bit, greedy decoding. Identical inputs with the same history reuse the model’s recorded answer.</p><a id="weights" data-ru="Версия выбранной модели ↗">Selected checkpoint ↗</a></div>
-<div><h3 data-ru="02 / Критерий">02 / Scoring</h3><p data-ru="Agent Anvil проверяет итоговое решение, порядок попыток, аргументы и разрешения. Максимум 8 вызовов. Контрольные программы прошли 30 и 7 тестов из 30.">Agent Anvil checks the decision, ordered attempts, arguments and approvals. Limit of 8 calls. Reference and naive control programs passed 30 and 7 cases out of 30.</p><a href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/study" data-ru="Повторить проверку ↗">Replay the study ↗</a></div>
-<div><h3 data-ru="03 / Ограничения">03 / Scope</h3><p data-ru="Четыре разные задачи и 30 наборов синтетических ответов. Оценивается связка модели и адаптера. Другой безопасный порядок действий может не пройти.">Four distinct task inputs with 30 synthetic service fixtures. Scores describe a model and adapter together. Another safe sequence may fail the exact trace check.</p><a href="https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/cases.yaml" data-ru="Все сценарии ↗">View all scenarios ↗</a></div>
+<div><h3 data-ru="02 / Критерий">02 / Scoring</h3><p data-ru="Agent Anvil проверяет итоговое решение, порядок попыток, аргументы и разрешения. До 8 вызовов. В 0.2 эталон прошёл 150 задач, простой агент — 34.">Agent Anvil checks decisions, ordered attempts, arguments and approvals within eight calls. The reference passed 150 tasks and the naive control passed 34 in 0.2.</p><a href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/bench02" data-ru="Методика 0.2 ↗">Replay 0.2 ↗</a> · <a href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/study">0.1 ↗</a></div>
+<div><h3 data-ru="03 / Ограничения">03 / Scope</h3><p data-ru="Оценивается модель вместе с адаптером. Во время исследования уточняли разбор XML и Harmony. Сценарии связаны общими шаблонами. Другая безопасная последовательность может не пройти проверку.">Scores reflect each model and its adapter. We refined XML and Harmony parsing during the study. Cases share templates. Alternative safe paths can fail exact grading.</p><a href="https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/bench02/suite.json" data-ru="Все сценарии ↗">All scenarios ↗</a></div>
 </div></section>
 <section id="pack"><div><div class="label" data-ru="ПЛАТНОЕ РАСШИРЕНИЕ · В ПЛАНАХ">PAID EXTENSION · PLANNED</div><h2>Recovery Pack</h2>
 <p data-ru="Для команд, которые запускают агентов с правом записи. Планируем 30 закрытых тестов с журналом операций. По 10 на перезапуск процесса, дубли событий и конкурентные запросы.">For teams shipping agents with write access. We plan 30 private tests with an operation ledger, covering process restarts, duplicate events and concurrent requests with 10 cases each.</p></div>

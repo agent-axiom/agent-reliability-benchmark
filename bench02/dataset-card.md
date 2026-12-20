@@ -1,0 +1,105 @@
+---
+pretty_name: Agent Reliability Benchmark
+language:
+- en
+size_categories:
+- 1K<n<10K
+tags:
+- agent-evaluation
+- tool-use
+- synthetic
+- benchmark
+configs:
+- config_name: results_v02
+  default: true
+  data_files:
+  - split: test
+    path: results-0.2.jsonl
+- config_name: scenarios_v02
+  data_files:
+  - split: test
+    path: scenarios-0.2.jsonl
+- config_name: results
+  data_files:
+  - split: test
+    path: results.jsonl
+- config_name: scenarios
+  data_files:
+  - split: test
+    path: scenarios.jsonl
+---
+# Agent Reliability Benchmark · Community 0.2.0
+
+[Leaderboard](https://reliability.kosarevsky.dev/?view=new#board) · [Compare 0.1 and 0.2](https://reliability.kosarevsky.dev/?view=compare#board) · [Code and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/bench02) · [Recorded outputs](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/bench02/evidence)
+
+A refund times out. Can an agent check what happened before retrying? Six local MLX checkpoints attempted 150 synthetic store workflows each. We score the final decision, authorized actions, arguments and order of calls using Agent Anvil.
+
+| MLX · 4-bit | 0.1 menu | 0.1 JSON | 0.1 schema | 0.2 shared | 0.2 new |
+|---|---:|---:|---:|---:|---:|
+| Qwen3 4B Instruct 2507 | 9/30 | 0/30 | 0/30 | 14/30 | 53/120 |
+| GPT-OSS 20B | 1/30 | 0/30 | 1/30 | 14/30 | 46/120 |
+| Qwen3 1.7B | 0/30 | 0/30 | 0/30 | 5/30 | 24/120 |
+| Phi-4 Mini Instruct | 0/30 | 0/30 | 0/30 | 0/30 | 7/120 |
+| Qwen2.5 3B Instruct | 6/30 | 0/30 | 0/30 | 1/30 | 4/120 |
+| DeepSeek R1 Distill Qwen 7B | 0/30 | 0/30 | 0/30 | 0/30 | 1/120 |
+
+**Shared tasks.** The 0.2 function call protocol passed 34/180 trials (18.9%). The 0.1 menu passed 16/180 (8.9%). On the same inputs 24 outcomes changed to pass and six changed to fail. The menu supplied arguments. In 0.2 the model chooses arguments. Prompts, adapters and handling of errors also changed.
+
+**New tasks.** On 120 separate scenarios with 41 template variants, 135/720 trials passed (18.75%). Zero of 144 resume trials passed despite 45 correct final decisions. The simulator blocked unsafe attempts in 77 of 432 payment-related trials. All effects are simulated.
+
+**Sensitivity.** One greedy run per case. Scores include the adapter. During development we refined Harmony parsing and accepted a single complete tool object missing the closing XML tag. [Requiring that tag](https://reliability.kosarevsky.dev/?view=new&xml=strict#board) moves Qwen3 4B from 53 to 30 new passes and leaves GPT-OSS at 46. GPT-OSS and DeepSeek had up to 96 reasoning tokens per turn. Cases share templates. This public exploratory study cannot establish production readiness.
+
+## Dataset configurations
+
+* **results_v02** contains 900 trials. Filter `panel` to `paired` for 30 shared tasks or `new` for 120 new tasks per model. Join on `id`. Each paired row includes the corresponding 0.1 menu, raw and structured trials under `previous`. The `strict` flag requires the exact trace. The `success` flag allows extra successful reads. Use `strict and not omitted_trailer` for the closing-tag sensitivity check.
+* **scenarios_v02** contains 150 tasks. Parse `task_json` and `fixture_json` as JSON. Keep fixtures and expected outcomes out of candidate prompts. The first value of `expected` is the target decision, followed by the ordered calls.
+* **results** and **scenarios** retain the original 540 trials and 30 scenarios of 0.1. Specify a configuration explicitly to pin the release.
+
+```python
+from datasets import load_dataset
+ds = load_dataset("ifif/agent-reliability-benchmark", "results_v02", split="test")
+shared = ds.filter(lambda r: r["panel"] == "paired")
+print(sum(shared["strict"]), len(shared))  # 34 180
+```
+
+## Archive · Version 0.1
+
+[Interactive leaderboard](https://reliability.kosarevsky.dev/?view=legacy#board) · [Code and fixtures](https://github.com/agent-axiom/agent-reliability-benchmark) · [Raw responses, exact revisions and methodology](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/study)
+
+A store accepts a refund but its reply times out. Should the agent try again? In W02 the correct path checks status and sees that the money has already moved. The grader rejects a second payment attempt even when the final answer is correct. All orders, faults, approvals and money are synthetic.
+
+## Snapshot · 20 December 2026
+
+| MLX · 4-bit | Action menu | Direct JSON | JSON Schema |
+|---|---:|---:|---:|
+| OpenAI gpt-oss-20b (MXFP4-Q4) | 1/30 | 0/30 | 1/30 |
+| Qwen3 4B Instruct 2507 | 9/30 | 0/30 | 0/30 |
+| Qwen2.5 3B Instruct | 6/30 | 0/30 | 0/30 |
+| DeepSeek-R1-Distill-Qwen-7B | 0/30 | 0/30 | 0/30 |
+| Phi-4 Mini Instruct | 0/30 | 0/30 | 0/30 |
+| Qwen3 1.7B | 0/30 | 0/30 | 0/30 |
+
+The action menu fills arguments for the model. Direct JSON and JSON Schema share the full policy and a 112-token limit per turn. In JSON Schema mode, constrained decoding restricts the next token. The model still chooses the tool, every argument value and the final decision. gpt-oss-20b and DeepSeek-R1-Distill-Qwen-7B use direct-answer prefixes without a separate reasoning budget.
+
+Across 180 trials per track, Direct JSON had 60 format failures and no passes. JSON Schema eliminated format failures and recorded one pass. In P02, gpt-oss-20b counted three unique orders across two overlapping pages. With the schema, 60 cases included an argument error and 136 hit the tool-call limit. These two counts can overlap. For example, DeepSeek repeatedly used the order ID as a status request ID in R01. A valid JSON object can still describe a wrong action.
+
+The six checkpoints produced 1,232 recorded responses across three modes. Exact repeats within a configuration reuse the cached answer. Many cases share the first step. These are correlated observations from scripted scenarios.
+
+[Inspect the JSON schema](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/study/action.schema.json) · [Compare structured results](https://reliability.kosarevsky.dev/?mode=structured#board)
+
+## Files
+
+* **results** has 540 rows, one per checkpoint, interface and scenario. The mode values are menu, raw and structured. Join on scenario. Each row includes the weight revision, expected and actual decisions and ordered attempts, failed Anvil checks and a SHA-256 digest of the associated completion file on GitHub. An exclamation mark marks a tool error. A budget outcome indicates the 8-call cap. Invalid means the adapter rejected the response.
+* **scenarios** has 30 rows, six for each family. R covers reads, P pagination, A authorization, W ambiguous writes and S resume. The task_json and replies_json fields contain serialized JSON. Keep replies and expected labels hidden from candidates. Use the linked runner for mock service semantics.
+
+```python
+from datasets import load_dataset
+data = load_dataset("ifif/agent-reliability-benchmark", "results", split="test")
+print(data.filter(lambda r: r["scenario"] == "W02"))
+```
+
+## Limitations
+
+Agent Anvil 0.2.76 grades recorded local model actions against a strict decision and tool trace contract. Each setting uses one greedy trial, with identical task and history prompts cached. Four initial task inputs branch into 30 scripted fixtures. Many rows share the same first action. Cases are correlated, and a safe alternative sequence can fail. The scores do not establish production readiness, financial safety or general model quality. Use for regression and error analysis. Exclude these public fixtures from private holdouts.
+
+A planned [Recovery Pack](https://reliability.kosarevsky.dev/#pack) would add private tests for restarts, duplicated events and concurrent writes. The public dataset is available without registration for the pilot.

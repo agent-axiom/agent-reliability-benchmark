@@ -1,0 +1,36 @@
+--- a/bench02/protocol.py
++++ b/bench02/protocol.py
+@@ -122,10 +122,30 @@
+     def load(x):
+         return json.loads(x, object_pairs_hook=pairs, parse_constant=lambda x: int(x))
+ 
+-    if s.startswith("<|channel|>final<|message|>"):
+-        s = s.split("<|message|>", 1)[1].strip()
++    # Constrained Harmony final messages carry only terminal decisions.
++    # Never execute a tool call embedded in a final or analysis channel.
++    final = re.fullmatch(
++        r"<[|]channel[|]>final(?: ?<[|]constrain[|]>(?:functions[.])?finish(?:<[|]channel[|]>commentary)?)?(?: ?<[|]constrain[|]>json)?<[|]message[|]>(.*)",
++        s,
++        re.S,
++    )
++    if final:
++        s = final[1].strip()
++        if terminal(s) != "invalid":
++            return terminal(s)
++        try:
++            obj = load(s)
++        except (TypeError, ValueError, RecursionError):
++            return "invalid"
++        if isinstance(obj, str):
++            return terminal(obj)
++        return (
++            terminal(obj["decision"])
++            if isinstance(obj, dict) and set(obj) == {"decision"}
++            else "invalid"
++        )
+     harmony = re.fullmatch(
+-        r"(?:<\|channel\|>commentary )?to=functions\.(\w+)(?:<\|channel\|>commentary)?(?: (?:<\|constrain\|>)?json)?<\|message\|>(.*)",
++        r"(?:<\|channel\|>commentary )?to=functions\.(\w+)(?:<\|channel\|>commentary)?(?: ?(?:<\|constrain\|>)?json)?<\|message\|>(.*)",
+         s,
+         re.S,
+     )
