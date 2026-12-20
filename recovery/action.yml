@@ -1,0 +1,16 @@
+name: Recovery Pack Sample
+description: Test a local Python refund decision adapter against five synthetic failures
+inputs:
+  adapter:
+    description: Path to a trusted Python adapter in the checked-out workspace
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ADAPTER: ${{ inputs.adapter }}
+      run: |
+        test -f "$ADAPTER"
+        python3 "$GITHUB_ACTION_PATH/arb.py" --json "$RUNNER_TEMP/recovery.json" --adapter "$ADAPTER"
+        echo "Recovery Pack Sample passed all five checks." >> "$GITHUB_STEP_SUMMARY"
