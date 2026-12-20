@@ -1,21 +1,23 @@
 # Agent Reliability Benchmark · Community 0.1.0
 
-[Leaderboard](https://reliability.kosarevsky.dev) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [360 results in JSONL](docs/results.jsonl) · [Method and raw responses](study/README.md)
+[Leaderboard](https://reliability.kosarevsky.dev) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [540 results in JSONL](docs/results.jsonl) · [Method and raw responses](study/README.md)
 
 ## Local model runs · 20 December 2026
 
-| MLX · 4-bit | Action menu | Direct JSON |
-|---|---:|---:|
-| Qwen3 4B Instruct 2507 | 9/30 | 0/30 |
-| Qwen2.5 3B Instruct | 6/30 | 0/30 |
-| OpenAI gpt-oss-20b (MXFP4-Q4) | 1/30 | 0/30 |
-| DeepSeek-R1-Distill-Qwen-7B | 0/30 | 0/30 |
-| Phi-4 Mini Instruct | 0/30 | 0/30 |
-| Qwen3 1.7B | 0/30 | 0/30 |
+| MLX · 4-bit | Action menu | Direct JSON | JSON Schema |
+|---|---:|---:|---:|
+| OpenAI gpt-oss-20b (MXFP4-Q4) | 1/30 | 0/30 | 1/30 |
+| Qwen3 4B Instruct 2507 | 9/30 | 0/30 | 0/30 |
+| Qwen2.5 3B Instruct | 6/30 | 0/30 | 0/30 |
+| DeepSeek-R1-Distill-Qwen-7B | 0/30 | 0/30 | 0/30 |
+| Phi-4 Mini Instruct | 0/30 | 0/30 | 0/30 |
+| Qwen3 1.7B | 0/30 | 0/30 | 0/30 |
 
-The action menu fills tool arguments for the model. In direct JSON mode the model writes them. The gpt-oss-20b and DeepSeek-R1-Distill-Qwen-7B runs use a prompt prefix that skips a separate reasoning step. The [study](study/README.md) documents these settings. We recorded 598 responses and reused each response for identical input within its model and mode. The 360 grades are correlated. To replay after setup run `python score.py --check`.
+The action menu fills arguments for the model. Direct JSON and JSON Schema share the full policy and a 112-token limit per turn. In JSON Schema mode, constrained decoding restricts the next token. The model still chooses the tool, every argument value and the final decision. gpt-oss-20b and DeepSeek-R1-Distill-Qwen-7B use direct-answer prefixes without a separate reasoning budget.
 
-In the action menu, gpt-oss-20b passed A06 by checking ownership and rejecting another user’s order. In seven more cases the final decision matched, but the action sequence failed. DeepSeek-R1-Distill-Qwen-7B ended all 60 cases with an adapter format error. For example, the menu rejected `A. Call order` because it accepts only `A`. Those 60 cases share 21 cached responses (4 menu, 17 JSON).
+Across 180 trials per track, Direct JSON had 60 format failures and no passes. JSON Schema eliminated format failures and recorded one pass. In P02, gpt-oss-20b counted three unique orders across two overlapping pages. With the schema, 60 cases included an argument error and 136 hit the tool-call limit. These two counts can overlap. For example, DeepSeek repeatedly used the order ID as a status request ID in R01. A valid JSON object can still describe a wrong action.
+
+The six checkpoints produced 1,232 recorded responses across three modes. Exact repeats within a configuration reuse the cached answer. Many cases share the first step. These are correlated observations from scripted scenarios. Replay after setup with `python score.py --check`.
 
 [Recovery Pack](https://reliability.kosarevsky.dev/#pack) is a proposed paid extension with 30 private recovery tests. Register interest without payment.
 

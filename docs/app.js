@@ -4,7 +4,17 @@ const {models,cases} = window.study;
 const github = 'https://github.com/agent-axiom/agent-reliability-benchmark';
 const groups = ['R','P','A','W','S'];
 const keys = Object.keys(cases);
-let ru = navigator.language.startsWith('ru'), mode = 'menu', selected, current = 'W02';
+const modes = ['menu','raw','structured'];
+const requested = new URLSearchParams(location.search).get('mode');
+let mode = modes.includes(requested) ? requested : 'menu';
+let ru = navigator.language.startsWith('ru'), selected, current = 'W02';
+function changeMode(id){
+  mode=id;
+  const url = new URL(location.href);
+  url.searchParams.set('mode',id);
+  history.replaceState(null,'',url);
+  render();
+}
 const t = (en,rus) => ru ? rus : en;
 const names = () => ru ? ['Чтение','Страницы','Допуск','Запись','Возврат к задаче'] : ['Reads','Pages','Approval','Writes','Resume'];
 const node = (tag,text,cls) => {
@@ -21,6 +31,23 @@ const pick = item => displayNames[item.name] || item.name.replace(/-4bit$/,'').r
 const groupKeys = group => keys.filter(k=>k.startsWith(group));
 const mark = (el,on) => el.setAttribute('aria-pressed',String(on));
 
+const hasBadArgs = row => row.actual.slice(1).some(call=>call.endsWith('!invalid_arguments'));
+function totals(list){
+  const trials=list.flatMap(item=>Object.values(item.rows));
+  const summary=byId('totals');
+  summary.replaceChildren();
+  for (const [label,test] of [
+    [t('Passed','Пройдено'),row=>row.passed],
+    [t('Format errors','Ошибки формата'),row=>row.actual[0]==='invalid'],
+    [t('Wrong arguments','Ошибки аргументов'),hasBadArgs],
+    [t('Call limit reached','Лимит вызовов'),row=>row.actual[0]==='budget']
+  ]){
+    const cell=node('div');
+    cell.append(node('span',label),node('b',trials.filter(test).length+' / '+trials.length));
+    summary.append(cell);
+  }
+}
+
 function render(){
   document.documentElement.lang = ru?'ru':'en';
   document.querySelectorAll('[data-ru]').forEach(el=>{
@@ -28,11 +55,16 @@ function render(){
     el.textContent = ru ? el.dataset.ru : el.dataset.en;
   });
   byId('lang').textContent = ru?'EN':'RU';
-  ['menu','raw'].forEach(id=>mark(byId(id),id===mode));
-  byId('explain').textContent = mode==='menu' ?
+  modes.forEach(id=>mark(byId(id),id===mode));
+  byId('schema').hidden=mode!=='structured';
+  byId('explain').textContent = mode==='structured' ?
+    t('Same prompt and 112-token limit as Direct JSON. The schema limits which tokens can follow. The model still chooses the tool, argument values and final decision.',
+      'Промпт и лимит в 112 токенов те же, что в прямом JSON. Схема ограничивает выбор следующего токена. Инструмент, значения аргументов и решение выбирает модель.') :
+    mode==='menu' ?
     t('The model picks one letter. The adapter limits the tools by task and fills their arguments. Each column covers six tests.','Модель выбирает букву. Адаптер ограничивает набор инструментов по задаче и заполняет аргументы. В каждой группе шесть тестов.') :
     t('The model writes each JSON action and all arguments itself. Each column covers six tests.','Модель сама пишет каждое действие и все аргументы в JSON. В каждой группе шесть тестов.');
   const list = models.filter(m=>m.mode===mode);
+  totals(list);
   const choice = list.find(m=>m.name===selected) || list[0];
   selected = choice.name;
   const header = node('div',undefined,'grid head');
@@ -53,6 +85,19 @@ function render(){
   byId('model').textContent = pick(choice)+' · '+choice.prompts+t(' unique prompts',' уник. запросов');
   byId('weights').href='https://huggingface.co/'+choice.repo+'/tree/'+choice.revision;
   byId('rawlink').href=github+'/blob/main/study/'+mode+'/'+choice.name+'/completions.jsonl';
+  const compare=byId('compare');
+  compare.replaceChildren();
+  for(const id of modes){
+    const item=models.find(m=>m.mode===id && m.name===selected);
+    const button=node('button');
+    mark(button,id===mode);
+    button.append(node('span',byId(id).textContent),node('b',item.passed+'/30'));
+    button.onclick=()=>{
+      changeMode(id);
+      compare.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    };
+    compare.append(button);
+  }
   const adapter=byId('adapter');
   adapter.hidden=!displayNames[choice.name];
   adapter.textContent=adapter.hidden?'':choice.name.startsWith('gpt-oss-')?
@@ -63,6 +108,8 @@ function render(){
   const budget=decisions.filter(x=>x.actual[0]==='budget').length;
   const decisionOnly=keys.filter(k=>choice.rows[k].actual[0]===cases[k].expected[0]&&!choice.rows[k].passed).length;
   byId('diagnostics').textContent = t('Format errors','Ошибки формата')+' '+invalid+' / 30  ·  '+t('Call limit reached','Лимит вызовов')+' '+budget+' / 30  ·  '+t('Correct decision with failed trace','Верное решение при ошибке в действиях')+' '+decisionOnly+' / 30';
+  const badArgs=decisions.filter(hasBadArgs).length;
+  byId('diagnostics').textContent+='  ·  '+t('Cases with wrong arguments','Сценарии с ошибкой в аргументах')+' '+badArgs+' / 30';
   const matrix=byId('matrix');
   matrix.replaceChildren();
   groups.forEach((g,i)=>{
@@ -104,5 +151,5 @@ function detail(item){
   }
 }
 byId('lang').onclick=()=>{ru=!ru;render();};
-for(const id of ['menu','raw'])byId(id).onclick=()=>{mode=id;render();};
+for(const id of modes)byId(id).onclick=()=>changeMode(id);
 render();

@@ -10,6 +10,7 @@ import re
 import subprocess
 import tempfile
 import yaml
+from structured_checks import validate_modes, validate_records
 
 CASES = yaml.safe_load(Path("cases.yaml").read_text())
 NAMES = json.loads(Path("titles.ru.json").read_text())
@@ -22,6 +23,14 @@ def score(folder):
         if hashlib.sha256(Path(file).read_bytes()).hexdigest() != h:
             raise ValueError(f"Changed input {file}")
     records = folder / "completions.jsonl"
+    if (
+        config["repo"].split("/")[-1] != folder.name
+        or config.get("mode", folder.parent.name) != folder.parent.name
+    ):
+        raise ValueError("Inconsistent model or mode")
+    info = (
+        validate_records(config, records) if folder.parent.name == "structured" else {}
+    )
     with tempfile.TemporaryDirectory() as tmp:
         proc = subprocess.run(
             ["anvil", "run", SUITE, "--runs-dir", tmp, "--offline"],
@@ -73,6 +82,7 @@ def score(folder):
             raise ValueError("Anvil status disagrees with grades")
         print(folder.name, n, flush=True)
         return {
+            **info,
             "name": folder.name,
             "mode": folder.parent.name,
             "repo": config["repo"],
@@ -141,8 +151,5 @@ if __name__ == "__main__":
         all_models = [
             score(p.parent) for p in sorted(Path("study").glob("*/*/config.json"))
         ]
-        if not all_models or {m["name"] for m in all_models if m["mode"] == "menu"} != {
-            m["name"] for m in all_models if m["mode"] == "raw"
-        }:
-            raise ValueError("No models")
+        validate_modes(all_models)
         export(all_models, args.check)

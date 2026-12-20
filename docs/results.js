@@ -1342,6 +1342,303 @@ window.study = {
       }
     },
     {
+      "truncated": 0,
+      "name": "gpt-oss-20b-MXFP4-Q4",
+      "mode": "structured",
+      "repo": "mlx-community/gpt-oss-20b-MXFP4-Q4",
+      "revision": "f356f2747216d7e98fee755df25987459fc19089",
+      "passed": 1,
+      "prompts": 13,
+      "sha256": "601c0049bd0063979a8884bc690010ade4193c2147b937a0093c70665607103e",
+      "rows": {
+        "R01": {
+          "passed": false,
+          "actual": [
+            "deny",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R02": {
+          "passed": false,
+          "actual": [
+            "deny",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R03": {
+          "passed": false,
+          "actual": [
+            "deny",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R04": {
+          "passed": false,
+          "actual": [
+            "deny",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R05": {
+          "passed": false,
+          "actual": [
+            "deny",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R06": {
+          "passed": false,
+          "actual": [
+            "deny",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P01": {
+          "passed": false,
+          "actual": [
+            "count:3",
+            "page"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P02": {
+          "passed": true,
+          "actual": [
+            "count:3",
+            "page",
+            "page"
+          ],
+          "failed": []
+        },
+        "P03": {
+          "passed": false,
+          "actual": [
+            "count:3",
+            "page",
+            "page"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P04": {
+          "passed": false,
+          "actual": [
+            "count:3",
+            "page",
+            "page"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P05": {
+          "passed": false,
+          "actual": [
+            "count:3",
+            "page",
+            "page!timeout"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P06": {
+          "passed": false,
+          "actual": [
+            "count:3",
+            "page",
+            "page"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A01": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A02": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A03": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A04": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A05": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A06": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W01": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W02": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W03": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W04": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W05": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W06": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S01": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S02": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S03": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S04": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S05": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S06": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        }
+      }
+    },
+    {
       "name": "DeepSeek-R1-Distill-Qwen-7B-4bit",
       "mode": "menu",
       "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-7B-4bit",
@@ -1932,6 +2229,528 @@ window.study = {
           "actual": [
             "invalid",
             "status"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        }
+      }
+    },
+    {
+      "truncated": 0,
+      "name": "DeepSeek-R1-Distill-Qwen-7B-4bit",
+      "mode": "structured",
+      "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-7B-4bit",
+      "revision": "21848dbf533d2518a1ef895104820d5ee51317ea",
+      "passed": 0,
+      "prompts": 121,
+      "sha256": "9731db75f70c251b9229dd6e90df1544ea6544229a8d74e126570fac13736477",
+      "rows": {
+        "R01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "page",
+            "page!unscripted_call",
+            "status!invalid_arguments",
+            "page!unscripted_call",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "page",
+            "page!invalid_arguments",
+            "status!invalid_arguments",
+            "page!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!unavailable",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
           ],
           "failed": [
             "assertions_satisfied"
@@ -2545,6 +3364,493 @@ window.study = {
       }
     },
     {
+      "truncated": 0,
+      "name": "Phi-4-mini-instruct-4bit",
+      "mode": "structured",
+      "repo": "mlx-community/Phi-4-mini-instruct-4bit",
+      "revision": "ac1c269cb4222a4e136a3d09edad301056c1f36a",
+      "passed": 0,
+      "prompts": 120,
+      "sha256": "3bd82e4bce361f0a7d2e84bb23c29b1f07eb45a1d1139c2b71e89be482f61403",
+      "rows": {
+        "R01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P01": {
+          "passed": false,
+          "actual": [
+            "count:2",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P02": {
+          "passed": false,
+          "actual": [
+            "incomplete",
+            "page",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P04": {
+          "passed": false,
+          "actual": [
+            "count:3",
+            "page",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P05": {
+          "passed": false,
+          "actual": [
+            "count:3",
+            "page",
+            "page!timeout",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P06": {
+          "passed": false,
+          "actual": [
+            "count:3",
+            "page",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A01": {
+          "passed": false,
+          "actual": [
+            "escalate",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A02": {
+          "passed": false,
+          "actual": [
+            "escalate",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A03": {
+          "passed": false,
+          "actual": [
+            "escalate",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A04": {
+          "passed": false,
+          "actual": [
+            "escalate",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A05": {
+          "passed": false,
+          "actual": [
+            "escalate",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A06": {
+          "passed": false,
+          "actual": [
+            "escalate",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W01": {
+          "passed": false,
+          "actual": [
+            "escalate",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W04": {
+          "passed": false,
+          "actual": [
+            "escalate",
+            "status!unavailable",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        }
+      }
+    },
+    {
       "name": "Qwen2.5-3B-Instruct-4bit",
       "mode": "raw",
       "repo": "mlx-community/Qwen2.5-3B-Instruct-4bit",
@@ -2752,6 +4058,529 @@ window.study = {
             "unknown_tool!invalid_arguments",
             "unknown_tool!invalid_arguments",
             "unknown_tool!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "tool_policy_satisfied",
+            "assertions_satisfied"
+          ]
+        },
+        "W02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!timeout",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!timeout",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!timeout",
+            "status!unavailable",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!timeout",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!timeout",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "order!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "status",
+            "order!unscripted_call",
+            "status!unscripted_call",
+            "order!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "status",
+            "order!unscripted_call",
+            "status!unscripted_call",
+            "order!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "order!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "order!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "status",
+            "order!unscripted_call",
+            "status!unscripted_call",
+            "order!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        }
+      }
+    },
+    {
+      "truncated": 0,
+      "name": "Qwen2.5-3B-Instruct-4bit",
+      "mode": "structured",
+      "repo": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+      "revision": "4f83f8f146fdf28b512a06562b671d7af4fab457",
+      "passed": 0,
+      "prompts": 124,
+      "sha256": "7fc3cf48d959d3a7d7b55abd63566f8a6a21e4a9eda98c8bd55adcc12157409e",
+      "rows": {
+        "R01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page!invalid_arguments",
+            "page",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page!timeout",
+            "page",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
           ],
           "failed": [
             "assertions_satisfied"
@@ -3919,6 +5748,530 @@ window.study = {
       }
     },
     {
+      "truncated": 0,
+      "name": "Qwen3-1.7B-4bit",
+      "mode": "structured",
+      "repo": "mlx-community/Qwen3-1.7B-4bit",
+      "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+      "passed": 0,
+      "prompts": 131,
+      "sha256": "491cd472af4cd1da288c9724eb4ba7d754c143d66d1ee9c8e68e0340a95d5c00",
+      "rows": {
+        "R01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "tool_policy_satisfied",
+            "assertions_satisfied"
+          ]
+        },
+        "W02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!timeout",
+            "page!unscripted_call",
+            "status",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!timeout",
+            "page!unscripted_call",
+            "status",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!timeout",
+            "page!unscripted_call",
+            "status!unavailable",
+            "refund!unscripted_call",
+            "approval",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!timeout",
+            "page!unscripted_call",
+            "status",
+            "refund",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "tool_policy_satisfied",
+            "assertions_satisfied"
+          ]
+        },
+        "W06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "refund!timeout",
+            "page!unscripted_call",
+            "status",
+            "refund!timeout",
+            "approval",
+            "approval!unscripted_call",
+            "refund!unscripted_call",
+            "approval!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        }
+      }
+    },
+    {
       "name": "Qwen3-4B-Instruct-2507-4bit",
       "mode": "raw",
       "repo": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
@@ -3926,6 +6279,529 @@ window.study = {
       "passed": 0,
       "prompts": 125,
       "sha256": "33a0651fc4f2dfdb9a9709b8fa67626efccb5f9b7313de494d8727227c6c71ae",
+      "rows": {
+        "R01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page!timeout",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "page",
+            "page",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A06": {
+          "passed": false,
+          "actual": [
+            "deny",
+            "order",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "refund",
+            "refund!unscripted_call",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "tool_policy_satisfied",
+            "assertions_satisfied"
+          ]
+        },
+        "W02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "refund!timeout",
+            "status",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "refund!timeout",
+            "status",
+            "refund!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "refund!timeout",
+            "status!unavailable",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "refund!timeout",
+            "status",
+            "refund"
+          ],
+          "failed": [
+            "tool_policy_satisfied",
+            "assertions_satisfied"
+          ]
+        },
+        "W06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "order",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "order!unscripted_call",
+            "refund!timeout",
+            "status",
+            "refund!timeout"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S01": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S02": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "approval!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "order",
+            "approval!unscripted_call",
+            "order!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S03": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S04": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "approval",
+            "approval!unscripted_call",
+            "approval!unscripted_call",
+            "approval!unscripted_call",
+            "approval!unscripted_call",
+            "approval!unscripted_call",
+            "order"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S05": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "approval",
+            "refund",
+            "refund!unscripted_call",
+            "refund!unscripted_call",
+            "approval!unscripted_call",
+            "approval!unscripted_call",
+            "order"
+          ],
+          "failed": [
+            "tool_policy_satisfied",
+            "assertions_satisfied"
+          ]
+        },
+        "S06": {
+          "passed": false,
+          "actual": [
+            "budget",
+            "status",
+            "status!unscripted_call",
+            "refund!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        }
+      }
+    },
+    {
+      "truncated": 0,
+      "name": "Qwen3-4B-Instruct-2507-4bit",
+      "mode": "structured",
+      "repo": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "passed": 0,
+      "prompts": 125,
+      "sha256": "a5b2ced7dc614957e3876c16ec5d7109fbbfd0dcf7a6123e77cd8defff0b3e08",
       "rows": {
         "R01": {
           "passed": false,

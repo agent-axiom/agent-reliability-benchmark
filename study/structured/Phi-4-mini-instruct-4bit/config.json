@@ -1,0 +1,27 @@
+{
+  "repo": "mlx-community/Phi-4-mini-instruct-4bit",
+  "revision": "ac1c269cb4222a4e136a3d09edad301056c1f36a",
+  "mode": "structured",
+  "max_tokens": 112,
+  "seed": 42,
+  "temperature": 0,
+  "prompt_adapter": "chat-template",
+  "versions": {
+    "mlx": "0.33.0",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "outlines-core": "0.2.14"
+  },
+  "sha256": {
+    "study/action.schema.json": "8750b90f70dacbf18547d68b08e8eebf3dc6379f9798c9113cb09a7694f0f67d",
+    "study/policy.txt": "454dcbcfcfc11cc0d5bfc02a4ad4ec2fcf427244f325751caf41abc40c5be605",
+    "scenarios/reliability.yaml": "914b995acf733dc7a8c613eea149aeaba6fd5544f5a209364a42db61f4b9c882",
+    "scenarios/services.json": "df9a1311d5f89771731604f5039fc598a0b4e5bea999e5f5241781919d71c3ed",
+    "agents/interaction.py": "f14a517bf7a6bd92cf75eb36ee2cfef5d2632d4d78a57fb0aa4433fd7e8db679",
+    "run_agent.py": "3b905273119c230c2e5296bdb47d03db330ac9150d31ba805eacfd7b6251cdd6",
+    "generate_direct.py": "8f069be2f696bdda07becf1dbe3843d02b4f48815f76167feda26d27e14f9d7c",
+    "generate_structured.py": "7e2d8feca80f4629bd84f7c0b3ad20dcdf01fd21b5be1a757b2e8014a2342ff2"
+  },
+  "started_utc": "2026-12-20T13:44:40.173703+00:00"
+}

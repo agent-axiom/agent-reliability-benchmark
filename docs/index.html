@@ -20,12 +20,14 @@
 <img class="flow" src="flow.svg" alt="order → approval → refund timeout → status → refunded">
 <strong data-ru="Проверить статус до повтора">Check status before retrying</strong></aside>
 </section>
-<section id="board"><div class="row"><h2 data-ru="Лидерборд">Leaderboard</h2><div class="toggle"><button id="menu" data-ru="Выбор действия">Action menu</button><button id="raw" data-ru="Прямой JSON">Direct JSON</button></div></div>
-<p class="hint" id="explain"></p>
+<section id="board"><div class="row"><h2 data-ru="Лидерборд">Leaderboard</h2><div class="toggle"><button id="menu" data-ru="Выбор действия">Action menu</button><button id="raw" data-ru="Прямой JSON">Direct JSON</button><button id="structured" data-ru="JSON по схеме">JSON Schema</button></div></div>
+<p class="hint"><span id="explain"></span> <a id="schema" href="https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/study/action.schema.json" data-ru="Открыть схему ↗" hidden>View schema ↗</a></p>
+<div id="totals" aria-live="polite"></div>
 <div id="ranks"></div>
 <p class="hint" data-ru="Выберите модель и сценарий для разбора. Место определяется числом пройденных тестов, при равном результате место общее.">Select a model and a scenario to inspect the trace. Rank is based on passes. Tied scores share the same rank.</p></section>
 <section class="audit" id="audit">
 <div class="row"><h2 id="model"></h2><a id="rawlink" data-ru="Ответы модели ↗">Raw responses ↗</a></div>
+<div id="compare"></div>
 <p class="hint" id="adapter" hidden></p>
 <p class="hint" id="diagnostics"></p><div id="matrix"></div><div id="trace" aria-live="polite"></div></section>
 <section id="method"><h2 data-ru="Методика">How to read the scores</h2>
