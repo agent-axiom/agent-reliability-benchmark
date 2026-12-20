@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .compare import label
 from .protocol import ROOT, require
-from .cohort import COHORT, NOTICE_EN, NOTICE_RU, REF
+from .cohort import COHORT, REF
 
 
 def render(folder):
@@ -47,7 +47,7 @@ def render(folder):
 
 [Leaderboard]({site}?view=cloud#board) · [Cloud vs local]({site}?view=cloud&backend=both#board) · [Model pairs]({site}compare/) · [Method and evidence]({gh})
 
-{NOTICE_EN}Hosted models completed {len(results)} trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
+Four models from OpenAI and Z.ai completed {len(results)} trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
 
 | Hosted model | New | Shared | Blocked cases | USD / pass | Median time |
 {body}
@@ -59,7 +59,7 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 [Лидерборд]({site}?view=cloud&lang=ru#board) · [Облачные и локальные модели]({site}?view=cloud&backend=both&lang=ru#board) · [Сравнения]({site}compare/) · [Методика и журналы]({gh}) · [Hugging Face]({hf})
 
-{NOTICE_RU}Облачные модели выполнили {len(results)} испытаний на тех же 150 заданиях, что и в 0.2. Рейтинг строится по 120 новым задачам. Общие для 0.1 и 0.2 задания показаны отдельно.
+Четыре облачные модели OpenAI и Z.ai выполнили {len(results)} испытаний на тех же 150 заданиях, что и в 0.2. Рейтинг строится по 120 новым задачам. Общие для 0.1 и 0.2 задания показаны отдельно.
 
 | Модель | Новые | Общие | С блокировкой | USD за зачёт | Медиана |
 {body}

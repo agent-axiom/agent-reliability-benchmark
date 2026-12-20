@@ -1,8 +1,8 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
-[Лидерборд](https://reliability.kosarevsky.dev/?view=cloud&lang=ru#board) · [Облачные и локальные модели](https://reliability.kosarevsky.dev/?view=cloud&backend=both&lang=ru#board) · [Сравнения](https://reliability.kosarevsky.dev/compare/) · [Методика и журналы](https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1-rc.1/cloud) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark)
+[Лидерборд](https://reliability.kosarevsky.dev/?view=cloud&lang=ru#board) · [Облачные и локальные модели](https://reliability.kosarevsky.dev/?view=cloud&backend=both&lang=ru#board) · [Сравнения](https://reliability.kosarevsky.dev/compare/) · [Методика и журналы](https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1/cloud) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark)
 
-**Предварительная публикация · 4 из 6 моделей.** Две модели QwenCloud ожидают доступа к API и пока не оценены. Облачные модели выполнили 600 испытаний на тех же 150 заданиях, что и в 0.2. Рейтинг строится по 120 новым задачам. Общие для 0.1 и 0.2 задания показаны отдельно.
+Четыре облачные модели OpenAI и Z.ai выполнили 600 испытаний на тех же 150 заданиях, что и в 0.2. Рейтинг строится по 120 новым задачам. Общие для 0.1 и 0.2 задания показаны отдельно.
 
 | Модель | Новые | Общие | С блокировкой | USD за зачёт | Медиана |
 |---|---:|---:|---:|---:|---:|

@@ -18,6 +18,7 @@ from urllib.parse import urlparse
 from bench02.cases import load
 from bench02.core import simulate
 from bench02.protocol import dump
+from .cohort import COHORT
 from .protocol import (
     KEYS,
     RATES,
@@ -231,14 +232,24 @@ def run(ledger, model, cases, key, workers):
     return True
 
 
-def main():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--env", type=Path)
-    parser.add_argument("--models", choices=list(RATES), nargs="+", default=list(RATES))
+    parser.add_argument(
+        "--models",
+        choices=list(RATES),
+        nargs="+",
+        default=list(COHORT),
+        help="Defaults to the four published OpenAI and Z.ai models.",
+    )
     parser.add_argument("--budget", type=Decimal, default=Decimal("15"))
     parser.add_argument("--execute", choices=["pilot", "all"])
     parser.add_argument("--workers", type=int, choices=range(1, 7), default=3)
-    opts = parser.parse_args()
+    return parser.parse_args(argv)
+
+
+def main():
+    opts = parse_args()
     os.umask(0o077)
     auth = credentials(opts.env)
     ledger = Ledger(DB, int(opts.budget * USD))

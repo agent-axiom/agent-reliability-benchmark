@@ -1,6 +1,6 @@
 # Agent Reliability Benchmark 0.2.1 · Cloud Edition
 
-> Preview 0.2.1-rc.1 covers four complete runs, 600 scored trials. The two QwenCloud runs await standard API access. They are excluded from totals and ranking. No failed authentication request is a model trial.
+This release covers four hosted configurations from OpenAI and Z.ai, with 600 scored trials. The registered protocol also described two QwenCloud models. They were excluded before scoring because standard API access was unavailable. No QwenCloud results enter the ranking. The six local MLX models remain in the 0.2 archive.
 
 [Registered protocol before collection](https://github.com/agent-axiom/agent-reliability-benchmark/tree/ce0f2d2c070825bf17609477403bf7a641ac0dc2/cloud) · [Результаты и разбор](FINDINGS.ru.md) · [Results](results.jsonl) · [Metrics](metrics.csv)
 
@@ -21,7 +21,7 @@ The release cohort is explicit in `cloud/cohort.py`. Only complete, replayable j
 ## Protocol
 
 * [OpenAI Responses](https://developers.openai.com/api/docs/guides/function-calling) uses low reasoning effort, independent stateless inputs, automatic tool selection, no parallel calls and explicit non-strict function schemas.
-* [Z.ai Chat](https://docs.z.ai/api-reference/llm/chat-completion) uses the general API and low reasoning effort. [QwenCloud Chat](https://docs.qwencloud.com/developer-guides/text-generation/function-calling) uses the Singapore endpoint with thinking and parallel calls disabled. Both use automatic tool selection. No sampling override.
+* [Z.ai Chat](https://docs.z.ai/api-reference/llm/chat-completion) uses the general API and low reasoning effort. Tool selection is automatic. No sampling override.
 * Each response has a limit of 768 tokens, including any charged reasoning. Retain only visible text, function calls, completion status, timing and aggregate usage. Exclude hidden reasoning, credentials, provider request IDs and HTTP headers.
 * One action per response. Function arguments are parsed once with duplicate keys rejected. A final decision in text can use the 0.2 decoder. A text-only tool request cannot execute. Multiple calls, mixed visible text and calls, invalid arguments at the JSON layer, or a truncated generation lead to an invalid action. Eight service attempts plus one terminal turn are allowed. A ninth service call ends the task as budget-exhausted.
 * Every turn is tied to the payload digest, protocol fingerprint and returned model ID. An alias can be served without a snapshot ID. A wrong model, HTTP error, interruption at the transport layer or missing usage stops that run. Such errors are excluded from grading. An interrupted run can resume from the same ledger. Completed calls never need to be billed twice.
@@ -41,8 +41,6 @@ Prices in USD per million short-context text tokens. List cost uses metered inpu
 | [GPT-6.2 Sol](https://developers.openai.com/api/docs/pricing/) | 2.00 | 10.00 |
 | [GLM-5.3-Flash](https://docs.z.ai/guides/overview/pricing) | 0.15 | 0.50 |
 | [GLM-5.3](https://docs.z.ai/guides/overview/pricing) | 1.40 | 4.40 |
-| [Qwen3.5-Flash](https://docs.qwencloud.com/models/qwen3-5-flash) | 0.10 | 0.40 |
-| [Qwen3.6-Plus](https://docs.qwencloud.com/models/qwen3-6-plus) | 0.50 | 3.00 |
 
 ## Offline verification
 
@@ -61,7 +59,7 @@ The optional `python -m unittest cloud.test_site` requires Playwright and Chromi
 
 ## New live run
 
-Use a separate checkout for new trials. Supply standard API credentials via environment or a private, untracked file with OPENAI_API_KEY, ZAI_API_KEY and DASHSCOPE_API_KEY. Use a Singapore QwenCloud key. Interactive coding subscriptions are outside this protocol. Verify current rates and quotas before opting into generation. The commands below request paid API traffic only with an explicit execute flag.
+Use a separate checkout for new trials. Supply standard API credentials via environment or a private, untracked file with OPENAI_API_KEY and ZAI_API_KEY. The default run uses only the four models in `cloud/cohort.py`. Interactive coding subscriptions are outside this protocol. Verify current rates and quotas before opting into generation. The commands below request paid API traffic only with an explicit execute flag.
 
 ```sh
 python -m cloud.run --env .env

@@ -1,8 +1,8 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
-[Leaderboard](https://reliability.kosarevsky.dev/?view=cloud#board) · [Cloud vs local](https://reliability.kosarevsky.dev/?view=cloud&backend=both#board) · [Model pairs](https://reliability.kosarevsky.dev/compare/) · [Method and evidence](https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1-rc.1/cloud)
+[Leaderboard](https://reliability.kosarevsky.dev/?view=cloud#board) · [Cloud vs local](https://reliability.kosarevsky.dev/?view=cloud&backend=both#board) · [Model pairs](https://reliability.kosarevsky.dev/compare/) · [Method and evidence](https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1/cloud)
 
-**Preview · 4 of 6 planned models.** The QwenCloud pair is pending API access and has no score. Hosted models completed 600 trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
+Four models from OpenAI and Z.ai completed 600 trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
 
 | Hosted model | New | Shared | Blocked cases | USD / pass | Median time |
 |---|---:|---:|---:|---:|---:|

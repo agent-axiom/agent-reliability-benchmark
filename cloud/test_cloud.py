@@ -13,7 +13,7 @@ from bench02.core import control
 from bench02.protocol import dump
 from .evaluate import extract, replay, statistics
 from .protocol import RATES, LIMIT, USD, normalize, parse, request, reserve
-from .run import Ledger, Rejected, trial, credentials
+from .run import Ledger, Rejected, trial, credentials, parse_args
 
 MODEL = "gpt-6.2-sol"
 CASES = load()
@@ -57,6 +57,11 @@ def sample(model):
 
 
 class AdapterTests(unittest.TestCase):
+    def test_live_defaults_exclude_optional_providers(self):
+        models = parse_args(["--execute", "all"]).models
+        self.assertEqual(len(models), 4)
+        self.assertEqual({RATES[m].provider for m in models}, {"openai", "zai"})
+
     def test_api_shapes(self):
         for model in RATES:
             record = parse(model, sample(model))

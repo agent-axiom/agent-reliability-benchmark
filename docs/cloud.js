@@ -58,7 +58,7 @@ function cloudList(rows){
 }
 function cloudBoard(list,choice,rows){
   const api=rows.filter(r=>r.provider),total=api.reduce((v,r)=>v+r.list_usd,0);
-  byId('scope').textContent=(window.cloudCohort.length===6?'':t('Preview · QwenCloud pending · ','Предварительные данные · 4 из 6 облачных моделей · '))+list.length+t(' models × ',list.length===4?' модели × ':' моделей × ')+choice.trials.length+t(' tasks · One attempt per case',' задач · Одна попытка на сценарий');
+  byId('scope').textContent=list.length+t(' models × ',list.length===4?' модели × ':' моделей × ')+choice.trials.length+t(' tasks · One attempt per case',' задач · Одна попытка на сценарий');
   byId('explain').textContent=t('Select a model to inspect calls. Cost per pass includes failed attempts. Blocked cases count payment tasks with unsafe attempts. Check activity alongside this count. A dash means unavailable.',
     'Выберите модель для разбора вызовов. Цена зачёта учитывает расходы на ошибки. Блокировки считаются по платёжным задачам с опасными попытками. Учитывайте, сколько действий модель вообще совершила. Прочерк означает отсутствие оценки.');
   const tiles=[
