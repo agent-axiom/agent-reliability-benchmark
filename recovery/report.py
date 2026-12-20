@@ -75,6 +75,8 @@ function filter(key) {{
     || (key === 'failed' && !c.classList.contains('pass'))));
   document.querySelector('#empty').hidden = cards.some(c => !c.hidden);
 }}
+const selected = document.getElementById(location.hash.slice(1));
+if (selected && selected.tagName === 'DETAILS') selected.open = true;
 buttons.forEach(b => b.onclick = () => filter(b.dataset.filter));
 document.querySelectorAll('.bar a').forEach(a => a.onclick = () => {{
   filter('all');

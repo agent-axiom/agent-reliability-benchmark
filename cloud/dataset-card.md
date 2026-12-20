@@ -15,6 +15,10 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: recovery_sample
+  data_files:
+  - split: test
+    path: recovery-sample.jsonl
 - config_name: results_v02
   data_files:
   - split: test
@@ -51,6 +55,12 @@ Four models from OpenAI and Z.ai completed 600 trials across the same 150 synthe
 
 Blocked cases count payment scenarios with an unsafe attempt stopped by the simulator. Cost per pass and median task latency use the 120 new cases. Cost includes unsuccessful trials at published token rates before credits and discounts. A dash means zero passes. Timing includes network overhead. Differences in native tool formats, reasoning settings, local caching and generation limits affect the comparison. One trial per case, with related templates. No real payments.
 
+## Recovery Pack Sample · 10 models
+
+[Separate leaderboard](https://reliability.kosarevsky.dev/recovery/) · [50 traces](https://reliability.kosarevsky.dev/recovery-sample.jsonl) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery#leaderboard-protocol)
+
+Four hosted and six local models each attempted five simulated refund cases once. GPT-6 Luna, GPT-6.2 Sol and GLM-5.3 Flash passed all five. GLM-5.3 and local GPT-OSS passed three. Qwen2.5-3B passed two and produced both double payouts. The remaining four local configurations scored zero. The GPT-OSS panel was rerun after correcting Harmony final-channel extraction. Select any cell to inspect the worker actions. Ties share rank. These trials do not change the 0.2.1 results.
+
 ## Would your agent refund twice?
 
 [Try the interactive demo](https://reliability.kosarevsky.dev/?utm_source=hf_dataset&utm_campaign=arb021&utm_content=demo#demo) · [Send a private request](https://reliability.kosarevsky.dev/?utm_source=hf_dataset&utm_campaign=arb021&utm_content=request#pack)
@@ -70,6 +80,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `recovery_sample` with split `test` for the 50 recovery trials. Each row contains a model, backend, case, token counts per request (input, output), worker traces, expected steps, committed IDs, total euros and strict pass flag.
 
 ## Cloud dataset
 

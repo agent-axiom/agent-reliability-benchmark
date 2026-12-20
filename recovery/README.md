@@ -80,3 +80,32 @@ jobs:
 ```
 
 [Try the browser demo](https://reliability.kosarevsky.dev/#demo) · [Request the private pack](https://reliability.kosarevsky.dev/#pack)
+
+## Leaderboard protocol
+
+[Recovery leaderboard](https://reliability.kosarevsky.dev/recovery/) · [50 trials](../docs/recovery-sample.jsonl) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/recovery_sample/test)
+
+One trial per case for the four hosted and six local configurations. Each decision gets the shared system prompt in `llm.messages` and one synthetic JSON observation. No prior conversation, tools, retries or output repair. The first observation is identical across the two restart outcomes and the missing record. Both concurrent workers read before either writes. This tests policy under one schedule, not distributed infrastructure.
+
+The cohort runner allows up to 768 output tokens per decision, including reasoning where applicable. This differs from the 32-token quickstart and the earlier Qwen illustration. OpenAI uses Responses with low reasoning effort. Z.ai uses Chat Completions with thinking enabled and low effort. MLX uses the local checkpoint template at temperature zero. Provider defaults, chat templates and reasoning overhead affect these scores. Only the visible final action is scored. JSON-quoted or bare action words are accepted after trimming whitespace. A truncated response is `limit`, another non-action is `invalid`. Both fail the strict check and cause no write on that step. Transport errors abort the model run. The ledger still includes earlier payments. Each usage pair records input and output tokens. No hidden reasoning or credentials are published.
+
+Replay the recorded actions and rebuild the static reports offline from the repository root.
+
+```bash
+python3 recovery/build_board.py
+```
+
+To collect a fresh local panel for one model, start MLX with the corresponding weights. Use the same path for both commands, in separate terminals.
+
+```bash
+mlx_lm.server --model ../weights/Qwen2.5-3B-Instruct-4bit --host 127.0.0.1 --port 19174
+ARB_MODEL=../weights/Qwen2.5-3B-Instruct-4bit python3 recovery/cohort_run.py Qwen2.5-3B-Instruct-4bit fresh.jsonl
+```
+
+Hosted runs require an explicit `--cloud`, the corresponding `OPENAI_API_KEY` or `ZAI_API_KEY` and a new output path. Each model can make up to 12 billable requests.
+
+```bash
+python3 recovery/cohort_run.py gpt-6-luna luna.jsonl --cloud
+```
+
+**Adapter correction.** An initial GPT-OSS run marked all five cases invalid. A separate diagnostic confirmed MLX returned the Harmony envelope inside the content field. We repeated all five GPT-OSS cases after extracting only the final channel when its exact delimiter occurs once. The published panel contains only that corrected run. The diagnostic and first attempt are excluded. We store action labels, not the model's private reasoning.

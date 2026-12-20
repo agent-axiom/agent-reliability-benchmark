@@ -75,7 +75,7 @@ class Release(unittest.TestCase):
         )
         self.assertEqual(
             {c["config_name"] for c in configs},
-            {"results_v021", "results_v02", "scenarios_v02", "results", "scenarios"},
+            {"recovery_sample", "results_v021", "results_v02", "scenarios_v02", "results", "scenarios"},
         )
 
     def test_comparison_links(self):

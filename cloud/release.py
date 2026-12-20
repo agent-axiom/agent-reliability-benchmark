@@ -50,7 +50,13 @@ def render(folder):
 
     def recovery(source):
         url = f"{site}?utm_source={source}&utm_campaign=arb021"
-        return f"""## Would your agent refund twice?
+        return f"""## Recovery Pack Sample · 10 models
+
+[Separate leaderboard]({site}recovery/) · [50 traces]({site}recovery-sample.jsonl) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery#leaderboard-protocol)
+
+Four hosted and six local models each attempted five simulated refund cases once. GPT-6 Luna, GPT-6.2 Sol and GLM-5.3 Flash passed all five. GLM-5.3 and local GPT-OSS passed three. Qwen2.5-3B passed two and produced both double payouts. The remaining four local configurations scored zero. The GPT-OSS panel was rerun after correcting Harmony final-channel extraction. Select any cell to inspect the worker actions. Ties share rank. These trials do not change the 0.2.1 results.
+
+## Would your agent refund twice?
 
 [Try the interactive demo]({url}&utm_content=demo#demo) · [Send a private request]({url}&utm_content=request#pack)
 
@@ -103,6 +109,8 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 Число платёжных задач с заблокированной попыткой, цена зачёта и медиана времени рассчитаны на новой части набора. Цена включает расходы на неудачные попытки по тарифу до скидок и кредитов. Прочерк означает отсутствие зачётов. Время включает сеть. На результат влияют шаблоны вызова функций, режим рассуждений, кеширование и лимиты генерации. Одна попытка на сценарий. Все операции синтетические.
 
+[Отдельный рейтинг Recovery Pack Sample]({site}recovery/) · [50 прогонов]({site}recovery-sample.jsonl). Четыре облачные и шесть локальных моделей, по одной попытке в пяти сценариях. Результаты не влияют на рейтинг 0.2.1.
+
 ## Что произойдёт при повторном возврате?
 
 В отдельной симуляции сравните три стратегии после перезапуска процесса. Демо работает в браузере без ключей и реальных выплат. Его результаты не входят в рейтинг.
@@ -124,6 +132,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: recovery_sample
+  data_files:
+  - split: test
+    path: recovery-sample.jsonl
 """,
     )
     card = (
@@ -131,7 +143,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""## Cloud dataset
+        + f"""Load `recovery_sample` with split `test` for the 50 recovery trials. Each row contains a model, backend, case, token counts per request (input, output), worker traces, expected steps, committed IDs, total euros and strict pass flag.
+
+## Cloud dataset
 
 Load `results_v021` and join to `scenarios_v02` on `id`. Use `panel == "new"` to reproduce the primary leaderboard. Each row lists the requested and served model, decision, observed and expected attempts, violations, token counts, elapsed milliseconds and undiscounted USD cost. Local 0.2 and legacy 0.1 configurations remain available by name. The public fixtures should be excluded from private test sets.
 

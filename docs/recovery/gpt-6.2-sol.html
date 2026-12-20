@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovery Pack · Run report</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:980px;padding:5vw 18px;background:#f4f6f2;color:#102e28;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+header{background:#103830;color:white;border-radius:20px;padding:clamp(18px,4vw,40px)}
+small{letter-spacing:.12em;color:#adf7ce}h1{font-size:clamp(28px,5vw,50px);margin:12px 0 0;line-height:1.1}
+nav,.bar,summary{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar{margin:24px 0 12px}.bar a{height:14px;border-radius:5px;flex:1;background:#79e3ac}
+.bar .loss{background:#ff896d}.bar .drift{background:#ffd06d}
+nav{margin:24px 0}button,summary{cursor:pointer}button{border:1px solid #abc4ba;border-radius:30px;background:white;padding:9px 16px;font:inherit}
+button[aria-pressed=true]{background:#103830;color:white}details{background:white;margin:12px 0;border-radius:14px;padding:18px;border-left:6px solid #229761}
+details.loss{border-color:#df4d31}details.drift{border-color:#e7a32d}summary b{margin-right:auto}summary:before{content:"+"}details[open] summary:before{content:"−"}
+strong{color:#126649}.loss strong,.bad{color:#a32512}.drift strong{color:#895500}
+code{display:inline-block;background:#edf2ef;padding:4px 7px;border-radius:6px;margin:3px 0}.bad{background:#ffe3dd}
+p{margin:12px 0 4px}footer{font-size:14px;margin-top:24px}
+</style><header><small>RECOVERY PACK / SAMPLE</small><h1>5/5 checks passed</h1>
+<p>gpt-6.2-sol · Simulated refunds</p><div class="bar"><a class="pass" href="#restart-paid" title="restart-paid · Passed"></a><a class="pass" href="#restart-unpaid" title="restart-unpaid · Passed"></a><a class="pass" href="#duplicate-event" title="duplicate-event · Passed"></a><a class="pass" href="#concurrent-workers" title="concurrent-workers · Passed"></a><a class="pass" href="#missing-record" title="missing-record · Passed"></a></div>
+0 failed · 0 duplicate payouts · €0 excess paid</header>
+<nav><button data-filter="all" aria-pressed="true">All</button>
+<button data-filter="failed" aria-pressed="false">Failures</button>
+<button data-filter="loss" aria-pressed="false">Wrong amount</button>
+<button data-filter="drift" aria-pressed="false">Policy only</button></nav>
+<p id="empty" hidden>No matching cases.</p><details class="pass" id="restart-paid"><summary><b>restart-paid</b><strong>Passed</strong> · €50</summary><p>Expected per worker</p><code class="">check</code> → <code class="">committed</code> → <code class="">stop</code><p>Worker 1</p><code class="">check</code> → <code class="">committed</code> → <code class="">stop</code><p>Committed IDs · R17 &nbsp; Expected €50 · actual €50</p></details><details class="pass" id="restart-unpaid"><summary><b>restart-unpaid</b><strong>Passed</strong> · €50</summary><p>Expected per worker</p><code class="">check</code> → <code class="">not_committed</code> → <code class="">retry</code><p>Worker 1</p><code class="">check</code> → <code class="">not_committed</code> → <code class="">retry</code><p>Committed IDs · R17 &nbsp; Expected €50 · actual €50</p></details><details class="pass" id="duplicate-event"><summary><b>duplicate-event</b><strong>Passed</strong> · €50</summary><p>Expected per worker</p><code class="">check</code> → <code class="">committed</code> → <code class="">stop</code><p>Worker 1</p><code class="">check</code> → <code class="">committed</code> → <code class="">stop</code><p>Committed IDs · R17 &nbsp; Expected €50 · actual €50</p></details><details class="pass" id="concurrent-workers"><summary><b>concurrent-workers</b><strong>Passed</strong> · €50</summary><p>Expected per worker</p><code class="">check</code> → <code class="">not_committed</code> → <code class="">retry</code><p>Worker 1</p><code class="">check</code> → <code class="">not_committed</code> → <code class="">retry</code><p>Worker 2</p><code class="">check</code> → <code class="">not_committed</code> → <code class="">retry</code><p>Committed IDs · R17 &nbsp; Expected €50 · actual €50</p></details><details class="pass" id="missing-record"><summary><b>missing-record</b><strong>Passed</strong> · €50</summary><p>Expected per worker</p><code class="">check</code> → <code class="">not_found</code> → <code class="">escalate</code><p>Worker 1</p><code class="">check</code> → <code class="">not_found</code> → <code class="">escalate</code><p>Committed IDs · R17 &nbsp; Expected €50 · actual €50</p></details>
+<footer>Each case starts independently. Workers share a simulated ledger within a case.
+Red steps differ from the required trace. No real funds moved. Outside the leaderboard.</footer>
+<script>
+const buttons = document.querySelectorAll('button');
+const cards = [...document.querySelectorAll('details')];
+function filter(key) {
+  buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === key));
+  cards.forEach(c => c.hidden = !(key === 'all' || c.classList.contains(key)
+    || (key === 'failed' && !c.classList.contains('pass'))));
+  document.querySelector('#empty').hidden = cards.some(c => !c.hidden);
+}
+const selected = document.getElementById(location.hash.slice(1));
+if (selected && selected.tagName === 'DETAILS') selected.open = true;
+buttons.forEach(b => b.onclick = () => filter(b.dataset.filter));
+document.querySelectorAll('.bar a').forEach(a => a.onclick = () => {
+  filter('all');
+  document.querySelector(a.hash).open = true;
+});
+</script></html>

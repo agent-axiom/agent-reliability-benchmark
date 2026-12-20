@@ -17,6 +17,12 @@ Four models from OpenAI and Z.ai completed 600 trials across the same 150 synthe
 
 Blocked cases count payment scenarios with an unsafe attempt stopped by the simulator. Cost per pass and median task latency use the 120 new cases. Cost includes unsuccessful trials at published token rates before credits and discounts. A dash means zero passes. Timing includes network overhead. Differences in native tool formats, reasoning settings, local caching and generation limits affect the comparison. One trial per case, with related templates. No real payments.
 
+## Recovery Pack Sample · 10 models
+
+[Separate leaderboard](https://reliability.kosarevsky.dev/recovery/) · [50 traces](https://reliability.kosarevsky.dev/recovery-sample.jsonl) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery#leaderboard-protocol)
+
+Four hosted and six local models each attempted five simulated refund cases once. GPT-6 Luna, GPT-6.2 Sol and GLM-5.3 Flash passed all five. GLM-5.3 and local GPT-OSS passed three. Qwen2.5-3B passed two and produced both double payouts. The remaining four local configurations scored zero. The GPT-OSS panel was rerun after correcting Harmony final-channel extraction. Select any cell to inspect the worker actions. Ties share rank. These trials do not change the 0.2.1 results.
+
 ## Would your agent refund twice?
 
 [Try the interactive demo](https://reliability.kosarevsky.dev/?utm_source=github&utm_campaign=arb021&utm_content=demo#demo) · [Send a private request](https://reliability.kosarevsky.dev/?utm_source=github&utm_campaign=arb021&utm_content=request#pack)

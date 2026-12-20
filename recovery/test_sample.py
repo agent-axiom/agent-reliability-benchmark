@@ -60,3 +60,19 @@ class Sample(unittest.TestCase):
             os.environ["ARB_BASE_URL"] = "http://example.org"
             with self.assertRaises(ValueError):
                 llm.decide({})
+
+    def test_board_replays_every_trial(self):
+        import json
+        from build_board import validate, DOCS
+        rows = list(map(json.loads, (DOCS / "recovery-sample.jsonl").read_text().splitlines()))
+        self.assertEqual(len(validate(rows)), 10)
+        rows[0]["total_eur"] += 50
+        with self.assertRaises(AssertionError):
+            validate(rows)
+
+    def test_harmony_channel(self):
+        from llm import visible_action
+        content = "prefix<|channel|>final<|message|>check"
+        self.assertEqual(visible_action(content, "gpt-oss-20b"), "check")
+        self.assertEqual(visible_action(content, "other"), content)
+        self.assertNotEqual(visible_action(content * 2, "gpt-oss"), "check")

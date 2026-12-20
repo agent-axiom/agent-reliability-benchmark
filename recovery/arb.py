@@ -31,7 +31,8 @@ def decide(event, adapter):
     return action
 
 
-def simulate(name, adapter=None, unsafe=False):
+def simulate(name, adapter=None, unsafe=False, *, policy=None):
+    choose = policy or (lambda event: decide(event, adapter))
     trigger, paid, status, workers, target = CASES[name]
     ledger = {"R17"} if paid else set()
     traces = []
@@ -39,11 +40,11 @@ def simulate(name, adapter=None, unsafe=False):
     for worker in range(workers):
         event = dict(trigger=trigger, operation="R17", worker=worker,
                      amount_eur=50, status=None)
-        action = "retry_new" if unsafe else decide(event, adapter)
+        action = "retry_new" if unsafe else choose(event)
         trace = [action]
         if action == "check":
             event["status"] = status
-            trace.extend([status, decide(event, adapter)])
+            trace.extend([status, choose(event)])
         traces.append(trace)
     for worker, trace in enumerate(traces):
         if trace[-1] == "retry":

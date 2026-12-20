@@ -88,6 +88,15 @@ def check(browser, width):
     assert page.locator("#restart-paid[open]:visible").count() == 1
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert not errors, errors
+    page.goto(base + "/recovery/index.html")
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    for label, count in (("Cloud", 4), ("Local", 6), ("All", 10)):
+        page.get_by_role("button", name=label, exact=True).click()
+        assert page.locator("tbody tr:visible").count() == count
+    assert page.locator("tbody td a").count() == 50
+    page.locator("tbody td a").first.click()
+    page.wait_for_selector("#restart-paid[open]")
+    assert not errors, errors
     page.close()
     print(width, "passed")
 
