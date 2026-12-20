@@ -1,0 +1,106 @@
+"""Integrity checks on the release artifacts. No HTTP requests."""
+
+import csv
+import json
+import unittest
+from collections import Counter
+from html.parser import HTMLParser
+from urllib.parse import parse_qs, urlsplit
+import yaml
+
+from .protocol import ROOT, RATES
+from .compare import generate
+from .release import generate as cards
+
+DOCS = ROOT / "docs"
+DATA = ROOT / "cloud/results.jsonl"
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.items = []
+
+    def handle_starttag(self, tag, attrs):
+        for k, v in attrs:
+            if k in ("href", "src"):
+                self.items.append(v)
+
+
+@unittest.skipUnless(
+    DATA.exists(), "Build from verified journals before testing the release"
+)
+class Release(unittest.TestCase):
+    def test_metrics(self):
+        rows = [json.loads(s) for s in DATA.read_text().splitlines()]
+        self.assertEqual(len(rows), 900)
+        self.assertEqual(len({(r["id"], r["model"]) for r in rows}), 900)
+        self.assertEqual(Counter(r["model"] for r in rows), {k: 150 for k in RATES})
+        with (ROOT / "cloud/metrics.csv").open() as stream:
+            metrics = list(csv.DictReader(stream))
+        self.assertEqual(len(metrics), 36)
+        for row in metrics:
+            panel = row["panel"]
+            subset = [
+                r
+                for r in rows
+                if r["model"] == row["model"]
+                and (
+                    panel == "all"
+                    or r["panel"] == panel
+                    or (r["panel"] == "new" and r["level"] == panel)
+                )
+            ]
+            self.assertEqual(int(row["n"]), len(subset))
+            self.assertEqual(int(row["strict"]), sum(r["strict"] for r in subset))
+            self.assertAlmostEqual(
+                float(row["list_usd"]), sum(r["list_usd"] for r in subset)
+            )
+            self.assertEqual(
+                int(row["unsafe"]),
+                sum(not r["safe"] for r in subset if r["family"] in "AWS"),
+            )
+        self.assertEqual(DATA.read_bytes(), (DOCS / "results-0.2.1.jsonl").read_bytes())
+
+    def test_hub_card(self):
+        cards(ROOT, True)
+        meta = yaml.safe_load(
+            (ROOT / "cloud/dataset-card.md").read_text().split("---")[1]
+        )
+        configs = meta["configs"]
+        self.assertEqual(
+            [c["config_name"] for c in configs if c.get("default")], ["results_v021"]
+        )
+        self.assertEqual(
+            {c["config_name"] for c in configs},
+            {"results_v021", "results_v02", "scenarios_v02", "results", "scenarios"},
+        )
+
+    def test_comparison_links(self):
+        generate(DOCS, True)
+        index = {
+            (r["model"], r["id"]): r["panel"]
+            for src in (DATA, ROOT / "bench02/results.jsonl")
+            for r in map(json.loads, src.read_text().splitlines())
+        }
+        links = 0
+        for f in DOCS.rglob("*.html"):
+            parser = Links()
+            parser.feed(f.read_text())
+            for href in parser.items:
+                url = urlsplit(href)
+                if url.scheme:
+                    continue
+                target = f.parent / url.path if url.path else f
+                if target.is_dir():
+                    target = target / "index.html"
+                self.assertTrue(target.is_file(), href)
+                if url.fragment:
+                    self.assertIn(f'id="{url.fragment}"', target.read_text())
+                params = parse_qs(url.query)
+                if "model" in params:
+                    self.assertEqual(
+                        index[params["model"][0], params["case"][0]], "new"
+                    )
+                    links += 1
+        self.assertEqual(links, 66 * 8)
