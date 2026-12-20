@@ -40,3 +40,8 @@
 #privacy p{margin:8px 0}
 @media(max-width:830px){.lab,#pack{grid-template-columns:minmax(0,1fr);gap:18px}#steps{min-height:0}}
 @media(max-width:520px){#request .choices{grid-template-columns:1fr}#demo{margin-top:24px}.lab button{font-size:14px}#demo h2{font-size:26px}}
+
+#sample{margin:32px auto;padding:clamp(18px,4vw,40px);border-radius:18px;background:#123932;color:white;scroll-margin-top:16px}
+#sample h2,#sample p{color:inherit;margin:14px 0}
+#sample a,#sample .label{color:#abf7cc;font-weight:650}
+#sample pre{background:#082821;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;line-height:1.65;color:white}

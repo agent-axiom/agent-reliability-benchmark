@@ -84,7 +84,16 @@
     </div>
   </div>
   <p class="hint" data-ru="Отдельная симуляция вне рейтинга. Сервис устраняет повторы по ID, разрешение действительно, статус окончательный. При неизвестном статусе повтор запрещён. Реальных выплат и запросов к модели нет.">Separate from the leaderboard. The simulator deduplicates by ID, approval is valid and status is definitive. An unknown status would block automatic retry. No live payments or model calls.</p>
-  <a href="#pack" data-ru="Проверить своего агента в CI ↓">Test your agent in CI ↓</a>
+  <a href="#sample" data-ru="Проверить своего агента в CI ↓">Test your agent in CI ↓</a>
+</section>
+<section id="sample">
+  <div class="label" data-ru="БЕСПЛАТНО · PYTHON 3.10+">FREE · PYTHON 3.10+</div>
+  <h2>Recovery Pack Sample</h2>
+  <p data-ru="Проверьте свою логику возвратов в пяти сценариях. Два исхода перезапуска, повтор события, параллельные запросы и неизвестный статус. Симуляция работает локально и не влияет на рейтинг.">Run five checks against your refund policy. Cover two restart outcomes, a duplicate event, concurrent retries and a missing record. Runs locally, outside the leaderboard.</p>
+  <pre><code>git clone --depth 1 https://github.com/agent-axiom/agent-reliability-benchmark.git
+cd agent-reliability-benchmark
+python3 recovery/arb.py --adapter recovery/example.py</code></pre>
+  <a href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery" data-ru="Скачать пример и настроить GitHub Actions →">Get the CLI and set up GitHub Actions →</a>
 </section>
 <section id="pack">
   <div id="offer">

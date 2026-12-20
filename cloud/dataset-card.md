@@ -57,6 +57,14 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 The service processes a €50 refund, but its reply gets lost. Restart the worker, change the original outcome and compare three retry strategies against the operation log. This standalone simulation runs in your browser, outside the scored benchmark. No API key or payment is required.
 
+**[Free Recovery Pack Sample · CLI and GitHub Actions](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery)** covers two restart outcomes, duplicate delivery, concurrent retries and a missing status record. Test your own Python policy locally without signing up. These five simulations are separate from the leaderboard.
+
+```bash
+git clone --depth 1 https://github.com/agent-axiom/agent-reliability-benchmark.git
+cd agent-reliability-benchmark
+python3 recovery/arb.py --adapter recovery/example.py --json report.json
+```
+
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
 
 ## Cloud dataset
