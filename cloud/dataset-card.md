@@ -15,6 +15,14 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment003
+  data_files:
+  - split: test
+    path: experiment003.jsonl
+- config_name: recovery_diagnostics
+  data_files:
+  - split: test
+    path: diagnostics.csv
 - config_name: experiment002
   data_files:
   - split: test
@@ -45,6 +53,14 @@ configs:
     path: scenarios.jsonl
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
+
+**[Experiment 003 · Intelligence vs Interface](https://reliability.kosarevsky.dev/lab/interface/)** · [1,410 traces](https://reliability.kosarevsky.dev/lab/interface/experiment003.jsonl) · [CSV](https://reliability.kosarevsky.dev/lab/interface/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment003)
+
+Keep the same 30 crash cases and compare English command phrases, letters, prompted JSON, constrained output and tool calls. Inspect which cases switch from failure to success and which regress. 47 measured combinations across ten models. On six local models, constraining letter output removed 136 format failures but yielded just one additional successful recovery. [One €72 refund reached €504](https://reliability.kosarevsky.dev/lab/interface/?m=Qwen3-1.7B-4bit&a=letter&b=schema&case=13#compare) through six valid JSON actions on a synthetic ledger.
+
+**[Recovery Diagnostics](https://reliability.kosarevsky.dev/lab/recovery/diagnostics/)** · [CSV](https://reliability.kosarevsky.dev/lab/recovery/diagnostics/diagnostics.csv)
+
+In Experiment 002, 58 of 875 failures became irreversible before the last turn. Replay the earliest lost opportunity and inspect proposals that still allowed a successful continuation.
 
 **[Experiment 002 · Crash recovery](https://reliability.kosarevsky.dev/lab/recovery/)** · [Try a blind refund](https://reliability.kosarevsky.dev/lab/recovery/#play) · [1,500 traces](https://reliability.kosarevsky.dev/lab/recovery/experiment002.jsonl) · [Summary CSV](https://reliability.kosarevsky.dev/lab/recovery/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment002)
 
@@ -96,6 +112,10 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `experiment003` with split `test`. Join on (model, case) across modes. The constrained interface uses an MLX letter mask or OpenAI strict JSON. Missing cells are untested.
+
+Load `recovery_diagnostics` with split `test` and join on (model, arm, case) to Experiment 002. The one-based turn is empty on success. Alternatives and executions correspond positionally. [Download the standalone diagnostics report](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/Recovery-Diagnostics.html?download=true).
 
 Load `experiment002` with split `test`. Each (model, arm, case) has a trace of proposals, executed actions, observations and balances. Group by refund within a cell to score both crash phases together.
 

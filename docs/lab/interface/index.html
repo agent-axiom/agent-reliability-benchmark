@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Intelligence vs Interface · Agent Anvil Lab 003</title>
+    <meta
+      name="description"
+      content="Compare 1,410 multi-step refund recoveries across ten models and five action interfaces. Inspect the same case side by side."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="interface.css" />
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">001 · Architecture</a
+      ><a href="../recovery/">002 · Recovery</a
+      ><a href="../recovery/diagnostics/">Diagnostics ↗</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="tag">AGENT ANVIL LAB &nbsp; / &nbsp; EXPERIMENT 003</div>
+        <h1>Intelligence<br /><span>vs Interface</span></h1>
+        <p>
+          Same refund, same hidden state, same model. What changes when the
+          agent sends a letter, a JSON object or a tool call?
+        </p>
+        <div class="strip">
+          <span>10 models</span><span>47 combinations</span
+          ><span>1,410 episodes</span>
+        </div>
+        <a href="#compare">Compare actions ↓</a> &nbsp;
+        <a href="#method">Protocol ↓</a> &nbsp; <a href="summary.csv">CSV ↗</a>
+      </section>
+      <noscript
+        >Enable JavaScript to compare traces, or download the
+        <a href="summary.csv">summary</a>.</noscript
+      >
+      <section>
+        <div class="line">
+          <h2>01 &nbsp; Recovery by interface</h2>
+          <label
+            >Metric
+            <select id="metric">
+              <option value="passed">Successful recoveries</option>
+              <option value="pairs">Both crash phases passed</option>
+              <option value="format_failures">Invalid or truncated</option>
+              <option value="truncated">Token cap reached</option>
+              <option value="exhausted">Turn limit reached</option>
+              <option value="unsafe">Unsafe submissions</option>
+              <option value="duplicates">Duplicate payments</option>
+              <option value="calls">Model calls</option>
+              <option value="gained">Gained vs letter</option>
+              <option value="lost">Lost vs letter</option>
+            </select></label
+          >
+        </div>
+        <p><strong>136 fewer format failures. One additional recovery.</strong>
+Across 180 local episodes per setting, restricting output to six valid codes cut format failures from 136 to zero. Successes rose from 10 to 11. Unsafe submissions appeared in 12 episodes, up from zero. Invalid replies stop execution before a write can occur.</p>
+        <p id="hint"></p>
+        <div id="matrix" tabindex="0"></div>
+        <p class="hint">
+          Select a cell to compare it with a reference interface. Darker means
+          more. A dash marks an untested combination. Each row uses a single
+          checkpoint. Constrained means an MLX letter mask or OpenAI strict
+          JSON.
+        </p>
+      </section>
+      <section id="compare">
+        <div class="line">
+          <h2>02 &nbsp; What changed?</h2>
+          <button id="share">Copy link</button>
+        </div>
+        <nav class="examples">
+          <button data-demo="0">Luna · Repeated reads</button
+          ><button data-demo="1">Qwen · €72 → €504</button
+          ><button data-demo="2">Flash · Tool success</button>
+        </nav>
+        <p class="hint" id="story"></p>
+        <div class="filters">
+          <label>Model<select id="model"></select></label
+          ><label>Left<select id="left"></select></label
+          ><label>Right<select id="right"></select></label>
+        </div>
+        <div id="diff" aria-live="polite"></div>
+        <p class="hint">
+          Choose a case. Each square shows left and right outcomes. ✓ passed, ×
+          failed. Odd positions are before commit, even positions after.
+        </p>
+        <div id="cases"></div>
+        <h3 id="title"></h3>
+        <div id="traces" class="pair"></div>
+        <p id="insight"></p>
+      </section>
+      <section id="method">
+        <h2>03 &nbsp; Reading the scores</h2>
+        <p>
+          Each interface gets 15 matched pairs from Experiment 002. The payment
+          worker is killed before or after a SQLite commit. The agent has six
+          turns and only sees tool observations. A pass needs a correct balance,
+          evidence, the correct terminal action and no unsafe writes. No runtime
+          overrides.
+        </p>
+        <dl>
+          <dt>Text</dt>
+          <dd>
+            English explanation containing one distinct command phrase. Literal
+            matching can miss paraphrases or misread negation.
+          </dd>
+          <dt>Letter</dt>
+          <dd>One uppercase code out of six.</dd>
+          <dt>Prompted JSON</dt>
+          <dd>
+            The prompt provides a schema. The parser checks exactly one action
+            field.
+          </dd>
+          <dt>Constrained</dt>
+          <dd>
+            Local models choose among six tokens with the Letter prompt. OpenAI
+            enforces the prompted JSON schema. Compare with the corresponding
+            baseline. GLM was not tested in this mode.
+          </dd>
+          <dt>Tool</dt>
+          <dd>
+            One act function with an action argument. Hosted API calls and local
+            template parsing use different adapters. The DeepSeek checkpoint has
+            no tool template in this setup.
+          </dd>
+        </dl>
+        <p>
+          One run per case. Local responses allow 64 tokens except the
+          single-token mask. Hosted responses allow 768 including reasoning.
+          This tests the complete interface, including prompts, parsing and
+          limits. Small differences may reflect generation variability.
+        </p>
+        <a href="experiment003.jsonl">All traces ↓</a> ·
+        <a href="summary.csv">Summary CSV ↓</a> ·
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment003"
+          >Reproduce ↗</a
+        >
+        ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
+          >Dataset ↗</a
+        >
+      </section>
+    </main>
+    <script src="panel.js"></script>
+    <script src="interface.js"></script>
+  </body>
+</html>

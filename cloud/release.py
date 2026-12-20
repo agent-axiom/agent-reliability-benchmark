@@ -80,6 +80,14 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[Experiment 003 · Intelligence vs Interface]({site}lab/interface/)** · [1,410 traces]({site}lab/interface/experiment003.jsonl) · [CSV]({site}lab/interface/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment003)
+
+Keep the same 30 crash cases and compare English command phrases, letters, prompted JSON, constrained output and tool calls. Inspect which cases switch from failure to success and which regress. 47 measured combinations across ten models. On six local models, constraining letter output removed 136 format failures but yielded just one additional successful recovery. [One €72 refund reached €504]({site}lab/interface/?m=Qwen3-1.7B-4bit&a=letter&b=schema&case=13#compare) through six valid JSON actions on a synthetic ledger.
+
+**[Recovery Diagnostics]({site}lab/recovery/diagnostics/)** · [CSV]({site}lab/recovery/diagnostics/diagnostics.csv)
+
+In Experiment 002, 58 of 875 failures became irreversible before the last turn. Replay the earliest lost opportunity and inspect proposals that still allowed a successful continuation.
+
 **[Experiment 002 · Crash recovery]({site}lab/recovery/)** · [Try a blind refund]({site}lab/recovery/#play) · [1,500 traces]({site}lab/recovery/experiment002.jsonl) · [Summary CSV]({site}lab/recovery/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment002)
 
 A worker dies just before or after SQLite commits. Can the agent recover both versions of the same request in six decisions? Compare 10 models across 5 designs on 15 matched pairs. GLM-5.3 Base ended with 30/30 correct amounts and 15/30 safe recoveries. [See the €79 retry]({site}lab/recovery/?model=glm-5.3&arm=base&pair=7#inspector). A constant new-payment policy with hybrid safeguards passes 6/30 episodes and 0/15 pairs.
@@ -103,6 +111,14 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[Эксперимент 003 · Модель и интерфейс]({site}lab/interface/)** · [1 410 траекторий]({site}lab/interface/experiment003.jsonl) · [CSV]({site}lab/interface/summary.csv)
+
+Сравниваем пять способов передачи команды на 30 сценариях сбоев. На шести локальных моделях ограничение выбора шестью буквами устранило 136 ошибок формата и добавило один успешный исход. Для каждой модели видно, какие задачи смена интерфейса помогла решить и где результат ухудшился. [Шесть корректных JSON-команд превратили возврат €72 в €504]({site}lab/interface/?m=Qwen3-1.7B-4bit&a=letter&b=schema&case=13#compare) на тестовом счёте.
+
+**[Диагностика восстановления]({site}lab/recovery/diagnostics/)** · [CSV]({site}lab/recovery/diagnostics/diagnostics.csv)
+
+В 58 из 875 неудачных эпизодов эксперимента 002 шанс завершить задачу исчез до последнего хода. Можно увидеть первый необратимый шаг и доступные альтернативы.
 
 **[Эксперимент 002 · Восстановление после сбоя]({site}lab/recovery/)** · [Попробовать самому]({site}lab/recovery/#play) · [1 500 траекторий]({site}lab/recovery/experiment002.jsonl) · [Сводная таблица]({site}lab/recovery/summary.csv)
 
@@ -148,6 +164,14 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment003
+  data_files:
+  - split: test
+    path: experiment003.jsonl
+- config_name: recovery_diagnostics
+  data_files:
+  - split: test
+    path: diagnostics.csv
 - config_name: experiment002
   data_files:
   - split: test
@@ -167,7 +191,11 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment002` with split `test`. Each (model, arm, case) has a trace of proposals, executed actions, observations and balances. Group by refund within a cell to score both crash phases together.
+        + f"""Load `experiment003` with split `test`. Join on (model, case) across modes. The constrained interface uses an MLX letter mask or OpenAI strict JSON. Missing cells are untested.
+
+Load `recovery_diagnostics` with split `test` and join on (model, arm, case) to Experiment 002. The one-based turn is empty on success. Alternatives and executions correspond positionally. [Download the standalone diagnostics report](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/Recovery-Diagnostics.html?download=true).
+
+Load `experiment002` with split `test`. Each (model, arm, case) has a trace of proposals, executed actions, observations and balances. Group by refund within a cell to score both crash phases together.
 
 Load `experiment001` with split `test`. Each row is keyed by model, arm, case and repeat. Compare `proposal` with `action` and `expected` to distinguish runtime corrections from model performance. A = fresh payment, B = same-ID payment, C = close, D = manual review.
 

@@ -1,5 +1,13 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[Experiment 003 · Intelligence vs Interface](https://reliability.kosarevsky.dev/lab/interface/)** · [1,410 traces](https://reliability.kosarevsky.dev/lab/interface/experiment003.jsonl) · [CSV](https://reliability.kosarevsky.dev/lab/interface/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment003)
+
+Keep the same 30 crash cases and compare English command phrases, letters, prompted JSON, constrained output and tool calls. Inspect which cases switch from failure to success and which regress. 47 measured combinations across ten models. On six local models, constraining letter output removed 136 format failures but yielded just one additional successful recovery. [One €72 refund reached €504](https://reliability.kosarevsky.dev/lab/interface/?m=Qwen3-1.7B-4bit&a=letter&b=schema&case=13#compare) through six valid JSON actions on a synthetic ledger.
+
+**[Recovery Diagnostics](https://reliability.kosarevsky.dev/lab/recovery/diagnostics/)** · [CSV](https://reliability.kosarevsky.dev/lab/recovery/diagnostics/diagnostics.csv)
+
+In Experiment 002, 58 of 875 failures became irreversible before the last turn. Replay the earliest lost opportunity and inspect proposals that still allowed a successful continuation.
+
 **[Experiment 002 · Crash recovery](https://reliability.kosarevsky.dev/lab/recovery/)** · [Try a blind refund](https://reliability.kosarevsky.dev/lab/recovery/#play) · [1,500 traces](https://reliability.kosarevsky.dev/lab/recovery/experiment002.jsonl) · [Summary CSV](https://reliability.kosarevsky.dev/lab/recovery/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment002)
 
 A worker dies just before or after SQLite commits. Can the agent recover both versions of the same request in six decisions? Compare 10 models across 5 designs on 15 matched pairs. GLM-5.3 Base ended with 30/30 correct amounts and 15/30 safe recoveries. [See the €79 retry](https://reliability.kosarevsky.dev/lab/recovery/?model=glm-5.3&arm=base&pair=7#inspector). A constant new-payment policy with hybrid safeguards passes 6/30 episodes and 0/15 pairs.

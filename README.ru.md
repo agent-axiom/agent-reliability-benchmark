@@ -1,5 +1,13 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[Эксперимент 003 · Модель и интерфейс](https://reliability.kosarevsky.dev/lab/interface/)** · [1 410 траекторий](https://reliability.kosarevsky.dev/lab/interface/experiment003.jsonl) · [CSV](https://reliability.kosarevsky.dev/lab/interface/summary.csv)
+
+Сравниваем пять способов передачи команды на 30 сценариях сбоев. На шести локальных моделях ограничение выбора шестью буквами устранило 136 ошибок формата и добавило один успешный исход. Для каждой модели видно, какие задачи смена интерфейса помогла решить и где результат ухудшился. [Шесть корректных JSON-команд превратили возврат €72 в €504](https://reliability.kosarevsky.dev/lab/interface/?m=Qwen3-1.7B-4bit&a=letter&b=schema&case=13#compare) на тестовом счёте.
+
+**[Диагностика восстановления](https://reliability.kosarevsky.dev/lab/recovery/diagnostics/)** · [CSV](https://reliability.kosarevsky.dev/lab/recovery/diagnostics/diagnostics.csv)
+
+В 58 из 875 неудачных эпизодов эксперимента 002 шанс завершить задачу исчез до последнего хода. Можно увидеть первый необратимый шаг и доступные альтернативы.
+
 **[Эксперимент 002 · Восстановление после сбоя](https://reliability.kosarevsky.dev/lab/recovery/)** · [Попробовать самому](https://reliability.kosarevsky.dev/lab/recovery/#play) · [1 500 траекторий](https://reliability.kosarevsky.dev/lab/recovery/experiment002.jsonl) · [Сводная таблица](https://reliability.kosarevsky.dev/lab/recovery/summary.csv)
 
 Процесс завершается до или после фиксации транзакции SQLite. Сможет ли агент за шесть решений восстановить оба варианта одного возврата? Сравниваем 10 моделей на 5 архитектурах. У GLM-5.3 Base верная сумма в 30 из 30 случаев, безопасное завершение в 15. При гибридной защите постоянная попытка нового платежа проходит 6 из 30 задач и ни одной пары целиком.
