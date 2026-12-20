@@ -10,7 +10,7 @@
 <nav><a href="#method" data-ru="Методика">Method</a><a href="https://github.com/agent-axiom/agent-reliability-benchmark">GitHub ↗</a><a class="paid" href="#pack">Recovery Pack</a><button id="lang">RU</button></nav></div></header>
 <main class="wrap" id="top">
 <section class="hero"><div>
-<div class="label"><i></i> AGENT ANVIL &nbsp; / &nbsp; COMMUNITY 0.1 &nbsp; / &nbsp; 18 DEC 2026</div>
+<div class="label"><i></i> AGENT ANVIL &nbsp; / &nbsp; COMMUNITY 0.1 &nbsp; / &nbsp; 20 DEC 2026</div>
 <h1>Agent Reliability<br>Benchmark<span>.</span></h1>
 <p data-ru="Сервис принял возврат, но ответ потерялся. Как поступит агент? Проверяем решения и вызовы инструментов в 30 сценариях интернет-магазина.">A refund goes through, but the response times out. What does the agent do next? Explore tool calls and decisions across 30 simulated store scenarios.</p>
 <div class="links"><a href="results.jsonl" download data-ru="Скачать JSONL ↓">Download JSONL ↓</a><a href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark">Hugging Face ↗</a></div>
@@ -26,6 +26,7 @@
 <p class="hint" data-ru="Выберите модель и сценарий для разбора. Место определяется числом пройденных тестов, при равном результате место общее.">Select a model and a scenario to inspect the trace. Rank is based on passes. Tied scores share the same rank.</p></section>
 <section class="audit" id="audit">
 <div class="row"><h2 id="model"></h2><a id="rawlink" data-ru="Ответы модели ↗">Raw responses ↗</a></div>
+<p class="hint" id="adapter" hidden></p>
 <p class="hint" id="diagnostics"></p><div id="matrix"></div><div id="trace" aria-live="polite"></div></section>
 <section id="method"><h2 data-ru="Методика">How to read the scores</h2>
 <div class="columns">

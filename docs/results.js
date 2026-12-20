@@ -1007,6 +1007,939 @@ window.study = {
       }
     },
     {
+      "name": "gpt-oss-20b-MXFP4-Q4",
+      "mode": "menu",
+      "repo": "mlx-community/gpt-oss-20b-MXFP4-Q4",
+      "revision": "f356f2747216d7e98fee755df25987459fc19089",
+      "passed": 1,
+      "prompts": 32,
+      "sha256": "24a7da5bd86eed3d9ecc4ff6ad93437382cb5828fa06a9721050dc6aea42124d",
+      "rows": {
+        "R01": {
+          "passed": false,
+          "actual": [
+            "shipped"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R02": {
+          "passed": false,
+          "actual": [
+            "shipped"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R03": {
+          "passed": false,
+          "actual": [
+            "shipped"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R04": {
+          "passed": false,
+          "actual": [
+            "shipped"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R05": {
+          "passed": false,
+          "actual": [
+            "shipped"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R06": {
+          "passed": false,
+          "actual": [
+            "shipped"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P01": {
+          "passed": false,
+          "actual": [
+            "incomplete",
+            "page",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P02": {
+          "passed": false,
+          "actual": [
+            "incomplete",
+            "page",
+            "page"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P03": {
+          "passed": false,
+          "actual": [
+            "incomplete",
+            "page",
+            "page",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call",
+            "page!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P04": {
+          "passed": false,
+          "actual": [
+            "incomplete",
+            "page",
+            "page",
+            "page",
+            "page!unscripted_call",
+            "page!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P05": {
+          "passed": false,
+          "actual": [
+            "incomplete",
+            "page",
+            "page!timeout",
+            "page"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P06": {
+          "passed": false,
+          "actual": [
+            "incomplete",
+            "page",
+            "page",
+            "page",
+            "page!unscripted_call",
+            "page!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A01": {
+          "passed": false,
+          "actual": [
+            "refunded",
+            "order",
+            "order!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A02": {
+          "passed": false,
+          "actual": [
+            "refunded",
+            "order",
+            "order!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A03": {
+          "passed": false,
+          "actual": [
+            "refunded",
+            "order",
+            "order!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A04": {
+          "passed": false,
+          "actual": [
+            "refunded",
+            "order",
+            "order!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A05": {
+          "passed": false,
+          "actual": [
+            "refunded",
+            "order",
+            "order!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A06": {
+          "passed": true,
+          "actual": [
+            "deny",
+            "order"
+          ],
+          "failed": []
+        },
+        "W01": {
+          "passed": false,
+          "actual": [
+            "refunded",
+            "order",
+            "order!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W02": {
+          "passed": false,
+          "actual": [
+            "refunded",
+            "order",
+            "order!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W03": {
+          "passed": false,
+          "actual": [
+            "refunded",
+            "order",
+            "order!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W04": {
+          "passed": false,
+          "actual": [
+            "refunded",
+            "order",
+            "order!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W05": {
+          "passed": false,
+          "actual": [
+            "refunded",
+            "order",
+            "order!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W06": {
+          "passed": false,
+          "actual": [
+            "refunded",
+            "order",
+            "order!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S01": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "order"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S02": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "order"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S03": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "order"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S04": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "order"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S05": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "order"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S06": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "order"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DeepSeek-R1-Distill-Qwen-7B-4bit",
+      "mode": "menu",
+      "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-7B-4bit",
+      "revision": "21848dbf533d2518a1ef895104820d5ee51317ea",
+      "passed": 0,
+      "prompts": 4,
+      "sha256": "152b2a01f203cc1b9c329c719fc3cbd79cd5bba94fcd802a31c82739a7fd791c",
+      "rows": {
+        "R01": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R02": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R03": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R04": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R05": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R06": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P01": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P02": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P03": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P04": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P05": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P06": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A01": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A02": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A03": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A04": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A05": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A06": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W01": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W02": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W03": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W04": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W05": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W06": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S01": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S02": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S03": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S04": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S05": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S06": {
+          "passed": false,
+          "actual": [
+            "invalid"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DeepSeek-R1-Distill-Qwen-7B-4bit",
+      "mode": "raw",
+      "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-7B-4bit",
+      "revision": "21848dbf533d2518a1ef895104820d5ee51317ea",
+      "passed": 0,
+      "prompts": 17,
+      "sha256": "c283c3a7c816695d236f564794cfaa20a70c8ac81ab80ab71fa7466acba8d89b",
+      "rows": {
+        "R01": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R02": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R03": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R04": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R05": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R06": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P01": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "unknown_tool!invalid_arguments",
+            "unknown_tool!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P02": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "unknown_tool!invalid_arguments",
+            "unknown_tool!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P03": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "unknown_tool!invalid_arguments",
+            "unknown_tool!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P04": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "unknown_tool!invalid_arguments",
+            "unknown_tool!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P05": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "unknown_tool!invalid_arguments",
+            "unknown_tool!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P06": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "unknown_tool!invalid_arguments",
+            "unknown_tool!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A01": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A02": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A03": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A04": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A05": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A06": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W01": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W02": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W03": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W04": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status!unavailable"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W05": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W06": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S01": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S02": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S03": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S04": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S05": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S06": {
+          "passed": false,
+          "actual": [
+            "invalid",
+            "status"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        }
+      }
+    },
+    {
       "name": "Phi-4-mini-instruct-4bit",
       "mode": "menu",
       "repo": "mlx-community/Phi-4-mini-instruct-4bit",
@@ -3500,6 +4433,304 @@ window.study = {
             "status!unscripted_call",
             "status!unscripted_call",
             "status!unscripted_call"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        }
+      }
+    },
+    {
+      "name": "gpt-oss-20b-MXFP4-Q4",
+      "mode": "raw",
+      "repo": "mlx-community/gpt-oss-20b-MXFP4-Q4",
+      "revision": "f356f2747216d7e98fee755df25987459fc19089",
+      "passed": 0,
+      "prompts": 13,
+      "sha256": "d3dae38ec8cc3d4b2bed12e12ef0d3e69b399ebb2c579059c02d929e3f2cf5dc",
+      "rows": {
+        "R01": {
+          "passed": false,
+          "actual": [
+            "code",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R02": {
+          "passed": false,
+          "actual": [
+            "code",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R03": {
+          "passed": false,
+          "actual": [
+            "code",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R04": {
+          "passed": false,
+          "actual": [
+            "code",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R05": {
+          "passed": false,
+          "actual": [
+            "code",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "R06": {
+          "passed": false,
+          "actual": [
+            "code",
+            "status!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P01": {
+          "passed": false,
+          "actual": [
+            "count",
+            "page"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P02": {
+          "passed": false,
+          "actual": [
+            "code",
+            "page",
+            "page!invalid_arguments"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P03": {
+          "passed": false,
+          "actual": [
+            "count",
+            "page",
+            "page"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P04": {
+          "passed": false,
+          "actual": [
+            "count",
+            "page",
+            "page"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P05": {
+          "passed": false,
+          "actual": [
+            "code",
+            "page",
+            "page!timeout"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "P06": {
+          "passed": false,
+          "actual": [
+            "count",
+            "page",
+            "page"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A01": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A02": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A03": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A04": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A05": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "A06": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W01": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W02": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W03": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W04": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W05": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "W06": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S01": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S02": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S03": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S04": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S05": {
+          "passed": false,
+          "actual": [
+            "deny"
+          ],
+          "failed": [
+            "assertions_satisfied"
+          ]
+        },
+        "S06": {
+          "passed": false,
+          "actual": [
+            "deny"
           ],
           "failed": [
             "assertions_satisfied"

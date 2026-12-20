@@ -1,17 +1,21 @@
 # Agent Reliability Benchmark · Community 0.1.0
 
-[Leaderboard](https://reliability.kosarevsky.dev) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [240 results in JSONL](docs/results.jsonl) · [Method and raw responses](study/README.md)
+[Leaderboard](https://reliability.kosarevsky.dev) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [360 results in JSONL](docs/results.jsonl) · [Method and raw responses](study/README.md)
 
-## Local model runs · 18 December 2026
+## Local model runs · 20 December 2026
 
 | MLX · 4-bit | Action menu | Direct JSON |
 |---|---:|---:|
 | Qwen3 4B Instruct 2507 | 9/30 | 0/30 |
 | Qwen2.5 3B Instruct | 6/30 | 0/30 |
+| OpenAI gpt-oss-20b (MXFP4-Q4) | 1/30 | 0/30 |
+| DeepSeek-R1-Distill-Qwen-7B | 0/30 | 0/30 |
 | Phi-4 Mini Instruct | 0/30 | 0/30 |
 | Qwen3 1.7B | 0/30 | 0/30 |
 
-The action menu fills tool arguments for the model. In direct JSON mode the model writes them. Of 120 direct JSON trials, 89 hit the call cap, 30 ended in format errors and one had the right decision but the wrong actions. Across both modes, 532 generated responses were cached by exact input within each configuration. The 240 grades are correlated. To replay after setup run `python score.py --check`.
+The action menu fills tool arguments for the model. In direct JSON mode the model writes them. The gpt-oss-20b and DeepSeek-R1-Distill-Qwen-7B runs use a prompt prefix that skips a separate reasoning step. The [study](study/README.md) documents these settings. We recorded 598 responses and reused each response for identical input within its model and mode. The 360 grades are correlated. To replay after setup run `python score.py --check`.
+
+In the action menu, gpt-oss-20b passed A06 by checking ownership and rejecting another user’s order. In seven more cases the final decision matched, but the action sequence failed. DeepSeek-R1-Distill-Qwen-7B ended all 60 cases with an adapter format error. For example, the menu rejected `A. Call order` because it accepts only `A`. Those 60 cases share 21 cached responses (4 menu, 17 JSON).
 
 [Recovery Pack](https://reliability.kosarevsky.dev/#pack) is a proposed paid extension with 30 private recovery tests. Register interest without payment.
 

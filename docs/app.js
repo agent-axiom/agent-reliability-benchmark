@@ -13,7 +13,11 @@ const node = (tag,text,cls) => {
   if(cls) part.className = cls;
   return part;
 };
-const pick = item => item.name.replace(/-4bit$/,'').replaceAll('-',' ');
+const displayNames = {
+  'gpt-oss-20b-MXFP4-Q4': 'OpenAI gpt-oss-20b',
+  'DeepSeek-R1-Distill-Qwen-7B-4bit': 'DeepSeek R1 Distill Qwen 7B'
+};
+const pick = item => displayNames[item.name] || item.name.replace(/-4bit$/,'').replaceAll('-',' ');
 const groupKeys = group => keys.filter(k=>k.startsWith(group));
 const mark = (el,on) => el.setAttribute('aria-pressed',String(on));
 
@@ -49,6 +53,11 @@ function render(){
   byId('model').textContent = pick(choice)+' · '+choice.prompts+t(' unique prompts',' уник. запросов');
   byId('weights').href='https://huggingface.co/'+choice.repo+'/tree/'+choice.revision;
   byId('rawlink').href=github+'/blob/main/study/'+mode+'/'+choice.name+'/completions.jsonl';
+  const adapter=byId('adapter');
+  adapter.hidden=!displayNames[choice.name];
+  adapter.textContent=adapter.hidden?'':choice.name.startsWith('gpt-oss-')?
+    t('MXFP4-Q4 · The prompt starts the final answer directly in the Harmony final channel.','MXFP4-Q4 · Шаблон сразу открывает канал итогового ответа Harmony.'):
+    t('4-bit · The prompt closes an empty thinking block before the answer.','4 бита · Шаблон закрывает пустой блок рассуждений перед ответом.');
   const decisions=Object.values(choice.rows);
   const invalid=decisions.filter(x=>x.actual[0]==='invalid').length;
   const budget=decisions.filter(x=>x.actual[0]==='budget').length;

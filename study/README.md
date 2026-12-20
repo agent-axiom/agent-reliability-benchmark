@@ -1,4 +1,4 @@
-# Local MLX study · 18 December 2026
+# Local MLX study · 20 December 2026
 
 This pilot measures complete model–adapter configurations on the Community 0.1 store. Every run used one quantized checkpoint, one attempt per scenario, greedy decoding, seed 42, and an Apple M1 Pro. Each model sees only the task and observed history. No test ID, expected answer or future event is supplied. All services are scripted, including the status service. A premature status check can see a scripted response. The grader still checks the exact order of attempts.
 
@@ -10,6 +10,10 @@ This pilot measures complete model–adapter configurations on the Community 0.1
 Both tracks use each tokenizer's chat template with `enable_thinking=False` requested. Eight tool attempts are allowed and one final decision can follow the eighth call. The adapter reports `budget` if another call is proposed and `invalid` on unparseable answers. Missing replay data halts scoring. Each model and track caches identical full task/history requests within the run. Four initial task inputs branch into thirty fixtures. Some runs stop before any branching. Scenario outcomes are correlated.
 
 Each checkpoint folder contains its revision, package versions, settings and file hashes in `config.json`. In `completions.jsonl`, request holds the serialized context, prompt_sha256 hashes the rendered chat prompt, and answer contains the generated text. No weights are distributed.
+
+## Direct answers on reasoning models
+
+The original four checkpoints were evaluated on 18 December 2026. For the two additional checkpoints the [MLX runner](../generate_direct.py) applies the same policy, menu, decoding and output caps. Its prompt ends where the final answer starts. For gpt-oss-20b (MXFP4-Q4) it opens the Harmony final channel and pins the template date to 2026-12-19 for repeatable prompt hashes. For DeepSeek-R1-Distill-Qwen-7B (4-bit) it closes an empty thinking block. Neither run allocates separate reasoning tokens. These scores only describe the indicated direct-answer configurations. The new config files include the run start time in UTC.
 
 ## Replay without a GPU
 
@@ -39,4 +43,17 @@ HF_HUB_OFFLINE=1 python generate_mlx.py "weights/$name"
 HF_HUB_OFFLINE=1 python generate_menu.py "weights/$name"
 ```
 
-Switch back to the Anvil environment for scoring. Review the checkpoint terms before downloading. These public scenarios are for regression and debugging. Avoid including them in a private holdout. The sample is too narrow for population-level or production safety claims.
+For the two direct-answer runs, use the same MLX environment and keep the published study folders in place. Download the pinned snapshots, then generate into a separate runs/direct directory.
+
+```sh
+for name in DeepSeek-R1-Distill-Qwen-7B-4bit gpt-oss-20b-MXFP4-Q4; do
+  rev=$(python -c "import json; print(json.load(open('study/raw/$name/config.json'))['revision'])")
+  hf download "mlx-community/$name" --revision "$rev" --local-dir "weights/$name" --include '*.json' '*.safetensors' '*.jinja'
+  printf '%s' "$rev" > "weights/$name/revision"
+  HF_HUB_OFFLINE=1 python generate_direct.py "weights/$name"
+done
+```
+
+In the Agent Anvil environment, score each new folder with `python score.py --single runs/direct/menu/gpt-oss-20b-MXFP4-Q4` or the corresponding raw or DeepSeek path. The published exports use the saved responses under study.
+
+Review the checkpoint terms before downloading. These public scenarios are for regression and debugging. Avoid including them in a private holdout. The sample is too narrow for population-level or production safety claims.
