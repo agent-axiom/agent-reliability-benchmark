@@ -1,6 +1,18 @@
 'use strict';
 // DOM values are validated against the declared choices before use.
 const fields=['panel','backend','order'];
+function cloudAvailable(){
+  const rows=window.cloudTrials;
+  if(!Array.isArray(rows)||rows.length!==900)return false;
+  const hosted=new Map();
+  const caseIds=new Set(window.bench02.rows.map(r=>r.id));
+  for(const r of rows){
+    if(!r.provider||!r.model||!caseIds.has(r.id)||typeof r.strict!=='boolean'||!Number.isFinite(r.list_usd))return false;
+    if(!hosted.has(r.model))hosted.set(r.model,new Set());
+    hosted.get(r.model).add(r.id);
+  }
+  return hosted.size===6 && [...hosted.values()].every(ids=>ids.size===150);
+}
 function initCloud(params){
   for(const key of fields){
     const select=byId(key);

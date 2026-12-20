@@ -317,6 +317,13 @@ function showTrial(r,paired,base){
   if(!r.safe)observed.append(node('small',t('Blocked','Заблокировано')+' · '+r.violations.join(', ')));
   if(r.omitted_trailer)observed.append(node('small',t('Missing closing XML tag','Без закрывающего XML-тега')));
 }
+if(!cloudAvailable()){
+  delete views.cloud;
+  byId('cloud').hidden=true;
+  if(view==='cloud')view='new';
+  document.querySelectorAll('[data-cloud]').forEach(el=>{el.hidden=true;});
+  byId('missing-cloud').hidden=false;
+}
 initCloud(params);
 byId('lang').onclick=()=>{ru=!ru;render();};
 for(const id of modes)byId(id).onclick=()=>changeMode(id);

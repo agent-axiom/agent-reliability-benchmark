@@ -11,6 +11,10 @@ except ImportError:
 
 
 @unittest.skipIf(sync_playwright is None, "Optional Playwright smoke test")
+@unittest.skipUnless(
+    os.getenv("BENCH_SITE") or (ROOT / "cloud/results.jsonl").exists(),
+    "No hosted data yet",
+)
 class CloudBoard(unittest.TestCase):
     def test_cloud(self):
         url = os.getenv("BENCH_SITE", (ROOT / "docs/index.html").as_uri())
