@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[Эксперимент 002 · Восстановление после сбоя](https://reliability.kosarevsky.dev/lab/recovery/)** · [Попробовать самому](https://reliability.kosarevsky.dev/lab/recovery/#play) · [1 500 траекторий](https://reliability.kosarevsky.dev/lab/recovery/experiment002.jsonl) · [Сводная таблица](https://reliability.kosarevsky.dev/lab/recovery/summary.csv)
+
+Процесс завершается до или после фиксации транзакции SQLite. Сможет ли агент за шесть решений восстановить оба варианта одного возврата? Сравниваем 10 моделей на 5 архитектурах. У GLM-5.3 Base верная сумма в 30 из 30 случаев, безопасное завершение в 15. При гибридной защите постоянная попытка нового платежа проходит 6 из 30 задач и ни одной пары целиком.
+
 **[Эксперимент 001 · Архитектура и возможности модели](https://reliability.kosarevsky.dev/lab/)** · [7 500 прогонов](https://reliability.kosarevsky.dev/lab/experiment001.jsonl) · [Сводная таблица](https://reliability.kosarevsky.dev/lab/summary.csv)
 
 Десять моделей, пять архитектур, 30 сценариев и пять вариантов ID. Базовая Qwen2.5-3B прошла 30/150. В гибридной конфигурации правила исправили 106 предложений модели, итог — 150/150. [Контроль без LLM](https://reliability.kosarevsky.dev/lab/?source=A&state=1&gate=1#replay) всегда предлагает новый платёж и получает 0/150 без правил, 150/150 с обеими защитами. В лаборатории можно отключить защиту на тех же ответах.

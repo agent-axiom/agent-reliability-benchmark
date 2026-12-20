@@ -75,8 +75,11 @@ class Release(unittest.TestCase):
         )
         self.assertEqual(
             {c["config_name"] for c in configs},
-            {"experiment001", "recovery_sample", "results_v021", "results_v02", "scenarios_v02", "results", "scenarios"},
+            {"experiment002", "experiment001", "recovery_sample", "results_v021", "results_v02", "scenarios_v02", "results", "scenarios"},
         )
+
+        recovery = next(c for c in configs if c["config_name"] == "experiment002")
+        self.assertEqual(recovery["data_files"], [{"split": "test", "path": "experiment002.jsonl"}])
 
     def test_comparison_links(self):
         generate(DOCS, True)

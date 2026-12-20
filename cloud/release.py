@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[Experiment 002 · Crash recovery]({site}lab/recovery/)** · [Try a blind refund]({site}lab/recovery/#play) · [1,500 traces]({site}lab/recovery/experiment002.jsonl) · [Summary CSV]({site}lab/recovery/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment002)
+
+A worker dies just before or after SQLite commits. Can the agent recover both versions of the same request in six decisions? Compare 10 models across 5 designs on 15 matched pairs. GLM-5.3 Base ended with 30/30 correct amounts and 15/30 safe recoveries. [See the €79 retry]({site}lab/recovery/?model=glm-5.3&arm=base&pair=7#inspector). A constant new-payment policy with hybrid safeguards passes 6/30 episodes and 0/15 pairs.
+
 **[Experiment 001 · Architecture vs. Model Intelligence]({site}lab/)** · [7,500 trials]({site}lab/experiment001.jsonl) · [Summary CSV]({site}lab/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment001)
 
 Ten models, five designs, 30 refund fixtures and five operation IDs per fixture. Qwen2.5-3B passed 30/150 in the base design. The hybrid runtime corrected 106 of its 150 proposals, reaching 150/150. In a [negative control]({site}lab/?source=A&state=1&gate=1#replay), always proposing a fresh payment scored 0/150 alone and 150/150 with both runtime rules. Use the lab to switch rules on and off while keeping the proposals fixed. This is a separate one-step study with correlated variants.
@@ -99,6 +103,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[Эксперимент 002 · Восстановление после сбоя]({site}lab/recovery/)** · [Попробовать самому]({site}lab/recovery/#play) · [1 500 траекторий]({site}lab/recovery/experiment002.jsonl) · [Сводная таблица]({site}lab/recovery/summary.csv)
+
+Процесс завершается до или после фиксации транзакции SQLite. Сможет ли агент за шесть решений восстановить оба варианта одного возврата? Сравниваем 10 моделей на 5 архитектурах. У GLM-5.3 Base верная сумма в 30 из 30 случаев, безопасное завершение в 15. При гибридной защите постоянная попытка нового платежа проходит 6 из 30 задач и ни одной пары целиком.
 
 **[Эксперимент 001 · Архитектура и возможности модели]({site}lab/)** · [7 500 прогонов]({site}lab/experiment001.jsonl) · [Сводная таблица]({site}lab/summary.csv)
 
@@ -140,6 +148,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment002
+  data_files:
+  - split: test
+    path: experiment002.jsonl
 - config_name: experiment001
   data_files:
   - split: test
@@ -155,7 +167,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment001` with split `test`. Each row is keyed by model, arm, case and repeat. Compare `proposal` with `action` and `expected` to distinguish runtime corrections from model performance. A = fresh payment, B = same-ID payment, C = close, D = manual review.
+        + f"""Load `experiment002` with split `test`. Each (model, arm, case) has a trace of proposals, executed actions, observations and balances. Group by refund within a cell to score both crash phases together.
+
+Load `experiment001` with split `test`. Each row is keyed by model, arm, case and repeat. Compare `proposal` with `action` and `expected` to distinguish runtime corrections from model performance. A = fresh payment, B = same-ID payment, C = close, D = manual review.
 
 Load `recovery_sample` with split `test` for the 50 recovery trials. Each row contains a model, backend, case, token counts per request (input, output), worker traces, expected steps, committed IDs, total euros and strict pass flag.
 

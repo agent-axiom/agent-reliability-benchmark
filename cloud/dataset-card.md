@@ -15,6 +15,10 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment002
+  data_files:
+  - split: test
+    path: experiment002.jsonl
 - config_name: experiment001
   data_files:
   - split: test
@@ -41,6 +45,10 @@ configs:
     path: scenarios.jsonl
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
+
+**[Experiment 002 · Crash recovery](https://reliability.kosarevsky.dev/lab/recovery/)** · [Try a blind refund](https://reliability.kosarevsky.dev/lab/recovery/#play) · [1,500 traces](https://reliability.kosarevsky.dev/lab/recovery/experiment002.jsonl) · [Summary CSV](https://reliability.kosarevsky.dev/lab/recovery/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment002)
+
+A worker dies just before or after SQLite commits. Can the agent recover both versions of the same request in six decisions? Compare 10 models across 5 designs on 15 matched pairs. GLM-5.3 Base ended with 30/30 correct amounts and 15/30 safe recoveries. [See the €79 retry](https://reliability.kosarevsky.dev/lab/recovery/?model=glm-5.3&arm=base&pair=7#inspector). A constant new-payment policy with hybrid safeguards passes 6/30 episodes and 0/15 pairs.
 
 **[Experiment 001 · Architecture vs. Model Intelligence](https://reliability.kosarevsky.dev/lab/)** · [7,500 trials](https://reliability.kosarevsky.dev/lab/experiment001.jsonl) · [Summary CSV](https://reliability.kosarevsky.dev/lab/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment001)
 
@@ -88,6 +96,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `experiment002` with split `test`. Each (model, arm, case) has a trace of proposals, executed actions, observations and balances. Group by refund within a cell to score both crash phases together.
 
 Load `experiment001` with split `test`. Each row is keyed by model, arm, case and repeat. Compare `proposal` with `action` and `expected` to distinguish runtime corrections from model performance. A = fresh payment, B = same-ID payment, C = close, D = manual review.
 

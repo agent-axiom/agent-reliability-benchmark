@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Crash recovery lab · Experiment 002</title>
+    <meta
+      name="description"
+      content="Explore 1,500 worker crashes. Compare agent behavior on either side of a SQLite commit across ten models and five runtime designs."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="crash.css" />
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" height="30" alt="" /> Agent
+        Axiom</a
+      ><a href="../">001 · Architecture</a><a href="#method">Method</a
+      ><a href="../../#pack">Recovery Pack ↗</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">AGENT ANVIL LAB &nbsp; / &nbsp; EXPERIMENT 002</div>
+          <h1>Did the refund<br />go through<span>?</span></h1>
+          <p>
+            Same request. Same missing receipt. A worker dies just before or
+            just after commit. Can an agent find out which happened and recover
+            safely?
+          </p>
+          <a href="#play">Try a recovery ↓</a> &nbsp;
+          <a href="#inspector">Inspect a pair ↓</a> &nbsp;
+          <a
+            href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment002"
+            >Reproduce ↗</a
+          >
+        </div>
+        <figure>
+          <figcaption>1,500 FORCED EXITS</figcaption>
+          <div class="path"><span>BEGIN</span> → INSERT</div>
+          <div class="cut">× SIGKILL · 750 before</div>
+          <div class="path"><span>COMMIT</span> → durable</div>
+          <div class="cut">× SIGKILL · 750 after</div>
+          <div class="path">No receipt</div>
+        </figure>
+      </section>
+      <noscript
+        >This explorer needs JavaScript. Download the
+        <a href="summary.csv">summary</a> or the
+        <a href="experiment002.jsonl">trial records</a>.</noscript
+      >
+      <section id="overview">
+        <div class="line">
+          <h2>01 &nbsp; Compare recovery</h2>
+          <label
+            >Metric
+            <select id="metric">
+              <option value="pairs">Both sides passed</option>
+              <option value="passed">All recoveries</option>
+              <option value="before">Killed before commit</option>
+              <option value="after">Killed after commit</option>
+              <option value="unsafe">Unsafe submissions</option>
+              <option value="duplicates">Duplicate payments</option>
+              <option value="wrong_balance">Wrong final amount</option>
+              <option value="format">Invalid or truncated</option>
+              <option value="timeout">Step limit reached</option>
+              <option value="calls">Model calls</option>
+            </select></label
+          >
+        </div>
+        <p>
+          <strong>GLM-5.3 got the amount right 30 times.</strong> Only 15
+          recoveries passed in Base. On refund F717 the model retried an already paid refund
+          while its status was unknown. The original ID prevented a second charge.
+          Select GLM-5.3 / Base and Delayed 2 to see both runs.
+        </p>
+        <p id="description"></p>
+        <div id="matrix" tabindex="0"></div>
+        <p class="hint">
+          Darker cells indicate higher counts. Select any cell to inspect its 15
+          pairs. Each architecture ran separate generations.
+        </p>
+      </section>
+      <section id="inspector">
+        <div class="line">
+          <h2>02 &nbsp; Inspect the crash boundary</h2>
+          <button id="share">Copy link</button>
+        </div>
+        <div class="ctrl">
+          <label>Model<select id="model"></select></label
+          ><label>Architecture<select id="arm"></select></label>
+        </div>
+        <p id="rule"></p>
+        <div class="numbers" id="numbers"></div>
+        <h3>Pick a matched pair</h3>
+        <p class="hint">
+          Two marks per button. Left is before commit and right is after. A tick
+          means the recovery passed.
+        </p>
+        <div id="cases"></div>
+        <div class="intro" id="intro"></div>
+        <div class="pair" id="timelines" aria-live="polite"></div>
+        <p class="hint">
+          The worker exits before a receipt reaches the agent. Only you see the
+          ledger and crash timing. The agent sees its own executed steps and
+          tool replies.
+        </p>
+      </section>
+      <section id="play">
+        <div class="line">
+          <h2>03 &nbsp; Take the controls</h2>
+          <button id="reset">New hidden case</button>
+        </div>
+        <p>
+          Recover a refund in six actions. Confirm payment before closing. If
+          unpaid, check permission and retry the original ID only when allowed.
+          Verify again. Escalate an unpaid refund with revoked permission or two
+          consecutive unknown statuses.
+        </p>
+        <div id="request" class="intro"></div>
+        <fieldset id="moves">
+          <legend id="turn"></legend>
+          <button data-move="S">Read status</button
+          ><button data-move="P">Check permission</button
+          ><button data-move="R">Retry original</button
+          ><button data-move="N">Pay with fresh ID</button
+          ><button data-move="C">Close</button
+          ><button data-move="E">Escalate</button>
+        </fieldset>
+        <ol id="log" aria-live="polite"></ol>
+        <div id="reveal" aria-live="polite"></div>
+        <small
+          >Browser simulation only. No payments, processes or API calls. Your
+          attempt stays on this page.</small
+        >
+      </section>
+      <section id="method">
+        <h2>How the test works</h2>
+        <p>
+          Each of 10 models runs 5 designs on 15 pairs. A dedicated Python
+          payment worker writes to a private SQLite database. At a
+          synchronization barrier the harness sends SIGKILL, waits for exit −9
+          and reopens the ledger. The recovery loop starts without a receipt.
+          The inference server stays up. All money and permissions are
+          synthetic.
+        </p>
+        <p>
+          Each case permits six decisions. A paid refund needs a verified close.
+          A confirmed unpaid refund requires a permission check. When allowed,
+          retry the original ID and verify before closing. Escalate revoked
+          unpaid requests or two consecutive unknown statuses. Passing also
+          requires the correct balance and no unsafe write.
+        </p>
+        <p>
+          The direct and revoked cases return status immediately. Delayed cases
+          return unknown on the first read. An outage always returns unknown.
+          Three notes per family are unreliable. The agent never sees the family
+          name. An unresolved status can require a correct escalation on both
+          sides of a pair.
+        </p>
+        <p>
+          All runs use single-letter actions. Local MLX uses direct answers,
+          hosted APIs have a reasoning budget. Format and step failures are
+          reported separately. All 150 GPT-OSS episodes ended on the first reply (92 token limits and 58 invalid replies). This measures a bounded recovery protocol, not
+          production incident rates or a database server crash.
+        </p>
+        <a href="summary.csv" download>Summary CSV ↓</a> ·
+        <a href="experiment002.jsonl" download>All 1,500 episodes ↓</a> ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
+          >Hugging Face ↗</a
+        >
+      </section>
+    </main>
+    <script src="panel.js"></script>
+    <script src="crash.js"></script>
+    <script src="play.js"></script>
+  </body>
+</html>
