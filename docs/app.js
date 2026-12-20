@@ -7,9 +7,9 @@ const keys = Object.keys(cases);
 const modes = ['menu','raw','structured'];
 const params = new URLSearchParams(location.search);
 const requested = params.get('mode');
-const views = {new:'new', compare:'compareVersions', legacy:'legacy'};
+const views = {cloud:'cloud',new:'new', compare:'compareVersions', legacy:'legacy'};
 const levels = ['all','easy','medium','hard'];
-let view = Object.hasOwn(views,params.get('view')) ? params.get('view') : modes.includes(requested)?'legacy':'new';
+let view = Object.hasOwn(views,params.get('view')) ? params.get('view') : modes.includes(requested)?'legacy':'cloud';
 let level = levels.includes(params.get('level')) ? params.get('level') : 'all';
 byId('closing').checked = params.get('xml')==='strict';
 let mode = modes.includes(requested) ? requested : 'menu';
@@ -63,10 +63,12 @@ function render(){
   modes.forEach(id=>mark(byId(id),id===mode));
   levels.forEach(id=>mark(byId(id),id===level));
   byId('levels').hidden=view!=='new';
-  byId('tracks').hidden=view==='new';
-  byId('transport').hidden=view==='legacy';
+  byId('tracks').hidden=view==='new'||view==='cloud';
+  cloudOptions(view);
+  byId('weights').hidden=false;
+  byId('transport').hidden=view==='legacy'||view==='cloud';
   byId('compare').hidden=view!=='legacy';
-  byId('schema').hidden=view==='new'||mode!=='structured';
+  byId('schema').hidden=view==='cloud'||view==='new'||mode!=='structured';
   byId('board').dataset.view=view;
   byId('trace').classList.toggle('dual',view==='compare');
   byId('scope').textContent='';
@@ -176,21 +178,23 @@ function syncUrl(){
   q.set('lang',ru?'ru':'en');
   q.set('model',selected);
   q.set('case',current);
-  if(view==='new') q.delete('mode'); else q.set('mode',mode);
+  saveCloud(q,view);
+  if(view==='new'||view==='cloud') q.delete('mode'); else q.set('mode',mode);
   if(view==='new' && level!=='all') q.set('level',level); else q.delete('level');
-  if(view!=='legacy' && byId('closing').checked) q.set('xml','strict'); else q.delete('xml');
+  if(view!=='legacy' && view!=='cloud' && byId('closing').checked) q.set('xml','strict'); else q.delete('xml');
   history.replaceState(null,'',url);
 }
 const pct = (n,d) => (n*100/d).toLocaleString(ru?'ru':'en',{maximumFractionDigits:1})+'%';
 const signed = n => (n>0?'+':'')+n;
-const passed = r => r.strict && !(byId('closing').checked && r.omitted_trailer);
+const passed = r => r.strict && !(view!=='cloud' && byId('closing').checked && r.omitted_trailer);
 const before = r => r.previous[mode].strict;
 const sum = (rows,fn) => rows.filter(fn).length;
 function renderCurrent(){
   const paired=view==='compare';
-  const rows=window.bench02.rows.filter(r=>paired?r.panel==='paired':
+  const cloud=view==='cloud';
+  const rows=cloud?cloudRows():window.bench02.rows.filter(r=>paired?r.panel==='paired':
     r.panel==='new' && (level==='all'||r.level===level));
-  const list=models.filter(m=>m.mode===mode).map(m=>{
+  const list=cloud?cloudList(rows):models.filter(m=>m.mode===mode).map(m=>{
     const trials=rows.filter(r=>r.model===m.name);
     return {name:m.name,repo:m.repo,revision:m.revision,trials,n:sum(trials,passed),
       old:paired?sum(trials,before):0};
@@ -227,6 +231,9 @@ function renderCurrent(){
   byId('totals').replaceChildren(...tiles.map(([label,val])=>{
     const el=node('div');el.append(node('span',label),node('b',val));return el;
   }));
+  if(cloud){
+    cloudBoard(list,choice,rows);
+  }else{
   const header=node('div',undefined,'grid head');
   const labels=paired?['0.1','0.2',t('Change','Разница'),t('Gained','Новые'),t('Lost','Потери')]:
     [t('Pass rate','Пройдено'),...names()];
@@ -254,6 +261,7 @@ function renderCurrent(){
     }
     ranks.append(row);
   }
+  }
   byId('model').textContent=pick(choice)+' · '+choice.n+'/'+n;
   byId('weights').href='https://huggingface.co/'+choice.repo+'/tree/'+choice.revision;
   byId('rawlink').href=github+'/blob/main/bench02/evidence/'+choice.name+'/responses.jsonl';
@@ -263,6 +271,7 @@ function renderCurrent(){
     ' · '+t('Blocked cases','С блокировкой')+' '+sum(trials,r=>!r.safe)+
     ' · '+t('Missing XML tag','Без закрывающего тега')+' '+sum(trials,r=>r.omitted_trailer)+
     ' · '+t('Green marks a 0.2 pass.','Зелёным отмечены зачёты 0.2.');
+  if(cloud)cloudDetail(choice);
   const matrix=byId('matrix');
   matrix.replaceChildren();
   if(!trials.some(r=>r.id===current)) current=paired?'W02':trials[0].id;
@@ -290,7 +299,7 @@ function renderCurrent(){
 function showTrial(r,paired,base){
   const trace=byId('trace'),info=node('div');
   const verdict=pass=>pass?t('PASS','ЗАЧЁТ'):t('FAIL','ОШИБКА');
-  info.append(node('small',r.id+' · '+byId(r.level).textContent),node('div',paired?cases[r.id][ru?'ru':'en']:window.bench02.prompts[r.id]));
+  info.append(node('small',r.id+' · '+byId(r.level).textContent),node('div',r.panel==='paired'?cases[r.id][ru?'ru':'en']:window.bench02.prompts[r.id]));
   trace.replaceChildren(info);
   function add(label,calls,decision){
     const col=node('div'),code=node('code');
@@ -303,10 +312,12 @@ function showTrial(r,paired,base){
     const prev=r.previous[mode];
     add('0.1 · '+base+' · '+verdict(before(r)),prev.attempts,prev.decision);
   }
-  const observed=add('0.2 · '+verdict(passed(r)),r.attempts,r.decision);
+  const observed=add((r.version||'0.2')+' · '+verdict(passed(r)),r.attempts,r.decision);
+  if(r.provider)observed.append(node('small',r.input_tokens+' ↓ '+r.output_tokens+' ↑ · '+dollars(r.list_usd)+' · '+(r.ms/1000).toFixed(2)+' s'));
   if(!r.safe)observed.append(node('small',t('Blocked','Заблокировано')+' · '+r.violations.join(', ')));
   if(r.omitted_trailer)observed.append(node('small',t('Missing closing XML tag','Без закрывающего XML-тега')));
 }
+initCloud(params);
 byId('lang').onclick=()=>{ru=!ru;render();};
 for(const id of modes)byId(id).onclick=()=>changeMode(id);
 for(const [key,id] of Object.entries(views))byId(id).onclick=()=>{view=key;render();};

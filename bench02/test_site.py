@@ -20,7 +20,7 @@ class Leaderboard(unittest.TestCase):
             )
             for width in (375, 1360):
                 page = browser.new_page(viewport=dict(width=width, height=920))
-                page.goto(index.as_uri() + "?lang=en#board")
+                page.goto(index.as_uri() + "?view=new&lang=en#board")
                 totals = page.locator("#totals b")
                 grid = page.locator("#matrix button")
                 self.assertEqual(totals.first.inner_text(), "135 / 720")
