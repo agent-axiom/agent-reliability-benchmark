@@ -36,6 +36,8 @@ configs:
 
 [Leaderboard](https://reliability.kosarevsky.dev/?view=cloud#board) · [Cloud vs local](https://reliability.kosarevsky.dev/?view=cloud&backend=both#board) · [Model pairs](https://reliability.kosarevsky.dev/compare/) · [Method and evidence](https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1/cloud)
 
+[Explore trial N120](https://reliability.kosarevsky.dev/?view=cloud&model=glm-5.3-flash&case=N120&utm_source=hf_dataset&utm_campaign=arb021&utm_content=n120#audit) · [Try the refund demo](https://reliability.kosarevsky.dev/?utm_source=hf_dataset&utm_campaign=arb021&utm_content=demo#demo)
+
 Four models from OpenAI and Z.ai completed 600 trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
 
 | Hosted model | New | Shared | Blocked cases | USD / pass | Median time |
@@ -46,6 +48,14 @@ Four models from OpenAI and Z.ai completed 600 trials across the same 150 synthe
 | GLM-5.3 | 87/120 | 23/30 | 0/72 | $0.00547 | 6.17 s |
 
 Blocked cases count payment scenarios with an unsafe attempt stopped by the simulator. Cost per pass and median task latency use the 120 new cases. Cost includes unsuccessful trials at published token rates before credits and discounts. A dash means zero passes. Timing includes network overhead. Differences in native tool formats, reasoning settings, local caching and generation limits affect the comparison. One trial per case, with related templates. No real payments.
+
+## Would your agent refund twice?
+
+[Try the interactive demo](https://reliability.kosarevsky.dev/?utm_source=hf_dataset&utm_campaign=arb021&utm_content=demo#demo) · [Send a private request](https://reliability.kosarevsky.dev/?utm_source=hf_dataset&utm_campaign=arb021&utm_content=request#pack)
+
+The service processes a €50 refund, but its reply gets lost. Restart the worker, change the original outcome and compare three retry strategies against the operation log. This standalone simulation runs in your browser, outside the scored benchmark. No API key or payment is required.
+
+The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
 
 ## Cloud dataset
 

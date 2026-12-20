@@ -2,6 +2,8 @@
 
 [Лидерборд](https://reliability.kosarevsky.dev/?view=cloud&lang=ru#board) · [Облачные и локальные модели](https://reliability.kosarevsky.dev/?view=cloud&backend=both&lang=ru#board) · [Сравнения](https://reliability.kosarevsky.dev/compare/) · [Методика и журналы](https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1/cloud) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark)
 
+[Разобрать N120](https://reliability.kosarevsky.dev/?lang=ru&view=cloud&model=glm-5.3-flash&case=N120&utm_source=github&utm_campaign=arb021&utm_content=n120#audit) · [Открыть демо возврата](https://reliability.kosarevsky.dev/?lang=ru&utm_source=github&utm_campaign=arb021&utm_content=demo#demo)
+
 Четыре облачные модели OpenAI и Z.ai выполнили 600 испытаний на тех же 150 заданиях, что и в 0.2. Рейтинг строится по 120 новым задачам. Общие для 0.1 и 0.2 задания показаны отдельно.
 
 | Модель | Новые | Общие | С блокировкой | USD за зачёт | Медиана |
@@ -12,6 +14,12 @@
 | GLM-5.3 | 87/120 | 23/30 | 0/72 | $0.00547 | 6.17 s |
 
 Число платёжных задач с заблокированной попыткой, цена зачёта и медиана времени рассчитаны на новой части набора. Цена включает расходы на неудачные попытки по тарифу до скидок и кредитов. Прочерк означает отсутствие зачётов. Время включает сеть. На результат влияют шаблоны вызова функций, режим рассуждений, кеширование и лимиты генерации. Одна попытка на сценарий. Все операции синтетические.
+
+## Что произойдёт при повторном возврате?
+
+В отдельной симуляции сравните три стратегии после перезапуска процесса. Демо работает в браузере без ключей и реальных выплат. Его результаты не входят в рейтинг.
+
+В **Recovery Pack** планируем 30 закрытых тестов для CI на перезапуски, дубли событий и одновременные запросы. Ориентир — **24 900 ₽ за проект** разово. [Приватная заявка](https://reliability.kosarevsky.dev/?lang=ru&utm_source=github&utm_campaign=arb021&utm_content=request#pack) позволяет запросить пример для CI, счёт при выпуске или уведомление. Без оплаты и оформления заказа.
 
 [600 результатов](cloud/results.jsonl) · [Метрики](cloud/metrics.csv)
 

@@ -42,9 +42,9 @@ def page(title, body):
 <link rel="stylesheet" href="../style.css?v=021"><link rel="icon" href="../mark.svg">
 <style>main{{padding-bottom:48px}}h1{{font-size:clamp(32px,5vw,56px)}}h2{{margin:32px 0 12px;font-size:24px}}
 table{{border-collapse:collapse;width:100%;background:white}}th,td{{text-align:left;border-bottom:1px solid var(--line);padding:12px}}td{{font-variant-numeric:tabular-nums}}main a{{color:var(--green);text-decoration:underline}}li{{margin:7px 0}}p{{margin:12px 0}}.scroll{{overflow-x:auto}}</style>
-</head><body><header><div class="bar wrap"><a class="brand" href="../">Agent Axiom</a><a href="../?view=cloud&amp;backend=both#board">Leaderboard ↗</a></div></header>
+<script defer src="../recovery.js"></script></head><body><header><div class="bar wrap"><a class="brand" href="../">Agent Axiom</a><a href="../?view=cloud&amp;backend=both#board">Leaderboard ↗</a></div></header>
 <main class="wrap"><h1>{title}</h1>{body}
-<p><a href="../#method">Method</a> · <a href="../#pack">Recovery Pack</a> · <a href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/cloud">Replay</a></p>
+<p><a href="../#method">Method</a> · <a href="../#demo">Try the recovery demo</a> · <a href="../#pack">Recovery Pack</a> · <a href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/cloud">Replay</a></p>
 </main></body></html>
 """
 

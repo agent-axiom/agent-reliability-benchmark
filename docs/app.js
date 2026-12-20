@@ -13,7 +13,7 @@ let view = Object.hasOwn(views,params.get('view')) ? params.get('view') : modes.
 let level = levels.includes(params.get('level')) ? params.get('level') : 'all';
 byId('closing').checked = params.get('xml')==='strict';
 let mode = modes.includes(requested) ? requested : 'menu';
-let ru = params.has('lang') ? params.get('lang')==='ru' : navigator.language.startsWith('ru');
+let ru = params.get('lang')==='ru';
 let selected = params.get('model'), current = params.get('case') || 'W02';
 function changeMode(id){
   mode=id;
@@ -75,9 +75,9 @@ function render(){
   if(view==='legacy') renderLegacy();
   else renderCurrent();
   syncUrl();
-  const title='[Recovery Pack] '+t('Pilot interest','Заявка на пилот');
-  const body=t('Proposed price: $290 once per project.\nWorkflow to test (no private details): \nPriority: restarts / duplicate events / concurrency\nWould my team buy at this price? Yes / need a sample / no\nTarget month: ','Ориентир: 24 900 ₽ разово за проект.\nЧто нужно проверить (без личных данных): \nПриоритет: перезапуск / дубли / конкуренция\nКупим по этой цене? Да / нужен пример / нет\nВ каком месяце: ');
-  byId('interest').href=github+'/issues/new?'+new URLSearchParams({title,body});
+  byId('lang').setAttribute('aria-label',ru?'Switch to English':'Переключить на русский');
+  document.querySelector('a[href*="view=compare"]').href='?view=compare&lang='+(ru?'ru':'en')+'#board';
+  document.dispatchEvent(new Event('board-render'));
 }
 function renderLegacy(){
   if(!keys.includes(current)) current='W02';

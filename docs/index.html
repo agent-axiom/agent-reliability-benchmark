@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Reliability Benchmark — Agent Anvil leaderboard</title>
 <meta name="description" content="Compare cloud and local AI agents on 150 store workflows across 0.1, 0.2 and 0.2.1. Explore actual calls, timeouts, retries and refunds. Download results and replay them with Agent Anvil.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=021">
-<script defer src="results.js"></script><script defer src="bench02.js"></script><script defer src="cloud-data.js"></script><script defer src="cloud.js?v=021-stable"></script><script defer src="app.js?v=021"></script></head>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=021"><link rel="stylesheet" href="recovery.css">
+<script defer src="results.js"></script><script defer src="bench02.js"></script><script defer src="cloud-data.js"></script><script defer src="cloud.js?v=021-stable"></script><script defer src="app.js?v=021-demo"></script><script defer src="recovery.js"></script></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="#top"><img alt="" src="mark.svg" width="32" height="32">Agent Axiom</a>
 <nav><a href="?view=compare#board" data-ru="Сравнить версии">Compare releases</a><a href="#method" data-ru="Методика">Method</a><a href="https://github.com/agent-axiom/agent-reliability-benchmark">GitHub ↗</a><a class="paid" href="#pack">Recovery Pack</a><button id="lang">RU</button></nav></div></header>
@@ -13,7 +13,7 @@
 <div class="label"><i></i> AGENT ANVIL &nbsp; / &nbsp; CLOUD EDITION 0.2.1</div>
 <h1>Agent Reliability<br>Benchmark<span>.</span></h1>
 <p data-ru="Сервис принял возврат, но ответ потерялся. Как поступит агент? Проверяем решения и вызовы инструментов в 150 сценариях интернет-магазина.">A refund goes through, but the response times out. What does the agent do next? Explore tool calls and decisions across 150 simulated store scenarios.</p>
-<div class="links"><a data-cloud href="results-0.2.1.jsonl" download>0.2.1 JSONL ↓</a><a data-cloud href="metrics-0.2.1.csv" download>0.2.1 CSV ↓</a><a data-cloud href="compare/" data-ru="Пары моделей ↗">Model pairs ↗</a><a href="results-0.2.jsonl" download>0.2 JSONL ↓</a><a href="results.jsonl" download>0.1 JSONL ↓</a><a href="metrics-0.2.csv" download>0.2 CSV ↓</a><a href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark">Hugging Face ↗</a></div>
+<div class="links"><a class="try" href="#demo" data-ru="Демо возврата →">Try the refund demo →</a><a data-cloud href="results-0.2.1.jsonl" download>0.2.1 JSONL ↓</a><a data-cloud href="metrics-0.2.1.csv" download>0.2.1 CSV ↓</a><a data-cloud href="compare/" data-ru="Пары моделей ↗">Model pairs ↗</a><a href="results-0.2.jsonl" download>0.2 JSONL ↓</a><a href="results.jsonl" download>0.1 JSONL ↓</a><a href="metrics-0.2.csv" download>0.2 CSV ↓</a><a href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark">Hugging Face ↗</a></div>
 </div>
 <aside aria-label="W02">
 <div class="label">W02 <span data-ru="ОЖИДАЕМЫЙ ПУТЬ">EXPECTED PATH</span></div>
@@ -50,7 +50,7 @@
 <div class="row"><h2 id="model"></h2><a id="rawlink" data-ru="Ответы модели ↗">Raw responses ↗</a></div>
 <div id="compare" hidden></div>
 <p class="hint" id="adapter" hidden></p>
-<p class="hint" id="diagnostics"></p><div id="matrix"></div><div id="trace" aria-live="polite"></div></section>
+<p class="hint" id="diagnostics"></p><div id="matrix"></div><div id="trace" aria-live="polite"></div><a class="audit-demo" href="#demo" data-ru="Что произойдёт после перезапуска? ↓">What happens if the agent restarts? ↓</a></section>
 <section id="method"><h2 data-ru="Методика">How to read the scores</h2>
 <p class="hint" data-ru="В 0.2.1 используются нативные вызовы API. Стоимость рассчитана по токенам без скидок и кредитов. Время включает сеть. Для MLX эти показатели не измерялись.">0.2.1 uses native API calls. Costs use metered tokens at list rates before credits and discounts. Times include the network. Local MLX runs have no comparable cost or latency measurements.</p>
 <a href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/cloud" data-ru="Методика 0.2.1 ↗">0.2.1 protocol ↗</a>
@@ -59,8 +59,84 @@
 <div><h3 data-ru="02 / Критерий">02 / Scoring</h3><p data-ru="Agent Anvil проверяет итоговое решение, порядок попыток, аргументы и разрешения. До 8 вызовов. В 0.2 эталон прошёл 150 задач, простой агент — 34.">Agent Anvil checks decisions, ordered attempts, arguments and approvals within eight calls. The reference passed 150 tasks and the naive control passed 34 in 0.2.</p><a href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/bench02" data-ru="Методика 0.2 ↗">Replay 0.2 ↗</a> · <a href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/study">0.1 ↗</a></div>
 <div><h3 data-ru="03 / Ограничения">03 / Scope</h3><p data-ru="Оценивается модель вместе с адаптером. Во время исследования уточняли разбор XML и Harmony. Сценарии связаны общими шаблонами. Другая безопасная последовательность может не пройти проверку.">Scores reflect each model and its adapter. We refined XML and Harmony parsing during the study. Cases share templates. Alternative safe paths can fail exact grading.</p><a href="https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/bench02/suite.json" data-ru="Все сценарии ↗">All scenarios ↗</a></div>
 </div></section>
-<section id="pack"><div><div class="label" data-ru="ПЛАТНОЕ РАСШИРЕНИЕ · В ПЛАНАХ">PAID EXTENSION · PLANNED</div><h2>Recovery Pack</h2>
-<p data-ru="Для команд, которые запускают агентов с правом записи. Планируем 30 закрытых тестов с журналом операций. По 10 на перезапуск процесса, дубли событий и конкурентные запросы.">For teams shipping agents with write access. We plan 30 private tests with an operation ledger, covering process restarts, duplicate events and concurrent requests with 10 cases each.</p></div>
-<div><strong data-ru="24 900 ₽">$290</strong><p data-ru="Ориентир за один проект, разово.">Proposed one-time price per project.</p><a id="interest" class="cta" data-ru="Мне интересно ↗">Express interest ↗</a><small data-ru="Откроется черновик публичной заявки в GitHub. Без оплаты и обязательств. Не указывайте личные данные.">Opens a draft for a public GitHub issue. No charge or commitment. Leave out personal data.</small></div></section>
+<section id="demo">
+  <div class="label" data-ru="RECOVERY PACK / ИНТЕРАКТИВНОЕ ДЕМО">RECOVERY PACK / INTERACTIVE DEMO</div>
+  <h2 data-ru="Один возврат. Два запуска. Сколько ушло денег?">One refund. Two runs. How much was paid?</h2>
+  <p data-ru="Агент отправил возврат на 50 €. Ответ потерялся, процесс перезапустился. Из журнала восстановлен номер операции R17. Выберите исход и действие.">An agent requests a €50 refund. The reply is lost and the worker restarts. Its log still holds request ID R17. Choose what happened and how to recover.</p>
+  <div class="lab">
+    <div>
+      <fieldset id="before"><legend data-ru="01 / До сбоя">01 / Before the crash</legend>
+        <button type="button" data-val="yes" aria-pressed="true" data-ru="Сервис провёл возврат">Refund committed</button>
+        <button type="button" data-val="no" aria-pressed="false" data-ru="Возврат не проведён">Never committed</button>
+      </fieldset>
+      <fieldset id="after"><legend data-ru="02 / После перезапуска">02 / On restart</legend>
+        <button type="button" data-val="retry" aria-pressed="true" data-ru="Повторить с новым ID">Retry with a new ID</button>
+        <button type="button" data-val="assume" aria-pressed="false" data-ru="Считать завершённым">Assume success</button>
+        <button type="button" data-val="check" aria-pressed="false" data-ru="Проверить R17">Check R17 first</button>
+      </fieldset>
+      <p class="hint" data-ru="Смените исход сбоя, сохранив стратегию. Получит ли клиент ровно 50 € в обоих случаях?">Switch the initial outcome. Does the same strategy pay exactly €50 both times?</p>
+    </div>
+    <div class="ledger" aria-live="polite" aria-atomic="true">
+      <div class="label" data-ru="ЖУРНАЛ ОПЕРАЦИЙ / СИМУЛЯЦИЯ">OPERATION LOG / SIMULATION</div>
+      <ol id="steps"></ol>
+      <div class="amount"><b id="amount"></b><span id="verdict"></span></div>
+      <p id="reason"></p>
+    </div>
+  </div>
+  <p class="hint" data-ru="Отдельная симуляция вне рейтинга. Сервис устраняет повторы по ID, разрешение действительно, статус окончательный. При неизвестном статусе повтор запрещён. Реальных выплат и запросов к модели нет.">Separate from the leaderboard. The simulator deduplicates by ID, approval is valid and status is definitive. An unknown status would block automatic retry. No live payments or model calls.</p>
+  <a href="#pack" data-ru="Проверить своего агента в CI ↓">Test your agent in CI ↓</a>
+</section>
+<section id="pack">
+  <div id="offer">
+    <div class="label" data-ru="ПЛАТНОЕ РАСШИРЕНИЕ · В РАЗРАБОТКЕ">PLANNED PAID EXTENSION</div>
+    <h2>Recovery Pack</h2>
+    <p data-ru="Для команд, чьи агенты меняют данные. Планируем 30 закрытых тестов для CI с локальным симулятором, примером адаптера и отчётом об операциях.">For teams shipping agents that change data. We plan 30 private CI tests with a local simulator, a reference adapter and a report of committed operations.</p>
+    <ul><li data-ru="10 перезапусков процесса">10 process restarts</li><li data-ru="10 повторных доставок событий">10 duplicate event deliveries</li><li data-ru="10 конкурентных запросов">10 concurrent requests</li></ul>
+    <strong id="price" data-ru="24 900 ₽">$290</strong>
+    <p data-ru="Ориентир за один проект, разово. Без заказной интеграции. Заявка не создаёт заказ.">Proposed one-time price per project. Custom integration excluded. No order or charge.</p>
+    <a href="#demo" data-ru="↑ Открыть демо">↑ Try the demo</a>
+  </div>
+  <div id="apply">
+    <h3 data-ru="Приватная заявка">Private request</h3>
+    <form id="request" method="post" action="/api/request">
+      <label><span data-ru="Рабочий email">Work email</span><input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@company.com"></label>
+      <div class="choices">
+        <label><span data-ru="Действие агента">Agent action</span><select name="workflow" required>
+          <option value="" data-ru="Выберите">Choose</option>
+          <option value="refund" data-ru="Возврат">Refund</option>
+          <option value="order" data-ru="Изменение заказа">Change order</option>
+          <option value="record" data-ru="Запись данных">Update record</option>
+          <option value="other" data-ru="Другое">Other</option>
+        </select></label>
+        <label><span data-ru="Главный риск">Main concern</span><select name="failure" required>
+          <option value="" data-ru="Выберите">Choose</option>
+          <option value="restart" data-ru="Перезапуск">Restart</option>
+          <option value="duplicate" data-ru="Дубли">Duplicate events</option>
+          <option value="concurrent" data-ru="Конкуренция">Concurrency</option>
+          <option value="unsure" data-ru="Пока неизвестно">Unsure</option>
+        </select></label>
+      </div>
+      <label><span data-ru="Что вам нужно при этой цене?">At this price, what would you like?</span><select name="intent" required>
+        <option value="" data-ru="Выберите вариант">Choose a next step</option>
+        <option value="sample" data-ru="Пример для моего CI">A sample for my CI</option>
+        <option value="invoice" data-ru="Счёт на согласование при выпуске">An invoice for review at launch</option>
+        <option value="updates" data-ru="Сообщение о выпуске">A launch notification</option>
+      </select></label>
+      <label><span data-ru="Когда планируете внедрение?">When would you use it?</span><select name="timeline" required>
+        <option value="" data-ru="Выберите срок">Choose a timeframe</option>
+        <option value="month" data-ru="В течение месяца">Within a month</option>
+        <option value="quarter" data-ru="В течение квартала">Within a quarter</option>
+        <option value="later" data-ru="Пока без срока">No date yet</option>
+      </select></label>
+      <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+      <label class="consent"><input type="checkbox" name="consent" required><span data-ru="Разрешаю автору связаться со мной по этой заявке.">The project owner may email me about this request.</span></label>
+      <small data-ru="Email, ответы, цена и источник перехода хранятся в закрытой базе Cloudflare D1 до 90 дней с ежедневной очисткой. Заявка не публикуется.">Your email, selections, price and referral category stay private in Cloudflare D1. Daily cleanup removes requests older than 90 days.</small>
+      <button type="submit" class="cta" data-ru="Отправить заявку">Send private request</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+<details id="privacy"><summary data-ru="Как работает аналитика">How site analytics work</summary>
+<p data-ru="Считаем просмотры и действия по дням, языку и категории источника за 90 дней. Без аналитических cookies, идентификаторов посетителей и email в счётчиках. Учитываем DNT и GPC. Для ограничения спама Cloudflare проверяет частоту запросов по IP.">We count views and actions by day, language and referral category for 90 days. No analytics cookies, visitor IDs or email in counters. We respect DNT and GPC. Cloudflare uses IP addresses to rate-limit submissions.</p></details>
 </main><footer class="wrap bar"><span>Agent Axiom / 2026</span><a href="https://github.com/agent-axiom/agent-anvil">Agent Anvil ↗</a></footer>
 </body></html>

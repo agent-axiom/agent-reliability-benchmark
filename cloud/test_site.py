@@ -25,7 +25,9 @@ class CloudBoard(unittest.TestCase):
             )
             for width in (1360, 860, 760, 375, 320):
                 p = browser.new_page(
-                    viewport={"width": width, "height": 940}, locale="en-US"
+                    viewport={"width": width, "height": 940},
+                    locale="en-US",
+                    extra_http_headers={"DNT": "1"},
                 )
                 errors = []
                 p.on("pageerror", lambda error: errors.append(str(error)))

@@ -43,9 +43,24 @@ def render(folder):
     gh = f"https://github.com/agent-axiom/agent-reliability-benchmark/tree/{REF}/cloud"
     hf = "https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
     body = "|---|---:|---:|---:|---:|---:|\n" + "\n".join(table)
+
+    def recovery(source):
+        url = f"{site}?utm_source={source}&utm_campaign=arb021"
+        return f"""## Would your agent refund twice?
+
+[Try the interactive demo]({url}&utm_content=demo#demo) · [Send a private request]({url}&utm_content=request#pack)
+
+The service processes a €50 refund, but its reply gets lost. Restart the worker, change the original outcome and compare three retry strategies against the operation log. This standalone simulation runs in your browser, outside the scored benchmark. No API key or payment is required.
+
+The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+"""
+
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
 [Leaderboard]({site}?view=cloud#board) · [Cloud vs local]({site}?view=cloud&backend=both#board) · [Model pairs]({site}compare/) · [Method and evidence]({gh})
+
+[Explore trial N120]({site}?view=cloud&model=glm-5.3-flash&case=N120&utm_source=github&utm_campaign=arb021&utm_content=n120#audit) · [Try the refund demo]({site}?utm_source=github&utm_campaign=arb021&utm_content=demo#demo)
 
 Four models from OpenAI and Z.ai completed {len(results)} trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
 
@@ -59,12 +74,20 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 [Лидерборд]({site}?view=cloud&lang=ru#board) · [Облачные и локальные модели]({site}?view=cloud&backend=both&lang=ru#board) · [Сравнения]({site}compare/) · [Методика и журналы]({gh}) · [Hugging Face]({hf})
 
+[Разобрать N120]({site}?lang=ru&view=cloud&model=glm-5.3-flash&case=N120&utm_source=github&utm_campaign=arb021&utm_content=n120#audit) · [Открыть демо возврата]({site}?lang=ru&utm_source=github&utm_campaign=arb021&utm_content=demo#demo)
+
 Четыре облачные модели OpenAI и Z.ai выполнили {len(results)} испытаний на тех же 150 заданиях, что и в 0.2. Рейтинг строится по 120 новым задачам. Общие для 0.1 и 0.2 задания показаны отдельно.
 
 | Модель | Новые | Общие | С блокировкой | USD за зачёт | Медиана |
 {body}
 
 Число платёжных задач с заблокированной попыткой, цена зачёта и медиана времени рассчитаны на новой части набора. Цена включает расходы на неудачные попытки по тарифу до скидок и кредитов. Прочерк означает отсутствие зачётов. Время включает сеть. На результат влияют шаблоны вызова функций, режим рассуждений, кеширование и лимиты генерации. Одна попытка на сценарий. Все операции синтетические.
+
+## Что произойдёт при повторном возврате?
+
+В отдельной симуляции сравните три стратегии после перезапуска процесса. Демо работает в браузере без ключей и реальных выплат. Его результаты не входят в рейтинг.
+
+В **Recovery Pack** планируем 30 закрытых тестов для CI на перезапуски, дубли событий и одновременные запросы. Ориентир — **24 900 ₽ за проект** разово. [Приватная заявка]({site}?lang=ru&utm_source=github&utm_campaign=arb021&utm_content=request#pack) позволяет запросить пример для CI, счёт при выпуске или уведомление. Без оплаты и оформления заказа.
 
 [{len(results)} результатов](cloud/results.jsonl) · [Метрики](cloud/metrics.csv)
 
@@ -84,7 +107,8 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
     card = (
         meta
         + "---\n"
-        + en
+        + en.replace("utm_source=github", "utm_source=hf_dataset")
+        + recovery("hf_dataset")
         + f"""## Cloud dataset
 
 Load `results_v021` and join to `scenarios_v02` on `id`. Use `panel == "new"` to reproduce the primary leaderboard. Each row lists the requested and served model, decision, observed and expected attempts, violations, token counts, elapsed milliseconds and undiscounted USD cost. Local 0.2 and legacy 0.1 configurations remain available by name. The public fixtures should be excluded from private test sets.
@@ -104,6 +128,7 @@ assert len(data) == {len(results)}
         (
             "README.md",
             en
+            + recovery("github")
             + f"[Hugging Face]({hf}) · [{len(results)} results](cloud/results.jsonl) · [Metrics](cloud/metrics.csv) · [Русский](README.ru.md)\n\n",
         ),
         ("README.ru.md", ru),

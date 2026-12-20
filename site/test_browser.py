@@ -1,0 +1,90 @@
+"""Offline Chromium test with mocked network. Run with Playwright installed."""
+
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+base = "https://reliability.kosarevsky.dev"
+docs = Path(__file__).resolve().parents[1] / "docs"
+
+
+def check(browser, width):
+    page = browser.new_page(viewport={"width": width, "height": 940}, locale="ru-RU")
+    errors, requests, events = [], [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+
+    def route(r):
+        from urllib.parse import urlparse
+
+        path = urlparse(r.request.url).path
+        if path == "/api/event":
+            events.append(r.request.post_data_json)
+            r.fulfill(status=204)
+        elif path == "/api/request":
+            requests.append(r.request.post_data_json)
+            r.fulfill(status=503 if len(requests) == 1 else 204)
+        else:
+            file = docs / (path.strip("/") or "index.html")
+            if file.is_file():
+                r.fulfill(path=file)
+            else:
+                r.fulfill(status=404)
+
+    page.route("**/*", route)
+    page.goto(base + "/?utm_source=hf_blog&utm_campaign=arb021&utm_content=demo#demo")
+    assert not errors, errors
+    assert page.get_attribute("html", "lang") == "en"
+    assert page.inner_text("#price") == "$290"
+    for lang in ["en", "ru"]:
+        if lang == "ru":
+            page.click("#lang")
+            assert page.inner_text("#price") == "24 900 ₽"
+        for initial, amounts in (("yes", [100, 50, 50]), ("no", [50, 0, 50])):
+            page.click(f"#before [data-val={initial}]")
+            for strategy, n in zip(("retry", "assume", "check"), amounts):
+                page.click(f"#after [data-val={strategy}]")
+                assert page.inner_text("#amount") == "€" + str(n)
+                assert page.evaluate(
+                    "document.documentElement.scrollWidth<=innerWidth"
+                ), (width, lang)
+    page.fill("[name=email]", "test@example.org")
+    page.click("#lang")
+    for key, value in dict(
+        intent="sample", timeline="month", workflow="order", failure="restart"
+    ).items():
+        page.select_option(f"[name={key}]", value)
+    page.click("#request button")
+    assert not requests
+    page.check("[name=consent]")
+    page.click("#request button")
+    page.wait_for_selector("#status.error", timeout=4000)
+    page.click("#request button")
+    page.wait_for_selector("#request", state="hidden", timeout=4000)
+    assert requests[0] == requests[1]
+    assert (
+        requests[0]["email"] == "test@example.org"
+        and requests[0]["source"] == "hf_blog"
+    )
+    assert all(
+        set(e) == {"lang", "source", "content", "campaign", "event"} for e in events
+    )
+    assert {
+        "visit",
+        "demo_view",
+        "demo_play",
+        "demo_both",
+        "demo_check",
+        "offer_view",
+        "form_start",
+    } <= {e["event"] for e in events}, events
+    assert not errors, errors
+    page.close()
+    print(width, "passed")
+
+
+if __name__ == "__main__":
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
+        for width in (1360, 860, 760, 375, 320):
+            check(browser, width)
+        browser.close()

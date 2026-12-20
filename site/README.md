@@ -1,0 +1,34 @@
+# Recovery Pack operator guide
+
+The Worker only accepts writes. There is no public inbox, analytics reader or API key in the site. The static leaderboard and the refund simulation work without a database. The form records interest only. No payments, invoices or emails are sent automatically.
+
+## View requests and analytics
+
+In the Cloudflare dashboard, open **D1 → agent-reliability-recovery → Studio**. Open the `requests` table for the private inbox, or use the following queries in the console. Only share the aggregate report. The private table contains work email addresses.
+
+```sql
+SELECT created_utc, email, intent, offer, workflow, failure, timeline, source
+FROM requests ORDER BY created_utc DESC LIMIT 100;
+```
+
+```sql
+SELECT source, content, lang, event, SUM(hits) AS total
+FROM funnel WHERE day >= date('now','-13 days')
+GROUP BY source, content, lang, event ORDER BY 1,2,3,4;
+```
+
+From an authenticated shell run the aggregate report with
+`npx wrangler d1 execute agent-reliability-recovery --remote --command "SELECT source, event, SUM(hits) AS total FROM funnel GROUP BY 1,2 ORDER BY 1,2"`.
+
+## Interpretation
+
+- Each browser page load can contribute one count per event. Reloads and bots can increase these counts. No session cookie, persistent visitor ID or full referrer is stored by this application.
+- `visit` covers the main page. `comparison` is a comparison page. `trace`, `download` and `compare_click` measure use of the benchmark.
+- `demo_view` and `offer_view` mean the demo controls or the price entered the viewport. `demo_play` is an interaction. `demo_check` and `demo_both` indicate trying the status check or interacting with both starting states.
+- `form_start` is the first input. `request_sample`, `request_invoice` and `request_updates` come from stored submissions. Invoice interest is not a sale. Count actual paying teams separately.
+- Only the fixed campaign categories in `docs/recovery.js` are allowed. Use `?utm_source=linkedin&utm_campaign=arb021&utm_content=demo#demo` for example. Attribution is page-level. Blocked telemetry, different languages and multiple visits can make the steps non-monotonic. DNT and GPC suppress analytics and campaign attribution. Explicit requests still work.
+- The IP rate-limit key is used by Cloudflare and is not stored in the application tables. Daily cleanup removes records older than 90 days. Access and recovery of provider backups are controlled by the Cloudflare account.
+
+## Validation
+
+Run `node --test site/worker.test.mjs` with Node 24+ and `python site/test_browser.py` with Playwright and Chromium. The latter serves local assets with mocked network responses. Optionally set CHROMIUM_PATH. Deploy only to your own database and domain. Initialize a new D1 binding from `site/schema.sql` before first use.
