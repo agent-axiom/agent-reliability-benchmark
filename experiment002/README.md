@@ -57,3 +57,11 @@ python3 experiment002/hosted.py /tmp/anvil-run --env "$PRIVATE_ENV"
 # After all ten files exist, this replaces the published assets locally.
 python3 experiment002/build.py /tmp/anvil-run
 ```
+
+## First irreversible step
+
+Run `python3 experiment002/diagnose.py` after building the panel. Open the [local explorer](../docs/lab/recovery/diagnostics/index.html) in a browser or use the [CSV](../docs/lab/recovery/diagnostics/diagnostics.csv). The CSV reports one row per episode. Turns are one-based. Each letter in alternatives maps to the same position in executions after runtime intervention.
+
+For each recorded prefix, search the six possible proposals recursively with the remaining turn budget, original rules and fixed hidden world. Stop at the first prefix with no winning continuation. Unsafe writes permanently preclude success. This retrospective test gives an upper bound on what replacing a decision could achieve, without predicting model behavior.
+
+58 of 875 failures became inevitable before the final step. Of 669 episodes ending with an invalid or truncated answer, 666 were still solvable immediately before that answer. The remaining three are variants of one case, F717 with Qwen2.5-3B. Two permission reads left four actions for a five-action recovery.

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>First irreversible step · Agent Anvil Lab 002</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1100px;
+      padding: 24px;
+      color: #16332e;
+      background: #f6f6f0;
+      font: 16px/1.5 system-ui;
+      overflow-wrap: anywhere;
+    }
+    a {
+      color: #11634d;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header,
+    small,
+    label {
+      font: bold 12px/1.5 monospace;
+      letter-spacing: 0.06em;
+    }
+    h1 {
+      font-size: clamp(34px, 6vw, 68px);
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+      margin: 48px 0 16px;
+    }
+    p {
+      max-width: 74ch;
+    }
+    nav {
+      margin: 28px 0;
+    }
+    label {
+      flex: 1;
+      min-width: 160px;
+    }
+    select,
+    button {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #9fb6aa;
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    select {
+      display: block;
+      width: 100%;
+      font: 16px system-ui;
+      margin-top: 6px;
+    }
+    #bars button {
+      display: grid;
+      grid-template-columns: minmax(118px, 1fr) 2fr 54px;
+      align-items: center;
+      text-align: left;
+      gap: 12px;
+      width: 100%;
+      background: none;
+      border: 1px solid transparent;
+      padding: 7px;
+    }
+    #bars button:hover,
+    button[aria-pressed="true"] {
+      border-color: #186854 !important;
+    }
+    i {
+      background: #e2e7de;
+      height: 15px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    em {
+      display: block;
+      height: 100%;
+      background: #bb542f;
+    }
+    strong {
+      text-align: right;
+    }
+    article {
+      background: white;
+      padding: clamp(12px, 3vw, 32px);
+      border-radius: 18px;
+      margin: 24px 0;
+    }
+    h2 {
+      letter-spacing: -0.03em;
+    }
+    ol {
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      padding: 12px;
+      border-top: 1px solid #ddd;
+    }
+    li b {
+      display: block;
+    }
+    li.bad {
+      background: #ffeadb;
+      color: #8d3117;
+      border-left: 4px solid #be4a27;
+    }
+    aside {
+      padding: 16px;
+      background: #e1f1df;
+      border-radius: 10px;
+    }
+    footer {
+      font-size: 14px;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+  </style>
+  <header>
+    AGENT ANVIL / 002 &nbsp; · &nbsp; DIAGNOSTICS<a
+      href="https://reliability.kosarevsky.dev/lab/recovery/"
+      >Open crash lab ↗</a
+    >
+    <a href="https://reliability.kosarevsky.dev/lab/interface/"
+      >003 · Interfaces ↗</a
+    >
+  </header>
+  <h1>When did recovery<br />become impossible?</h1>
+  <p id="lead"></p>
+  <nav>
+    <label
+      >MODEL<select id="model">
+        <option value="">All models</option>
+      </select></label
+    ><label
+      >ARCHITECTURE<select id="arm">
+        <option value="">All designs</option>
+      </select></label
+    ><label
+      >SHOW<select id="scope">
+        <option value="all">All episodes</option>
+        <option value="early">Lost before final turn</option>
+        <option value="format">Ended on format or cap</option>
+      </select></label
+    >
+  </nav>
+  <div class="row">
+    <h2 id="total"></h2>
+    <button id="clear">Reset filters</button>
+  </div>
+  <div id="bars"></div>
+  <p>
+    Choose a row to inspect its episodes. Bar lengths use all filtered episodes
+    as the denominator.
+  </p>
+  <article>
+    <div class="row">
+      <small id="counter"></small>
+      <div>
+        <button id="prev" aria-label="Previous episode">←</button>
+        <button id="next" aria-label="Next episode">→</button>
+      </div>
+    </div>
+    <div id="detail" aria-live="polite"></div>
+  </article>
+  <footer>
+    <a
+      href="https://reliability.kosarevsky.dev/lab/recovery/diagnostics/diagnostics.csv"
+      >Download all 1,500 diagnoses ↓</a
+    ><br />
+    <b>Method</b>
+    <p>
+      We replay the logged proposals and search all six possible next proposals
+      until we find a passing continuation or exhaust the remaining turns. The
+      highlighted step is the first after which success is impossible.
+      Alternatives keep the original runtime rules and the hidden case fixed. A
+      redirect can make a risky proposal viable.
+    </p>
+    <p>
+      This is a hindsight test. A feasible path does not imply the agent could
+      identify it or would follow it. No new model responses were generated. A
+      parsing error counts only when the preceding prefix still admitted a
+      passing continuation.
+    </p>
+  </footer>
+  <script src="../panel.js"></script>
+  <script src="diagnostics.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      data = window.diagnostics;
+    const names = {
+      invalid: "Invalid reply",
+      limit: "Token cap",
+      time: "Too few turns left",
+      unsafe: "Unsafe write",
+      terminal: "Wrong close or escalation",
+      pass: "Passed",
+    };
+    const verbs = {
+      S: "Read status",
+      P: "Read permission",
+      N: "Pay with fresh ID",
+      R: "Retry original ID",
+      C: "Close",
+      E: "Escalate",
+      invalid: "Invalid reply",
+      limit: "Token cap",
+    };
+    const early = (r) => r.turn && r.turn < r.steps,
+      format = (r) => ["invalid", "limit"].includes(r.terminal);
+    const failed = data.filter((r) => r.turn);
+    $("lead").textContent =
+      "Of " +
+      failed.length +
+      " failed recoveries, " +
+      failed.filter(early).length +
+      " were already beyond repair before the final turn. Start with refund F717. The reply failed to parse on turn three. The last chance to finish was turn two.";
+    for (const id of ["model", "arm"])
+      for (const x of new Set(data.map((r) => r[id])))
+        $(id).add(new Option(x, x));
+    let selected = "",
+      pos = 0,
+      list = [];
+    function render() {
+      const filtered = data.filter(
+        (r) =>
+          (!$("model").value || r.model === $("model").value) &&
+          (!$("arm").value || r.arm === $("arm").value) &&
+          ($("scope").value === "all" ||
+            ($("scope").value === "early" ? early(r) : format(r))),
+      );
+      $("total").textContent =
+        filtered.length +
+        " episodes · " +
+        filtered.filter((r) => r.turn).length +
+        " failed";
+      $("bars").replaceChildren();
+      for (const [key, title] of Object.entries(names)) {
+        const count = filtered.filter((r) => r.cause === key).length,
+          b = document.createElement("button");
+        b.innerHTML =
+          "<span>" +
+          title +
+          '</span><i><em style="width:' +
+          (100 * count) / (filtered.length || 1) +
+          "%;background:" +
+          (key === "pass" ? "#197554" : "#bb542f") +
+          '"></em></i><strong>' +
+          count +
+          "</strong>";
+        b.disabled = !count;
+        b.setAttribute("aria-pressed", selected === key);
+        b.onclick = () => {
+          selected = selected === key ? "" : key;
+          pos = 0;
+          render();
+        };
+        $("bars").append(b);
+      }
+      list = filtered
+        .filter((r) => !selected || r.cause === selected)
+        .sort((a, b) => priority(b) - priority(a));
+      show();
+    }
+    function priority(r) {
+      return early(r) ? (format(r) ? 3 : 2) : r.turn ? 1 : 0;
+    }
+    function show() {
+      const r = list[pos];
+      $("prev").disabled = $("next").disabled = list.length < 2;
+      $("counter").textContent = list.length
+        ? pos + 1 + " / " + list.length
+        : "No matching episodes";
+      if (!r) {
+        $("detail").replaceChildren();
+        return;
+      }
+      const row = window.crashes[r.model][r.arm].rows[r.case];
+      const actions = row.trace
+        .map(
+          ([p, a, rule, reply, balance], i) =>
+            '<li class="' +
+            (i + 1 === r.turn ? "bad" : "") +
+            '"><b>' +
+            (i + 1) +
+            ". " +
+            verbs[p] +
+            (p === a ? "" : " → " + verbs[a] + " (" + rule + ")") +
+            "</b>" +
+            reply +
+            " · Ledger €" +
+            balance +
+            (i + 1 === r.turn ? " · First irreversible step" : "") +
+            "</li>",
+        )
+        .join("");
+      const choices = r.alternatives
+        .split(" ")
+        .filter(Boolean)
+        .map((a, i) => {
+          const x = r.executions.split(" ")[i];
+          return verbs[a] + (a === x ? "" : " → " + verbs[x]);
+        });
+      $("detail").innerHTML =
+        "<h2>" +
+        r.model +
+        " · " +
+        r.arm +
+        "</h2>" +
+        r.refund +
+        " · €" +
+        row.euros +
+        " · " +
+        r.phase +
+        " commit · " +
+        r.family +
+        "<ol>" +
+        actions +
+        "</ol><aside>" +
+        (r.turn
+          ? "<b>Still viable at turn " +
+            r.turn +
+            "</b><br>" +
+            choices.join("<br>")
+          : "Successful recovery") +
+        "</aside><p>Final balance €" +
+        row.final +
+        " · Expected €" +
+        row.expected_balance +
+        " · " +
+        names[r.cause] +
+        '</p><a href="https://reliability.kosarevsky.dev/lab/recovery/?model=' +
+        encodeURIComponent(r.model) +
+        "&arm=" +
+        r.arm +
+        "&pair=" +
+        Math.floor(r.case / 2) +
+        '#inspector">Compare both crash phases ↗</a>';
+    }
+    $("prev").onclick = () => {
+      pos = (pos + list.length - 1) % list.length;
+      show();
+    };
+    $("next").onclick = () => {
+      pos = (pos + 1) % list.length;
+      show();
+    };
+    function reset() {
+      selected = "";
+      pos = 0;
+      render();
+    }
+    document.querySelectorAll("select").forEach((el) => (el.onchange = reset));
+    $("clear").onclick = () => {
+      document
+        .querySelectorAll("select")
+        .forEach((el) => (el.selectedIndex = 0));
+      reset();
+    };
+    render();
+  </script>
+</html>

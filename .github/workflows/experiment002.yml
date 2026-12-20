@@ -12,4 +12,5 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s experiment002
       - run: python3 experiment002/build.py
+      - run: python3 experiment002/diagnose.py
       - run: git diff --exit-code -- docs/lab/recovery experiment002/RESULTS.md
