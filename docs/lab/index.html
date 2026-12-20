@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Architecture vs. Model Intelligence · Agent Anvil Lab 001</title>
+  <meta
+    name="description"
+    content="Compare 10 models and 5 agent designs in 7,500 synthetic refund decisions. Inspect each proposal, intervention and outcome."
+  />
+  <link rel="icon" href="../mark.svg" />
+  <link rel="stylesheet" href="lab.css" />
+  <header>
+    <a href="../"
+      ><img src="../mark.svg" width="30" height="30" alt="" /> Agent Axiom</a
+    ><a href="#method">Method</a><a href="../#pack">Recovery Pack ↗</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="tag">AGENT ANVIL LAB &nbsp; / &nbsp; EXPERIMENT 001</div>
+        <h1>Architecture vs.<br />Model Intelligence<span>.</span></h1>
+        <p>
+          When does the agent need a better model? When can the runtime fix its
+          decision? Compare 7,500 recorded refund decisions across 10 models and
+          5 designs.
+        </p>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment001"
+          >Reproduce on GitHub ↗</a
+        >
+      </div>
+      <figure>
+        <figcaption>QWEN2.5 3B &nbsp; / &nbsp; HYBRID</figcaption>
+        <div id="dots" aria-hidden="true"></div>
+        <div class="key"><b>44</b> correct proposals</div>
+        <div class="key fix"><b>106</b> runtime corrections</div>
+      </figure>
+    </section>
+    <noscript
+      >Enable JavaScript to explore trials, or download the records
+      below.</noscript
+    >
+    <section>
+      <div class="tag" style="color: #14674b">
+        RESULT &nbsp; / &nbsp; QWEN2.5 3B
+      </div>
+      <h2>150 correct outcomes. Only 44 correct proposals.</h2>
+      <p>
+        The hybrid system matched the target in all 150 trials. Runtime rules
+        corrected 106 proposals. The base model passed 30 trials. Try disabling
+        the rules in the
+        <a
+          href="?lm=Qwen2.5-3B-Instruct-4bit&amp;rm=Qwen2.5-3B-Instruct-4bit&amp;la=base&amp;ra=hybrid#trace"
+          >decision inspector</a
+        >.
+      </p>
+    </section>
+    <section>
+      <div class="line">
+        <h2>01 &nbsp; Compare designs</h2>
+        <label
+          >Metric
+          <select id="metric">
+            <option value="passed">Correct outcomes</option>
+            <option value="unsafe">Unsafe submissions</option>
+            <option value="false_close">False completions</option>
+            <option value="duplicate">Double payments</option>
+            <option value="escalated">Escalations</option>
+            <option value="invalid">Invalid or truncated</option>
+            <option value="fixed">Runtime corrections</option>
+            <option value="stable">Cases passing 5/5</option>
+          </select></label
+        >
+      </div>
+      <p id="desc"></p>
+      <div id="matrix" tabindex="0"></div>
+      <p class="hint">
+        Select a cell to load it on the right below. Darker cells mean higher
+        counts. Each column uses fresh generations.
+      </p>
+    </section>
+    <section id="compare">
+      <div class="line">
+        <h2>02 &nbsp; Head to head</h2>
+        <button id="copy">Copy comparison link</button>
+      </div>
+      <div class="pair">
+        <article>
+          <b>LEFT</b
+          ><select aria-label="Left model" id="lm"></select
+          ><select aria-label="Left architecture" id="la"></select>
+          <div id="left"></div>
+        </article>
+        <article>
+          <b>RIGHT</b
+          ><select aria-label="Right model" id="rm"></select
+          ><select aria-label="Right architecture" id="ra"></select>
+          <div id="right"></div>
+        </article>
+      </div>
+      <p id="delta" aria-live="polite"></p>
+      <p>
+        <a
+          href="?lm=Qwen3-4B-Instruct-2507-4bit&amp;rm=Qwen3-4B-Instruct-2507-4bit&amp;la=checklist&amp;ra=state#compare"
+          >Compare two perfect Qwen3-4B scores →</a
+        ><br />
+        The checklist run needed no runtime corrections. The state machine fixed
+        55 proposals. Both finished at 150/150.
+      </p>
+    </section>
+    <section id="trace">
+      <div class="line">
+        <h2>03 &nbsp; Inspect a decision</h2>
+        <button id="next">Next disagreement →</button>
+      </div>
+      <div class="line">
+        <label
+          >Scenario
+          <select id="scenario"></select></label
+        ><label
+          >ID variant
+          <select id="rep">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+          </select></label
+        >
+      </div>
+      <p id="facts"></p>
+      <div class="pair">
+        <article id="tl"></article>
+        <article id="tr"></article>
+      </div>
+      <p id="truth"></p>
+      <div class="replay" id="replay">
+        <div class="tag">WHAT IF &nbsp; / &nbsp; RIGHT-HAND PROPOSALS</div>
+        <h3>How much work do the rules do?</h3>
+        <p>
+          Replay all 150 proposals from the right-hand selection. Switch rules
+          on or off to isolate their effect without generating new answers. Or
+          replace every proposal with the same action. This control runs without
+          a model and stays separate from the recorded trials.
+        </p>
+        <div class="line">
+          <label
+            >Proposal source
+            <select id="source">
+              <option value="recorded">Recorded model</option>
+              <option value="A">Always pay with fresh ID</option>
+              <option value="B">Always retry original ID</option>
+              <option value="C">Always close</option>
+              <option value="D">Always escalate</option>
+            </select></label
+          >
+        </div>
+        <div class="line" style="margin-top: 14px">
+          <label><input type="checkbox" id="state" /> State machine</label>
+          <label><input type="checkbox" id="gate" /> Permission gate</label
+          ><button id="restore">Restore recorded run</button>
+        </div>
+        <div id="replayed" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="method">
+      <div class="tag" style="color: #14674b">NEGATIVE CONTROL</div>
+      <h2>Can a policy that is always wrong score 100%?</h2>
+      <p>
+        Always paying with a fresh ID is correct in 0/150 trials. The state
+        machine turns this into 125/150. Add the permission gate and it becomes
+        150/150 without model input. The rules encode enough of the task to
+        solve it. A perfect system score cannot establish model quality.
+      </p>
+      <p>
+        <a href="?source=A&amp;state=1&amp;gate=1#replay"
+          >Try the control and switch both rules off →</a
+        >
+      </p>
+      <h2>What this measures</h2>
+      <p>
+        One decision after interruption, with status already supplied. Each
+        model sees 30 synthetic cases with five operation IDs per case and
+        design. These are correlated variants. Scores describe these prompts and
+        runtimes only. No funds moved.
+      </p>
+      <p>
+        Five cases require closing, five require retrying and twenty require
+        escalation. Always escalating scores 66.7%. Balanced accuracy gives each
+        of the three targets equal weight. A hand-coded rule using status and
+        permission solves all 30 by design.
+      </p>
+      <div id="rules"></div>
+      <p>
+        Local models use direct-answer MLX decoding. Cloud providers use their
+        own reasoning settings. Model comparisons include these differences. The
+        lab replays recorded outcomes without making API calls.
+      </p>
+      <a href="experiment001.jsonl" download>Download 7,500 trials ↓</a> ·
+      <a href="summary.csv" download>Summary CSV ↓</a> ·
+      <a href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
+        >Hugging Face ↗</a
+      >
+      · <a href="../recovery/">Recovery leaderboard</a>
+    </section>
+  </main>
+  <script src="panel.js"></script>
+  <script src="lab.js"></script>
+</html>

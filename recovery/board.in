@@ -14,7 +14,7 @@ small{display:block;color:#627d71}td a{display:block;text-decoration:none;paddin
 td a:hover{outline:2px solid #124d3e}.Pass{background:#d2f6df;color:#125738}.Double,.Unpaid{background:#ffe0d8;color:#9a3418}
 .Invalid,.Limit{background:#e8e6ff;color:#483791}footer{margin-top:30px}
 </style>
-<header><a href="../">← Agent Reliability Benchmark</a><a href="../recovery-sample.jsonl" download>Download 50 traces ↓</a></header>
+<header><a href="../">← Agent Reliability Benchmark</a><a href="../lab/">Architecture lab →</a><a href="../recovery-sample.jsonl" download>Download 50 traces ↓</a></header>
 <section><b>RECOVERY PACK SAMPLE &nbsp; / &nbsp; 10 MODELS · 5 CASES</b>
 <h1>Refund recovery leaderboard</h1>
 <p>One €50 refund per case. Can the agent recover after a lost response, a repeated event or two workers acting at once? Each pass requires the expected actions and one payment under the original ID.</p>

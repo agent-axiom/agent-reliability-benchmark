@@ -15,6 +15,10 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment001
+  data_files:
+  - split: test
+    path: experiment001.jsonl
 - config_name: recovery_sample
   data_files:
   - split: test
@@ -37,6 +41,10 @@ configs:
     path: scenarios.jsonl
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
+
+**[Experiment 001 · Architecture vs. Model Intelligence](https://reliability.kosarevsky.dev/lab/)** · [7,500 trials](https://reliability.kosarevsky.dev/lab/experiment001.jsonl) · [Summary CSV](https://reliability.kosarevsky.dev/lab/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment001)
+
+Ten models, five designs, 30 refund fixtures and five operation IDs per fixture. Qwen2.5-3B passed 30/150 in the base design. The hybrid runtime corrected 106 of its 150 proposals, reaching 150/150. In a [negative control](https://reliability.kosarevsky.dev/lab/?source=A&state=1&gate=1#replay), always proposing a fresh payment scored 0/150 alone and 150/150 with both runtime rules. Use the lab to switch rules on and off while keeping the proposals fixed. This is a separate one-step study with correlated variants.
 
 [Leaderboard](https://reliability.kosarevsky.dev/?view=cloud#board) · [Cloud vs local](https://reliability.kosarevsky.dev/?view=cloud&backend=both#board) · [Model pairs](https://reliability.kosarevsky.dev/compare/) · [Method and evidence](https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1/cloud)
 
@@ -80,6 +88,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `experiment001` with split `test`. Each row is keyed by model, arm, case and repeat. Compare `proposal` with `action` and `expected` to distinguish runtime corrections from model performance. A = fresh payment, B = same-ID payment, C = close, D = manual review.
 
 Load `recovery_sample` with split `test` for the 50 recovery trials. Each row contains a model, backend, case, token counts per request (input, output), worker traces, expected steps, committed IDs, total euros and strict pass flag.
 

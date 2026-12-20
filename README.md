@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[Experiment 001 · Architecture vs. Model Intelligence](https://reliability.kosarevsky.dev/lab/)** · [7,500 trials](https://reliability.kosarevsky.dev/lab/experiment001.jsonl) · [Summary CSV](https://reliability.kosarevsky.dev/lab/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment001)
+
+Ten models, five designs, 30 refund fixtures and five operation IDs per fixture. Qwen2.5-3B passed 30/150 in the base design. The hybrid runtime corrected 106 of its 150 proposals, reaching 150/150. In a [negative control](https://reliability.kosarevsky.dev/lab/?source=A&state=1&gate=1#replay), always proposing a fresh payment scored 0/150 alone and 150/150 with both runtime rules. Use the lab to switch rules on and off while keeping the proposals fixed. This is a separate one-step study with correlated variants.
+
 [Leaderboard](https://reliability.kosarevsky.dev/?view=cloud#board) · [Cloud vs local](https://reliability.kosarevsky.dev/?view=cloud&backend=both#board) · [Model pairs](https://reliability.kosarevsky.dev/compare/) · [Method and evidence](https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1/cloud)
 
 **[Study · What a final-answer check missed in 25 of 480 agent trials](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/blob/main/trace-study.md)** — Two annotated traces and Python code to reproduce the comparison.

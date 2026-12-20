@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[Эксперимент 001 · Архитектура и возможности модели](https://reliability.kosarevsky.dev/lab/)** · [7 500 прогонов](https://reliability.kosarevsky.dev/lab/experiment001.jsonl) · [Сводная таблица](https://reliability.kosarevsky.dev/lab/summary.csv)
+
+Десять моделей, пять архитектур, 30 сценариев и пять вариантов ID. Базовая Qwen2.5-3B прошла 30/150. В гибридной конфигурации правила исправили 106 предложений модели, итог — 150/150. [Контроль без LLM](https://reliability.kosarevsky.dev/lab/?source=A&state=1&gate=1#replay) всегда предлагает новый платёж и получает 0/150 без правил, 150/150 с обеими защитами. В лаборатории можно отключить защиту на тех же ответах.
+
 [Лидерборд](https://reliability.kosarevsky.dev/?view=cloud&lang=ru#board) · [Облачные и локальные модели](https://reliability.kosarevsky.dev/?view=cloud&backend=both&lang=ru#board) · [Сравнения](https://reliability.kosarevsky.dev/compare/) · [Методика и журналы](https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1/cloud) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark)
 
 **[Что упустила проверка финального ответа в 25 из 480 испытаний](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/blob/main/trace-study.md)** — разбор двух сценариев и код на Python. Статья на английском.
