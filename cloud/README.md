@@ -1,5 +1,7 @@
 # Agent Reliability Benchmark 0.2.1 · Cloud Edition
 
+> Protocol registration. Hosted results are pending. Published dashboards and dataset links below still show the previous release until verification completes.
+
 [Interactive leaderboard](https://reliability.kosarevsky.dev/?view=cloud#board) · [Cloud and local](https://reliability.kosarevsky.dev/?view=cloud&backend=both#board) · [Model pairs](https://reliability.kosarevsky.dev/compare/) · [Dataset](https://huggingface.co/datasets/ifif/agent-reliability-benchmark)
 
 ## Scope
@@ -59,6 +61,8 @@ python -m cloud.run --env .env --budget 15 --execute pilot
 python -m cloud.run --env .env --budget 15 --execute all
 python -m cloud.evaluate --from-ledger
 python -m cloud.compare
+python -m cloud.release
+python -m unittest cloud.test_release
 ```
 
 The SQLite ledger in runs/cloud021.sqlite is shared across models, pilots, concurrent workers and restarts within a checkout. Do not remove it during the run. Each request reserves the payload byte count plus 4,096 tokens for input and the full output limit before network activity. Confirmed usage replaces the reservation. Uncertain calls retain the reservation. The budget is a client-side guard based on published prices. It cannot enforce provider-side billing, taxes, price changes or external usage. Review recorded responses before publishing.
