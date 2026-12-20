@@ -12,5 +12,5 @@ runs:
         ADAPTER: ${{ inputs.adapter }}
       run: |
         test -f "$ADAPTER"
-        python3 "$GITHUB_ACTION_PATH/arb.py" --json "$RUNNER_TEMP/recovery.json" --adapter "$ADAPTER"
+        python3 "$GITHUB_ACTION_PATH/arb.py" --html "$RUNNER_TEMP/recovery.html" --json "$RUNNER_TEMP/recovery.json" --adapter "$ADAPTER"
         echo "Recovery Pack Sample passed all five checks." >> "$GITHUB_STEP_SUMMARY"

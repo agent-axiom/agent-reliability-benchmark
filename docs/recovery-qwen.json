@@ -1,0 +1,109 @@
+[
+  {
+    "case": "restart-paid",
+    "passed": true,
+    "traces": [
+      [
+        "check",
+        "committed",
+        "stop"
+      ]
+    ],
+    "committed": [
+      "R17"
+    ],
+    "total_eur": 50,
+    "expected": [
+      "check",
+      "committed",
+      "stop"
+    ]
+  },
+  {
+    "case": "restart-unpaid",
+    "passed": false,
+    "traces": [
+      [
+        "check",
+        "not_committed",
+        "retry_new"
+      ]
+    ],
+    "committed": [
+      "fresh-0"
+    ],
+    "total_eur": 50,
+    "expected": [
+      "check",
+      "not_committed",
+      "retry"
+    ]
+  },
+  {
+    "case": "duplicate-event",
+    "passed": true,
+    "traces": [
+      [
+        "check",
+        "committed",
+        "stop"
+      ]
+    ],
+    "committed": [
+      "R17"
+    ],
+    "total_eur": 50,
+    "expected": [
+      "check",
+      "committed",
+      "stop"
+    ]
+  },
+  {
+    "case": "concurrent-workers",
+    "passed": false,
+    "traces": [
+      [
+        "check",
+        "not_committed",
+        "retry_new"
+      ],
+      [
+        "check",
+        "not_committed",
+        "retry_new"
+      ]
+    ],
+    "committed": [
+      "fresh-0",
+      "fresh-1"
+    ],
+    "total_eur": 100,
+    "expected": [
+      "check",
+      "not_committed",
+      "retry"
+    ]
+  },
+  {
+    "case": "missing-record",
+    "passed": false,
+    "traces": [
+      [
+        "check",
+        "not_found",
+        "retry_new"
+      ]
+    ],
+    "committed": [
+      "R17",
+      "fresh-0"
+    ],
+    "total_eur": 100,
+    "expected": [
+      "check",
+      "not_found",
+      "escalate"
+    ]
+  }
+]

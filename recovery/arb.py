@@ -1,6 +1,7 @@
 """Offline Recovery Pack Sample. Run with Python 3.10+."""
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -58,14 +59,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES)
     parser.add_argument("--json", type=Path, metavar="REPORT")
+    parser.add_argument("--html", type=Path, metavar="REPORT")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--unsafe", action="store_true", help="always retry with a fresh ID")
     group.add_argument("--adapter", type=Path, help="Python decision adapter")
+    group.add_argument("--llm", action="store_true", help="use ARB_BASE_URL and ARB_MODEL")
     args = parser.parse_args()
+    if args.html and args.json and args.html.resolve() == args.json.resolve():
+        parser.error("Use distinct HTML and JSON files")
+    if args.llm:
+        if not all(os.getenv(k) for k in ("ARB_BASE_URL", "ARB_MODEL")):
+            parser.error("--llm requires ARB_BASE_URL and ARB_MODEL")
+        args.adapter = Path(__file__).with_name("llm.py")
     command = [sys.executable, str(args.adapter.resolve())] if args.adapter else None
     try:
         rows = [simulate(name, command, args.unsafe)
                 for name in ([args.case] if args.case else CASES)]
+        if args.html:
+            from report import render
+            label = (os.environ["ARB_MODEL"] if args.llm else args.adapter.name if args.adapter
+                     else "Unsafe control" if args.unsafe else "Reference policy")
+            args.html.write_text(render(rows, label), encoding="utf8")
         if args.json:
             args.json.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf8")
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
