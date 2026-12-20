@@ -46,7 +46,9 @@ def credentials(path):
             key, _, v = line.strip().removeprefix("export ").partition("=")
             if key.strip() in keys:
                 env[key.strip()] = v.strip().strip("'\"")
-    if env["QWEN_REGION"].lower() not in ("", "singapore", "ap-southeast-1", "sg"):
+    if env["DASHSCOPE_API_KEY"].startswith("sk-sp-") or env[
+        "QWEN_REGION"
+    ].lower() not in ("", "singapore", "ap-southeast-1", "sg"):
         env["DASHSCOPE_API_KEY"] = ""
     return {p: env[k] for p, k in KEYS.items() if env[k]}
 

@@ -170,6 +170,10 @@ class BudgetTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             replay(MODEL, [case], changed)
 
+    def test_interactive_plan_key_never_sent(self):
+        self.path.write_text("DASHSCOPE_API_KEY=sk-sp-demo\nQWEN_REGION=Singapore\n")
+        self.assertNotIn("qwen", credentials(self.path))
+
     def test_credentials_no_shell_or_arbitrary_hosts(self):
         self.path.write_text(
             'OPENAI_API_KEY="demo"\nZAI_API_KEY=dummy\nQWEN_REGION=other\nDASHSCOPE_API_KEY=unused\nOTHER=ignored\n'
