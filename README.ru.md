@@ -21,7 +21,7 @@
 
 В отдельной симуляции сравните три стратегии после перезапуска процесса. Демо работает в браузере без ключей и реальных выплат. Его результаты не входят в рейтинг.
 
-[Бесплатный Recovery Pack Sample](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery) включает пять сценариев, CLI и GitHub Actions. Запустите `python3 recovery/arb.py --adapter recovery/example.py` из корня репозитория. Результаты не влияют на рейтинг.
+[Бесплатный Recovery Pack Sample](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery) включает пять сценариев, CLI и GitHub Actions. Запустите `python3 recovery/arb.py --adapter recovery/example.py` из корня репозитория. Результаты не влияют на рейтинг. [Отчёт Qwen](https://reliability.kosarevsky.dev/recovery-report.html) показывает расхождения по шагам. Для своей модели настройте [API](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery#connect-an-llm-policy) и запустите `python3 recovery/arb.py --llm --html model.html`.
 
 В **Recovery Pack** планируем 30 закрытых тестов для CI на перезапуски, дубли событий и одновременные запросы. Ориентир — **24 900 ₽ за проект** разово. [Приватная заявка](https://reliability.kosarevsky.dev/?lang=ru&utm_source=github&utm_campaign=arb021&utm_content=request#pack) позволяет запросить пример для CI, счёт при выпуске или уведомление. Без оплаты и оформления заказа.
 

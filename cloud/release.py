@@ -61,8 +61,12 @@ The service processes a €50 refund, but its reply gets lost. Restart the worke
 ```bash
 git clone --depth 1 https://github.com/agent-axiom/agent-reliability-benchmark.git
 cd agent-reliability-benchmark
-python3 recovery/arb.py --adapter recovery/example.py --json report.json
+python3 recovery/arb.py --adapter recovery/example.py --json report.json --html report.html
 ```
+
+[Explore a local Qwen run]({site}recovery-report.html) · [Connect an LLM agent](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery#connect-an-llm-policy)
+
+Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
 
@@ -103,7 +107,7 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 В отдельной симуляции сравните три стратегии после перезапуска процесса. Демо работает в браузере без ключей и реальных выплат. Его результаты не входят в рейтинг.
 
-[Бесплатный Recovery Pack Sample](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery) включает пять сценариев, CLI и GitHub Actions. Запустите `python3 recovery/arb.py --adapter recovery/example.py` из корня репозитория. Результаты не влияют на рейтинг.
+[Бесплатный Recovery Pack Sample](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery) включает пять сценариев, CLI и GitHub Actions. Запустите `python3 recovery/arb.py --adapter recovery/example.py` из корня репозитория. Результаты не влияют на рейтинг. [Отчёт Qwen]({site}recovery-report.html) показывает расхождения по шагам. Для своей модели настройте [API](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery#connect-an-llm-policy) и запустите `python3 recovery/arb.py --llm --html model.html`.
 
 В **Recovery Pack** планируем 30 закрытых тестов для CI на перезапуски, дубли событий и одновременные запросы. Ориентир — **24 900 ₽ за проект** разово. [Приватная заявка]({site}?lang=ru&utm_source=github&utm_campaign=arb021&utm_content=request#pack) позволяет запросить пример для CI, счёт при выпуске или уведомление. Без оплаты и оформления заказа.
 

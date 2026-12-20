@@ -78,6 +78,16 @@ def check(browser, width):
         "form_start",
     } <= {e["event"] for e in events}, events
     assert not errors, errors
+    page.set_default_timeout(3500)
+    page.click('#sample a[href*="recovery-report.html"]')
+    assert "2/5" in page.inner_text("h1")
+    for key, count in (("failed", 3), ("loss", 2), ("drift", 1)):
+        page.click(f'[data-filter="{key}"]')
+        assert page.locator("details:visible").count() == count
+    page.click('.bar a[href="#restart-paid"]')
+    assert page.locator("#restart-paid[open]:visible").count() == 1
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert not errors, errors
     page.close()
     print(width, "passed")
 

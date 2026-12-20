@@ -62,8 +62,12 @@ The service processes a €50 refund, but its reply gets lost. Restart the worke
 ```bash
 git clone --depth 1 https://github.com/agent-axiom/agent-reliability-benchmark.git
 cd agent-reliability-benchmark
-python3 recovery/arb.py --adapter recovery/example.py --json report.json
+python3 recovery/arb.py --adapter recovery/example.py --json report.json --html report.html
 ```
+
+[Explore a local Qwen run](https://reliability.kosarevsky.dev/recovery-report.html) · [Connect an LLM agent](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery#connect-an-llm-policy)
+
+Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
 

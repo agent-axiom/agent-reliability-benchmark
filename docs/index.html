@@ -89,10 +89,13 @@
 <section id="sample">
   <div class="label" data-ru="БЕСПЛАТНО · PYTHON 3.10+">FREE · PYTHON 3.10+</div>
   <h2>Recovery Pack Sample</h2>
+  <p data-ru="Локальный прогон Qwen2.5-3B · 2 из 5. Две двойные выплаты и одно нарушение при верной сумме.">Local Qwen2.5-3B run · 2/5 passed. Two duplicate payouts and one policy error with the correct amount.</p>
+  <a href="recovery-report.html" data-ru="Открыть интерактивный отчёт →">Explore the interactive report →</a> ·
+  <a href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery#connect-an-llm-policy" data-ru="Подключить LLM">Connect an LLM</a>
   <p data-ru="Проверьте свою логику возвратов в пяти сценариях. Два исхода перезапуска, повтор события, параллельные запросы и неизвестный статус. Симуляция работает локально и не влияет на рейтинг.">Run five checks against your refund policy. Cover two restart outcomes, a duplicate event, concurrent retries and a missing record. Runs locally, outside the leaderboard.</p>
   <pre><code>git clone --depth 1 https://github.com/agent-axiom/agent-reliability-benchmark.git
 cd agent-reliability-benchmark
-python3 recovery/arb.py --adapter recovery/example.py</code></pre>
+python3 recovery/arb.py --adapter recovery/example.py --html report.html</code></pre>
   <a href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery" data-ru="Скачать пример и настроить GitHub Actions →">Get the CLI and set up GitHub Actions →</a>
 </section>
 <section id="pack">
