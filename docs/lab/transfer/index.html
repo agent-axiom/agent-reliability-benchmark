@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Can an Agent Learn Across Tasks? · Agent Anvil 008</title>
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <style>
+      .hero h1 {
+        font-size: clamp(36px, 6vw, 68px);
+        max-width: 18ch;
+      }
+      #summary {
+        color: #a3f4c8;
+        font-weight: 650;
+      }
+      #board {
+        display: grid;
+        gap: 14px;
+        margin: 24px 0;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 145px 1fr 145px;
+        align-items: center;
+        gap: 12px;
+      }
+      .track {
+        background: #ecf0ea;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .fill {
+        height: 20px;
+        background: #137455;
+      }
+      .row:first-child .fill {
+        background: #58707c;
+      }
+      .row:last-child .fill {
+        background: #93662d;
+      }
+      select {
+        max-width: 100%;
+      }
+      label {
+        display: block;
+        margin: 14px 0;
+      }
+      #strip {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 6px;
+      }
+      #strip button {
+        padding: 12px 0;
+      }
+      [data-state="gain"] {
+        background: #b4f3d2;
+      }
+      [data-state="loss"] {
+        background: #ffdac8;
+      }
+      button[aria-pressed="true"] {
+        outline: 2px solid #133b32;
+        outline-offset: 1px;
+      }
+      #cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 20px 0;
+      }
+      .card {
+        padding: 16px;
+        background: #f3f6f2;
+        border-radius: 14px;
+      }
+      .card h3 {
+        margin: 0 0 10px;
+      }
+      .card p {
+        font-size: 14px;
+      }
+      .ok,
+      .miss {
+        padding: 6px 10px;
+        display: inline-block;
+        margin: 2px;
+        border-radius: 6px;
+        background: #c3efdc;
+        color: #134637;
+        font-weight: bold;
+      }
+      .miss {
+        background: #ffdfcf;
+        color: #732e12;
+      }
+      li {
+        padding: 6px;
+        font: 14px/1.5 monospace;
+      }
+      @media (max-width: 760px) {
+        .row {
+          grid-template-columns: 1fr 1fr;
+          font-size: 14px;
+        }
+        .track {
+          grid-row: 2;
+          grid-column: 1/-1;
+        }
+        #strip {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        #cards {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../repair/">007 · Revision</a
+      ><a href="../real-bugs/">005 · Source tasks</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="tag">AGENT ANVIL / EXPERIMENT 008</div>
+        <h1>Can an Agent Learn Across Tasks?</h1>
+        <p>One old decision. A different bug. Which test will reproduce it?</p>
+        <p id="summary" role="status">Loading 1,920 decisions…</p>
+      </section>
+      <section>
+        <h2>Does retrieval help?</h2>
+        <p>
+          Ten models chose between four tests on 16 new SDK defects. A robust
+          hit means picking the right test in all four orders.
+        </p>
+        <label
+          >Model
+          <select id="model">
+            <option value="">All ten models</option>
+          </select></label
+        >
+        <div id="board"></div>
+        <p id="delta"></p>
+        <details>
+          <summary>Check answer position bias</summary>
+          <p>
+            Each letter is correct exactly 16 times per model. Compare that with
+            the actual selections.
+          </p>
+          <div id="bias"></div>
+        </details>
+        <p>
+          Bars show robust hits. The second count includes individual correct
+          choices in every order.
+        </p>
+      </section>
+      <section>
+        <h2>Follow one decision</h2>
+        <label
+          >Inspect model
+          <select id="inspect"></select
+        ></label>
+        <p>
+          Retrieved compared with no memory. + Gained · − Lost · = Same robust
+          status
+        </p>
+        <div id="strip"></div>
+        <h3 id="symptom"></h3>
+        <a id="pr">Inspect upstream fix ↗</a>
+        <div id="cards"></div>
+        <label
+          >Answer order
+          <select id="rotation">
+            <option value="0">1</option>
+            <option value="1">2</option>
+            <option value="2">3</option>
+            <option value="3">4</option>
+          </select></label
+        >
+        <ol type="A" id="choices"></ol>
+        <p id="answer"></p>
+      </section>
+      <section>
+        <h2>Different directions by group</h2>
+        <p>
+          Across the four hosted models, robust hits rose from 53 to 56 out of
+          64 with retrieval. The shuffled control scored 53. Across six local
+          models, hits fell from 21 to 9 out of 96. Shuffling scored 11.
+        </p>
+        <p>
+          Retrieved examples beat shuffled ones on five model–defect pairs and
+          lost on four. That narrow difference offers little evidence for a
+          reliable retrieval benefit. Model configurations and response formats
+          differ across groups.
+        </p>
+      </section>
+      <section>
+        <h2>What the comparison measures</h2>
+        <p>
+          Each model draws from its own Experiment 005 history. A memory
+          contains the previous symptom, the selected test and the verified
+          answer. We prefer an earlier error when available. Retrieved uses word
+          overlap. Shuffled reassigns those same memories to different defects.
+        </p>
+        <p>
+          All calls start fresh. The model never receives the new answer or
+          feedback from another rotation. The task measures in-context test
+          selection within one project. It cannot establish lasting learning,
+          code-writing ability or generalization across repositories.
+        </p>
+        <p>
+          We reran all four selected tests on each side of every fix. Exactly
+          one failed before and passed after. Four original modules also had
+          failures outside the selected comparison.
+        </p>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment008"
+          >Protocol</a
+        >
+        · <a href="experiment008-scores.csv">CSV</a> ·
+        <a href="experiment008.jsonl">Decisions</a> ·
+        <a href="experiment008-cases.jsonl">Evidence</a> ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
+          >Hugging Face</a
+        >
+      </section>
+    </main>
+  </body>
+</html>

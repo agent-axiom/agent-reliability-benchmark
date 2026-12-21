@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[008 · Can an Agent Learn Across Tasks?](https://reliability.kosarevsky.dev/lab/transfer/)** · [1,920 decisions](https://reliability.kosarevsky.dev/lab/transfer/experiment008.jsonl) · [16 new fixes](https://reliability.kosarevsky.dev/lab/transfer/experiment008-cases.jsonl) · [Scores](https://reliability.kosarevsky.dev/lab/transfer/experiment008-scores.csv)
+
+Does a past example help select a regression test? Compare no memory, lexical retrieval and the same memories shuffled across tasks.
+
 **[007 · Can an Agent Learn From Its Own Failure?](https://reliability.kosarevsky.dev/lab/repair/)** · [960 new attempts](https://reliability.kosarevsky.dev/lab/repair/experiment007.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/repair/experiment007-scores.csv)
 
 Compare fresh retry, self-review, execution feedback and repository context against the same 240 first drafts. Explore repairs and regressions side by side.

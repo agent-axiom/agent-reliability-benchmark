@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[008 · Can an Agent Learn Across Tasks?]({site}lab/transfer/)** · [1,920 decisions]({site}lab/transfer/experiment008.jsonl) · [16 new fixes]({site}lab/transfer/experiment008-cases.jsonl) · [Scores]({site}lab/transfer/experiment008-scores.csv)
+
+Does a past example help select a regression test? Compare no memory, lexical retrieval and the same memories shuffled across tasks.
+
 **[007 · Can an Agent Learn From Its Own Failure?]({site}lab/repair/)** · [960 new attempts]({site}lab/repair/experiment007.jsonl) · [50 scores]({site}lab/repair/experiment007-scores.csv)
 
 Compare fresh retry, self-review, execution feedback and repository context against the same 240 first drafts. Explore repairs and regressions side by side.
@@ -131,6 +135,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[008 · Помогает ли опыт прошлых задач?]({site}lab/transfer/)** · [1 920 решений]({site}lab/transfer/experiment008.jsonl) · [16 новых исправлений]({site}lab/transfer/experiment008-cases.jsonl) · [Оценки]({site}lab/transfer/experiment008-scores.csv)
+
+Выбор регрессионного теста без памяти, с похожим примером и с перемешанными примерами из опыта той же модели.
 
 **[007 · Может ли агент учиться на своих ошибках?]({site}lab/repair/)** · [960 новых ответов]({site}lab/repair/experiment007.jsonl) · [50 результатов]({site}lab/repair/experiment007-scores.csv)
 
@@ -204,6 +212,18 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment008
+  data_files:
+  - split: test
+    path: experiment008.jsonl
+- config_name: experiment008_cases
+  data_files:
+  - split: test
+    path: experiment008-cases.jsonl
+- config_name: experiment008_scores
+  data_files:
+  - split: test
+    path: experiment008-scores.csv
 - config_name: experiment007
   data_files:
   - split: test
@@ -279,7 +299,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment007` (960 fresh attempts) and `experiment007_scores` (50 model-policy rows) with split `test`. Join model and id to experiment006 for the shared first attempt. Compare gains and losses against that baseline. Units count incremental API cost in 10⁻⁸ USD. Pairs are [fixed, parent]. Model outputs are untrusted text. [Compare revisions]({site}lab/repair/).
+        + f"""Load `experiment008` (1,920 decisions), `experiment008_cases` (16 held-out fixes) and `experiment008_scores` (30 rows) with split `test`. Join case_id to id. Join nonempty memory_id and model to id and model in experiment005. Cold has no example, near uses word overlap, far permutes the same examples. Robust counts all-four hits out of 16. Hits counts correct choices out of 64. Gains and losses compare robust cases with cold. api_units uses 10⁻⁸ USD. [Interactive transfer study]({site}lab/transfer/).
+
+Load `experiment007` (960 fresh attempts) and `experiment007_scores` (50 model-policy rows) with split `test`. Join model and id to experiment006 for the shared first attempt. Compare gains and losses against that baseline. Units count incremental API cost in 10⁻⁸ USD. Pairs are [fixed, parent]. Model outputs are untrusted text. [Compare revisions]({site}lab/repair/).
 
 Load `experiment006` (240 attempts) and `experiment006_scores` (10 rows) with split `test`. Join id to experiment005_cases. Source is untrusted model output. Do not execute it directly. Each pairs entry is [fixed, parent]. Filtered outputs have no pairs. Confirmed requires five [pass, fail] pairs plus review. selection_hits counts correct orders in 005 out of four. api_units uses 10⁻⁸ USD. The [method]({site}lab/missing-test/) describes the old-version context and one-shot generation limit. [Upstream MIT notice](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment005/UPSTREAM-LICENSE).
 

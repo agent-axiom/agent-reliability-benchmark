@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[008 · Помогает ли опыт прошлых задач?](https://reliability.kosarevsky.dev/lab/transfer/)** · [1 920 решений](https://reliability.kosarevsky.dev/lab/transfer/experiment008.jsonl) · [16 новых исправлений](https://reliability.kosarevsky.dev/lab/transfer/experiment008-cases.jsonl) · [Оценки](https://reliability.kosarevsky.dev/lab/transfer/experiment008-scores.csv)
+
+Выбор регрессионного теста без памяти, с похожим примером и с перемешанными примерами из опыта той же модели.
+
 **[007 · Может ли агент учиться на своих ошибках?](https://reliability.kosarevsky.dev/lab/repair/)** · [960 новых ответов](https://reliability.kosarevsky.dev/lab/repair/experiment007.jsonl) · [50 результатов](https://reliability.kosarevsky.dev/lab/repair/experiment007-scores.csv)
 
 Сравните повторную попытку, самопроверку, обратную связь от pytest и контекст репозитория на тех же 240 исходных ответах.

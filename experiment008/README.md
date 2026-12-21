@@ -24,3 +24,32 @@ python experiment008/run.py cloud OUTPUT ENV_FILE
 ```
 
 Repeat local for six weight directories. Drivers reuse MLX masked letters, OpenAI constrained JSON and GLM tool calls from 005. Invalid responses count as misses.
+
+## Audit
+
+The fixed study design and cases are in commit 11db872. No target test name, even after removing module, class and parameter values, appeared among the 96 source options. Related behaviors and shared test modules remain possible. The verified test was selected by the curator among tests that changed from failure to pass. Distractors are three stable passing tests from the same module ranked by symptom word overlap, with distinct names. A patch can have several relevant tests beyond the four shown.
+
+The original pre-fix modules also had failures on T10, T13, T15 and T16. Their causes were not adjudicated. T03 had skipped tests. No skip, error or ambiguous comparison was admitted among the 64 selected nodes. See the original counts in the [case records](../docs/lab/transfer/experiment008-cases.jsonl).
+
+The retrieved memory contains a prior mistake in 83 of 160 assignments, including repeated use of the same source. GPT-6.2 Sol received only successful examples. Memory content varies by model, so cross-model contrasts do not isolate model ability. The control reuses exactly those episodes, including the same corrections.
+
+Run `python3 experiment008/replay.py` to validate the published records and regenerate the scores offline. Append `OUTPUT CHECKS` to assemble fresh records from driver output. Match memory_id and model to id and model in experiment005. Answer and code refer to the displayed rotation. To recover the selected test, add the zero-based letter index to rotation modulo four. Cost is reported in units of 10⁻⁸ USD, excluding previous experiments and local computation.
+
+[Explore individual choices](https://reliability.kosarevsky.dev/lab/transfer/) · [Decisions](../docs/lab/transfer/experiment008.jsonl) · [Scores](../docs/lab/transfer/experiment008-scores.csv)
+
+### Two cases worth inspecting
+
+* On T11, Sol missed in every mode. In the cold condition it chose `test_input_guardrail_exception_reports_completed_results` in all four rotations. That test already passed before the fix. The failing node was `test_input_guardrail_tripwire_snapshot[False]`. A plausible name can point at a test with no ability to distinguish revisions.
+* Phi-4 Mini chose C on 34/64 cold decisions, 51/64 with retrieval and 49/64 with shuffled examples. C is correct 16 times. The extra context coincided with stronger position bias. This observation does not identify its cause.
+
+## Results
+
+|Condition|Robust / 160|Cloud / 64|Local / 96|Choices / 640|Gained|Lost|
+|---|---:|---:|---:|---:|---:|---:|
+|Cold|74|53|21|445|0|0|
+|Retrieved|65|56|9|415|6|15|
+|Shuffled|64|53|11|416|7|17|
+
+Retrieved beat shuffled on five robust pairs and lost four. That one-pair gap reverses on individual choices. The sample offers little evidence that lexical retrieval reliably improved selection. The cloud gain over cold came entirely from the net three gains of GLM-5.3 Flash. All six local configurations lost robust hits with retrieval. Interface, inference settings, model size and memory content differ across groups. These are descriptive comparisons on 16 cases, with no independent repetitions or causal attribution to hosting. One invalid cold choice counted as a miss.
+
+768 hosted decisions cost an estimated $0.23829 before discounts. The other 1,152 decisions were local.
