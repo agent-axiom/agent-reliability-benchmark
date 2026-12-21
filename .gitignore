@@ -9,3 +9,10 @@ __pycache__/
 weights/
 .DS_Store
 .dev.vars*
+
+# Commercial packs and private model runs
+pro.jsonl
+*Chaos-Pro*.zip
+chaos/private/
+chaos/runs/
+chaos.sqlite*

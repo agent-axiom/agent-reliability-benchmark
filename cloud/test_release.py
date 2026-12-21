@@ -75,10 +75,10 @@ class Release(unittest.TestCase):
         )
         self.assertEqual(
             {c["config_name"] for c in configs},
-            {"experiment003", "recovery_diagnostics", "experiment002", "experiment001", "recovery_sample", "results_v021", "results_v02", "scenarios_v02", "results", "scenarios"},
+            {"chaos_free", "chaos_traces", "chaos_scores", "experiment003", "recovery_diagnostics", "experiment002", "experiment001", "recovery_sample", "results_v021", "results_v02", "scenarios_v02", "results", "scenarios"},
         )
 
-        for name, filename in (("experiment003", "experiment003.jsonl"), ("recovery_diagnostics", "diagnostics.csv")):
+        for name, filename in (("chaos_free","chaos-free.jsonl"), ("chaos_traces","chaos-traces.jsonl"), ("chaos_scores","chaos-scores.jsonl"), ("experiment003", "experiment003.jsonl"), ("recovery_diagnostics", "diagnostics.csv")):
             config = next(c for c in configs if c["config_name"] == name)
             self.assertEqual(config["data_files"], [{"split": "test", "path": filename}])
         recovery = next(c for c in configs if c["config_name"] == "experiment002")

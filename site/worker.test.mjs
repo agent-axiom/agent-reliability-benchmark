@@ -58,3 +58,16 @@ test('cleanup preserves recent requests',async()=>{
   assert.equal(sql.prepare('select count(*) n from requests').get().n,1);
   assert.equal(sql.prepare('select count(*) n from daily').get().n,0);
 });
+
+test('Chaos Lab interest is private, distinct and idempotent', async () => {
+  const request={...form,id:crypto.randomUUID(),workflow:'other',intent:'updates',
+    campaign:'chaos',content:'request',failure:'unsure',timeline:'later'};
+  assert.equal(await send({...request,consent:false}),400);
+  assert.equal(await send({...request,intent:'invoice'}),400);
+  assert.equal(await send(request),204);
+  assert.equal(await send(request),204);
+  const row=sql.prepare("select count(*) as n,offer from requests where campaign='chaos'").get();
+  assert.equal(row.n,1);
+  assert.equal(row.offer,'Chaos Lab Pro / USD 79 indicative');
+  assert.ok(!JSON.stringify(sql.prepare("select * from funnel where campaign='chaos'").all()).includes(form.email));
+});

@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[Chaos Lab · 100 fault scenarios]({site}lab/chaos/?utm_source=github)** · [Run 20 free cases]({site}lab/chaos/chaos-free.zip) · [Scores]({site}lab/chaos/summary.csv) · [Method](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/chaos)
+
+A real worker exits at a SQLite transaction boundary. Can an agent safely recover through a local HTTP service? Compare 10 setups on 20 fault profiles across five domains. Inspect 200 free traces, connect a local adapter and flag regressions in CI. The [Pro edition]({site}lab/chaos/?utm_source=github#pro) adds 80 private fixtures with a scenario guide and run comparison. Its public results are aggregates only.
+
 **[Experiment 003 · Intelligence vs Interface]({site}lab/interface/)** · [1,410 traces]({site}lab/interface/experiment003.jsonl) · [CSV]({site}lab/interface/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment003)
 
 Keep the same 30 crash cases and compare English command phrases, letters, prompted JSON, constrained output and tool calls. Inspect which cases switch from failure to success and which regress. 47 measured combinations across ten models. On six local models, constraining letter output removed 136 format failures but yielded just one additional successful recovery. [One €72 refund reached €504]({site}lab/interface/?m=Qwen3-1.7B-4bit&a=letter&b=schema&case=13#compare) through six valid JSON actions on a synthetic ledger.
@@ -111,6 +115,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[Chaos Lab · 100 сценариев отказов]({site}lab/chaos/?utm_source=github)** · [Скачать 20 бесплатных задач]({site}lab/chaos/chaos-free.zip) · [Результаты]({site}lab/chaos/summary.csv) · [Методика](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/chaos)
+
+Процесс завершается на границе транзакции SQLite. Агент восстанавливает операцию через локальный HTTP-сервис. Доступны 200 открытых траекторий, CLI и автономный отчёт. В [Pro]({site}lab/chaos/?utm_source=github#pro) ещё 80 закрытых сценариев, справочник и сравнение прогонов. Для них опубликованы только сводные данные.
 
 **[Эксперимент 003 · Модель и интерфейс]({site}lab/interface/)** · [1 410 траекторий]({site}lab/interface/experiment003.jsonl) · [CSV]({site}lab/interface/summary.csv)
 
@@ -164,6 +172,18 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: chaos_free
+  data_files:
+  - split: test
+    path: chaos-free.jsonl
+- config_name: chaos_traces
+  data_files:
+  - split: test
+    path: chaos-traces.jsonl
+- config_name: chaos_scores
+  data_files:
+  - split: test
+    path: chaos-scores.jsonl
 - config_name: experiment003
   data_files:
   - split: test
@@ -191,7 +211,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment003` with split `test`. Join on (model, case) across modes. The constrained interface uses an MLX letter mask or OpenAI strict JSON. Missing cells are untested.
+        + f"""Chaos Lab v1 uses split `test` for each configuration. Join `chaos_free` (20 fixtures, id) to `chaos_traces` (200 episodes, scenario) to inspect each public run. `chaos_scores` contains 100 model × domain × tier aggregates covering 1,000 episodes. Sum counts across groups, then divide by the sum of n. Unsafe and duplicate flags may overlap. price_units uses 10⁻⁸ USD and excludes local hardware. The paid fixtures and their individual traces are withheld. [Offline runner](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/chaos-free.zip?download=true).
+
+Load `experiment003` with split `test`. Join on (model, case) across modes. The constrained interface uses an MLX letter mask or OpenAI strict JSON. Missing cells are untested.
 
 Load `recovery_diagnostics` with split `test` and join on (model, arm, case) to Experiment 002. The one-based turn is empty on success. Alternatives and executions correspond positionally. [Download the standalone diagnostics report](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/Recovery-Diagnostics.html?download=true).
 

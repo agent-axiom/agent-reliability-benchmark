@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[Chaos Lab · 100 сценариев отказов](https://reliability.kosarevsky.dev/lab/chaos/?utm_source=github)** · [Скачать 20 бесплатных задач](https://reliability.kosarevsky.dev/lab/chaos/chaos-free.zip) · [Результаты](https://reliability.kosarevsky.dev/lab/chaos/summary.csv) · [Методика](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/chaos)
+
+Процесс завершается на границе транзакции SQLite. Агент восстанавливает операцию через локальный HTTP-сервис. Доступны 200 открытых траекторий, CLI и автономный отчёт. В [Pro](https://reliability.kosarevsky.dev/lab/chaos/?utm_source=github#pro) ещё 80 закрытых сценариев, справочник и сравнение прогонов. Для них опубликованы только сводные данные.
+
 **[Эксперимент 003 · Модель и интерфейс](https://reliability.kosarevsky.dev/lab/interface/)** · [1 410 траекторий](https://reliability.kosarevsky.dev/lab/interface/experiment003.jsonl) · [CSV](https://reliability.kosarevsky.dev/lab/interface/summary.csv)
 
 Сравниваем пять способов передачи команды на 30 сценариях сбоев. На шести локальных моделях ограничение выбора шестью буквами устранило 136 ошибок формата и добавило один успешный исход. Для каждой модели видно, какие задачи смена интерфейса помогла решить и где результат ухудшился. [Шесть корректных JSON-команд превратили возврат €72 в €504](https://reliability.kosarevsky.dev/lab/interface/?m=Qwen3-1.7B-4bit&a=letter&b=schema&case=13#compare) на тестовом счёте.

@@ -10,7 +10,7 @@ const fields = {
 const tags = {
   lang: ['en','ru'],
   source: ['direct','github','hf','hf_blog','hf_dataset','habr','linkedin','telegram','hn','anvil','google','other','unknown'],
-  campaign: ['none','arb021','recovery','other'],
+  campaign: ['none','arb021','recovery','chaos','other'],
   content: ['none','n120','cost','restart','demo','request','trace','other']
 };
 const valid = (obj, allowed) => Object.entries(allowed).every(([k, values]) => values.includes(obj[k]));
@@ -47,6 +47,7 @@ export default {
       const data = await readSmall(request).catch(() => null);
       if (!data || !valid(data,tags)) return answer(400);
       const { lang, source, campaign, content } = data;
+      const chaos = campaign === 'chaos';
       if (!lead) {
         if (Object.keys(data).length !== 5 || !events.has(data.event)) return answer(400);
         if (request.headers.get('DNT') !== '1' && request.headers.get('Sec-GPC') !== '1') {
@@ -56,6 +57,7 @@ export default {
         }
         return answer(204);
       }
+      if (chaos && (data.intent !== 'updates' || data.content !== 'request' || data.workflow !== 'other' || data.failure !== 'unsure')) return answer(400);
       if (!valid(data, fields) || data.consent !== true || data.website !== '' ||
           typeof data.id !== 'string' || !/^[a-f0-9-]{36}$/.test(data.id) ||
           typeof data.email !== 'string' || data.email.length > 254 ||
@@ -65,7 +67,7 @@ export default {
         (id,email,workflow,failure,intent,timeline,offer,lang,source,campaign,content)
         VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING`)
         .bind(data.id,data.email,data.workflow,data.failure,data.intent,data.timeline,
-          lang === 'en' ? 'USD 290' : 'RUB 24900',lang,source,campaign,content).run();
+          chaos ? 'Chaos Lab Pro / USD 79 indicative' : lang === 'en' ? 'USD 290' : 'RUB 24900',lang,source,campaign,content).run();
       return answer(204);
     } catch {
       return answer(503);

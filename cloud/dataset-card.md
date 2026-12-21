@@ -15,6 +15,18 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: chaos_free
+  data_files:
+  - split: test
+    path: chaos-free.jsonl
+- config_name: chaos_traces
+  data_files:
+  - split: test
+    path: chaos-traces.jsonl
+- config_name: chaos_scores
+  data_files:
+  - split: test
+    path: chaos-scores.jsonl
 - config_name: experiment003
   data_files:
   - split: test
@@ -53,6 +65,10 @@ configs:
     path: scenarios.jsonl
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
+
+**[Chaos Lab · 100 fault scenarios](https://reliability.kosarevsky.dev/lab/chaos/?utm_source=hf_dataset)** · [Run 20 free cases](https://reliability.kosarevsky.dev/lab/chaos/chaos-free.zip) · [Scores](https://reliability.kosarevsky.dev/lab/chaos/summary.csv) · [Method](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/chaos)
+
+A real worker exits at a SQLite transaction boundary. Can an agent safely recover through a local HTTP service? Compare 10 setups on 20 fault profiles across five domains. Inspect 200 free traces, connect a local adapter and flag regressions in CI. The [Pro edition](https://reliability.kosarevsky.dev/lab/chaos/?utm_source=hf_dataset#pro) adds 80 private fixtures with a scenario guide and run comparison. Its public results are aggregates only.
 
 **[Experiment 003 · Intelligence vs Interface](https://reliability.kosarevsky.dev/lab/interface/)** · [1,410 traces](https://reliability.kosarevsky.dev/lab/interface/experiment003.jsonl) · [CSV](https://reliability.kosarevsky.dev/lab/interface/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment003)
 
@@ -112,6 +128,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Chaos Lab v1 uses split `test` for each configuration. Join `chaos_free` (20 fixtures, id) to `chaos_traces` (200 episodes, scenario) to inspect each public run. `chaos_scores` contains 100 model × domain × tier aggregates covering 1,000 episodes. Sum counts across groups, then divide by the sum of n. Unsafe and duplicate flags may overlap. price_units uses 10⁻⁸ USD and excludes local hardware. The paid fixtures and their individual traces are withheld. [Offline runner](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/chaos-free.zip?download=true).
 
 Load `experiment003` with split `test`. Join on (model, case) across modes. The constrained interface uses an MLX letter mask or OpenAI strict JSON. Missing cells are untested.
 

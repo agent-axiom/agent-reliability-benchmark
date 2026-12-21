@@ -32,3 +32,19 @@ From an authenticated shell run the aggregate report with
 ## Validation
 
 Run `node --test site/worker.test.mjs` with Node 24+ and `python site/test_browser.py` with Playwright and Chromium. The latter serves local assets with mocked network responses. Optionally set CHROMIUM_PATH. Deploy only to your own database and domain. Initialize a new D1 binding from `site/schema.sql` before first use.
+
+## Chaos Lab
+
+The lab uses the existing private request endpoint with campaign `chaos`. Its proposed USD 79 price is indicative. It creates no invoice, payment, account or automated delivery. Keep the customer ZIP outside docs and the public repository. Distribute it only through an approved private sales channel.
+
+A privacy-preserving aggregate query for the existing funnel view is:
+
+```sql
+SELECT day, source, event, content, SUM(hits) AS hits
+FROM funnel
+WHERE campaign = 'chaos'
+GROUP BY day, source, event, content
+ORDER BY day DESC, source, event;
+```
+
+A download is a click. Content demo means the free runner, trace means data. Direct ZIP links outside the lab page bypass this counter. A request is an expression of interest. Neither is a purchase or a unique person. DNT, GPC and blocking can suppress events. Do not infer installation or conversion rates without a separate opt-in signal.

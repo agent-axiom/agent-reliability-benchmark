@@ -1,0 +1,196 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.hero h1 {
+  font-size: clamp(38px, 5vw, 66px);
+}
+.hero a.cta,
+#pro button {
+  display: inline-block;
+  background: #b2f6c7;
+  color: #113c32;
+  border-radius: 10px;
+  text-decoration: none;
+  padding: 12px 15px;
+  margin: 8px 12px 8px 0;
+}
+.console {
+  background: #082820;
+  border-radius: 18px;
+  padding: 24px;
+  border: 1px solid #507568;
+  font:
+    14px/1.5 ui-monospace,
+    monospace;
+  color: #a3f4c8;
+}
+.console p {
+  font-size: 14px;
+  padding: 12px 0;
+  margin: 0;
+  border-bottom: 1px solid #23483d;
+  color: #fff;
+}
+.console b {
+  float: right;
+  color: #a3f4c8;
+}
+.hot {
+  color: #ffb58b !important;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 15px;
+}
+.console button {
+  padding: 8px;
+  background: transparent;
+  color: white;
+  border-color: #5e8777;
+  font-size: 13px;
+}
+.console button:hover,
+.console button[aria-pressed="true"] {
+  background: #a3f4c8;
+  color: #113c32;
+}
+output {
+  display: block;
+  margin: 14px 0;
+  min-height: 1.5em;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.kpis div {
+  padding: 12px 18px;
+  border-left: 2px solid #95ae9c;
+  font-size: 14px;
+}
+.kpis strong {
+  display: block;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+.filters label {
+  flex: 1;
+  min-width: min(200px, 100%);
+  font-size: 13px;
+  font-weight: 650;
+}
+select,
+input[type="email"] {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+}
+td {
+  min-width: 66px;
+}
+th:first-child {
+  max-width: min(42vw, 230px);
+}
+th button {
+  background: none;
+  text-align: left;
+  padding: 2px;
+  color: #135f46;
+  text-decoration: underline;
+  border: none;
+}
+meter {
+  display: block;
+  width: 100%;
+  min-width: 76px;
+  accent-color: #117153;
+}
+#paths article {
+  background: #eff6ed;
+  border-top: 4px solid #17754c;
+}
+#paths article.fail {
+  background: #faf4ed;
+  border-color: #bd5330;
+}
+#paths ol {
+  padding-left: 22px;
+}
+#paths li {
+  padding: 8px 0;
+  border-bottom: 1px solid #d4dfd6;
+}
+#paths small {
+  font: 13px/1.5 monospace;
+}
+.danger {
+  color: #aa3618;
+  font-weight: bold;
+}
+pre {
+  background: #102f29;
+  color: #cbf9d3;
+  padding: 18px;
+  overflow: auto;
+  border-radius: 10px;
+}
+#pro {
+  background: #113b31;
+  color: white;
+}
+#pro small {
+  color: #c7e6da;
+}
+#pro h2 {
+  font-size: 34px;
+  line-height: 1.1;
+}
+form label:not([hidden]) {
+  display: block;
+  margin-bottom: 14px;
+}
+input[type="email"] {
+  border-radius: 8px;
+  border: 0;
+  padding: 12px;
+  font-size: 16px;
+}
+@media (max-width: 800px) {
+  .hero,
+  #pro .pair,
+  #paths {
+    grid-template-columns: 1fr;
+  }
+  .kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+  .console {
+    padding: 14px;
+  }
+  header {
+    font-size: 13px;
+  }
+  th button {
+    font-size: 12px;
+  }
+}
+#view {
+  margin-bottom: 14px;
+}
+#view button[aria-pressed="true"] {
+  background: #145744;
+  color: white;
+}

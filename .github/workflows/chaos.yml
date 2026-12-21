@@ -1,0 +1,16 @@
+name: Chaos Lab replay
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s chaos
+      - run: python3 chaos/release.py
+      - run: git diff --exit-code -- docs/lab/chaos chaos/RESULTS.md chaos/pack.sha256
+      - run: python3 chaos/run.py --output "$RUNNER_TEMP/chaos.jsonl"

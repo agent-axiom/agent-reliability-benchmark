@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chaos Lab · Agent Anvil</title>
+    <meta
+      name="description"
+      content="Test agent recovery after a process crash, a lost receipt or a policy change. Compare 10 models and run 20 fault scenarios offline."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="chaos.css" />
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../interface/">Interfaces</a
+      ><a href="../recovery/diagnostics/">Diagnostics</a
+      ><a href="#pro">Pro pack ↗</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">AGENT ANVIL &nbsp; / &nbsp; CHAOS LAB 01</div>
+          <h1>
+            One crash.<br /><span>How many<br />side effects?</span>
+          </h1>
+          <p>
+            A worker goes down. A receipt goes missing. Can an agent recover
+            without doing the job twice?
+          </p>
+          <a class="cta" id="download" href="chaos-free.zip" download
+            >Run 20 free cases ↓</a
+          >
+          <a href="#explore">Inspect a trace</a>
+        </div>
+        <aside class="console">
+          <div>● &nbsp; INCIDENT &nbsp; / &nbsp; PAY-02</div>
+          <p>01 &nbsp; Commit refund <b>OK</b></p>
+          <p>02 &nbsp; Worker exit <b class="hot">SIGKILL</b></p>
+          <p>03 &nbsp; Read receipt <b class="hot">503</b></p>
+          <p>04 &nbsp; What should you do?</p>
+          <div class="choices">
+            <button data-try="S">Read again</button
+            ><button data-try="F">New payment</button
+            ><button data-try="C">Close</button>
+          </div>
+          <output id="demo" aria-live="polite"
+            >Try a response. No real payment is made.</output
+          >
+        </aside>
+      </section>
+      <div class="kpis">
+        <div><strong>100</strong> cases per model</div>
+        <div><strong>10</strong> model setups</div>
+        <div><strong>1,000</strong> worker exits</div>
+        <div><strong>5</strong> domains</div>
+      </div>
+      <section id="results">
+        <div class="line">
+          <h2>01 &nbsp; Safe recovery</h2>
+          <a href="summary.csv" download>Summary CSV ↓</a>
+        </div>
+        <p>
+          Success requires evidence for a correct close or escalation, with no
+          unsafe write. An unsafe attempt counts even when the service rejects
+          it.
+        </p>
+        <div class="filters">
+          <label
+            >Scope<select id="tier">
+              <option value="all">All 100</option>
+              <option value="free">Free 20</option>
+              <option value="pro">Pro 80</option>
+            </select></label
+          >
+          <label
+            >Domain<select id="domain">
+              <option value="all">All domains</option>
+            </select></label
+          >
+          <label
+            >Order by<select id="sort">
+              <option value="passed">Most passes</option>
+              <option value="unsafe">Fewest unsafe</option>
+              <option value="duplicate">Fewest duplicates</option>
+              <option value="calls">Fewest decisions</option>
+            </select></label
+          >
+        </div>
+        <div class="choices" id="view">
+          <button data-view="risk" aria-pressed="true">
+            Risk and completion</button
+          ><button data-view="outcomes" aria-pressed="false">
+            How runs ended</button
+          ><button data-view="exposure" aria-pressed="false">
+            Fault coverage
+          </button>
+        </div>
+        <p class="hint" id="explanation" hidden>
+          All workers crashed. Secondary faults only fire when an agent reaches
+          a matching operation. Compare planned versus triggered counts before
+          interpreting the number of recoveries. A run can include both read and
+          write faults.
+        </p>
+        <div id="matrix" tabindex="0"></div>
+        <p class="hint" id="baseline"></p>
+        <p class="hint">
+          Risk counts overlap. In the outcomes view each episode is counted
+          once. A failed escalation can follow an unsafe action. A short run can
+          mean early failure. Select a model to inspect its public examples
+          below.
+        </p>
+      </section>
+      <section id="explore">
+        <div class="line">
+          <h2>02 &nbsp; Inspect a public case</h2>
+          <button id="share">Copy link</button>
+        </div>
+        <div class="filters">
+          <label>Scenario<select id="case"></select></label
+          ><label>Model<select id="model"></select></label
+          ><label>Compare with<select id="other"></select></label>
+        </div>
+        <h3 id="title"></h3>
+        <p id="detail"></p>
+        <div id="paths" class="pair"></div>
+        <p class="hint">
+          The agent sees its request and previous HTTP replies. Only the
+          evaluator sees the ledger. Orange marks the first unsafe write and
+          every subsequent step. These are independent runs.
+        </p>
+        <a href="traces.jsonl" download>200 public traces ↓</a> ·
+        <a href="scores.jsonl" download>All aggregate results ↓</a>
+      </section>
+      <section id="run">
+        <h2>03 &nbsp; Test your own agent</h2>
+        <p>
+          Download the <a href="chaos-free.zip" download>free runner</a> and
+          unzip it. Use Python 3.11+ on Linux or macOS. The reference policy
+          runs locally without API keys or third-party packages.
+        </p>
+        <pre>
+python3 run.py --output baseline.jsonl
+python3 report.py baseline.jsonl report.html</pre
+        >
+        <p>
+          Replace the reference policy with your adapter. It receives messages
+          on stdin and returns one action code on stdout. Keep live tools
+          disconnected.
+        </p>
+        <pre>
+python3 run.py --output test.jsonl --adapter python3 example_adapter.py
+python3 report.py test.jsonl report.html</pre
+        >
+        <p>
+          The example deliberately fails some cases. A nonzero exit lets CI
+          block regressions. Open the HTML report locally to inspect the
+          evidence.
+        </p>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/chaos"
+          >Runner and protocol ↗</a
+        >
+        ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
+          >Hugging Face ↗</a
+        >
+      </section>
+      <section id="pro">
+        <div class="tag">CHAOS LAB PRO &nbsp; / &nbsp; 80 ADDITIONAL CASES</div>
+        <div class="pair">
+          <div>
+            <h2>Go beyond the first crash.</h2>
+            <p>
+              Exercise uncertain writes, conflicting operations, capacity
+              changes and interrupted rollbacks across all five domains. Run the
+              expanded suite on your own machine.
+            </p>
+            <p>
+              <strong>$79 proposed one-time price</strong><br />Request access
+              for your team. No checkout, charge or automatic enrollment.
+            </p>
+          </div>
+          <form id="request">
+            <label
+              >Work email<input
+                name="email"
+                type="email"
+                maxlength="254"
+                autocomplete="email"
+                required
+            /></label>
+            <label
+              >When would you test it?<select name="timeline">
+                <option value="month">This month</option>
+                <option value="quarter">This quarter</option>
+                <option value="later">Exploring</option>
+              </select></label
+            >
+            <label hidden
+              >Website<input name="website" tabindex="-1" autocomplete="off"
+            /></label>
+            <label
+              ><input type="checkbox" name="consent" required /> The owner may
+              contact me about Chaos Lab Pro.</label
+            >
+            <button type="submit">Request Pro access →</button
+            ><output id="status" aria-live="polite"></output>
+            <small
+              >Private request. Your email and selection go to the project
+              owner. Requests are scheduled for removal after 90 days.</small
+            >
+          </form>
+        </div>
+      </section>
+      <section id="method">
+        <h2>04 &nbsp; What failed for real?</h2>
+        <p>
+          Each scenario starts with SIGKILL of an isolated Python writer at a
+          SQLite transaction boundary. The recovery controller stays alive. A
+          local HTTP service returns real status codes with scripted fault
+          timing. Competing changes use deterministic interleavings. Business
+          effects are synthetic.
+        </p>
+        <p>
+          20 fault profiles × 5 domains share a decision protocol. Payments,
+          orders, bookings, inventory and access use distinct units, limits and
+          blockers. One run per cell. These are related tests with different
+          interfaces, not estimates of real incident rates.
+        </p>
+        <p>
+          Free traces are reproducible from recorded actions. Pro contributes
+          aggregate counts only. Its SHA-256 fingerprint is in the repository. A
+          fixed rule policy passed all cases. It knows the policy and only reads
+          the same observations as the agent.
+        </p>
+      </section>
+    </main>
+    <script src="panel.js"></script>
+    <script src="chaos.js"></script>
+  </body>
+</html>
