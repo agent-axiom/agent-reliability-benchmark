@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[007 · Can an Agent Learn From Its Own Failure?]({site}lab/repair/)** · [960 new attempts]({site}lab/repair/experiment007.jsonl) · [50 scores]({site}lab/repair/experiment007-scores.csv)
+
+Compare fresh retry, self-review, execution feedback and repository context against the same 240 first drafts. Explore repairs and regressions side by side.
+
 **[006 · Can an Agent Write the Missing Test?]({site}lab/missing-test/)** · [240 submissions]({site}lab/missing-test/experiment006.jsonl) · [Scores]({site}lab/missing-test/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment006)
 
 The ten configurations from 005 write pytest functions for the same 24 historical defects. Inspect the generated code, repeated runs and review notes. Model outputs are untrusted text.
@@ -127,6 +131,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[007 · Может ли агент учиться на своих ошибках?]({site}lab/repair/)** · [960 новых ответов]({site}lab/repair/experiment007.jsonl) · [50 результатов]({site}lab/repair/experiment007-scores.csv)
+
+Сравните повторную попытку, самопроверку, обратную связь от pytest и контекст репозитория на тех же 240 исходных ответах.
 
 **[006 · Сможет ли агент написать недостающий тест?]({site}lab/missing-test/)** · [240 ответов]({site}lab/missing-test/experiment006.jsonl) · [Результаты]({site}lab/missing-test/summary.csv)
 
@@ -196,6 +204,14 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment007
+  data_files:
+  - split: test
+    path: experiment007.jsonl
+- config_name: experiment007_scores
+  data_files:
+  - split: test
+    path: experiment007-scores.csv
 - config_name: experiment006
   data_files:
   - split: test
@@ -263,7 +279,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment006` (240 attempts) and `experiment006_scores` (10 rows) with split `test`. Join id to experiment005_cases. Source is untrusted model output. Do not execute it directly. Each pairs entry is [fixed, parent]. Filtered outputs have no pairs. Confirmed requires five [pass, fail] pairs plus review. selection_hits counts correct orders in 005 out of four. api_units uses 10⁻⁸ USD. The [method]({site}lab/missing-test/) describes the old-version context and one-shot generation limit. [Upstream MIT notice](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment005/UPSTREAM-LICENSE).
+        + f"""Load `experiment007` (960 fresh attempts) and `experiment007_scores` (50 model-policy rows) with split `test`. Join model and id to experiment006 for the shared first attempt. Compare gains and losses against that baseline. Units count incremental API cost in 10⁻⁸ USD. Pairs are [fixed, parent]. Model outputs are untrusted text. [Compare revisions]({site}lab/repair/).
+
+Load `experiment006` (240 attempts) and `experiment006_scores` (10 rows) with split `test`. Join id to experiment005_cases. Source is untrusted model output. Do not execute it directly. Each pairs entry is [fixed, parent]. Filtered outputs have no pairs. Confirmed requires five [pass, fail] pairs plus review. selection_hits counts correct orders in 005 out of four. api_units uses 10⁻⁸ USD. The [method]({site}lab/missing-test/) describes the old-version context and one-shot generation limit. [Upstream MIT notice](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment005/UPSTREAM-LICENSE).
 
 Load `experiment005` (960 decisions), `experiment005_cases` (24 historical fixes) and `experiment005_scores` (10 setups and 3 controls) with split `test`. Split decision id B01-2 at the hyphen for case id and left rotation. Map code A–D to zero-based index plus rotation modulo four. Hit if the indexed before status is failure and after is pass. Invalid output misses. Robust counts cases hit in all four orders, original uses rotation zero. Models saw symptoms and test names only. Curators knew the fixes. This is retrospective selection, with possible prior exposure. Upstream test identifiers from [OpenAI Agents Python](https://github.com/openai/openai-agents-python) under [MIT](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment005/UPSTREAM-LICENSE).
 

@@ -75,10 +75,10 @@ class Release(unittest.TestCase):
         )
         self.assertEqual(
             {c["config_name"] for c in configs},
-            {"experiment006","experiment006_scores","experiment005", "experiment005_cases", "experiment005_scores", "experiment004", "experiment004_scores", "chaos_free", "chaos_traces", "chaos_scores", "experiment003", "recovery_diagnostics", "experiment002", "experiment001", "recovery_sample", "results_v021", "results_v02", "scenarios_v02", "results", "scenarios"},
+            {"experiment007","experiment007_scores","experiment006","experiment006_scores","experiment005", "experiment005_cases", "experiment005_scores", "experiment004", "experiment004_scores", "chaos_free", "chaos_traces", "chaos_scores", "experiment003", "recovery_diagnostics", "experiment002", "experiment001", "recovery_sample", "results_v021", "results_v02", "scenarios_v02", "results", "scenarios"},
         )
 
-        for name, filename in (("experiment006","experiment006.jsonl"),("experiment006_scores","experiment006-scores.csv"),("experiment005","experiment005.jsonl"),("experiment005_cases","experiment005-cases.jsonl"),("experiment005_scores","experiment005-scores.csv"),("experiment004","experiment004.jsonl"), ("experiment004_scores","experiment004-scores.csv"), ("chaos_free","chaos-free.jsonl"), ("chaos_traces","chaos-traces.jsonl"), ("chaos_scores","chaos-scores.jsonl"), ("experiment003", "experiment003.jsonl"), ("recovery_diagnostics", "diagnostics.csv")):
+        for name, filename in (("experiment007","experiment007.jsonl"),("experiment007_scores","experiment007-scores.csv"),("experiment006","experiment006.jsonl"),("experiment006_scores","experiment006-scores.csv"),("experiment005","experiment005.jsonl"),("experiment005_cases","experiment005-cases.jsonl"),("experiment005_scores","experiment005-scores.csv"),("experiment004","experiment004.jsonl"), ("experiment004_scores","experiment004-scores.csv"), ("chaos_free","chaos-free.jsonl"), ("chaos_traces","chaos-traces.jsonl"), ("chaos_scores","chaos-scores.jsonl"), ("experiment003", "experiment003.jsonl"), ("recovery_diagnostics", "diagnostics.csv")):
             config = next(c for c in configs if c["config_name"] == name)
             self.assertEqual(config["data_files"], [{"split": "test", "path": filename}])
         recovery = next(c for c in configs if c["config_name"] == "experiment002")

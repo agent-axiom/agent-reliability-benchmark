@@ -15,6 +15,14 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment007
+  data_files:
+  - split: test
+    path: experiment007.jsonl
+- config_name: experiment007_scores
+  data_files:
+  - split: test
+    path: experiment007-scores.csv
 - config_name: experiment006
   data_files:
   - split: test
@@ -94,6 +102,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[007 · Can an Agent Learn From Its Own Failure?](https://reliability.kosarevsky.dev/lab/repair/)** · [960 new attempts](https://reliability.kosarevsky.dev/lab/repair/experiment007.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/repair/experiment007-scores.csv)
+
+Compare fresh retry, self-review, execution feedback and repository context against the same 240 first drafts. Explore repairs and regressions side by side.
+
 **[006 · Can an Agent Write the Missing Test?](https://reliability.kosarevsky.dev/lab/missing-test/)** · [240 submissions](https://reliability.kosarevsky.dev/lab/missing-test/experiment006.jsonl) · [Scores](https://reliability.kosarevsky.dev/lab/missing-test/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment006)
 
 The ten configurations from 005 write pytest functions for the same 24 historical defects. Inspect the generated code, repeated runs and review notes. Model outputs are untrusted text.
@@ -168,6 +180,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `experiment007` (960 fresh attempts) and `experiment007_scores` (50 model-policy rows) with split `test`. Join model and id to experiment006 for the shared first attempt. Compare gains and losses against that baseline. Units count incremental API cost in 10⁻⁸ USD. Pairs are [fixed, parent]. Model outputs are untrusted text. [Compare revisions](https://reliability.kosarevsky.dev/lab/repair/).
 
 Load `experiment006` (240 attempts) and `experiment006_scores` (10 rows) with split `test`. Join id to experiment005_cases. Source is untrusted model output. Do not execute it directly. Each pairs entry is [fixed, parent]. Filtered outputs have no pairs. Confirmed requires five [pass, fail] pairs plus review. selection_hits counts correct orders in 005 out of four. api_units uses 10⁻⁸ USD. The [method](https://reliability.kosarevsky.dev/lab/missing-test/) describes the old-version context and one-shot generation limit. [Upstream MIT notice](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment005/UPSTREAM-LICENSE).
 

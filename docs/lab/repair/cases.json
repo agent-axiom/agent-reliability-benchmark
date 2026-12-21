@@ -1,0 +1,122 @@
+[
+  {
+    "id": "B01",
+    "symptom": "After choosing a different model for one call, later connections unexpectedly use it too.",
+    "pr": "6866"
+  },
+  {
+    "id": "B02",
+    "symptom": "An image from the desktop disappears when the conversation is loaded again.",
+    "pr": "6865"
+  },
+  {
+    "id": "B03",
+    "symptom": "Two simultaneous callers start the same desktop provider twice.",
+    "pr": "6856"
+  },
+  {
+    "id": "B04",
+    "symptom": "One incoming check raises and the report loses the checks that already finished.",
+    "pr": "6828"
+  },
+  {
+    "id": "B05",
+    "symptom": "Editing the next model request turns a previous tool's typed result into a string.",
+    "pr": "6806"
+  },
+  {
+    "id": "B06",
+    "symptom": "The live run cannot tell an aborted handoff check apart from a user stopping the run.",
+    "pr": "6738"
+  },
+  {
+    "id": "B07",
+    "symptom": "After saving and restoring an interrupted run, the nested agent result handler loses the original call context.",
+    "pr": "6657"
+  },
+  {
+    "id": "B08",
+    "symptom": "A delegated agent starts work while the outer request is still being checked.",
+    "pr": "6524"
+  },
+  {
+    "id": "B09",
+    "symptom": "Replaying document retrieval creates an extra result for a single request.",
+    "pr": "6492"
+  },
+  {
+    "id": "B10",
+    "symptom": "Undo stops at a blank database record instead of returning the previous valid item.",
+    "pr": "6449"
+  },
+  {
+    "id": "B11",
+    "symptom": "A regular request gets an event stream and the diagnostic fails to explain the format mismatch.",
+    "pr": "6426"
+  },
+  {
+    "id": "B12",
+    "symptom": "Switching agents breaks when the previous answer contains a reasoning section with no visible text.",
+    "pr": "6254"
+  },
+  {
+    "id": "B13",
+    "symptom": "A dummy identifier from the provider is treated as a real continuation handle in live mode.",
+    "pr": "6258"
+  },
+  {
+    "id": "B14",
+    "symptom": "A live request for a custom function is routed like a built-in feature when their names collide.",
+    "pr": "6256"
+  },
+  {
+    "id": "B15",
+    "symptom": "A typed return value whose outermost shape is a list cannot be used with strict schemas.",
+    "pr": "6251"
+  },
+  {
+    "id": "B16",
+    "symptom": "After stopping a queued socket request the next caller cannot get a connection.",
+    "pr": "6235"
+  },
+  {
+    "id": "B17",
+    "symptom": "Very short spoken replies can finish before the final portion is evaluated.",
+    "pr": "6178"
+  },
+  {
+    "id": "B18",
+    "symptom": "After a background task finishes the next request is missing the earlier pending call.",
+    "pr": "6039"
+  },
+  {
+    "id": "B19",
+    "symptom": "Retrying a paused live operation drops the original user message.",
+    "pr": "6042"
+  },
+  {
+    "id": "B20",
+    "symptom": "A field on a function call changes its external spelling after saving and reading a conversation.",
+    "pr": "6047"
+  },
+  {
+    "id": "B21",
+    "symptom": "When one response check stops the run, the summary loses earlier verdicts.",
+    "pr": "6040"
+  },
+  {
+    "id": "B22",
+    "symptom": "Callbacks see the wrong parameter shape when an agent is invoked as a nested operation.",
+    "pr": "6037"
+  },
+  {
+    "id": "B23",
+    "symptom": "A model request goes out even though the incoming check already stopped the run during prompt preparation.",
+    "pr": "5644"
+  },
+  {
+    "id": "B24",
+    "symptom": "The assistant reply stored in a checkpoint is missing when chat history is reconstructed.",
+    "pr": "5628"
+  }
+]

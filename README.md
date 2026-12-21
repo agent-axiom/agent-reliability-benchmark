@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[007 · Can an Agent Learn From Its Own Failure?](https://reliability.kosarevsky.dev/lab/repair/)** · [960 new attempts](https://reliability.kosarevsky.dev/lab/repair/experiment007.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/repair/experiment007-scores.csv)
+
+Compare fresh retry, self-review, execution feedback and repository context against the same 240 first drafts. Explore repairs and regressions side by side.
+
 **[006 · Can an Agent Write the Missing Test?](https://reliability.kosarevsky.dev/lab/missing-test/)** · [240 submissions](https://reliability.kosarevsky.dev/lab/missing-test/experiment006.jsonl) · [Scores](https://reliability.kosarevsky.dev/lab/missing-test/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment006)
 
 The ten configurations from 005 write pytest functions for the same 24 historical defects. Inspect the generated code, repeated runs and review notes. Model outputs are untrusted text.

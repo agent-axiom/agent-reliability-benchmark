@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[007 · Может ли агент учиться на своих ошибках?](https://reliability.kosarevsky.dev/lab/repair/)** · [960 новых ответов](https://reliability.kosarevsky.dev/lab/repair/experiment007.jsonl) · [50 результатов](https://reliability.kosarevsky.dev/lab/repair/experiment007-scores.csv)
+
+Сравните повторную попытку, самопроверку, обратную связь от pytest и контекст репозитория на тех же 240 исходных ответах.
+
 **[006 · Сможет ли агент написать недостающий тест?](https://reliability.kosarevsky.dev/lab/missing-test/)** · [240 ответов](https://reliability.kosarevsky.dev/lab/missing-test/experiment006.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/missing-test/summary.csv)
 
 Десять моделей пишут тесты для тех же 24 дефектов, что в 005. Доступны ответы, результаты повторных запусков и разбор прошедших проверку тестов. Код моделей требует изолированной среды.

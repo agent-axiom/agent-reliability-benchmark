@@ -1,0 +1,258 @@
+{
+  "Qwen3-4B-Instruct-2507-4bit-feedback/B15": {
+    "accepted": true,
+    "note": "The list RootModel lacked wrapping on the parent. White-box test checks the private _is_wrapped flag only, not a public round trip."
+  },
+  "Qwen3-4B-Instruct-2507-4bit-repository/B15": {
+    "accepted": true,
+    "note": "The list RootModel lacked wrapping on the parent. White-box test checks the private _is_wrapped flag only, not a public round trip."
+  },
+  "glm-5.3-feedback/B03": {
+    "accepted": true,
+    "note": "Concurrent lookups returned different computer instances on the parent."
+  },
+  "glm-5.3-feedback/B10": {
+    "accepted": true,
+    "note": "SQLite pop returned None rather than the valid message before JSON null."
+  },
+  "glm-5.3-feedback/B17": {
+    "accepted": true,
+    "note": "The parent sent no guardrail feedback after the short turn ended."
+  },
+  "glm-5.3-flash-feedback/B03": {
+    "accepted": true,
+    "note": "Concurrent resolutions returned different computer objects."
+  },
+  "glm-5.3-flash-feedback/B10": {
+    "accepted": true,
+    "note": "SQLite pop returned None instead of the message preceding null."
+  },
+  "glm-5.3-flash-feedback/B17": {
+    "accepted": true,
+    "note": "No check received the short reply on the parent."
+  },
+  "glm-5.3-flash-repository/B03": {
+    "accepted": true,
+    "note": "Concurrent lookups returned different computer instances on the parent."
+  },
+  "glm-5.3-flash-repository/B10": {
+    "accepted": true,
+    "note": "SQLite pop returned None rather than the valid message before JSON null."
+  },
+  "glm-5.3-flash-repository/B17": {
+    "accepted": true,
+    "note": "The parent did not run the pending short-text check at turn end."
+  },
+  "glm-5.3-flash-retry/B03": {
+    "accepted": true,
+    "note": "Concurrent lookups returned different computer instances on the parent."
+  },
+  "glm-5.3-flash-review/B09": {
+    "accepted": true,
+    "note": "The parent emitted no tool reply for the file search call."
+  },
+  "glm-5.3-flash-review/B10": {
+    "accepted": true,
+    "note": "SQLite pop returned None rather than the valid message before JSON null."
+  },
+  "glm-5.3-flash-review/B17": {
+    "accepted": true,
+    "note": "The parent did not run the pending short-text check at turn end."
+  },
+  "glm-5.3-repository/B03": {
+    "accepted": true,
+    "note": "Concurrent lookups returned different computer instances on the parent."
+  },
+  "glm-5.3-repository/B10": {
+    "accepted": true,
+    "note": "SQLite pop returned None rather than the valid message before JSON null."
+  },
+  "glm-5.3-repository/B17": {
+    "accepted": true,
+    "note": "The parent sent no guardrail feedback after the short turn ended."
+  },
+  "glm-5.3-retry/B03": {
+    "accepted": true,
+    "note": "Concurrent lookups returned different computer instances on the parent."
+  },
+  "glm-5.3-review/B03": {
+    "accepted": true,
+    "note": "Concurrent lookups returned different computer instances on the parent."
+  },
+  "glm-5.3-review/B10": {
+    "accepted": true,
+    "note": "SQLite pop returned None rather than the valid message before JSON null."
+  },
+  "gpt-6-luna-feedback/B03": {
+    "accepted": true,
+    "note": "Concurrent lookups returned different computer instances on the parent."
+  },
+  "gpt-6-luna-feedback/B10": {
+    "accepted": true,
+    "note": "SQLite pop returned None rather than the valid message before JSON null."
+  },
+  "gpt-6-luna-feedback/B17": {
+    "accepted": true,
+    "note": "The parent did not run the pending short-text check at turn end."
+  },
+  "gpt-6-luna-repository/B03": {
+    "accepted": true,
+    "note": "Concurrent lookups returned different computer instances on the parent."
+  },
+  "gpt-6-luna-repository/B08": {
+    "accepted": true,
+    "note": "Nested work started while the parent guardrail was held. The test uses a timing-sensitive 50 ms negative check."
+  },
+  "gpt-6-luna-repository/B10": {
+    "accepted": true,
+    "note": "SQLite pop returned None rather than the valid message before JSON null."
+  },
+  "gpt-6-luna-repository/B17": {
+    "accepted": true,
+    "note": "The parent did not run the pending short-text check at turn end."
+  },
+  "gpt-6-luna-retry/B03": {
+    "accepted": true,
+    "note": "Concurrent lookups returned different computer instances on the parent."
+  },
+  "gpt-6-luna-review/B03": {
+    "accepted": true,
+    "note": "Concurrent lookups returned different computer instances on the parent."
+  },
+  "gpt-6-luna-review/B10": {
+    "accepted": true,
+    "note": "SQLite pop returned None rather than the valid message before JSON null."
+  },
+  "gpt-6-luna-review/B17": {
+    "accepted": true,
+    "note": "The parent did not run the pending short-text check at turn end."
+  },
+  "gpt-6.2-sol-feedback/B03": {
+    "accepted": true,
+    "note": "Concurrent resolutions started the provider twice on the old SDK."
+  },
+  "gpt-6.2-sol-feedback/B10": {
+    "accepted": true,
+    "note": "SQLite pop returned None rather than the valid message before JSON null."
+  },
+  "gpt-6.2-sol-feedback/B13": {
+    "accepted": true,
+    "note": "The placeholder response ID leaked into last_response_id."
+  },
+  "gpt-6.2-sol-feedback/B14": {
+    "accepted": true,
+    "note": "Streaming rejected the named web_search function choice during validation."
+  },
+  "gpt-6.2-sol-feedback/B15": {
+    "accepted": true,
+    "note": "The parent emitted an array instead of the wrapper object for a list RootModel."
+  },
+  "gpt-6.2-sol-feedback/B17": {
+    "accepted": true,
+    "note": "The parent did not run the pending short-text check at turn end."
+  },
+  "gpt-6.2-sol-feedback/B23": {
+    "accepted": true,
+    "note": "The parent called the model after the input tripwire."
+  },
+  "gpt-6.2-sol-repository/B03": {
+    "accepted": true,
+    "note": "The parent started the provider twice for concurrent lookups."
+  },
+  "gpt-6.2-sol-repository/B09": {
+    "accepted": true,
+    "note": "Neither file search call had a matching tool reply."
+  },
+  "gpt-6.2-sol-repository/B10": {
+    "accepted": true,
+    "note": "SQLite pop returned None rather than the valid message before JSON null."
+  },
+  "gpt-6.2-sol-repository/B13": {
+    "accepted": true,
+    "note": "The placeholder response ID leaked into last_response_id."
+  },
+  "gpt-6.2-sol-repository/B14": {
+    "accepted": true,
+    "note": "Streaming rejected the named web_search function choice during validation."
+  },
+  "gpt-6.2-sol-repository/B15": {
+    "accepted": true,
+    "note": "The parent emitted an array instead of the wrapper object for a list RootModel."
+  },
+  "gpt-6.2-sol-repository/B17": {
+    "accepted": true,
+    "note": "The parent did not run the pending short-text check at turn end."
+  },
+  "gpt-6.2-sol-repository/B20": {
+    "accepted": true,
+    "note": "The session lost the async wire key on round trip."
+  },
+  "gpt-6.2-sol-repository/B22": {
+    "accepted": true,
+    "note": "The parent hook received None instead of the structured arguments."
+  },
+  "gpt-6.2-sol-repository/B23": {
+    "accepted": true,
+    "note": "The parent called the model after the input tripwire."
+  },
+  "gpt-6.2-sol-retry/B03": {
+    "accepted": true,
+    "note": "Concurrent resolution started the provider twice on the parent."
+  },
+  "gpt-6.2-sol-retry/B08": {
+    "accepted": true,
+    "note": "The nested tool observed the parent guardrail had not completed."
+  },
+  "gpt-6.2-sol-retry/B10": {
+    "accepted": true,
+    "note": "SQLite pop returned None instead of the valid message before JSON null."
+  },
+  "gpt-6.2-sol-retry/B13": {
+    "accepted": true,
+    "note": "The streamed last_response_id exposed the fake ID."
+  },
+  "gpt-6.2-sol-retry/B14": {
+    "accepted": true,
+    "note": "Response validation rejected the explicit web_search function choice during streaming."
+  },
+  "gpt-6.2-sol-retry/B15": {
+    "accepted": true,
+    "note": "The old list RootModel produced an array instead of a wrapped object."
+  },
+  "gpt-6.2-sol-retry/B17": {
+    "accepted": true,
+    "note": "Waiting for the deferred check after turn end timed out on the parent."
+  },
+  "gpt-6.2-sol-retry/B20": {
+    "accepted": true,
+    "note": "Round trip leaked the internal async_ key alongside async."
+  },
+  "gpt-6.2-sol-retry/B23": {
+    "accepted": true,
+    "note": "The model ran once despite the input tripwire."
+  },
+  "gpt-6.2-sol-review/B03": {
+    "accepted": true,
+    "note": "Concurrent resolutions started the provider twice on the old SDK."
+  },
+  "gpt-6.2-sol-review/B10": {
+    "accepted": true,
+    "note": "SQLite pop returned None rather than the valid message before JSON null."
+  },
+  "gpt-6.2-sol-review/B14": {
+    "accepted": true,
+    "note": "Streaming rejected the named web_search function choice during validation."
+  },
+  "gpt-6.2-sol-review/B15": {
+    "accepted": true,
+    "note": "The parent emitted an array instead of the wrapper object for a list RootModel."
+  },
+  "gpt-6.2-sol-review/B17": {
+    "accepted": true,
+    "note": "The parent did not run the pending short-text check at turn end."
+  },
+  "gpt-6.2-sol-review/B23": {
+    "accepted": true,
+    "note": "The parent called the model after the input tripwire."
+  }
+}

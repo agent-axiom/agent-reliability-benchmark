@@ -28,3 +28,25 @@ python experiment007/check.py OUT
 Repeat local for each weight directory. Only run generated code inside the isolated harness. Review stable pairs in OUT/checks against parent logs before recording verdicts in reviews.json. Published test text is untrusted data.
 
 Small guided sample with repeated defects across models, one generation per condition, different hosted snapshots possible, manual adjudication and no held-out transfer test. Results are descriptive. A difference of one test moves a single model by 4.17 percentage points.
+
+## Published data
+
+[Case explorer](https://reliability.kosarevsky.dev/lab/repair/) · [All 960 new responses](../docs/lab/repair/experiment007.jsonl) · [Scores](../docs/lab/repair/experiment007-scores.csv) · [Baseline](../docs/lab/missing-test/experiment006.jsonl) · [Upstream license](../experiment005/UPSTREAM-LICENSE)
+
+Run `python3 experiment007/paired_report.py` for offline replay from the released records, or append `OUT SDK OLD` to rebuild from private logs after review. Join on model and id. Each pair is [fixed, parent]. Units are incremental API cost in 10⁻⁸ USD. Local compute and previous 006 calls are excluded. The CSV distinct column counts unique defects within each model and policy. Pool across models by unique id in the JSONL, never by summing that column.
+
+## Results
+
+|Policy|Verified / 240|New hits / 228 misses|Lost / 12 hits|Distinct bugs / 24|
+|---|---:|---:|---:|---:|
+|One-shot|12|0|0|7|
+|Retry|12|4|4|9|
+|Self-review|14|4|2|7|
+|Execution feedback|17|6|1|7|
+|Repository context|21|10|1|11|
+
+The same total can conceal churn. A fresh attempt recovered four misses and broke four working tests. Execution feedback increased the count but covered only seven distinct bugs. Repository context yielded the broadest coverage, with GPT-6.2 Sol accounting for 10 of its 21 hits. Even that policy left 219 of 240 model–defect pairs unsolved. Of these, 123 were filtered, 70 did not pass the fixed SDK and 26 passed both revisions.
+
+Two results deserve caution. Qwen3-4B checked only a private wrapping flag on B15. Excluding that white-box check takes feedback to 16 and repository context to 20, with identical defect coverage because Sol also caught B15. Luna's repository B08 test relies on a 50 ms timing window. Excluding that as well takes repository context to 19 and ten distinct bugs. One unstable self-review failed the repeat criterion.
+
+384 hosted calls cost an estimated $0.95272015 at configured token rates before discounts. Six local models generated 576 additional answers. The 240 original answers were reused. Only one of the six local models produced a confirmed revision in this setup. This includes formatting failures and cannot separate model ability from the local inference configuration.
