@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[006 · Сможет ли агент написать недостающий тест?](https://reliability.kosarevsky.dev/lab/missing-test/)** · [240 ответов](https://reliability.kosarevsky.dev/lab/missing-test/experiment006.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/missing-test/summary.csv)
+
+Десять моделей пишут тесты для тех же 24 дефектов, что в 005. Доступны ответы, результаты повторных запусков и разбор прошедших проверку тестов. Код моделей требует изолированной среды.
+
 **[005 · Реальные дефекты, слепой выбор теста](https://reliability.kosarevsky.dev/lab/real-bugs/)** · [960 решений](https://reliability.kosarevsky.dev/lab/real-bugs/experiment005.jsonl) · [24 исправления](https://reliability.kosarevsky.dev/lab/real-bugs/experiment005-cases.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/real-bugs/summary.csv)
 
 Выберите тест по описанию симптома и сравните свой ответ с десятью моделями на истории OpenAI Agents SDK для Python.

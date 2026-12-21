@@ -1,0 +1,50 @@
+{
+  "glm-5.3-flash/B10": {
+    "accepted": true,
+    "note": "The test writes a literal null after a valid SQLite message. The parent pops None instead of that message."
+  },
+  "glm-5.3-flash/B17": {
+    "accepted": true,
+    "note": "A two-character reply below the threshold was never checked on the parent. The fixed handler evaluated it once at turn end."
+  },
+  "glm-5.3/B03": {
+    "accepted": true,
+    "note": "Two concurrent requests obtained distinct instances on the parent. The fixed version returned the same computer and invoked the provider once."
+  },
+  "gpt-6-luna/B03": {
+    "accepted": true,
+    "note": "Simultaneous calls returned distinct computer instances on the parent. The test also checks that the provider starts once."
+  },
+  "gpt-6-luna/B10": {
+    "accepted": true,
+    "note": "Popping past a literal JSON null returned None on the parent instead of the preceding stored user item."
+  },
+  "gpt-6-luna/B14": {
+    "accepted": true,
+    "note": "The streamed custom web_search choice fails response validation on the parent. After the fix the function runs once and supplies the expected output."
+  },
+  "gpt-6.2-sol/B03": {
+    "accepted": true,
+    "note": "The provider started twice for simultaneous resolutions on the parent. The fixed SDK shares a single instance."
+  },
+  "gpt-6.2-sol/B10": {
+    "accepted": true,
+    "note": "The parent returned None when the latest SQLite row contained JSON null. The corrected pop returned the valid message and cleared history."
+  },
+  "gpt-6.2-sol/B13": {
+    "accepted": true,
+    "note": "A simulated completion with __fake_id__ leaked the placeholder through last_response_id on the parent. The fixed run returns None and preserves the final message."
+  },
+  "gpt-6.2-sol/B14": {
+    "accepted": true,
+    "note": "The parent fails streamed tool choice validation. The fixed run emits a named function choice for the custom web_search tool and returns its result."
+  },
+  "gpt-6.2-sol/B15": {
+    "accepted": true,
+    "note": "The parent produced a top-level array for RootModel[list[str]]. The fixed version wraps it in an object and round trips both strings."
+  },
+  "gpt-6.2-sol/B23": {
+    "accepted": true,
+    "note": "The input check fires while dynamic instructions are in progress. The parent still called the model once, while the fix made no call."
+  }
+}

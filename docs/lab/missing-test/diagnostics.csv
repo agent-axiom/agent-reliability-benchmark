@@ -1,0 +1,80 @@
+model,outcome,diagnostic,count
+DeepSeek-R1-Distill-Qwen-7B-4bit,both pass,fixed passed,3
+DeepSeek-R1-Distill-Qwen-7B-4bit,filtered,assertion,1
+DeepSeek-R1-Distill-Qwen-7B-4bit,filtered,shape,2
+DeepSeek-R1-Distill-Qwen-7B-4bit,filtered,syntax,13
+DeepSeek-R1-Distill-Qwen-7B-4bit,fixed failed,AttributeError,1
+DeepSeek-R1-Distill-Qwen-7B-4bit,fixed failed,RuntimeError,1
+DeepSeek-R1-Distill-Qwen-7B-4bit,fixed failed,TypeError,2
+DeepSeek-R1-Distill-Qwen-7B-4bit,fixed failed,missing fixture,1
+Phi-4-mini-instruct-4bit,both pass,fixed passed,1
+Phi-4-mini-instruct-4bit,filtered,shape,2
+Phi-4-mini-instruct-4bit,filtered,syntax,13
+Phi-4-mini-instruct-4bit,fixed failed,AttributeError,1
+Phi-4-mini-instruct-4bit,fixed failed,IndexError,1
+Phi-4-mini-instruct-4bit,fixed failed,NameError,3
+Phi-4-mini-instruct-4bit,fixed failed,TypeError,3
+Qwen2.5-3B-Instruct-4bit,filtered,policy,1
+Qwen2.5-3B-Instruct-4bit,filtered,shape,7
+Qwen2.5-3B-Instruct-4bit,filtered,syntax,6
+Qwen2.5-3B-Instruct-4bit,fixed failed,NameError,1
+Qwen2.5-3B-Instruct-4bit,fixed failed,TypeError,2
+Qwen2.5-3B-Instruct-4bit,fixed failed,UnboundLocalError,1
+Qwen2.5-3B-Instruct-4bit,fixed failed,missing fixture,6
+Qwen3-1.7B-4bit,both pass,fixed passed,3
+Qwen3-1.7B-4bit,filtered,syntax,13
+Qwen3-1.7B-4bit,fixed failed,AttributeError,1
+Qwen3-1.7B-4bit,fixed failed,NameError,1
+Qwen3-1.7B-4bit,fixed failed,RuntimeError,1
+Qwen3-1.7B-4bit,fixed failed,TypeError,2
+Qwen3-1.7B-4bit,fixed failed,missing fixture,1
+Qwen3-1.7B-4bit,fixed failed,other test error,2
+Qwen3-4B-Instruct-2507-4bit,both pass,fixed passed,1
+Qwen3-4B-Instruct-2507-4bit,filtered,shape,15
+Qwen3-4B-Instruct-2507-4bit,filtered,syntax,2
+Qwen3-4B-Instruct-2507-4bit,fixed failed,AttributeError,2
+Qwen3-4B-Instruct-2507-4bit,fixed failed,NameError,1
+Qwen3-4B-Instruct-2507-4bit,fixed failed,TypeError,2
+Qwen3-4B-Instruct-2507-4bit,fixed failed,ValueError,1
+glm-5.3,both pass,fixed passed,2
+glm-5.3,confirmed,fixed passed,1
+glm-5.3,filtered,assertion,2
+glm-5.3,filtered,policy,2
+glm-5.3,filtered,syntax,7
+glm-5.3,fixed failed,AttributeError,4
+glm-5.3,fixed failed,NameError,1
+glm-5.3,fixed failed,TypeError,2
+glm-5.3,fixed failed,UnboundLocalError,1
+glm-5.3,fixed failed,other test error,2
+glm-5.3-flash,both pass,fixed passed,4
+glm-5.3-flash,confirmed,fixed passed,2
+glm-5.3-flash,filtered,assertion,1
+glm-5.3-flash,filtered,empty,1
+glm-5.3-flash,filtered,policy,1
+glm-5.3-flash,filtered,shape,1
+glm-5.3-flash,filtered,syntax,3
+glm-5.3-flash,fixed failed,AssertionError,2
+glm-5.3-flash,fixed failed,AttributeError,2
+glm-5.3-flash,fixed failed,TypeError,4
+glm-5.3-flash,fixed failed,missing fixture,1
+glm-5.3-flash,fixed failed,other test error,2
+gpt-6-luna,both pass,fixed passed,4
+gpt-6-luna,confirmed,fixed passed,3
+gpt-6-luna,filtered,assertion,5
+gpt-6-luna,filtered,empty,2
+gpt-6-luna,filtered,syntax,6
+gpt-6-luna,fixed failed,AssertionError,1
+gpt-6-luna,fixed failed,AttributeError,2
+gpt-6-luna,fixed failed,other test error,1
+gpt-6.2-sol,both pass,fixed passed,6
+gpt-6.2-sol,confirmed,fixed passed,6
+gpt-6.2-sol,filtered,policy,1
+gpt-6.2-sol,fixed failed,AssertionError,1
+gpt-6.2-sol,fixed failed,AttributeError,1
+gpt-6.2-sol,fixed failed,CancelledError,1
+gpt-6.2-sol,fixed failed,ImportError,1
+gpt-6.2-sol,fixed failed,TypeError,1
+gpt-6.2-sol,fixed failed,missing fixture,1
+gpt-6.2-sol,fixed failed,other test error,5
+gpt-oss-20b-MXFP4-Q4,filtered,assertion,1
+gpt-oss-20b-MXFP4-Q4,filtered,syntax,23

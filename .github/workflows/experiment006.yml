@@ -1,0 +1,16 @@
+name: Experiment 006 replay
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s experiment006
+      - run: python3 experiment006/report.py
+      - run: python3 experiment006/sensitivity.py
+      - run: git diff --exit-code -- docs/lab/missing-test experiment006/RESULTS.md experiment006/name-only.json

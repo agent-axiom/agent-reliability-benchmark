@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[006 · Can an Agent Write the Missing Test?](https://reliability.kosarevsky.dev/lab/missing-test/)** · [240 submissions](https://reliability.kosarevsky.dev/lab/missing-test/experiment006.jsonl) · [Scores](https://reliability.kosarevsky.dev/lab/missing-test/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment006)
+
+The ten configurations from 005 write pytest functions for the same 24 historical defects. Inspect the generated code, repeated runs and review notes. Model outputs are untrusted text.
+
 **[005 · Real Bugs, Blind Evaluation](https://reliability.kosarevsky.dev/lab/real-bugs/)** · [960 choices](https://reliability.kosarevsky.dev/lab/real-bugs/experiment005.jsonl) · [24 verified fixes](https://reliability.kosarevsky.dev/lab/real-bugs/experiment005-cases.jsonl) · [Scores](https://reliability.kosarevsky.dev/lab/real-bugs/summary.csv) · [Method](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment005)
 
 Can you pick the test that reproduces a reported symptom? Try the blind challenge, then compare ten setups and three simple selectors across four orders. All cases come from the OpenAI Agents SDK for Python.

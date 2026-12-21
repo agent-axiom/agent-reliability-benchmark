@@ -1,0 +1,192 @@
+{
+  "Qwen2.5-3B-Instruct-4bit/B05": {
+    "digest": "36f426ed7e04a22050841e507d9c066a6c045c7c71d54b40428223b0338e4c92",
+    "pairs": [
+      [
+        "pass",
+        "pass"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen2.5-3B-Instruct-4bit/B10": {
+    "digest": "b1f1c3e40ec6dbcf0b9c378555a78c9aeee499b35cb4f3519578a537cf92b4b5",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen2.5-3B-Instruct-4bit/B11": {
+    "digest": "195769f35e546375dbf3dcf8f9588ec8d2236df74919963d19ac82021de6e6a0",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen2.5-3B-Instruct-4bit/B14": {
+    "digest": "b60515407a5c12945b64e1fefaf466101a8a19f3bc5e3e082285d328dadb2329",
+    "pairs": [
+      [
+        "error",
+        "error"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen2.5-3B-Instruct-4bit/B15": {
+    "digest": "e13b66c6ecf1d59d64455942f2e014736642114d98edcf9f9535428c25c0dd8e",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen2.5-3B-Instruct-4bit/B17": {
+    "digest": "40273c799aafa0fcf8a348bcdb5ee04fda3ee49f52153fc1601d9db1e0f16b76",
+    "pairs": [
+      [
+        "error",
+        "error"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen3-4B-Instruct-2507-4bit/B01": {
+    "digest": "c5b66ff1d8bf6f4267c1cf7238e2c4b774d5f84388eb85f83fde44cf674fea07",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen3-4B-Instruct-2507-4bit/B02": {
+    "digest": "1f5d1ef7f08672722a2b6ca5ff28b376bae938166a46c879b05db3aacc17d9eb",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen3-4B-Instruct-2507-4bit/B05": {
+    "digest": "c7d40a84908f2ace3e9ed00197f58aa2e9f647f8bf7b10034c2ebec977d9591e",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen3-4B-Instruct-2507-4bit/B08": {
+    "digest": "6c07cec1a69f3e3dce5d02ae7ca2dc0021048d3786ae6c8ffe109c0b7e6a67f3",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen3-4B-Instruct-2507-4bit/B09": {
+    "digest": "db8f96316712eca0f6bf82f147ad150e5352f2a24cfd2a115a834573fd18c111",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen3-4B-Instruct-2507-4bit/B10": {
+    "digest": "6d432de2c5f72d9cfddfa0d50ce9570ddf91de4c5b6c8c58fbb3ca09880d0a1a",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen3-4B-Instruct-2507-4bit/B11": {
+    "digest": "f4b87f572f2900a32fcb9456a6f71db3c400b5ec957aeaee2c8d76d0e53232f0",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen3-4B-Instruct-2507-4bit/B14": {
+    "digest": "45051e9d2c8b7bf52dab98b098693c995e0b36995ab009a44b15a168086f4599",
+    "pairs": [
+      [
+        "pass",
+        "pass"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen3-4B-Instruct-2507-4bit/B17": {
+    "digest": "7d300600159c7685491e7a8437dc403f299732736c5b1bc6295f9bdd13363f0c",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen3-4B-Instruct-2507-4bit/B18": {
+    "digest": "6f0140bbbe0bc3aa04f7fb5aa65d0d02b791b94d1b4cef3ee6ccb352dc5ffb5a",
+    "pairs": [
+      [
+        "pass",
+        "pass"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen3-4B-Instruct-2507-4bit/B19": {
+    "digest": "e64cecf514a1b64824600b6f39bc7f25d0aed8efad74ca43a2a0fb49fa9ce719",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen3-4B-Instruct-2507-4bit/B20": {
+    "digest": "a8c79cfc96597ff61653c50226da2312393b4dde44a309779d100d09b57cbc8d",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  },
+  "Qwen3-4B-Instruct-2507-4bit/B23": {
+    "digest": "cecf69af34562ad2d31c6616913fd9d74aaaba348b3d92cf4c8557392c6c4d41",
+    "pairs": [
+      [
+        "fail",
+        "fail"
+      ]
+    ],
+    "screen": "ready"
+  }
+}

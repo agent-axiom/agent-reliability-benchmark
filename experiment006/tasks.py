@@ -9,7 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
-from experiment001.protocol import CLOUD, LOCAL
+from experiment001.protocol import CLOUD, LOCAL  # noqa: E402
 
 MODELS = CLOUD + LOCAL
 BANK = json.loads((ROOT / "experiment005/cases.json").read_text())

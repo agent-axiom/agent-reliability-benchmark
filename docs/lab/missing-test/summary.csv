@@ -1,0 +1,11 @@
+model,attempts,screened_in,fixed_pass,both_pass,first_pair,stable,confirmed,at_token_limit,api_units,selection_robust
+gpt-6.2-sol,24,23,12,6,6,6,6,0,10322400,24
+gpt-6-luna,24,11,7,4,3,3,3,14,1010070,22
+glm-5.3-flash,24,17,6,4,2,2,2,4,754575,17
+glm-5.3,24,13,3,2,1,1,1,8,8130020,19
+DeepSeek-R1-Distill-Qwen-7B-4bit,24,8,3,3,0,0,0,3,0,2
+Qwen3-1.7B-4bit,24,11,3,3,0,0,0,0,0,5
+Phi-4-mini-instruct-4bit,24,9,1,1,0,0,0,5,0,0
+Qwen3-4B-Instruct-2507-4bit,24,7,1,1,0,0,0,1,0,7
+Qwen2.5-3B-Instruct-4bit,24,10,0,0,0,0,0,4,0,6
+gpt-oss-20b-MXFP4-Q4,24,0,0,0,0,0,0,14,0,0

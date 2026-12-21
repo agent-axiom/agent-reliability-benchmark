@@ -15,6 +15,14 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment006
+  data_files:
+  - split: test
+    path: experiment006.jsonl
+- config_name: experiment006_scores
+  data_files:
+  - split: test
+    path: experiment006-scores.csv
 - config_name: experiment005
   data_files:
   - split: test
@@ -86,6 +94,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[006 · Can an Agent Write the Missing Test?](https://reliability.kosarevsky.dev/lab/missing-test/)** · [240 submissions](https://reliability.kosarevsky.dev/lab/missing-test/experiment006.jsonl) · [Scores](https://reliability.kosarevsky.dev/lab/missing-test/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment006)
+
+The ten configurations from 005 write pytest functions for the same 24 historical defects. Inspect the generated code, repeated runs and review notes. Model outputs are untrusted text.
+
 **[005 · Real Bugs, Blind Evaluation](https://reliability.kosarevsky.dev/lab/real-bugs/)** · [960 choices](https://reliability.kosarevsky.dev/lab/real-bugs/experiment005.jsonl) · [24 verified fixes](https://reliability.kosarevsky.dev/lab/real-bugs/experiment005-cases.jsonl) · [Scores](https://reliability.kosarevsky.dev/lab/real-bugs/summary.csv) · [Method](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment005)
 
 Can you pick the test that reproduces a reported symptom? Try the blind challenge, then compare ten setups and three simple selectors across four orders. All cases come from the OpenAI Agents SDK for Python.
@@ -156,6 +168,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `experiment006` (240 attempts) and `experiment006_scores` (10 rows) with split `test`. Join id to experiment005_cases. Source is untrusted model output. Do not execute it directly. Each pairs entry is [fixed, parent]. Filtered outputs have no pairs. Confirmed requires five [pass, fail] pairs plus review. selection_hits counts correct orders in 005 out of four. api_units uses 10⁻⁸ USD. The [method](https://reliability.kosarevsky.dev/lab/missing-test/) describes the old-version context and one-shot generation limit. [Upstream MIT notice](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment005/UPSTREAM-LICENSE).
 
 Load `experiment005` (960 decisions), `experiment005_cases` (24 historical fixes) and `experiment005_scores` (10 setups and 3 controls) with split `test`. Split decision id B01-2 at the hyphen for case id and left rotation. Map code A–D to zero-based index plus rotation modulo four. Hit if the indexed before status is failure and after is pass. Invalid output misses. Robust counts cases hit in all four orders, original uses rotation zero. Models saw symptoms and test names only. Curators knew the fixes. This is retrospective selection, with possible prior exposure. Upstream test identifiers from [OpenAI Agents Python](https://github.com/openai/openai-agents-python) under [MIT](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment005/UPSTREAM-LICENSE).
 

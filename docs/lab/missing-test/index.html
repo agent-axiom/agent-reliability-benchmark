@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Can an Agent Write the Missing Test? · Agent Anvil 006</title>
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <style>
+      section {
+        min-width: 0;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.8fr 1fr;
+        align-items: center;
+        gap: 28px;
+      }
+      .hero h1 {
+        font-size: clamp(34px, 5.1vw, 66px);
+      }
+      figure {
+        margin: 0;
+        padding: 22px;
+        border-radius: 18px;
+        background: #09251fc7;
+      }
+      figure strong {
+        display: block;
+        font-size: clamp(36px, 5vw, 58px);
+        line-height: 1.15;
+        letter-spacing: -0.05em;
+      }
+      figure hr {
+        border: 0;
+        border-top: 1px solid #437067;
+        margin: 16px 0;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 2.2fr repeat(4, 1fr);
+        gap: 12px;
+        text-align: left;
+        align-items: center;
+        font-variant-numeric: tabular-nums;
+        border: 0;
+        border-bottom: 1px solid #dae6dc;
+        border-radius: 0;
+        padding: 12px 6px;
+        width: 100%;
+        font-size: 14px;
+      }
+      .row span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .row[aria-pressed="true"],
+      .row:hover {
+        background: #e6f7ee;
+      }
+      .row i {
+        display: block;
+        height: 5px;
+        border-radius: 5px;
+        background: #8291ae;
+        margin-top: 5px;
+      }
+      .row span:last-child i {
+        background: #08764e;
+      }
+      #strip {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 6px;
+        margin: 15px 0;
+      }
+      #strip button {
+        font-size: 13px;
+        padding: 10px 0;
+        border: none;
+        min-width: 0;
+      }
+      #strip [aria-pressed="true"] {
+        outline: 2px solid #153d35;
+      }
+      .good {
+        background: #b9efd0;
+      }
+      .bad {
+        background: #ffdcc7;
+      }
+      .muted {
+        background: #e8eae6;
+      }
+      .even {
+        background: #dee6fe;
+      }
+      #detail {
+        border-top: 1px solid #e3e6df;
+        padding-top: 15px;
+      }
+      #detail h3 {
+        font-size: 21px;
+        margin: 10px 0;
+      }
+      #attempts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      #attempts span {
+        padding: 8px 10px;
+        font-size: 14px;
+        border-radius: 8px;
+      }
+      pre {
+        background: #102e29;
+        color: #dcf6ea;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        max-height: 460px;
+        overflow: auto;
+        border-radius: 14px;
+        padding: 16px;
+        font:
+          13px/1.65 ui-monospace,
+          monospace;
+      }
+      label {
+        display: block;
+        margin-top: 15px;
+      }
+      select {
+        max-width: 100%;
+        display: block;
+      }
+      #legend {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      #legend span {
+        border-radius: 6px;
+        padding: 4px 8px;
+      }
+      @media (max-width: 700px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        #strip {
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .row {
+          grid-template-columns: 1.6fr repeat(4, 1fr);
+          font-size: 12px;
+          gap: 4px;
+          padding: 10px 1px;
+        }
+        figure strong {
+          display: inline;
+          font-size: 28px;
+          margin-right: 8px;
+        }
+      }
+      #funnel {
+        display: flex;
+        min-height: 30px;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      #funnel div:first-child {
+        background: #789089;
+      }
+      #funnel div:nth-child(2) {
+        background: #ec9568;
+      }
+      #funnel div:nth-child(3) {
+        background: #879de0;
+      }
+      #funnel div:last-child {
+        background: #168052;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../real-bugs/">005 · Test selection</a
+      ><a href="../chaos/">Chaos Lab</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">AGENT ANVIL / EXPERIMENT 006</div>
+          <h1>Can an agent write the <span>missing test?</span></h1>
+          <p>
+            Ten models. The same 24 historical bugs as Experiment 005. This time
+            each model writes a pytest function from a symptom and an example
+            from the older codebase.
+          </p>
+          <a href="#results">Compare models ↓</a> &nbsp;
+          <a href="#inspect">Inspect a test ↓</a>
+        </div>
+        <figure>
+          <strong id="covered"></strong>bugs caught by at least one model
+          <hr />
+          <strong id="total"></strong>tests confirmed across all attempts
+        </figure>
+      </section>
+      <section id="results">
+        <h2>From generated code to a regression test</h2>
+        <p>
+          Each row begins with 24 attempts. A useful test passes after the fix
+          and fails on the older version. We repeat promising pairs five times
+          in total, then review the cause of failure.
+        </p>
+        <div class="row">
+          <span>Model</span><span>Admitted</span><span>Fixed pass</span
+          ><span>First pair</span><span>Verified</span>
+        </div>
+        <div id="board"></div>
+        <h3>Where attempts ended</h3>
+        <div id="funnel"></div>
+        <p id="loss"></p>
+        <small
+          >Admitted means the source passed the syntax, format and policy
+          filter. Fixed pass includes tests that also passed on the old version.
+          First pair requires a failure during the test call on the parent.
+          Verified requires five matching pairs and review.</small
+        >
+      </section>
+      <section id="inspect">
+        <h2>Inside a submission</h2>
+        <label>Model<select id="model"></select></label>
+        <p id="summary"></p>
+        <div id="legend">
+          <span class="good">Verified</span><span class="even">Passed both</span
+          ><span class="bad">Other outcome</span
+          ><span class="muted">Filtered</span>
+        </div>
+        <div id="strip"></div>
+        <div id="detail" aria-live="polite">
+          <b id="verdict"></b>
+          <h3 id="symptom"></h3>
+          <p id="focus"></p>
+          <div id="attempts"></div>
+          <p id="note"></p>
+          <a id="pr">Upstream fix ↗</a>
+          <h3>Raw model response</h3>
+          <small id="meta"></small>
+          <pre id="code" tabindex="0"></pre>
+          <small
+            >Untrusted model output, shown as plain text. Do not execute outside
+            an isolated environment.</small
+          >
+        </div>
+      </section>
+      <section>
+        <h2>What changed from 005?</h2>
+<p>GPT-6.2 Sol consistently selected the relevant test for all 24 cases in 005. It wrote a verified test for six. The tasks and scoring rules differ. GPT-OSS produced 23 syntax or compilation failures and one response without an assert, leaving no executable attempts under this protocol.</p>
+<p>Did strict naming hide working tests? In a separate follow-up, we renamed 19 functions without changing their bodies. Three passed on both versions. None caught a bug. This analysis is excluded from the primary scores.</p>
+<h2>Scope and evidence</h2>
+        <p>
+          We used real OpenAI Agents SDK for Python revisions. Both sides share
+          the parent test module and helpers. The upstream regression tests
+          independently reproduced all 24 bugs. The models received a focus hint
+          and a neighboring example. They never received the fix or the target
+          test. Public code may have appeared in training.
+        </p>
+        <p>
+          Each configuration generated once per case. Five repeats rerun the
+          same code. Models use different decoding settings. The API estimate
+          excludes local compute. This small, curated sample measures guided
+          test writing in a single SDK.
+        </p>
+        <p>
+          <a href="summary.csv">Scores CSV</a> ·
+          <a href="diagnostics.csv">Diagnostics</a> ·
+          <a href="name-only.csv">Name-only replay</a> ·
+          <a href="experiment006.jsonl">Responses &amp; outcomes</a> ·
+          <a
+            href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment006"
+            >Protocol &amp; code</a
+          >
+          ·
+          <a
+            href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
+            >Hugging Face</a
+          >
+        </p>
+      </section>
+    </main>
+    <script src="study.js"></script>
+    <script src="view.js"></script>
+  </body>
+</html>
