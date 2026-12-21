@@ -1,0 +1,362 @@
+[
+  {
+    "id": "B01",
+    "pr": "6866",
+    "symptom": "After choosing a different model for one call, later connections unexpectedly use it too.",
+    "tests": [
+      "tests.realtime.test_openai_realtime.TestEventHandlingRobustness::test_malformed_frame_after_session_output[opt-out]",
+      "tests.realtime.test_openai_realtime.TestConnectionLifecycle::test_connect_with_call_id_and_model_raises_error",
+      "tests.realtime.test_openai_realtime.TestEventHandlingRobustness::test_malformed_frame_diagnostics_respect_model_data_redaction[binary-opt-out]",
+      "tests.realtime.test_openai_realtime.TestConnectionLifecycle::test_model_override_is_scoped_to_one_run[transport]"
+    ],
+    "parent": "fe618f2b9acf57d3428c5e78b69be18a32ceece2",
+    "fix": "569ed3cecda6096d45ca0dd8286467bbc6a194c9",
+    "path": "tests/realtime/test_openai_realtime.py",
+    "expected": "tests.realtime.test_openai_realtime.TestConnectionLifecycle::test_model_override_is_scoped_to_one_run[transport]"
+  },
+  {
+    "id": "B02",
+    "pr": "6865",
+    "symptom": "An image from the desktop disappears when the conversation is loaded again.",
+    "tests": [
+      "tests.memory.test_openai_conversations_session.TestOpenAIConversationsSessionConcurrentAccess::test_concurrent_first_writes_share_one_conversation",
+      "tests.memory.test_openai_conversations_session.TestOpenAIConversationsSessionConcurrentAccess::test_multiple_sessions_different_conversation_ids",
+      "tests.memory.test_openai_conversations_session.TestOpenAIConversationsSessionConstructor::test_init_with_conversation_id_and_client",
+      "tests.memory.test_openai_conversations_session::test_replay_computer_screenshot[None]"
+    ],
+    "parent": "d88bdeb6aaff29326ecc743c104199eaca17ed88",
+    "fix": "fe618f2b9acf57d3428c5e78b69be18a32ceece2",
+    "path": "tests/memory/test_openai_conversations_session.py",
+    "expected": "tests.memory.test_openai_conversations_session::test_replay_computer_screenshot[None]"
+  },
+  {
+    "id": "B03",
+    "pr": "6856",
+    "symptom": "Two simultaneous callers start the same desktop provider twice.",
+    "tests": [
+      "tests.test_computer_tool_lifecycle::test_concurrent_computer_resolution[success]",
+      "tests.test_computer_tool_lifecycle::test_dispose_computer_failure_respects_tool_data_policy[False]",
+      "tests.test_computer_tool_lifecycle::test_concurrent_runs_keep_computer_provider_instances_isolated",
+      "tests.test_computer_tool_lifecycle::test_start_hook_replaces_computer_before_initialization[True-True]"
+    ],
+    "parent": "dc5035536fd64e1c4ee17f7faa31cf1ec02ea506",
+    "fix": "b07ee0930a2a070d1cc4935478d049fd556e3b44",
+    "path": "tests/test_computer_tool_lifecycle.py",
+    "expected": "tests.test_computer_tool_lifecycle::test_concurrent_computer_resolution[success]"
+  },
+  {
+    "id": "B04",
+    "pr": "6828",
+    "symptom": "One incoming check raises and the report loses the checks that already finished.",
+    "tests": [
+      "tests.test_guardrails::test_guardrail_via_agent_and_run_config_equivalent",
+      "tests.test_guardrails::test_input_guardrail_exception_reports_completed_results",
+      "tests.test_guardrails::test_invalid_input_guardrail_raises_user_error",
+      "tests.test_guardrails::test_input_guardrail_decorator_with_name_and_run_in_parallel"
+    ],
+    "parent": "5e0a4509f5554cc6a168a9102c48668027cecf85",
+    "fix": "d5d3b09bbb81fd821cb3fc0811f7a1c1727a47d7",
+    "path": "tests/test_guardrails.py",
+    "expected": "tests.test_guardrails::test_input_guardrail_exception_reports_completed_results"
+  },
+  {
+    "id": "B05",
+    "pr": "6806",
+    "symptom": "Editing the next model request turns a previous tool's typed result into a string.",
+    "tests": [
+      "tests.test_call_model_input_filter::test_call_model_input_filter_invalid_return_type_raises",
+      "tests.test_call_model_input_filter::test_call_model_input_filter_async_streamed",
+      "tests.test_call_model_input_filter::test_call_model_input_filter_keeps_duplicate_item_order_non_streamed",
+      "tests.test_call_model_input_filter::test_call_model_input_filter_preserves_structured_tool_output[run]"
+    ],
+    "parent": "bbd14130480597d42f2e64c7cab10ddc4c2cbe3c",
+    "fix": "510ae4b53f909252fab2146777f361dc14f831b2",
+    "path": "tests/test_call_model_input_filter.py",
+    "expected": "tests.test_call_model_input_filter::test_call_model_input_filter_preserves_structured_tool_output[run]"
+  },
+  {
+    "id": "B06",
+    "pr": "6738",
+    "symptom": "The live run cannot tell an aborted handoff check apart from a user stopping the run.",
+    "tests": [
+      "tests.test_handoff_input_guardrails::test_guarded_approval_handoff_fails_closed[error-True]",
+      "tests.test_handoff_input_guardrails::test_handoff_checks_only_destination_once[True-True]",
+      "tests.test_handoff_input_guardrails::test_stream_checkpoint_during_check_cannot_bypass_it",
+      "tests.test_handoff_input_guardrails::test_stream_distinguishes_cancelled_guard_from_caller_cancellation[hybrid]"
+    ],
+    "parent": "00133bb9649738545f0a2454813a272b9c2d5c18",
+    "fix": "27255a638b5075005cc2ce20d6256202713b693a",
+    "path": "tests/test_handoff_input_guardrails.py",
+    "expected": "tests.test_handoff_input_guardrails::test_stream_distinguishes_cancelled_guard_from_caller_cancellation[hybrid]"
+  },
+  {
+    "id": "B07",
+    "pr": "6657",
+    "symptom": "After saving and restoring an interrupted run, the nested agent result handler loses the original call context.",
+    "tests": [
+      "tests.test_agent_as_tool::test_agent_as_tool_preserves_scope_for_nested_run_context_wrapper",
+      "tests.test_agent_as_tool::test_agent_as_tool_cancellation_with_backlog_stops_nested_run[handler]",
+      "tests.test_agent_as_tool::test_agent_tool_extractor_keeps_invocation_after_json_resume[approve-non_streamed]",
+      "tests.test_agent_as_tool::test_agent_as_tool_explicit_run_config_overrides_parent_context"
+    ],
+    "parent": "668174cd6bb72bb7c5869166874f7ba450ea4fad",
+    "fix": "3032ec1090dd3224452d5a6e0df014f831e0738d",
+    "path": "tests/test_agent_as_tool.py",
+    "expected": "tests.test_agent_as_tool::test_agent_tool_extractor_keeps_invocation_after_json_resume[approve-non_streamed]"
+  },
+  {
+    "id": "B08",
+    "pr": "6524",
+    "symptom": "A delegated agent starts work while the outer request is still being checked.",
+    "tests": [
+      "tests.test_input_guardrail_tool_cancellation::test_nested_input_rejection_cancels_pending_outer_guardrail",
+      "tests.test_input_guardrail_tool_cancellation::test_end_hook_failure_after_rejection_preserves_tool_cleanup[True]",
+      "tests.test_input_guardrail_tool_cancellation::test_agent_tool_waits_for_parent_input_verdict[False-False-False]",
+      "tests.test_input_guardrail_tool_cancellation::test_parallel_input_guardrail_can_invoke_its_own_agent_tool[True]"
+    ],
+    "parent": "140ecf58461ba758174b5e6a14f9ee97cce843d4",
+    "fix": "3803b782ef9be56c9b1d68f42e340b0e8fbb3f7a",
+    "path": "tests/test_input_guardrail_tool_cancellation.py",
+    "expected": "tests.test_input_guardrail_tool_cancellation::test_agent_tool_waits_for_parent_input_verdict[False-False-False]"
+  },
+  {
+    "id": "B09",
+    "pr": "6492",
+    "symptom": "Replaying document retrieval creates an extra result for a single request.",
+    "tests": [
+      "tests.models.test_openai_chatcompletions::test_chat_completions_warns_once_for_responses_only_reasoning_settings",
+      "tests.models.test_openai_chatcompletions::test_provider_native_extra_args_reach_the_request",
+      "tests.models.test_openai_chatcompletions::test_file_search_history_has_one_tool_reply[False]",
+      "tests.models.test_openai_chatcompletions::test_chat_completions_max_tokens_request_parameter[raw-body-pass-through]"
+    ],
+    "parent": "56c0b77d5869912dd1c0d54b879d2a27b2bd3780",
+    "fix": "8131d3ea8e06d1b89f1f4b6a22ac42debd9f5776",
+    "path": "tests/models/test_openai_chatcompletions.py",
+    "expected": "tests.models.test_openai_chatcompletions::test_file_search_history_has_one_tool_reply[False]"
+  },
+  {
+    "id": "B10",
+    "pr": "6449",
+    "symptom": "Undo stops at a blank database record instead of returning the previous valid item.",
+    "tests": [
+      "tests.memory.test_session::test_sqlite_session_closes_retired_connections_before_the_next_allocation",
+      "tests.memory.test_session::test_sqlite_session_pop_item_skips_corrupt_most_recent[null]",
+      "tests.memory.test_session::test_sqlite_session_memory_pop_item",
+      "tests.memory.test_session::test_sqlite_session_failed_pop_item_releases_write_lock"
+    ],
+    "parent": "c2c518f991c0abe0df97289a05f2f6cf0d11a1e3",
+    "fix": "f5b9a6e8a1efd5d8fe8f3407ac1bce84775ae158",
+    "path": "tests/memory/test_session.py",
+    "expected": "tests.memory.test_session::test_sqlite_session_pop_item_skips_corrupt_most_recent[null]"
+  },
+  {
+    "id": "B11",
+    "pr": "6426",
+    "symptom": "A regular request gets an event stream and the diagnostic fails to explain the format mismatch.",
+    "tests": [
+      "tests.models.test_chatcompletions_stream_eof::test_non_streaming_sse_retry_and_caller_streamed_fallback[AgentsException-expected_requests2]",
+      "tests.models.test_chatcompletions_stream_eof::test_official_stream_accepts_terminal_choice_with_usage_trailer[length-True]",
+      "tests.models.test_chatcompletions_stream_eof::test_official_stream_executes_tool_after_terminal_choice[True]",
+      "tests.models.test_chatcompletions_stream_eof::test_non_streaming_run_rejects_unexpected_sse[buffered]"
+    ],
+    "parent": "050b5b2a93da8cd3f320cc9c9fc6fc2eceae42a0",
+    "fix": "2f8a270dc9f580098a5eac33d0755655ef2467c4",
+    "path": "tests/models/test_chatcompletions_stream_eof.py",
+    "expected": "tests.models.test_chatcompletions_stream_eof::test_non_streaming_run_rejects_unexpected_sse[buffered]"
+  },
+  {
+    "id": "B12",
+    "pr": "6254",
+    "symptom": "Switching agents breaks when the previous answer contains a reasoning section with no visible text.",
+    "tests": [
+      "tests.models.test_openai_chatcompletions::test_handoff_replays_redacted_reasoning_content",
+      "tests.models.test_openai_chatcompletions::test_chat_completions_rejects_responses_only_reasoning_settings_in_strict_mode",
+      "tests.models.test_openai_chatcompletions::test_get_response_with_text_message",
+      "tests.models.test_openai_chatcompletions::test_chat_completions_warns_once_for_responses_only_reasoning_settings"
+    ],
+    "parent": "ccf416dedc92e450d71fd31ae91040343cc69d44",
+    "fix": "6a088afb1efe40e371646006407641e80ae3bd8d",
+    "path": "tests/models/test_openai_chatcompletions.py",
+    "expected": "tests.models.test_openai_chatcompletions::test_handoff_replays_redacted_reasoning_content"
+  },
+  {
+    "id": "B13",
+    "pr": "6258",
+    "symptom": "A dummy identifier from the provider is treated as a real continuation handle in live mode.",
+    "tests": [
+      "tests.test_agent_runner_streamed::test_output_guardrail_exception_raises_from_run_loop_task_before_stream_consumption",
+      "tests.test_agent_runner_streamed::test_blocked_final_persists_tool_items_but_not_the_message[streamed]",
+      "tests.test_agent_runner_streamed::test_streamed_response_id_normalizes_provider_placeholder[__fake_id__-None]",
+      "tests.test_agent_runner_streamed::test_failing_output_guardrail_keeps_the_whole_final_turn[streamed]"
+    ],
+    "parent": "653fea215a0292d38ea840c5dbaaa4de9f449e83",
+    "fix": "39bf3183c04675a2685a3e16de366b6d22e746ce",
+    "path": "tests/test_agent_runner_streamed.py",
+    "expected": "tests.test_agent_runner_streamed::test_streamed_response_id_normalizes_provider_placeholder[__fake_id__-None]"
+  },
+  {
+    "id": "B14",
+    "pr": "6256",
+    "symptom": "A live request for a custom function is routed like a built-in feature when their names collide.",
+    "tests": [
+      "tests.models.test_chatcompletions_stream_eof::test_third_party_stream_preserves_eof_completion[True]",
+      "tests.models.test_chatcompletions_stream_eof::test_streamed_function_choice_named_like_a_hosted_tool[web_search]",
+      "tests.models.test_chatcompletions_stream_eof::test_official_stream_accepts_terminal_choice_with_usage_trailer[length-True]",
+      "tests.models.test_chatcompletions_stream_eof::test_official_stream_executes_tool_after_terminal_choice[True]"
+    ],
+    "parent": "83a878398417ef3b5f759136d77c68a22f6d4da1",
+    "fix": "653fea215a0292d38ea840c5dbaaa4de9f449e83",
+    "path": "tests/models/test_chatcompletions_stream_eof.py",
+    "expected": "tests.models.test_chatcompletions_stream_eof::test_streamed_function_choice_named_like_a_hosted_tool[web_search]"
+  },
+  {
+    "id": "B15",
+    "pr": "6251",
+    "symptom": "A typed return value whose outermost shape is a list cannot be used with strict schemas.",
+    "tests": [
+      "tests.test_output_tool::test_non_strict_root_model_stays_unwrapped",
+      "tests.test_output_tool::test_open_dict_root_model_still_requires_non_strict_mode",
+      "tests.test_output_tool::test_agent_output_schema_strict_rejects_type_coercion",
+      "tests.test_output_tool::test_strict_non_object_root_model[RootModel[list[str]]-value0]"
+    ],
+    "parent": "693aa22d5586addd7a5283dcc66258dc58f8c175",
+    "fix": "e1969b87a8cc90cb033b35b6872e1cd35f270909",
+    "path": "tests/test_output_tool.py",
+    "expected": "tests.test_output_tool::test_strict_non_object_root_model[RootModel[list[str]]-value0]"
+  },
+  {
+    "id": "B16",
+    "pr": "6235",
+    "symptom": "After stopping a queued socket request the next caller cannot get a connection.",
+    "tests": [
+      "tests.models.test_openai_responses::test_websocket_get_retry_advice_marks_request_lock_timeout_replay_safe",
+      "tests.models.test_openai_responses::test_get_response_exposes_request_id",
+      "tests.models.test_openai_responses::test_websocket_cancelled_zero_pool_waiter_allows_next_request[waiting]",
+      "tests.models.test_openai_responses::test_websocket_get_retry_advice_reports_no_response_started_for_stateful_request"
+    ],
+    "parent": "cecd9eb2152c5b1d617bacb7cedbec726cf7ab45",
+    "fix": "f2aff8f76e25858baa3e3ff307191889da8277b9",
+    "path": "tests/models/test_openai_responses.py",
+    "expected": "tests.models.test_openai_responses::test_websocket_cancelled_zero_pool_waiter_allows_next_request[waiting]"
+  },
+  {
+    "id": "B17",
+    "pr": "6178",
+    "symptom": "Very short spoken replies can finish before the final portion is evaluated.",
+    "tests": [
+      "tests.realtime.test_session_guardrails.TestGuardrailFunctionality::test_agent_output_guardrails_triggered",
+      "tests.realtime.test_session_guardrails.TestGuardrailFunctionality::test_turn_end_checks_only_unchecked_output[below_threshold-RealtimeModelOutputTextDeltaEvent]",
+      "tests.realtime.test_session_guardrails.TestGuardrailFunctionality::test_concurrent_guardrail_tasks_interrupt_once_per_response",
+      "tests.realtime.test_session_guardrails.TestGuardrailFunctionality::test_agent_and_run_config_guardrails_not_run_twice"
+    ],
+    "parent": "2a98dcd0563c35ffd3b3ac3bfc95035a50915522",
+    "fix": "dc84a13735dd7818847c20e7e023b0fbad2a88de",
+    "path": "tests/realtime/test_session_guardrails.py",
+    "expected": "tests.realtime.test_session_guardrails.TestGuardrailFunctionality::test_turn_end_checks_only_unchecked_output[below_threshold-RealtimeModelOutputTextDeltaEvent]"
+  },
+  {
+    "id": "B18",
+    "pr": "6039",
+    "symptom": "After a background task finishes the next request is missing the earlier pending call.",
+    "tests": [
+      "tests.memory.test_session_pending_async_calls::test_pending_async_history_and_later_output_reach_runner_request[completed-False-function_call]",
+      "tests.memory.test_session_pending_async_calls::test_generated_and_held_write_cleanup_remain_strict[null-custom_tool_call]",
+      "tests.memory.test_session_pending_async_calls::test_replaced_session_history_is_not_resurrected[compaction]",
+      "tests.memory.test_session_pending_async_calls::test_session_still_prunes_sync_and_unsupported_orphans[emission-in-progress-custom_tool_call]"
+    ],
+    "parent": "9e05bd5bf299a5ddbb25f7fec8da10bf2baf6133",
+    "fix": "f48003a6dba448be21f195c7508ca77e683fe08c",
+    "path": "tests/memory/test_session_pending_async_calls.py",
+    "expected": "tests.memory.test_session_pending_async_calls::test_pending_async_history_and_later_output_reach_runner_request[completed-False-function_call]"
+  },
+  {
+    "id": "B19",
+    "pr": "6042",
+    "symptom": "Retrying a paused live operation drops the original user message.",
+    "tests": [
+      "tests.test_run_state_pending_input::test_streamed_approval_retry_preserves_pending_input_history[single-input]",
+      "tests.test_run_state_pending_input::test_after_turn_resume_admits_input_after_tool_output_exactly_once",
+      "tests.test_run_state_pending_input::test_failed_model_request_does_not_duplicate_admitted_input_on_resume",
+      "tests.test_run_state_pending_input::test_completed_stop_sibling_controls_pending_input[finish-True-True-True]"
+    ],
+    "parent": "5789c7c555b5d3e26104859d84286e412d7b6a9b",
+    "fix": "9e05bd5bf299a5ddbb25f7fec8da10bf2baf6133",
+    "path": "tests/test_run_state_pending_input.py",
+    "expected": "tests.test_run_state_pending_input::test_streamed_approval_retry_preserves_pending_input_history[single-input]"
+  },
+  {
+    "id": "B20",
+    "pr": "6047",
+    "symptom": "A field on a function call changes its external spelling after saving and reading a conversation.",
+    "tests": [
+      "tests.memory.test_openai_conversations_session.TestOpenAIConversationsSessionBasicOperations::test_function_call_wire_alias_survives_session_round_trip",
+      "tests.memory.test_openai_conversations_session.TestOpenAIConversationsSessionConstructor::test_init_with_conversation_id_and_client",
+      "tests.memory.test_openai_conversations_session.TestOpenAIConversationsSessionBatches::test_later_failure_preserves_prefix_and_stops",
+      "tests.memory.test_openai_conversations_session.TestOpenAIConversationsSessionBasicOperations::test_clear_session_retry_after_failed_delete"
+    ],
+    "parent": "6e6707cdcf63c2466f2bc8c6cb026ce3813bdf26",
+    "fix": "5789c7c555b5d3e26104859d84286e412d7b6a9b",
+    "path": "tests/memory/test_openai_conversations_session.py",
+    "expected": "tests.memory.test_openai_conversations_session.TestOpenAIConversationsSessionBasicOperations::test_function_call_wire_alias_survives_session_round_trip"
+  },
+  {
+    "id": "B21",
+    "pr": "6040",
+    "symptom": "When one response check stops the run, the summary loses earlier verdicts.",
+    "tests": [
+      "tests.test_guardrails::test_guardrail_via_agent_and_run_config_equivalent",
+      "tests.test_guardrails::test_output_guardrail_tripwire_snapshot[False]",
+      "tests.test_guardrails::test_input_guardrail_decorator_with_run_in_parallel",
+      "tests.test_guardrails::test_input_guardrail_decorator_with_name_and_run_in_parallel"
+    ],
+    "parent": "0777ee6d9718568670a537d35b647fef79edfe72",
+    "fix": "4bab6ea421bf0c670a35403ccbdee05f4800180c",
+    "path": "tests/test_guardrails.py",
+    "expected": "tests.test_guardrails::test_output_guardrail_tripwire_snapshot[False]"
+  },
+  {
+    "id": "B22",
+    "pr": "6037",
+    "symptom": "Callbacks see the wrong parameter shape when an agent is invoked as a nested operation.",
+    "tests": [
+      "tests.test_agent_as_tool::test_agent_as_tool_cancellation_with_backlog_stops_nested_run[handler]",
+      "tests.test_agent_as_tool::test_agent_as_tool_lifecycle_hooks_receive_structured_input[non_streamed]",
+      "tests.test_agent_as_tool::test_agent_as_tool_deferred_legacy_nested_approval_requires_fresh_decision",
+      "tests.test_agent_as_tool::test_agent_as_tool_default_identity_tracks_the_current_tool_name"
+    ],
+    "parent": "25e7b2e40258cc0910159f35d463b64582ec83f6",
+    "fix": "e3538bdbab271b5c76b3124921b3ee742b4fa20d",
+    "path": "tests/test_agent_as_tool.py",
+    "expected": "tests.test_agent_as_tool::test_agent_as_tool_lifecycle_hooks_receive_structured_input[non_streamed]"
+  },
+  {
+    "id": "B23",
+    "pr": "5644",
+    "symptom": "A model request goes out even though the incoming check already stopped the run during prompt preparation.",
+    "tests": [
+      "tests.test_stream_input_guardrail_timing::test_recorded_tripwire_during_instructions_skips_streamed_model_request",
+      "tests.test_stream_input_guardrail_timing::test_run_streamed_input_guardrail_tripwire_raises[0.02]",
+      "tests.test_stream_input_guardrail_timing::test_run_streamed_input_guardrail_timing_is_consistent[0.02]",
+      "tests.test_stream_input_guardrail_timing::test_run_streamed_input_guardrail_sequences_match_between_fast_and_slow"
+    ],
+    "parent": "3a0c89c8e4ac42fe4134695d3ca5d0275f138f06",
+    "fix": "8ea4333b4f223340739c3039e1a7720082493580",
+    "path": "tests/test_stream_input_guardrail_timing.py",
+    "expected": "tests.test_stream_input_guardrail_timing::test_recorded_tripwire_during_instructions_skips_streamed_model_request"
+  },
+  {
+    "id": "B24",
+    "pr": "5628",
+    "symptom": "The assistant reply stored in a checkpoint is missing when chat history is reconstructed.",
+    "tests": [
+      "tests.models.test_openai_chatcompletions::test_chat_completions_requests_normalize_dictionary_agent_settings[dictionary]",
+      "tests.models.test_openai_chatcompletions::test_chat_completions_rejects_responses_only_reasoning_settings_in_strict_mode",
+      "tests.models.test_openai_chatcompletions::test_runner_replays_checkpoint_assistant_text",
+      "tests.models.test_openai_chatcompletions::test_runner_replays_openai_conversation_assistant_history[statusless-streaming]"
+    ],
+    "parent": "27c75c5f9c5fd957d28c04fb7e9eeacaad4630a9",
+    "fix": "8ffdf21a155755666c4ec0cb23009ddc3d7aa022",
+    "path": "tests/models/test_openai_chatcompletions.py",
+    "expected": "tests.models.test_openai_chatcompletions::test_runner_replays_checkpoint_assistant_text"
+  }
+]
