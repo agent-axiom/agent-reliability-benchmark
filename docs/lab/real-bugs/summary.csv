@@ -1,0 +1,14 @@
+model,robust,original,hits,changed,invalid
+gpt-6.2-sol,24,24,96,0,0
+gpt-6-luna,22,23,94,2,0
+glm-5.3,19,24,90,5,0
+glm-5.3-flash,17,23,88,7,1
+Qwen3-4B-Instruct-2507-4bit,7,18,66,17,0
+Qwen2.5-3B-Instruct-4bit,6,13,53,15,0
+Qwen3-1.7B-4bit,5,12,50,18,0
+DeepSeek-R1-Distill-Qwen-7B-4bit,2,10,38,20,0
+Phi-4-mini-instruct-4bit,0,11,42,23,0
+gpt-oss-20b-MXFP4-Q4,0,11,37,24,0
+Word overlap,4,7,32,16,0
+Longest name,3,4,13,1,0
+First option,0,6,24,24,0

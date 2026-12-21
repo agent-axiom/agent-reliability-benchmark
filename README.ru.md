@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[005 · Реальные дефекты, слепой выбор теста](https://reliability.kosarevsky.dev/lab/real-bugs/)** · [960 решений](https://reliability.kosarevsky.dev/lab/real-bugs/experiment005.jsonl) · [24 исправления](https://reliability.kosarevsky.dev/lab/real-bugs/experiment005-cases.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/real-bugs/summary.csv)
+
+Выберите тест по описанию симптома и сравните свой ответ с десятью моделями на истории OpenAI Agents SDK для Python.
+
 **[004 · Найдёт ли бенчмарк опасный релиз?](https://reliability.kosarevsky.dev/lab/releases/)** · [400 решений](https://reliability.kosarevsky.dev/lab/releases/experiment004.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/releases/summary.csv)
 
 Все десять конфигураций выявили десять искусственных дефектов на четырёх вариантах меню. Стратегия «всегда повторять» достигла того же результата. Сравните точность решений и ложные тревоги.

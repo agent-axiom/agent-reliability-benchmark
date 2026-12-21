@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Real Bugs, Blind Evaluation · Agent Anvil 005</title>
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <style>
+      section {
+        min-width: 0;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 22px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(34px, 5vw, 64px);
+      }
+      figure {
+        padding: 18px;
+        margin: 0;
+        border: 1px solid #72b9a5;
+        border-radius: 16px;
+      }
+      figure b {
+        font-size: 30px;
+        display: block;
+      }
+      #choices,
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 18px 0;
+      }
+      #choices button {
+        text-align: left;
+        font-size: 16px;
+        line-height: 1.45;
+        padding: 16px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      #choices button:hover,
+      .good {
+        background: #d5f4df !important;
+      }
+      .bad {
+        background: #ffe2cb !important;
+      }
+      #answer {
+        border-left: 4px solid #126c55;
+        padding-left: 16px;
+      }
+      #answer:empty {
+        display: none;
+      }
+      #question {
+        margin-top: 16px;
+        font-size: 21px;
+      }
+      label {
+        display: block;
+        margin-top: 16px;
+      }
+      select {
+        max-width: 100%;
+      }
+      .rank {
+        display: grid;
+        width: 100%;
+        grid-template-columns: 2fr 2fr 1fr 1fr;
+        align-items: center;
+        gap: 14px;
+        border: 0;
+        border-bottom: 1px solid #dee5dd;
+        border-radius: 0;
+        padding: 11px 4px;
+        text-align: left;
+        font-variant-numeric: tabular-nums;
+      }
+      .rank span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .rank[aria-pressed="true"],
+      .rank:hover {
+        background: #eff7ee;
+      }
+      .rank i {
+        display: block;
+        border-radius: 3px;
+        background: #158260;
+        height: 7px;
+        margin-top: 4px;
+      }
+      #heat {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 5px;
+        margin: 14px 0;
+      }
+      #heat button {
+        min-width: 0;
+        padding: 10px 0;
+        font-size: 13px;
+        border: none;
+      }
+      #heat small {
+        font-weight: 400;
+      }
+      #heat button[aria-pressed="true"] {
+        outline: 2px solid #163f38;
+      }
+      #orders {
+        padding: 14px;
+        background: #f1f5ef;
+        border-radius: 10px;
+      }
+      @media (max-width: 760px) {
+        .hero,
+        #choices,
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        #heat {
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .rank {
+          grid-template-columns: 1.5fr 1fr 1fr 1fr;
+          font-size: 12px;
+          gap: 6px;
+        }
+        #question {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" alt="" width="30" />Agent Axiom</a
+      ><a href="../">Experiments</a><a href="../releases/">004 · Releases</a
+      ><a href="../chaos/">Chaos Lab</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">AGENT ANVIL / EXPERIMENT 005</div>
+          <h1>Real bugs.<br /><span>Blind evaluation.</span></h1>
+          <p>
+            You have time for one test. Which one reproduces the reported
+            problem? Choose from four checks that ran against real versions of
+            the OpenAI Agents SDK for Python.
+          </p>
+          <a href="#try">Try a case ↓</a> &nbsp;
+          <a href="#results">See the results ↓</a>
+        </div>
+        <figure>
+          <div class="tag">GLM-5.3</div>
+          <b>24 / 24</b>Original order
+          <hr />
+          <b>19 / 24</b>Correct in all four orders
+        </figure>
+      </section>
+      <section id="try">
+        <div class="line">
+          <h2>Pick one regression test</h2>
+          <button id="next">Next case →</button>
+        </div>
+        <label
+          >Historical case
+          <select id="case"></select
+        ></label>
+        <p id="question"></p>
+        <div id="choices"></div>
+        <div id="answer" aria-live="polite"></div>
+        <small
+          >Only the first pick per case counts. Your score stays in this tab
+          until reload.</small
+        >
+        <p id="counter"></p>
+      </section>
+      <section id="results">
+        <h2>Who keeps picking the right test?</h2>
+        <p>
+          Each model saw 24 symptoms in four cyclic orders. A case counts in the
+          first column only with four correct choices. “Changed” counts cases
+          where the chosen test varied. The last three rows are simple rules.
+        </p>
+        <div class="rank">
+          <span>Selector</span><span>All orders</span><span>First order</span
+          ><span>Changed</span>
+        </div>
+        <div id="board"></div>
+        <p id="who"></p>
+        <small
+          >Choose a row, then a case. Each tile shows hits out of four. Green
+          means four hits.</small
+        >
+        <div id="heat"></div>
+        <div id="orders" aria-live="polite"></div>
+      </section>
+      <section>
+        <h2>What was blind?</h2>
+        <p>
+          The models saw a paraphrased symptom and four test names. We withheld
+          source code, diffs, PR numbers, outcomes and answer keys. The curator
+          knew the fixes. Public tests may have appeared in training data. The
+          eventual regression test was already in the menu, so this evaluates
+          test selection. It does not measure independent bug discovery.
+        </p>
+        <p>
+          For each fix we ran four tests from its test module on both source
+          revisions twice. One failed on the parent and passed on the fix. The
+          other three passed on both. Original module runs are reported
+          separately. Failures elsewhere can be unrelated or
+          environment-specific.
+        </p>
+        <p>
+          OpenAI used strict JSON, GLM a single tool, and local MLX models a
+          constrained letter. Each order ran once. Order and sampling effects
+          can coexist. The 960 choices cover 24 defects in one SDK.
+        </p>
+        <p>
+          <a href="experiment005-cases.jsonl">Cases &amp; evidence</a> ·
+          <a href="experiment005.jsonl">Decisions</a> ·
+          <a href="summary.csv">CSV</a> ·
+          <a
+            href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment005"
+            >Reproduce</a
+          >
+          ·
+          <a
+            href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
+            >Hugging Face</a
+          >
+        </p>
+      </section>
+    </main>
+    <script src="data.js"></script>
+    <script src="view.js"></script>
+  </body>
+</html>

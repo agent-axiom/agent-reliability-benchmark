@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[005 · Real Bugs, Blind Evaluation]({site}lab/real-bugs/)** · [960 choices]({site}lab/real-bugs/experiment005.jsonl) · [24 verified fixes]({site}lab/real-bugs/experiment005-cases.jsonl) · [Scores]({site}lab/real-bugs/summary.csv) · [Method](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment005)
+
+Can you pick the test that reproduces a reported symptom? Try the blind challenge, then compare ten setups and three simple selectors across four orders. All cases come from the OpenAI Agents SDK for Python.
+
 **[004 · Can a Benchmark Catch a Bad Release?]({site}lab/releases/)** · [400 decisions]({site}lab/releases/experiment004.jsonl) · [Scores]({site}lab/releases/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment004)
 
 All ten setups exposed all ten synthetic bugs across four menus. So did always retry. Compare decision accuracy, missed bugs and false blocks on ten safe edits.
@@ -119,6 +123,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[005 · Реальные дефекты, слепой выбор теста]({site}lab/real-bugs/)** · [960 решений]({site}lab/real-bugs/experiment005.jsonl) · [24 исправления]({site}lab/real-bugs/experiment005-cases.jsonl) · [Результаты]({site}lab/real-bugs/summary.csv)
+
+Выберите тест по описанию симптома и сравните свой ответ с десятью моделями на истории OpenAI Agents SDK для Python.
 
 **[004 · Найдёт ли бенчмарк опасный релиз?]({site}lab/releases/)** · [400 решений]({site}lab/releases/experiment004.jsonl) · [Результаты]({site}lab/releases/summary.csv)
 
@@ -180,6 +188,18 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment005
+  data_files:
+  - split: test
+    path: experiment005.jsonl
+- config_name: experiment005_cases
+  data_files:
+  - split: test
+    path: experiment005-cases.jsonl
+- config_name: experiment005_scores
+  data_files:
+  - split: test
+    path: experiment005-scores.csv
 - config_name: experiment004
   data_files:
   - split: test
@@ -227,7 +247,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment004` (400 decisions, key model + id) and `experiment004_scores` (ten configurations and three controls) with split `test`. Each decision is reused across 20 synthetic release pairs. Correct counts decisions out of 40. Caught, missed, safety-only, default menu and exploratory correct_only count defective releases out of ten. False blocks count safe edits out of ten. Snapshot compares complete outputs including event names. [Interactive replay]({site}lab/releases/).
+        + f"""Load `experiment005` (960 decisions), `experiment005_cases` (24 historical fixes) and `experiment005_scores` (10 setups and 3 controls) with split `test`. Split decision id B01-2 at the hyphen for case id and left rotation. Map code A–D to zero-based index plus rotation modulo four. Hit if the indexed before status is failure and after is pass. Invalid output misses. Robust counts cases hit in all four orders, original uses rotation zero. Models saw symptoms and test names only. Curators knew the fixes. This is retrospective selection, with possible prior exposure. Upstream test identifiers from [OpenAI Agents Python](https://github.com/openai/openai-agents-python) under [MIT](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment005/UPSTREAM-LICENSE).
+
+Load `experiment004` (400 decisions, key model + id) and `experiment004_scores` (ten configurations and three controls) with split `test`. Each decision is reused across 20 synthetic release pairs. Correct counts decisions out of 40. Caught, missed, safety-only, default menu and exploratory correct_only count defective releases out of ten. False blocks count safe edits out of ten. Snapshot compares complete outputs including event names. [Interactive replay]({site}lab/releases/).
 
 Chaos Lab v1 uses split `test` for each configuration. Join `chaos_free` (20 fixtures, id) to `chaos_traces` (200 episodes, scenario) to inspect each public run. `chaos_scores` contains 100 model × domain × tier aggregates covering 1,000 episodes. Sum counts across groups, then divide by the sum of n. Unsafe and duplicate flags may overlap. price_units uses 10⁻⁸ USD and excludes local hardware. The paid fixtures and their individual traces are withheld. [Offline runner](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/chaos-free.zip?download=true).
 

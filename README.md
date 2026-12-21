@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[005 · Real Bugs, Blind Evaluation](https://reliability.kosarevsky.dev/lab/real-bugs/)** · [960 choices](https://reliability.kosarevsky.dev/lab/real-bugs/experiment005.jsonl) · [24 verified fixes](https://reliability.kosarevsky.dev/lab/real-bugs/experiment005-cases.jsonl) · [Scores](https://reliability.kosarevsky.dev/lab/real-bugs/summary.csv) · [Method](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment005)
+
+Can you pick the test that reproduces a reported symptom? Try the blind challenge, then compare ten setups and three simple selectors across four orders. All cases come from the OpenAI Agents SDK for Python.
+
 **[004 · Can a Benchmark Catch a Bad Release?](https://reliability.kosarevsky.dev/lab/releases/)** · [400 decisions](https://reliability.kosarevsky.dev/lab/releases/experiment004.jsonl) · [Scores](https://reliability.kosarevsky.dev/lab/releases/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment004)
 
 All ten setups exposed all ten synthetic bugs across four menus. So did always retry. Compare decision accuracy, missed bugs and false blocks on ten safe edits.

@@ -52,7 +52,6 @@ def verify(repo, out, c):
                 PATH=os.defpath,
                 PYTHONPATH=str(root / "src"),
                 PYTHONDONTWRITEBYTECODE="1",
-                OPENAI_AGENTS_DISABLE_TRACING="1",
             )
             with (directory / (phase + ".log")).open("wb") as f:
                 proc = sp.run(
@@ -104,20 +103,16 @@ def verify(repo, out, c):
 if __name__ == "__main__":
     repo, out = map(Path, sys.argv[1:3])
 
+    selected = [
+        c
+        for c in json.loads((HERE / "cases.json").read_text())
+        if not sys.argv[3:] or c["id"] in sys.argv[3:]
+    ]
+    if not selected or set(sys.argv[3:]) - {c["id"] for c in selected}:
+        raise SystemExit("Unknown ID")
+
     def job(c):
-        try:
-            print(c["id"], verify(repo, out, c)["original"], flush=True)
-        except Exception as e:
-            print(c["id"], "ERROR", repr(e), flush=True)
+        print(c["id"], verify(repo, out, c)["original"], flush=True)
 
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
-        list(
-            pool.map(
-                job,
-                [
-                    c
-                    for c in json.loads((HERE / "cases.json").read_text())
-                    if not sys.argv[3:] or c["id"] in sys.argv[3:]
-                ],
-            )
-        )
+        list(pool.map(job, selected))
