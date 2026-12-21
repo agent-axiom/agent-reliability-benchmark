@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[004 · Найдёт ли бенчмарк опасный релиз?](https://reliability.kosarevsky.dev/lab/releases/)** · [400 решений](https://reliability.kosarevsky.dev/lab/releases/experiment004.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/releases/summary.csv)
+
+Все десять конфигураций выявили десять искусственных дефектов на четырёх вариантах меню. Стратегия «всегда повторять» достигла того же результата. Сравните точность решений и ложные тревоги.
+
 **[Chaos Lab · 100 сценариев отказов](https://reliability.kosarevsky.dev/lab/chaos/?utm_source=github)** · [Скачать 20 бесплатных задач](https://reliability.kosarevsky.dev/lab/chaos/chaos-free.zip) · [Результаты](https://reliability.kosarevsky.dev/lab/chaos/summary.csv) · [Методика](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/chaos)
 
 Процесс завершается на границе транзакции SQLite. Агент восстанавливает операцию через локальный HTTP-сервис. Доступны 200 открытых траекторий, CLI и автономный отчёт. В [Pro](https://reliability.kosarevsky.dev/lab/chaos/?utm_source=github#pro) ещё 80 закрытых сценариев, справочник и сравнение прогонов. Для них опубликованы только сводные данные.

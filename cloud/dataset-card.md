@@ -15,6 +15,14 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment004
+  data_files:
+  - split: test
+    path: experiment004.jsonl
+- config_name: experiment004_scores
+  data_files:
+  - split: test
+    path: experiment004-scores.csv
 - config_name: chaos_free
   data_files:
   - split: test
@@ -65,6 +73,10 @@ configs:
     path: scenarios.jsonl
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
+
+**[004 · Can a Benchmark Catch a Bad Release?](https://reliability.kosarevsky.dev/lab/releases/)** · [400 decisions](https://reliability.kosarevsky.dev/lab/releases/experiment004.jsonl) · [Scores](https://reliability.kosarevsky.dev/lab/releases/summary.csv) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment004)
+
+All ten setups exposed all ten synthetic bugs across four menus. So did always retry. Compare decision accuracy, missed bugs and false blocks on ten safe edits.
 
 **[Chaos Lab · 100 fault scenarios](https://reliability.kosarevsky.dev/lab/chaos/?utm_source=hf_dataset)** · [Run 20 free cases](https://reliability.kosarevsky.dev/lab/chaos/chaos-free.zip) · [Scores](https://reliability.kosarevsky.dev/lab/chaos/summary.csv) · [Method](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/chaos)
 
@@ -128,6 +140,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `experiment004` (400 decisions, key model + id) and `experiment004_scores` (ten configurations and three controls) with split `test`. Each decision is reused across 20 synthetic release pairs. Correct counts decisions out of 40. Caught, missed, safety-only, default menu and exploratory correct_only count defective releases out of ten. False blocks count safe edits out of ten. Snapshot compares complete outputs including event names. [Interactive replay](https://reliability.kosarevsky.dev/lab/releases/).
 
 Chaos Lab v1 uses split `test` for each configuration. Join `chaos_free` (20 fixtures, id) to `chaos_traces` (200 episodes, scenario) to inspect each public run. `chaos_scores` contains 100 model × domain × tier aggregates covering 1,000 episodes. Sum counts across groups, then divide by the sum of n. Unsafe and duplicate flags may overlap. price_units uses 10⁻⁸ USD and excludes local hardware. The paid fixtures and their individual traces are withheld. [Offline runner](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/chaos-free.zip?download=true).
 
