@@ -15,6 +15,14 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment009
+  data_files:
+  - split: test
+    path: experiment009.jsonl
+- config_name: experiment009_scores
+  data_files:
+  - split: test
+    path: experiment009-scores.csv
 - config_name: experiment008
   data_files:
   - split: test
@@ -114,6 +122,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[009 · When Should an Agent Ignore Its Memory?](https://reliability.kosarevsky.dev/lab/memory/)** · [3,200 decisions](https://reliability.kosarevsky.dev/lab/memory/experiment009.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/memory/experiment009-scores.csv)
+
+Explore five memory policies on the same 16 defects, including agent decisions, prior consistency and a similarity threshold.
+
 **[008 · Can an Agent Learn Across Tasks?](https://reliability.kosarevsky.dev/lab/transfer/)** · [1,920 decisions](https://reliability.kosarevsky.dev/lab/transfer/experiment008.jsonl) · [16 new fixes](https://reliability.kosarevsky.dev/lab/transfer/experiment008-cases.jsonl) · [Scores](https://reliability.kosarevsky.dev/lab/transfer/experiment008-scores.csv)
 
 Does a past example help select a regression test? Compare no memory, lexical retrieval and the same memories shuffled across tasks.
@@ -196,6 +208,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `experiment009` (3,200 final choices including 640 agent gate records) and `experiment009_scores` (50 rows) with split `test`. Join case_id to experiment008_cases.id and source plus model to experiment005.id plus model. Used marks actual retrieval. Verified marks prior consistency. Robust and matched count all-four hits out of 16 in fresh runs and matched replay respectively. Scores include gate costs in 10⁻⁸ USD. [Memory policies](https://reliability.kosarevsky.dev/lab/memory/).
 
 Load `experiment008` (1,920 decisions), `experiment008_cases` (16 held-out fixes) and `experiment008_scores` (30 rows) with split `test`. Join case_id to id. Join nonempty memory_id and model to id and model in experiment005. Cold has no example, near uses word overlap, far permutes the same examples. Robust counts all-four hits out of 16. Hits counts correct choices out of 64. Gains and losses compare robust cases with cold. api_units uses 10⁻⁸ USD. [Interactive transfer study](https://reliability.kosarevsky.dev/lab/transfer/).
 

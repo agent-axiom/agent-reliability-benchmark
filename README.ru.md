@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[009 · Когда агенту стоит игнорировать память?](https://reliability.kosarevsky.dev/lab/memory/)** · [3 200 решений](https://reliability.kosarevsky.dev/lab/memory/experiment009.jsonl) · [50 оценок](https://reliability.kosarevsky.dev/lab/memory/experiment009-scores.csv)
+
+Сравнение пяти способов использования памяти на тех же 16 дефектах.
+
 **[008 · Помогает ли опыт прошлых задач?](https://reliability.kosarevsky.dev/lab/transfer/)** · [1 920 решений](https://reliability.kosarevsky.dev/lab/transfer/experiment008.jsonl) · [16 новых исправлений](https://reliability.kosarevsky.dev/lab/transfer/experiment008-cases.jsonl) · [Оценки](https://reliability.kosarevsky.dev/lab/transfer/experiment008-scores.csv)
 
 Выбор регрессионного теста без памяти, с похожим примером и с перемешанными примерами из опыта той же модели.

@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[009 · When Should an Agent Ignore Its Memory?]({site}lab/memory/)** · [3,200 decisions]({site}lab/memory/experiment009.jsonl) · [50 scores]({site}lab/memory/experiment009-scores.csv)
+
+Explore five memory policies on the same 16 defects, including agent decisions, prior consistency and a similarity threshold.
+
 **[008 · Can an Agent Learn Across Tasks?]({site}lab/transfer/)** · [1,920 decisions]({site}lab/transfer/experiment008.jsonl) · [16 new fixes]({site}lab/transfer/experiment008-cases.jsonl) · [Scores]({site}lab/transfer/experiment008-scores.csv)
 
 Does a past example help select a regression test? Compare no memory, lexical retrieval and the same memories shuffled across tasks.
@@ -135,6 +139,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[009 · Когда агенту стоит игнорировать память?]({site}lab/memory/)** · [3 200 решений]({site}lab/memory/experiment009.jsonl) · [50 оценок]({site}lab/memory/experiment009-scores.csv)
+
+Сравнение пяти способов использования памяти на тех же 16 дефектах.
 
 **[008 · Помогает ли опыт прошлых задач?]({site}lab/transfer/)** · [1 920 решений]({site}lab/transfer/experiment008.jsonl) · [16 новых исправлений]({site}lab/transfer/experiment008-cases.jsonl) · [Оценки]({site}lab/transfer/experiment008-scores.csv)
 
@@ -212,6 +220,14 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment009
+  data_files:
+  - split: test
+    path: experiment009.jsonl
+- config_name: experiment009_scores
+  data_files:
+  - split: test
+    path: experiment009-scores.csv
 - config_name: experiment008
   data_files:
   - split: test
@@ -299,7 +315,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment008` (1,920 decisions), `experiment008_cases` (16 held-out fixes) and `experiment008_scores` (30 rows) with split `test`. Join case_id to id. Join nonempty memory_id and model to id and model in experiment005. Cold has no example, near uses word overlap, far permutes the same examples. Robust counts all-four hits out of 16. Hits counts correct choices out of 64. Gains and losses compare robust cases with cold. api_units uses 10⁻⁸ USD. [Interactive transfer study]({site}lab/transfer/).
+        + f"""Load `experiment009` (3,200 final choices including 640 agent gate records) and `experiment009_scores` (50 rows) with split `test`. Join case_id to experiment008_cases.id and source plus model to experiment005.id plus model. Used marks actual retrieval. Verified marks prior consistency. Robust and matched count all-four hits out of 16 in fresh runs and matched replay respectively. Scores include gate costs in 10⁻⁸ USD. [Memory policies]({site}lab/memory/).
+
+Load `experiment008` (1,920 decisions), `experiment008_cases` (16 held-out fixes) and `experiment008_scores` (30 rows) with split `test`. Join case_id to id. Join nonempty memory_id and model to id and model in experiment005. Cold has no example, near uses word overlap, far permutes the same examples. Robust counts all-four hits out of 16. Hits counts correct choices out of 64. Gains and losses compare robust cases with cold. api_units uses 10⁻⁸ USD. [Interactive transfer study]({site}lab/transfer/).
 
 Load `experiment007` (960 fresh attempts) and `experiment007_scores` (50 model-policy rows) with split `test`. Join model and id to experiment006 for the shared first attempt. Compare gains and losses against that baseline. Units count incremental API cost in 10⁻⁸ USD. Pairs are [fixed, parent]. Model outputs are untrusted text. [Compare revisions]({site}lab/repair/).
 

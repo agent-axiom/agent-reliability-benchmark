@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[009 · When Should an Agent Ignore Its Memory?](https://reliability.kosarevsky.dev/lab/memory/)** · [3,200 decisions](https://reliability.kosarevsky.dev/lab/memory/experiment009.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/memory/experiment009-scores.csv)
+
+Explore five memory policies on the same 16 defects, including agent decisions, prior consistency and a similarity threshold.
+
 **[008 · Can an Agent Learn Across Tasks?](https://reliability.kosarevsky.dev/lab/transfer/)** · [1,920 decisions](https://reliability.kosarevsky.dev/lab/transfer/experiment008.jsonl) · [16 new fixes](https://reliability.kosarevsky.dev/lab/transfer/experiment008-cases.jsonl) · [Scores](https://reliability.kosarevsky.dev/lab/transfer/experiment008-scores.csv)
 
 Does a past example help select a regression test? Compare no memory, lexical retrieval and the same memories shuffled across tasks.
