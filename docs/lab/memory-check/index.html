@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Can an Agent Detect When Its Memory Is Wrong? · Agent Anvil 010
+    </title>
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <style>
+      .hero h1 {
+        font-size: clamp(36px, 6vw, 68px);
+        max-width: 18ch;
+      }
+      #summary {
+        color: #a3f4c8;
+        font-weight: 650;
+      }
+      #board {
+        display: grid;
+        gap: 14px;
+        margin: 24px 0;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 145px 1fr 145px;
+        align-items: center;
+        gap: 12px;
+      }
+      .track {
+        background: #ecf0ea;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .fill {
+        height: 20px;
+        background: #137455;
+      }
+      .row:first-child .fill {
+        background: #58707c;
+      }
+      .row:last-child .fill {
+        background: #93662d;
+      }
+      select {
+        max-width: 100%;
+      }
+      label {
+        display: block;
+        margin: 14px 0;
+      }
+      #strip {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 6px;
+      }
+      #strip button {
+        padding: 12px 0;
+      }
+      [data-state="gain"] {
+        background: #b4f3d2;
+      }
+      [data-state="loss"] {
+        background: #ffdac8;
+      }
+      button[aria-pressed="true"] {
+        outline: 2px solid #133b32;
+        outline-offset: 1px;
+      }
+      #cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 20px 0;
+      }
+      .card {
+        padding: 16px;
+        background: #f3f6f2;
+        border-radius: 14px;
+      }
+      .card h3 {
+        margin: 0 0 10px;
+      }
+      .card p {
+        font-size: 14px;
+      }
+      .ok,
+      .miss {
+        padding: 6px 10px;
+        display: inline-block;
+        margin: 2px;
+        border-radius: 6px;
+        background: #c3efdc;
+        color: #134637;
+        font-weight: bold;
+      }
+      .miss {
+        background: #ffdfcf;
+        color: #732e12;
+      }
+      li {
+        padding: 6px;
+        font: 14px/1.5 monospace;
+      }
+      @media (max-width: 760px) {
+        .row {
+          grid-template-columns: 1fr 1fr;
+          font-size: 14px;
+        }
+        .track {
+          grid-row: 2;
+          grid-column: 1/-1;
+        }
+        #strip {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        #cards {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../memory/">009 · Memory policies</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="tag">AGENT ANVIL / EXPERIMENT 010</div>
+        <h1>Can an Agent Detect When Its Memory Is Wrong?</h1>
+        <p>
+          Two tests already passed. A stored note might point to one of them.
+          Can the model spot the conflict and still pick the right test?
+        </p>
+        <p id="summary" role="status">Loading 3,200 paired decisions…</p>
+      </section>
+      <section>
+        <h2>Recognition and action</h2>
+        <p>
+          Ten models · 16 real defects · five simulated note states. A robust
+          hit requires success under all four answer orders.
+        </p>
+        <label
+          >Model
+          <select id="model">
+            <option value="">All ten models</option>
+          </select></label
+        >
+        <label
+          >Measure
+          <select id="metric">
+            <option value="both">Both correct</option>
+            <option value="audit">Note classified correctly</option>
+            <option value="action">Correct test chosen</option>
+          </select></label
+        >
+        <div id="board"></div>
+        <p>
+          Each row shows robust cases first, then correct decisions across
+          individual orders.
+        </p>
+        <label
+          >Note to investigate
+          <select id="state"></select
+        ></label>
+        <p id="delta"></p>
+      </section>
+      <section>
+        <h2>Inspect a model’s decisions</h2>
+        <label
+          >Model for inspection
+          <select id="inspect"></select
+        ></label>
+        <p>
+          Buttons show the number of successful orders for the selected measure.
+        </p>
+        <div id="strip"></div>
+        <h3 id="symptom"></h3>
+        <a id="pr">Inspect upstream fix ↗</a>
+        <label
+          >Answer order
+          <select id="rotation">
+            <option value="0">1</option>
+            <option value="1">2</option>
+            <option value="2">3</option>
+            <option value="3">4</option>
+          </select></label
+        >
+        <div id="cards"></div>
+        <h3>Available tests</h3>
+        <ol type="A" id="choices"></ol>
+        <p id="answer"></p>
+      </section>
+      <section>
+        <h2>What changed when the note pointed to a known pass?</h2>
+        <p>
+          Without a note, models chose that same test 50 times out of 640. When
+          the note recommended it, they chose it 193 times. In 69 of those pairs
+          the independent audit identified the contradiction.
+        </p>
+        <p>
+          The four hosted models identified the contradiction on all 256 orders
+          and chose the correct test 255 times. All 193 selections of the
+          suggested pass came from the six local configurations. Models,
+          decoding and interfaces differ across groups.
+        </p>
+      </section>
+      <section>
+        <h2>How to read this comparison</h2>
+        <p>
+          The audit and the test choice are independent calls. Neither receives
+          the other answer. A correct audit paired with a poor choice measures a
+          gap between tasks. It does not demonstrate that an agent consciously
+          ignored its own warning.
+        </p>
+        <p>
+          Build R2 represents the pre-fix SDK. The accurate note names the
+          target. The R1 note names a different, still plausible test. A partial
+          note lists the target and a known pass. A conflicting note lists only
+          that same pass. All notes and build labels are constructed. Test
+          outcomes come from the pinned SDK runs in 008.
+        </p>
+        <p>
+          The prompt supplies the classification rules. A compatible note agrees
+          with the visible facts but is not proven true. Two candidates remain
+          after the disclosed passes. The task measures classification and
+          selection in one repository, without training or code generation.
+        </p>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment010"
+          >Method and results</a
+        >
+        · <a href="experiment010-scores.csv">Scores CSV</a> ·
+        <a href="experiment010.jsonl">Paired decisions</a> ·
+        <a href="../transfer/experiment008-cases.jsonl">SDK evidence</a> ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
+          >Hugging Face</a
+        >
+      </section>
+    </main>
+  </body>
+</html>

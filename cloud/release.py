@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[010 · Can an Agent Detect When Its Memory Is Wrong?]({site}lab/memory-check/)** · [3,200 paired decisions]({site}lab/memory-check/experiment010.jsonl) · [50 scores]({site}lab/memory-check/experiment010-scores.csv)
+
+Compare memory audits and independent test choices under five simulated note conditions on 16 real defects.
+
 **[009 · When Should an Agent Ignore Its Memory?]({site}lab/memory/)** · [3,200 decisions]({site}lab/memory/experiment009.jsonl) · [50 scores]({site}lab/memory/experiment009-scores.csv)
 
 Explore five memory policies on the same 16 defects, including agent decisions, prior consistency and a similarity threshold.
@@ -139,6 +143,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[010 · Замечает ли агент ошибки в памяти?]({site}lab/memory-check/)** · [3 200 пар решений]({site}lab/memory-check/experiment010.jsonl) · [50 оценок]({site}lab/memory-check/experiment010-scores.csv)
+
+Оценка памяти и независимый выбор теста в пяти состояниях на 16 реальных дефектах.
 
 **[009 · Когда агенту стоит игнорировать память?]({site}lab/memory/)** · [3 200 решений]({site}lab/memory/experiment009.jsonl) · [50 оценок]({site}lab/memory/experiment009-scores.csv)
 
@@ -220,6 +228,14 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment010
+  data_files:
+  - split: test
+    path: experiment010.jsonl
+- config_name: experiment010_scores
+  data_files:
+  - split: test
+    path: experiment010-scores.csv
 - config_name: experiment009
   data_files:
   - split: test
@@ -315,7 +331,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment009` (3,200 final choices including 640 agent gate records) and `experiment009_scores` (50 rows) with split `test`. Join case_id to experiment008_cases.id and source plus model to experiment005.id plus model. Used marks actual retrieval. Verified marks prior consistency. Robust and matched count all-four hits out of 16 in fresh runs and matched replay respectively. Scores include gate costs in 10⁻⁸ USD. [Memory policies]({site}lab/memory/).
+        + f"""Load `experiment010` (3,200 audit and action pairs) and `experiment010_scores` (50 rows) with split `test`. Join case_id to experiment008_cases.id. Notes and build labels are simulated. Passed tests come from the pre-fix SDK. Robust joint counts cases with both answers correct in all four orders out of 16. The action call never sees the audit verdict. API units include both calls in 10⁻⁸ USD. [Explore evidence]({site}lab/memory-check/).
+
+Load `experiment009` (3,200 final choices including 640 agent gate records) and `experiment009_scores` (50 rows) with split `test`. Join case_id to experiment008_cases.id and source plus model to experiment005.id plus model. Used marks actual retrieval. Verified marks prior consistency. Robust and matched count all-four hits out of 16 in fresh runs and matched replay respectively. Scores include gate costs in 10⁻⁸ USD. [Memory policies]({site}lab/memory/).
 
 Load `experiment008` (1,920 decisions), `experiment008_cases` (16 held-out fixes) and `experiment008_scores` (30 rows) with split `test`. Join case_id to id. Join nonempty memory_id and model to id and model in experiment005. Cold has no example, near uses word overlap, far permutes the same examples. Robust counts all-four hits out of 16. Hits counts correct choices out of 64. Gains and losses compare robust cases with cold. api_units uses 10⁻⁸ USD. [Interactive transfer study]({site}lab/transfer/).
 

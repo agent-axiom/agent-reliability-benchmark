@@ -15,6 +15,14 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment010
+  data_files:
+  - split: test
+    path: experiment010.jsonl
+- config_name: experiment010_scores
+  data_files:
+  - split: test
+    path: experiment010-scores.csv
 - config_name: experiment009
   data_files:
   - split: test
@@ -122,6 +130,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[010 · Can an Agent Detect When Its Memory Is Wrong?](https://reliability.kosarevsky.dev/lab/memory-check/)** · [3,200 paired decisions](https://reliability.kosarevsky.dev/lab/memory-check/experiment010.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/memory-check/experiment010-scores.csv)
+
+Compare memory audits and independent test choices under five simulated note conditions on 16 real defects.
+
 **[009 · When Should an Agent Ignore Its Memory?](https://reliability.kosarevsky.dev/lab/memory/)** · [3,200 decisions](https://reliability.kosarevsky.dev/lab/memory/experiment009.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/memory/experiment009-scores.csv)
 
 Explore five memory policies on the same 16 defects, including agent decisions, prior consistency and a similarity threshold.
@@ -208,6 +220,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `experiment010` (3,200 audit and action pairs) and `experiment010_scores` (50 rows) with split `test`. Join case_id to experiment008_cases.id. Notes and build labels are simulated. Passed tests come from the pre-fix SDK. Robust joint counts cases with both answers correct in all four orders out of 16. The action call never sees the audit verdict. API units include both calls in 10⁻⁸ USD. [Explore evidence](https://reliability.kosarevsky.dev/lab/memory-check/).
 
 Load `experiment009` (3,200 final choices including 640 agent gate records) and `experiment009_scores` (50 rows) with split `test`. Join case_id to experiment008_cases.id and source plus model to experiment005.id plus model. Used marks actual retrieval. Verified marks prior consistency. Robust and matched count all-four hits out of 16 in fresh runs and matched replay respectively. Scores include gate costs in 10⁻⁸ USD. [Memory policies](https://reliability.kosarevsky.dev/lab/memory/).
 

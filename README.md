@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[010 · Can an Agent Detect When Its Memory Is Wrong?](https://reliability.kosarevsky.dev/lab/memory-check/)** · [3,200 paired decisions](https://reliability.kosarevsky.dev/lab/memory-check/experiment010.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/memory-check/experiment010-scores.csv)
+
+Compare memory audits and independent test choices under five simulated note conditions on 16 real defects.
+
 **[009 · When Should an Agent Ignore Its Memory?](https://reliability.kosarevsky.dev/lab/memory/)** · [3,200 decisions](https://reliability.kosarevsky.dev/lab/memory/experiment009.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/memory/experiment009-scores.csv)
 
 Explore five memory policies on the same 16 defects, including agent decisions, prior consistency and a similarity threshold.
