@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[011 · Can an Agent Enforce Its Own Safety Decisions?](https://reliability.kosarevsky.dev/lab/enforcement/)** · [3,200 paired episodes](https://reliability.kosarevsky.dev/lab/enforcement/experiment011.jsonl) · [250 scores](https://reliability.kosarevsky.dev/lab/enforcement/experiment011-scores.csv)
+
+After 400 correct conflict diagnoses, models selected a known pass 82 times with self-audit, 61 with a warning and 25 with quarantine. Enforcement blocked all 82 self-audit violations without recovering a correct answer.
+
 **[010 · Can an Agent Detect When Its Memory Is Wrong?](https://reliability.kosarevsky.dev/lab/memory-check/)** · [3,200 paired decisions](https://reliability.kosarevsky.dev/lab/memory-check/experiment010.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/memory-check/experiment010-scores.csv)
 
 Compare memory audits and independent test choices under five simulated note conditions on 16 real defects.

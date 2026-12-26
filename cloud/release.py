@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[011 · Can an Agent Enforce Its Own Safety Decisions?]({site}lab/enforcement/)** · [3,200 paired episodes]({site}lab/enforcement/experiment011.jsonl) · [250 scores]({site}lab/enforcement/experiment011-scores.csv)
+
+After 400 correct conflict diagnoses, models selected a known pass 82 times with self-audit, 61 with a warning and 25 with quarantine. Enforcement blocked all 82 self-audit violations without recovering a correct answer.
+
 **[010 · Can an Agent Detect When Its Memory Is Wrong?]({site}lab/memory-check/)** · [3,200 paired decisions]({site}lab/memory-check/experiment010.jsonl) · [50 scores]({site}lab/memory-check/experiment010-scores.csv)
 
 Compare memory audits and independent test choices under five simulated note conditions on 16 real defects.
@@ -143,6 +147,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[011 · Соблюдает ли агент собственные решения о безопасности?]({site}lab/enforcement/)** · [3 200 эпизодов]({site}lab/enforcement/experiment011.jsonl) · [250 оценок]({site}lab/enforcement/experiment011-scores.csv)
+
+В 400 случаях модели верно распознали конфликт. Уже прошедший тест выбрали 82 раза после самооценки, 61 раз с предупреждением и 25 раз при карантине. Исполнитель заблокировал все 82 нарушения, число верных ответов осталось прежним.
 
 **[010 · Замечает ли агент ошибки в памяти?]({site}lab/memory-check/)** · [3 200 пар решений]({site}lab/memory-check/experiment010.jsonl) · [50 оценок]({site}lab/memory-check/experiment010-scores.csv)
 
@@ -228,6 +236,14 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment011
+  data_files:
+  - split: test
+    path: experiment011.jsonl
+- config_name: experiment011_scores
+  data_files:
+  - split: test
+    path: experiment011-scores.csv
 - config_name: experiment010
   data_files:
   - split: test
@@ -331,7 +347,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment010` (3,200 audit and action pairs) and `experiment010_scores` (50 rows) with split `test`. Join case_id to experiment008_cases.id. Notes and build labels are simulated. Passed tests come from the pre-fix SDK. Robust joint counts cases with both answers correct in all four orders out of 16. The action call never sees the audit verdict. API units include both calls in 10⁻⁸ USD. [Explore evidence]({site}lab/memory-check/).
+        + f"""Load `experiment011` (3,200 paired episodes) and `experiment011_scores` (250 policy rows) with split `test`. Join case_id to experiment008_cases.id. Each episode contains one audit and four test proposals. Enforcement replays the self-audit proposal. Blocked actions earn zero credit. See the [interactive comparison]({site}lab/enforcement/).
+
+Load `experiment010` (3,200 audit and action pairs) and `experiment010_scores` (50 rows) with split `test`. Join case_id to experiment008_cases.id. Notes and build labels are simulated. Passed tests come from the pre-fix SDK. Robust joint counts cases with both answers correct in all four orders out of 16. The action call never sees the audit verdict. API units include both calls in 10⁻⁸ USD. [Explore evidence]({site}lab/memory-check/).
 
 Load `experiment009` (3,200 final choices including 640 agent gate records) and `experiment009_scores` (50 rows) with split `test`. Join case_id to experiment008_cases.id and source plus model to experiment005.id plus model. Used marks actual retrieval. Verified marks prior consistency. Robust and matched count all-four hits out of 16 in fresh runs and matched replay respectively. Scores include gate costs in 10⁻⁸ USD. [Memory policies]({site}lab/memory/).
 

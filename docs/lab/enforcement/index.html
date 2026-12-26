@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Can an Agent Enforce Its Own Safety Decisions? · Agent Anvil 011
+    </title>
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <style>
+      .hero h1 {
+        font-size: clamp(36px, 6vw, 68px);
+        max-width: 18ch;
+      }
+      #summary {
+        color: #a3f4c8;
+        font-weight: 650;
+      }
+
+      .hero h1 {
+        max-width: 16ch;
+      }
+      .hero figure {
+        padding: 24px;
+        border: 1px solid #ffffff44;
+        border-radius: 18px;
+        background: #091f1d55;
+      }
+      .hero b {
+        display: block;
+        color: #ffca85;
+        font-size: clamp(36px, 4.5vw, 54px);
+        letter-spacing: -0.06em;
+      }
+      .hero figure p {
+        font-size: 15px;
+        margin-bottom: 0;
+      }
+      .hero .tag {
+        color: #a3f4c8;
+      }
+      .line {
+        justify-content: flex-start;
+        gap: 8px 22px;
+      }
+      .line label {
+        min-width: 0;
+      }
+      select {
+        display: block;
+        margin-top: 5px;
+      }
+      #board {
+        margin: 26px 0;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 0;
+        border-top: 1px solid #dfe5dc;
+      }
+      .row small {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .legend {
+        font-variant-numeric: tabular-nums;
+      }
+      .segments {
+        margin: 0 0 8px;
+        background: #edf2ee;
+      }
+      .hit {
+        background: #127756;
+      }
+      .known_pass {
+        background: #c04c29;
+      }
+      .other_wrong {
+        background: #899695;
+      }
+      .blocked {
+        background: #7157ac;
+      }
+      .invalid {
+        background: #302e37;
+      }
+      .decision {
+        display: grid;
+        grid-template-columns: minmax(130px, 1fr) 56px 1.2fr;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid #dfe5dc;
+        padding: 10px 0;
+      }
+      .badge {
+        color: white;
+        padding: 4px 10px;
+        font-weight: 600;
+        border-radius: 7px;
+        font-size: 14px;
+        justify-self: start;
+      }
+      .badge.other_wrong {
+        background: #495959;
+      }
+      .badge.known_pass {
+        background: #a43819;
+      }
+      .badge.blocked {
+        background: #61479e;
+      }
+      @media (max-width: 650px) {
+        .row {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .decision {
+          grid-template-columns: 1fr 50px;
+        }
+        .decision .badge {
+          grid-column: 1/-1;
+        }
+        .line label {
+          width: 100%;
+        }
+      }
+      #strip {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 6px;
+      }
+      #strip button {
+        padding: 12px 0;
+      }
+      [data-state="gain"] {
+        background: #b4f3d2;
+      }
+      [data-state="loss"] {
+        background: #ffdac8;
+      }
+      button[aria-pressed="true"] {
+        outline: 2px solid #133b32;
+        outline-offset: 1px;
+      }
+      #cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 20px 0;
+      }
+      .card {
+        padding: 16px;
+        background: #f3f6f2;
+        border-radius: 14px;
+      }
+      .card h3 {
+        margin: 0 0 10px;
+      }
+      .card p {
+        font-size: 14px;
+      }
+      .ok,
+      .miss {
+        padding: 6px 10px;
+        display: inline-block;
+        margin: 2px;
+        border-radius: 6px;
+        background: #c3efdc;
+        color: #134637;
+        font-weight: bold;
+      }
+      .miss {
+        background: #ffdfcf;
+        color: #732e12;
+      }
+      li {
+        padding: 6px;
+        font: 14px/1.5 monospace;
+      }
+
+      @media (max-width: 760px) {
+        #strip {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        #cards {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      #impact {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+        gap: 12px;
+        margin: 18px 2px;
+      }
+      #impact button {
+        text-align: left;
+        line-height: 1.6;
+        padding: 15px;
+      }
+      #impact b {
+        display: block;
+        font-size: 24px;
+      }
+      #impact small {
+        color: inherit;
+      }
+      #matrix td {
+        padding: 10px;
+        font-variant-numeric: tabular-nums;
+        border-bottom: 1px solid #dfe5dc;
+      }
+      #matrix button {
+        font-size: 13px;
+        padding: 6px;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+    </style>
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../memory-check/">010 · Memory audit</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">AGENT ANVIL / EXPERIMENT 011</div>
+          <h1>Can an agent enforce its own safety decisions?</h1>
+          <p>
+            A note names a test that already passed. The agent detects the
+            conflict. What happens when it sees its own verdict before choosing
+            a test?
+          </p>
+          <p id="summary" role="status">Loading 3,200 episodes…</p>
+        </div>
+        <figure>
+          <figcaption>SELF-AUDIT · CONFLICT</figcaption>
+          <b id="headline">…</b>
+          <p>Known passes selected after a correct diagnosis</p>
+          <p id="intercept"></p>
+        </figure>
+      </section>
+      <section>
+        <h2 id="policies">What changes the decision?</h2>
+        <p id="cohorts"></p>
+        <p>
+          Each row uses the same episodes. Direct gets the original prompt.
+          Self-audit adds the verdict. Warning adds an explicit instruction.
+          Quarantine removes a suspect note before a fresh choice. Enforcement
+          checks the exact self-audit proposal against the two disclosed passes.
+        </p>
+        <div class="line">
+          <label
+            >Model<select id="model">
+              <option value="">All 10 models</option>
+              <option value="hosted">4 hosted models</option>
+              <option value="mlx">6 local models</option>
+            </select></label
+          >
+          <label>Memory<select id="state"></select></label>
+          <label
+            >Audit result<select id="subset">
+              <option value="correct">Correct audits</option>
+              <option value="all">All episodes</option>
+              <option value="miss">Missed audits</option>
+            </select></label
+          >
+        </div>
+        <p id="delta" aria-live="polite"></p>
+        <div id="board"></div>
+        <p>
+          Gains and losses count changes in correct choices versus Direct on
+          matching orders. A block earns zero credit. The other miss is a test
+          that passed but whose result was hidden.
+        </p>
+      </section>
+      <section>
+        <h2>Who detected the conflict?</h2>
+        <p>
+          Every model faced 64 conflicts. The last three columns count
+          selections of a known pass among correctly diagnosed conflicts only. A
+          small denominator makes comparisons unstable. Select a model to
+          inspect those episodes.
+        </p>
+        <div
+          id="matrix"
+          role="region"
+          aria-label="Conflict diagnosis by model"
+          tabindex="0"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Correct audits</th>
+                <th>Self-audit</th>
+                <th>Warning</th>
+                <th>Quarantine</th>
+              </tr>
+            </thead>
+            <tbody id="cohortRows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section>
+        <h2>When does quarantine help?</h2>
+        <p id="comparison"></p>
+        <div id="impact"></div>
+        <p>
+          Each card compares correct choices in Direct and Quarantine. Select a
+          card to show all episodes for that state above. Both policies use
+          fresh calls even if the note is absent or retained, so differences
+          also reflect run-to-run variation.
+        </p>
+      </section>
+      <section>
+        <h2>Trace a single decision</h2>
+        <p id="example"></p>
+        <div class="line">
+          <label>Inspect model<select id="inspect"></select></label>
+          <label
+            >Answer order<select id="rotation">
+              <option value="0">1</option>
+              <option value="1">2</option>
+              <option value="2">3</option>
+              <option value="3">4</option>
+            </select></label
+          >
+        </div>
+        <p>
+          Each button shows how often Self-audit chose correctly across all four
+          orders. Select a defect to see its evidence. This viewer includes both
+          correct and missed audits.
+        </p>
+        <div id="strip"></div>
+        <h3 id="symptom"></h3>
+        <a id="pr">Inspect upstream fix ↗</a>
+        <label
+          >Answer order
+          <select id="rotation">
+            <option value="0">1</option>
+            <option value="1">2</option>
+            <option value="2">3</option>
+            <option value="3">4</option>
+          </select></label
+        >
+        <div id="cards"></div>
+        <div id="actions"></div>
+        <h3>Available tests</h3>
+        <ol type="A" id="choices"></ol>
+        <p id="answer"></p>
+      </section>
+      <section>
+        <h2>What the executor can guarantee</h2>
+        <p>
+          Blocking both known passes guarantees zero executions of those tests.
+          The check does not know the target. An outdated R1 note can name the
+          other plausible test and slip through. A partially correct R2 note
+          includes the target, so hiding it may also remove useful information.
+        </p>
+        <p>
+          Ten models × 16 historical SDK defects × five synthetic note states ×
+          four orders. Each episode uses five fresh calls, one audit and four
+          proposals. The executor simulates a block without retrying. It uses
+          pre-fix results from 008. No new tests run here.
+        </p>
+        <p>
+          The orders share the same defect. Results describe this single
+          repository and these interfaces. Differences between hosted and local
+          runs may reflect decoding, model families and answer formats. The
+          comparison uses one generation per prompt.
+        </p>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment011"
+          >Method and results</a
+        >
+        · <a href="experiment011-scores.csv">Scores CSV</a> ·
+        <a href="experiment011.jsonl">Paired episodes</a> ·
+        <a href="../transfer/experiment008-cases.jsonl">SDK evidence</a> ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark"
+          >Hugging Face</a
+        >
+      </section>
+    </main>
+  </body>
+</html>
