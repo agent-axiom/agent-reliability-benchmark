@@ -140,6 +140,9 @@ if __name__ == "__main__":
         w = csv.DictWriter(f, fieldnames=scores[0], lineterminator="\n")
         w.writeheader()
         w.writerows(scores)
+    (OUT / "experiment011-scores.jsonl").write_text(
+        "".join(json.dumps(r, sort_keys=True) + "\n" for r in scores)
+    )
     print(
         len(output),
         "episodes",

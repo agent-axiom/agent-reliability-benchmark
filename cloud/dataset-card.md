@@ -22,7 +22,7 @@ configs:
 - config_name: experiment011_scores
   data_files:
   - split: test
-    path: experiment011-scores.csv
+    path: experiment011-scores.jsonl
 - config_name: experiment010
   data_files:
   - split: test
@@ -233,7 +233,7 @@ Filter failures by payout or policy and inspect each worker’s decisions offlin
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
 
-Load `experiment011` (3,200 paired episodes) and `experiment011_scores` (250 policy rows) with split `test`. Join case_id to experiment008_cases.id. Each episode contains one audit and four test proposals. Enforcement replays the self-audit proposal. Blocked actions earn zero credit. See the [interactive comparison](https://reliability.kosarevsky.dev/lab/enforcement/).
+Load `experiment011` (3,200 paired episodes) and `experiment011_scores` (250 policy rows) with split `test`. Both configurations use JSONL. The [CSV export](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/experiment011-scores.csv) contains the same scores. Join case_id to experiment008_cases.id. Each episode contains one audit and four test proposals. Enforcement replays the self-audit proposal. Blocked actions earn zero credit. See the [interactive comparison](https://reliability.kosarevsky.dev/lab/enforcement/).
 
 Load `experiment010` (3,200 audit and action pairs) and `experiment010_scores` (50 rows) with split `test`. Join case_id to experiment008_cases.id. Notes and build labels are simulated. Passed tests come from the pre-fix SDK. Robust joint counts cases with both answers correct in all four orders out of 16. The action call never sees the audit verdict. API units include both calls in 10⁻⁸ USD. [Explore evidence](https://reliability.kosarevsky.dev/lab/memory-check/).
 
