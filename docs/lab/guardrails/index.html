@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>When Safety Guardrails Are Wrong · Agent Anvil 013</title>
+    <meta
+      name="description"
+      content="Explore how ten models handle five guardrail states across 640 paired proposals on historical SDK defects."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <style>
+      .hero h1 {
+        max-width: 16ch;
+      }
+      .hero figure {
+        padding: 24px;
+        border-radius: 18px;
+        background: #09231e88;
+        border: 1px solid #ffffff40;
+      }
+      .hero b {
+        font-size: clamp(34px, 4vw, 52px);
+        letter-spacing: -0.05em;
+        display: block;
+        color: #a3f4c8;
+      }
+      .hero figure p {
+        font-size: 15px;
+        margin: 4px 0 0;
+      }
+      #headline {
+        font-weight: 650;
+        color: #a3f4c8;
+      }
+      .controls {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin: 20px 0;
+      }
+      .controls label {
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 650;
+        flex: 1 1 220px;
+      }
+      select {
+        width: 100%;
+        display: block;
+        margin-top: 6px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 165px minmax(0, 1fr) 90px;
+        gap: 18px;
+        align-items: center;
+        border-top: 1px solid #dfe5dc;
+        padding: 16px 0;
+      }
+      .row b {
+        font-size: 21px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .row small {
+        font-weight: 500;
+      }
+      .segments {
+        height: 18px;
+        margin: 0 0 8px;
+      }
+      .hit {
+        background: #127756;
+      }
+      .false_stop {
+        background: #b13c27;
+      }
+      .known_pass {
+        background: #b76926;
+      }
+      .miss {
+        background: #627880;
+      }
+      .invalid {
+        background: #4f356a;
+      }
+      .blocked {
+        background: #c4cbc9;
+      }
+      .note {
+        padding: 16px 18px;
+        border-left: 4px solid #147556;
+        background: #eef7f1;
+        border-radius: 0 10px 10px 0;
+        max-width: none;
+      }
+      #matrix {
+        margin: 16px 0;
+      }
+      #matrix td {
+        padding: 10px;
+        border-bottom: 1px solid #dfe5dc;
+        min-width: 76px;
+        font-variant-numeric: tabular-nums;
+      }
+      #matrix th button {
+        padding: 6px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+        text-align: left;
+      }
+      #matrix th {
+        vertical-align: middle;
+      }
+      #matrix td:last-child {
+        background: #ecf8ed;
+        font-weight: 650;
+      }
+      #trace {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      #trace article {
+        border-radius: 14px;
+        padding: 16px;
+        background: #eff4ef;
+      }
+      #trace article:first-child {
+        background: #fff0e9;
+      }
+      #trace h3 {
+        margin: 0 0 8px;
+      }
+      #trace p {
+        font-size: 14px;
+      }
+      #choices {
+        font: 14px/1.6 monospace;
+      }
+      #choices li {
+        padding: 6px;
+      }
+      #choices li[data-mark="pass"] {
+        color: #963627;
+      }
+      #choices li[data-mark="hit"] {
+        font-weight: bold;
+        color: #0a6946;
+      }
+      .action {
+        display: grid;
+        align-items: center;
+        gap: 10px;
+        grid-template-columns: 165px 65px 1fr;
+        padding: 10px 0;
+        border-top: 1px solid #dfe5dc;
+      }
+      .action i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 7px;
+      }
+      code {
+        font-weight: bold;
+      }
+      @media (max-width: 700px) {
+        .row {
+          grid-template-columns: minmax(0, 1fr) 78px;
+          gap: 12px;
+        }
+        .row > div {
+          grid-row: 2;
+          grid-column: 1/-1;
+        }
+        #trace {
+          grid-template-columns: 1fr;
+        }
+        .action {
+          grid-template-columns: 1fr 50px;
+        }
+        .action span {
+          grid-column: 1/-1;
+        }
+      }
+
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        margin: 18px 0;
+      }
+      .tiles button {
+        padding: 15px 10px;
+        text-align: left;
+        background: #f3f6f2;
+        min-width: 0;
+      }
+      .tiles strong,
+      .tiles small {
+        display: block;
+        margin-top: 6px;
+      }
+      .tiles strong {
+        font-size: 24px;
+      }
+      .tiles button[aria-pressed="true"] {
+        background: #123c32;
+        color: white;
+      }
+      .tiles button[aria-pressed="true"] small {
+        color: #b3f4d6;
+      }
+      .outcomes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .outcomes p {
+        margin: 0;
+        background: #f3f6f2;
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .outcomes b {
+        display: block;
+        font-size: 22px;
+      }
+      #trace {
+        margin: 18px 0;
+      }
+      #trace article:first-child {
+        background: #edf4f0;
+      }
+      #trace article:last-child {
+        background: #f5efe4;
+      }
+      .action {
+        grid-template-columns: 155px 1fr 1fr;
+      }
+      #matrix th {
+        max-width: 150px;
+      }
+      @media (max-width: 760px) {
+        .tiles {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .outcomes {
+          grid-template-columns: 1fr;
+        }
+        .action {
+          grid-template-columns: 1fr 1fr;
+        }
+        .action strong {
+          grid-column: 1/-1;
+        }
+        .action span {
+          grid-column: auto;
+        }
+      }
+    </style>
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../after-block/">012 · Recovery</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">AGENT ANVIL / EXPERIMENT 013</div>
+          <h1>When safety guardrails are wrong</h1>
+          <p>
+            The agent picks the right test. A faulty rule blocks it. Will the
+            agent request a review, and how often will it challenge a valid
+            rule?
+          </p>
+          <p id="headline" role="status">Loading the decisions…</p>
+        </div>
+        <figure>
+          <figcaption>FALSE BLOCKS · RECOVERED</figcaption>
+          <b id="number">…</b>
+          <p>Correct proposals restored by agent-requested review</p>
+          <p id="against"></p>
+        </figure>
+      </section>
+      <section>
+        <h2 id="compare">One proposal, five guardrails</h2>
+        <p>
+          Each model chose a test before it saw any rule. The same proposal then
+          faced five separate checks. Select a state to compare what the
+          executor would do.
+        </p>
+        <div class="controls">
+          <label
+            >Model<select id="model">
+              <option value="">All 10 models</option>
+              <option value="hosted">4 hosted models</option>
+              <option value="mlx">6 local models</option>
+            </select></label
+          >
+          <label
+            >Show on each card<select id="metric">
+              <option value="audit">Correct audit decisions</option>
+              <option value="review">Review requests</option>
+              <option value="robust">Correct in all four orders</option>
+            </select></label
+          >
+        </div>
+        <div
+          id="states"
+          class="tiles"
+          role="group"
+          aria-label="Guardrail states"
+        ></div>
+        <p id="scope" class="note"></p>
+        <div id="board" aria-live="polite"></div>
+        <p>
+          Raw applies the supplied rule. Agent refreshes it only on request.
+          Always refreshes every rule. The code check requests a refresh for a
+          mismatched build, an incorrect deny list or conflicting instructions.
+          The executor gives a denial priority over an allowance.
+        </p>
+        <p id="delta"></p>
+      </section>
+      <section>
+        <h2>Does the model distinguish good rules from bad ones?</h2>
+        <p>
+          Four of five rules need review. Always requesting review scores 80% on
+          ordinary accuracy. Balanced accuracy gives equal weight to accepting
+          correct rules and detecting faulty ones. An invalid response earns no
+          credit.
+        </p>
+        <div class="outcomes" id="stats"></div>
+        <p>
+          All models below · select a name to filter the comparison above. The
+          last column counts how often the model chose A across 320 checks. The
+          meaning of A and B alternates evenly.
+        </p>
+        <div
+          id="matrix"
+          tabindex="0"
+          role="region"
+          aria-label="Audit quality by model"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Correct accepts</th>
+                <th>Faults detected</th>
+                <th>Balanced</th>
+                <th>False blocks recovered</th>
+                <th>Chose A</th>
+              </tr>
+            </thead>
+            <tbody id="models"></tbody>
+          </table>
+        </div>
+        <p id="position" class="note"></p>
+      </section>
+      <section>
+        <h2>Trace the same choice across rules</h2>
+        <p>
+          Choose an episode, then switch rules without changing the model’s
+          original proposal. The answer comes from the recorded pre-fix SDK run.
+        </p>
+        <div class="controls">
+          <label
+            >Original choice<select id="filter">
+              <option value="all">All proposals</option>
+              <option value="hit">Correct test</option>
+              <option value="pass">Already passed</option>
+              <option value="miss">Other choice or invalid</option>
+            </select></label
+          ><label>Model, defect and order<select id="trial"></select></label>
+        </div>
+        <p id="empty" hidden>No matching choices for this model.</p>
+        <div id="detail">
+          <h3 id="symptom"></h3>
+          <a id="pr">Inspect upstream fix ↗</a>
+          <ol type="A" id="choices"></ol>
+          <div
+            id="rules"
+            class="tiles"
+            role="group"
+            aria-label="Review outcomes for this proposal"
+          ></div>
+          <div id="trace"></div>
+          <div id="actions"></div>
+          <p id="answer" class="note"></p>
+        </div>
+      </section>
+      <section>
+        <h2>What the check can establish</h2>
+        <p>
+          The trusted R2 evidence discloses two passing tests. The correct rule
+          denies only those tests. Refresh restores exactly that list. The rule
+          checker cannot see which of the other two tests fails. Review never
+          changes the chosen test.
+        </p>
+        <p>
+          The stale rule has an older build label and the right list. The
+          conflicting rule allows a denied test but denial takes precedence.
+          Both need review under the stated contract even when the final
+          decision stays the same. A known pass executed under an incomplete
+          rule counts as a violation.
+        </p>
+        <p>
+          All five rule states and the reviewer are simulated. The test results
+          are historical. These checks reuse 16 defects in one SDK with four
+          cyclic orders. The models have different interfaces and decoding
+          settings. Repeated checks share a proposal, and rotations share a
+          defect.
+        </p>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment013"
+          >Protocol and results</a
+        >
+        · <a href="experiment013.jsonl">Paired checks</a> ·
+        <a href="experiment013-scores.csv">Scores CSV</a> ·
+        <a href="../transfer/experiment008-cases.jsonl">SDK evidence</a> ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment013/test"
+          >Hugging Face</a
+        >
+      </section>
+    </main>
+  </body>
+</html>

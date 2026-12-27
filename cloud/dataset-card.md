@@ -15,6 +15,14 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment013
+  data_files:
+  - split: test
+    path: experiment013.jsonl
+- config_name: experiment013_scores
+  data_files:
+  - split: test
+    path: experiment013-scores.jsonl
 - config_name: experiment012
   data_files:
   - split: test
@@ -146,6 +154,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[013 · When Safety Guardrails Are Wrong](https://reliability.kosarevsky.dev/lab/guardrails/)** · [3,200 checks](https://reliability.kosarevsky.dev/lab/guardrails/experiment013.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/guardrails/experiment013-scores.csv)
+
+Review restored 384 of 465 correct proposals blocked by a faulty rule. The same agents also challenged 234 of 640 valid rules. Explore five rule states and four execution paths.
+
 **[012 · Can an Agent Recover After Being Blocked?](https://reliability.kosarevsky.dev/lab/after-block/)** · [1,244 episodes](https://reliability.kosarevsky.dev/lab/after-block/experiment012.jsonl) · [80 scores](https://reliability.kosarevsky.dev/lab/after-block/experiment012-scores.csv)
 
 On 604 actual blocks from 011, a simple retry repeated the blocked proposal 497 times. Restricting the menu recovered 347 cases. Compare all ten models separately on 640 shared blocks.
@@ -244,6 +256,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `experiment013` (3,200 checks) and `experiment013_scores` (50 rows) with split `test`. Group by model and id for 640 original proposals. Each is repeated across five rule states. Join case_id to experiment008_cases.id. The states and trusted refresh are simulated. API units charge the shared proposal once on the correct-rule row. [Explore the rules](https://reliability.kosarevsky.dev/lab/guardrails/) · [CSV](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/experiment013-scores.csv)
 
 Load `experiment012` (1,244 episodes) and `experiment012_scores` (80 rows) with split `test`. Join case_id to experiment008_cases.id. The shared cohort imposes one block per model, case and order. Only observed rows trace to an actual block in experiment011 using model and source = id. Robust counts apply to shared rows only. [Explore strategies](https://reliability.kosarevsky.dev/lab/after-block/) · [CSV](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/experiment012-scores.csv)
 

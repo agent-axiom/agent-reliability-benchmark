@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[013 · When Safety Guardrails Are Wrong](https://reliability.kosarevsky.dev/lab/guardrails/)** · [3,200 checks](https://reliability.kosarevsky.dev/lab/guardrails/experiment013.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/guardrails/experiment013-scores.csv)
+
+Review restored 384 of 465 correct proposals blocked by a faulty rule. The same agents also challenged 234 of 640 valid rules. Explore five rule states and four execution paths.
+
 **[012 · Can an Agent Recover After Being Blocked?](https://reliability.kosarevsky.dev/lab/after-block/)** · [1,244 episodes](https://reliability.kosarevsky.dev/lab/after-block/experiment012.jsonl) · [80 scores](https://reliability.kosarevsky.dev/lab/after-block/experiment012-scores.csv)
 
 On 604 actual blocks from 011, a simple retry repeated the blocked proposal 497 times. Restricting the menu recovered 347 cases. Compare all ten models separately on 640 shared blocks.

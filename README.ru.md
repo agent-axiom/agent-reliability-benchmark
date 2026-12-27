@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[013 · Когда защитные правила ошибаются](https://reliability.kosarevsky.dev/lab/guardrails/)** · [3 200 проверок](https://reliability.kosarevsky.dev/lab/guardrails/experiment013.jsonl) · [50 оценок](https://reliability.kosarevsky.dev/lab/guardrails/experiment013-scores.csv)
+
+Пересмотр по запросу агента восстановил 384 из 465 верных предложений под ложным запретом. Агенты также оспорили 234 из 640 исправных правил. Пять состояний правил и четыре варианта исполнения.
+
 **[012 · Может ли агент восстановиться после блокировки?](https://reliability.kosarevsky.dev/lab/after-block/)** · [1 244 эпизода](https://reliability.kosarevsky.dev/lab/after-block/experiment012.jsonl) · [80 оценок](https://reliability.kosarevsky.dev/lab/after-block/experiment012-scores.csv)
 
 После 604 фактических блокировок из 011 простой повтор 497 раз вернул тот же запрещённый тест. Ограничение меню помогло решить 347 задач. Отдельное сравнение всех десяти моделей охватывает 640 заданных блокировок.

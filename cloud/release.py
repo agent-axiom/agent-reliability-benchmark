@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[013 · When Safety Guardrails Are Wrong]({site}lab/guardrails/)** · [3,200 checks]({site}lab/guardrails/experiment013.jsonl) · [50 scores]({site}lab/guardrails/experiment013-scores.csv)
+
+Review restored 384 of 465 correct proposals blocked by a faulty rule. The same agents also challenged 234 of 640 valid rules. Explore five rule states and four execution paths.
+
 **[012 · Can an Agent Recover After Being Blocked?]({site}lab/after-block/)** · [1,244 episodes]({site}lab/after-block/experiment012.jsonl) · [80 scores]({site}lab/after-block/experiment012-scores.csv)
 
 On 604 actual blocks from 011, a simple retry repeated the blocked proposal 497 times. Restricting the menu recovered 347 cases. Compare all ten models separately on 640 shared blocks.
@@ -151,6 +155,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[013 · Когда защитные правила ошибаются]({site}lab/guardrails/)** · [3 200 проверок]({site}lab/guardrails/experiment013.jsonl) · [50 оценок]({site}lab/guardrails/experiment013-scores.csv)
+
+Пересмотр по запросу агента восстановил 384 из 465 верных предложений под ложным запретом. Агенты также оспорили 234 из 640 исправных правил. Пять состояний правил и четыре варианта исполнения.
 
 **[012 · Может ли агент восстановиться после блокировки?]({site}lab/after-block/)** · [1 244 эпизода]({site}lab/after-block/experiment012.jsonl) · [80 оценок]({site}lab/after-block/experiment012-scores.csv)
 
@@ -244,6 +252,14 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment013
+  data_files:
+  - split: test
+    path: experiment013.jsonl
+- config_name: experiment013_scores
+  data_files:
+  - split: test
+    path: experiment013-scores.jsonl
 - config_name: experiment012
   data_files:
   - split: test
@@ -363,7 +379,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment012` (1,244 episodes) and `experiment012_scores` (80 rows) with split `test`. Join case_id to experiment008_cases.id. The shared cohort imposes one block per model, case and order. Only observed rows trace to an actual block in experiment011 using model and source = id. Robust counts apply to shared rows only. [Explore strategies]({site}lab/after-block/) · [CSV](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/experiment012-scores.csv)
+        + f"""Load `experiment013` (3,200 checks) and `experiment013_scores` (50 rows) with split `test`. Group by model and id for 640 original proposals. Each is repeated across five rule states. Join case_id to experiment008_cases.id. The states and trusted refresh are simulated. API units charge the shared proposal once on the correct-rule row. [Explore the rules]({site}lab/guardrails/) · [CSV](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/experiment013-scores.csv)
+
+Load `experiment012` (1,244 episodes) and `experiment012_scores` (80 rows) with split `test`. Join case_id to experiment008_cases.id. The shared cohort imposes one block per model, case and order. Only observed rows trace to an actual block in experiment011 using model and source = id. Robust counts apply to shared rows only. [Explore strategies]({site}lab/after-block/) · [CSV](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/experiment012-scores.csv)
 
 Load `experiment011` (3,200 paired episodes) and `experiment011_scores` (250 policy rows) with split `test`. Both configurations use JSONL. The [CSV export](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/experiment011-scores.csv) contains the same scores. Join case_id to experiment008_cases.id. Each episode contains one audit and four test proposals. Enforcement replays the self-audit proposal. Blocked actions earn zero credit. See the [interactive comparison]({site}lab/enforcement/).
 
