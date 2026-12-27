@@ -1,0 +1,16 @@
+name: Experiment 017 replay
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s experiment017
+      - run: python3 experiment017/replay.py
+      - run: python3 experiment017/report.py
+      - run: git diff --exit-code -- docs/lab/reserve experiment017/RESULTS.md
