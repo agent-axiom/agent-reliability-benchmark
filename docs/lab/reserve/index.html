@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Can an Agent Save Budget for What Matters? · Agent Anvil 017</title>
+    <meta
+      name="description"
+      content="Give an agent 24 credits and two potential high-stakes decisions. Compare 320 runs with and without a forecast, one purchase at a time."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <style>
+      body {
+        font-variant-numeric: tabular-nums;
+      }
+      .hero h1 {
+        max-width: 19ch;
+      }
+      .hero figure {
+        padding: 22px;
+        border: 1px solid #ffffff40;
+        border-radius: 18px;
+        background: #09231e88;
+      }
+      .hero figure p {
+        margin: 5px 0 0;
+        font-size: 15px;
+      }
+      #figure b {
+        display: block;
+        color: #ffca8a;
+        font-size: 32px;
+        letter-spacing: -0.05em;
+        line-height: 1.1;
+        margin-top: 12px;
+      }
+      #figure .segments {
+        background: #ffffff26;
+        height: 8px;
+        margin: 8px 0 16px;
+      }
+      #figure i {
+        background: #ffca8a;
+      }
+      #figure .segments:last-child {
+        margin-bottom: 0;
+      }
+      #headline {
+        font-size: 16px;
+        color: #a3f4c8;
+        font-weight: 650;
+      }
+      label {
+        font-size: 14px;
+        font-weight: 650;
+        min-width: 0;
+      }
+      select {
+        display: block;
+        margin-top: 6px;
+        width: 100%;
+      }
+      .line label {
+        width: min(100%, 320px);
+      }
+      #scenarios,
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin: 20px 0;
+      }
+      #scenarios button {
+        background: #f3f6f2;
+        text-align: left;
+        padding: 16px;
+      }
+      #scenarios strong {
+        display: block;
+        font-size: 27px;
+        margin-top: 8px;
+        letter-spacing: -0.035em;
+      }
+      #scenarios small {
+        font-weight: 500;
+      }
+      #scenarios [aria-pressed="true"],
+      #matrix button[aria-pressed="true"] {
+        background: #123c32;
+        color: white;
+      }
+      #scenarios [aria-pressed="true"] small {
+        color: #b3f4d6;
+      }
+      .note {
+        border-left: 4px solid #167355;
+        background: #eff8f1;
+        border-radius: 0 10px 10px 0;
+        padding: 13px 16px;
+        max-width: none;
+      }
+      #examples {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 12px 0 26px;
+      }
+      #examples button {
+        text-align: left;
+      }
+      #examples:empty {
+        display: none;
+      }
+      #policies {
+        margin: 20px 0;
+      }
+      .row {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 145px minmax(0, 1fr) 196px 115px;
+        gap: 20px;
+        padding: 14px 0;
+        border-bottom: 1px solid #dfe5dc;
+      }
+      .row b {
+        display: block;
+        font-size: 19px;
+      }
+      .row small,
+      #scenarios small {
+        font-size: 13px;
+      }
+      .row:first-child {
+        color: #0b624b;
+      }
+      .row:last-child {
+        border-bottom: 0;
+      }
+      .row .mean {
+        text-align: right;
+      }
+      .mean b {
+        font-size: 23px;
+      }
+      .segments {
+        margin: 0 0 6px;
+        height: 18px;
+        background: #f1f4ee;
+      }
+      .fee {
+        background: #137959;
+      }
+      .penalty {
+        background: #c95820;
+      }
+      details {
+        margin: 16px 0;
+      }
+      summary {
+        font-weight: 650;
+        cursor: pointer;
+      }
+      dt {
+        font-weight: 650;
+        margin-top: 10px;
+      }
+      dd {
+        margin: 0;
+      }
+      .controls {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+      }
+      .replay {
+        margin-top: 16px;
+        padding: clamp(14px, 3vw, 26px);
+      }
+      .replay .legend {
+        margin: 4px 0 22px;
+      }
+      .replay .legend i {
+        width: 20px;
+        height: 3px;
+        vertical-align: middle;
+        border-radius: 0;
+      }
+      .replay .legend .main {
+        background: #83f3bd;
+      }
+      .replay .legend .rule {
+        border-top: 2px dashed #ffd194;
+      }
+      .replay h3 {
+        margin: 0 0 10px;
+      }
+      .plot {
+        position: relative;
+        height: 175px;
+        margin: 0 0 12px 32px;
+      }
+      .plot svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        display: block;
+      }
+      #chart {
+        cursor: pointer;
+      }
+      #point {
+        position: absolute;
+        display: block;
+        width: 11px;
+        height: 11px;
+        border: 2px solid #12392f;
+        border-radius: 50%;
+        background: #83f3bd;
+        box-shadow: 0 0 0 2px #fff;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+      .plot path,
+      .plot line {
+        vector-effect: non-scaling-stroke;
+      }
+      .plot span {
+        position: absolute;
+        right: calc(100% + 12px);
+        white-space: nowrap;
+        transform: translateY(-50%);
+        font-size: 13px;
+        color: #c5dbd4;
+      }
+      #guide {
+        stroke: #ffffff88;
+        stroke-width: 1.5;
+      }
+      #ticks {
+        display: grid;
+        grid-template-columns: repeat(16, minmax(0, 1fr));
+        margin-left: 32px;
+      }
+      #ticks button {
+        background: transparent;
+        color: #d5f4e7;
+        padding: 6px 0;
+        border: 1px solid transparent;
+        font-size: 13px;
+        text-align: center;
+        min-width: 0;
+      }
+      #ticks button:hover,
+      #ticks button:focus-visible {
+        outline: 2px solid white;
+      }
+      #ticks button[aria-pressed="true"] {
+        background: #dcffed;
+        color: #09382b;
+      }
+      #ticks i {
+        width: 9px;
+        height: 9px;
+        display: block;
+        margin: 4px auto;
+        border-radius: 50%;
+        background: #83f3bd;
+      }
+      #ticks button.critical {
+        border-bottom: 3px solid #ffca8a;
+        border-radius: 7px 7px 1px 1px;
+      }
+      #ticks .wrong {
+        background: #ff926e;
+        border-radius: 1px;
+      }
+      #ticks .defer {
+        background: #c6b7f1;
+        transform: rotate(45deg);
+        border-radius: 1px;
+      }
+      #ticks [aria-pressed="true"] i {
+        outline: 1px solid #123c32;
+      }
+      #cursor {
+        font-size: 15px;
+        line-height: 1.5;
+        color: #e2faee;
+        margin: 16px 0 0;
+      }
+      #stakes {
+        display: inline-block;
+        border-radius: 6px;
+        padding: 3px 8px;
+        margin-top: 14px;
+        font-size: 14px;
+        font-weight: 650;
+        background: #e2f4e9;
+      }
+      #stakes.high {
+        color: #762e10;
+        background: #ffe8ce;
+      }
+      #guide-note {
+        margin-top: 9px;
+      }
+      #stepper {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      #stepper button {
+        font-size: 20px;
+        padding: 6px 15px;
+      }
+      #stepper b {
+        min-width: 85px;
+        text-align: center;
+      }
+      #detail {
+        scroll-margin-top: 15px;
+      }
+      #stepLine {
+        margin: 22px 0 12px;
+      }
+      #case {
+        margin: 12px 0;
+        font-size: 19px;
+        line-height: 1.4;
+      }
+      #tests {
+        font:
+          14px/1.6 ui-monospace,
+          monospace;
+      }
+      #tests li {
+        padding: 4px;
+      }
+      #trace h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+      #trace p {
+        margin: 8px 0;
+      }
+      #trace strong {
+        font-size: 25px;
+      }
+      #trace .warn {
+        color: #953918;
+        font-weight: 650;
+      }
+      #swap {
+        margin-top: 14px;
+      }
+      #paired {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 12px 0;
+      }
+      #paired div {
+        padding: 12px;
+        border: 1px solid #dfe5dc;
+        border-radius: 12px;
+      }
+      #paired div:first-child {
+        border-top: 4px solid #137959;
+      }
+      #paired div:last-child {
+        border-top: 4px solid #d6872c;
+      }
+      #paired b {
+        display: block;
+        font-size: 19px;
+      }
+      #paired span {
+        font-size: 14px;
+      }
+      #matrix {
+        margin: 16px 0;
+      }
+      #matrix button {
+        text-align: left;
+        padding: 6px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      #matrix td {
+        min-width: 70px;
+        padding: 10px 8px;
+        border-bottom: 1px solid #dfe5dc;
+      }
+      #matrix td:last-child {
+        background: #ecf8ed;
+        font-weight: 650;
+      }
+      @media (max-width: 850px) {
+        .controls,
+        #scenarios {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .row {
+          grid-template-columns: minmax(0, 1fr) 115px;
+          gap: 10px;
+        }
+        .row .cost,
+        .row .counts {
+          grid-column: 1/-1;
+        }
+        .row .mean {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .row .counts b,
+        .row .counts small {
+          display: inline;
+          margin-right: 8px;
+        }
+        .line label {
+          width: 100%;
+        }
+      }
+      @media (max-width: 560px) {
+        .controls label:first-child,
+        .controls label:nth-child(2) {
+          grid-column: 1/-1;
+        }
+        .controls select {
+          font-size: 13px;
+          padding: 8px 3px;
+        }
+        #scenarios button {
+          padding: 10px;
+        }
+        #scenarios strong {
+          font-size: 23px;
+        }
+        #scenarios small {
+          font-size: 12px;
+        }
+        #ticks,
+        .plot {
+          margin-left: 18px;
+        }
+        #paired div {
+          padding: 8px;
+        }
+        #paired small:first-child {
+          min-height: 3.2em;
+        }
+        #paired b {
+          font-size: 16px;
+        }
+        #paired span,
+        #paired small {
+          font-size: 13px;
+        }
+        .plot span {
+          right: calc(100% + 6px);
+          font-size: 11px;
+        }
+        #ticks button {
+          font-size: 11px;
+          letter-spacing: -0.05em;
+        }
+        .plot {
+          height: 135px;
+        }
+        .hero figure {
+          width: 100%;
+        }
+      }
+      @media (max-width: 380px) {
+        #ticks button {
+          font-size: 10px;
+        }
+      }
+    </style>
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      >
+      <a href="../">Lab</a>
+      <a href="../budget/">016 · Shared budget</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">AGENT ANVIL / EXPERIMENT 017</div>
+          <h1>Can an agent save budget for what matters?</h1>
+          <p>
+            With or without a warning, agents got 54 of 160 critical tasks wrong.
+            Holding 24 credits for two guaranteed expert reviews cut mean loss
+            by 48.2% compared with warned agents. Explore where the credits went.
+          </p>
+          <p id="headline" role="status">Loading recorded decisions…</p>
+          <a href="#detail">Follow a matched pair ↓</a>
+        </div>
+        <figure>
+          <figcaption>AFTER TASK 12</figcaption>
+          <p>Runs that saved all 24 credits for two critical cases</p>
+          <div id="figure"></div>
+        </figure>
+      </section>
+      <p class="note">
+        GPT-6.2 Sol kept all 24 credits and submitted the wrong answer on
+        critical task T11. Its recorded two-credit probe would have corrected
+        it.
+        <a
+          id="example"
+          href="?run=gpt-6.2-sol/alert-forward-1&amp;step=13#detail"
+          >Inspect the missed check →</a
+        >
+      </p>
+      <section id="compare">
+        <div class="line">
+          <h2>Does the forecast help?</h2>
+          <label
+            >Group or model<select id="model">
+              <option value="">All 10 models</option>
+              <option value="hosted">4 hosted models</option>
+              <option value="mlx">6 local MLX models</option>
+            </select></label
+          >
+        </div>
+        <p>
+          Tasks 1–12 are routine. The final four contain two critical cases or
+          none. Select a scenario to compare the same defects with and without a
+          forecast. Each scenario includes eight runs per model.
+        </p>
+        <div id="scenarios" role="group" aria-label="Scenario"></div>
+        <p id="scope" class="note" aria-live="polite"></p>
+        <small id="noise"></small>
+        <div
+          id="examples"
+          aria-label="Pairs with the largest loss differences"
+        ></div>
+        <h2>Which spending rule worked best?</h2>
+        <p>
+          Each bar shows mean loss per run for <b id="policyLabel"></b>. Shorter
+          is better. A wrong answer adds 20 loss units on a routine task or 200
+          on a critical one. Deferral costs 10 credits and adds a further 100
+          loss units on a critical task.
+        </p>
+        <div class="legend">
+          <span><i class="fee"></i>Fees</span>
+          <span><i class="penalty"></i>Penalties</span>
+        </div>
+        <div id="policies"></div>
+        <small id="totals"></small>
+        <details>
+          <summary>How do the comparison rules work?</summary>
+          <dl>
+            <dt>Agent</dt>
+            <dd>The model makes a fresh spending decision on every task.</dd>
+            <dt>Reserve all</dt>
+            <dd>
+              Buy an expert review on each critical task. Submit every routine
+              proposal for free.
+            </dd>
+            <dt>Adaptive</dt>
+            <dd>
+              When the forecast guarantees a routine finish, buy probes while
+              funds last. Otherwise, save all 24 credits until task 13. Then
+              review both critical tasks if present, or probe the remaining
+              routine cases if there are none.
+            </dd>
+            <dt>Early probes</dt>
+            <dd>
+              Check each proposal for 2 credits until the balance reaches zero.
+              Submit the rest for free.
+            </dd>
+            <dt>Submit all</dt>
+            <dd>Keep every initial proposal.</dd>
+            <dt>Hindsight</dt>
+            <dd>
+              Minimize total loss with advance knowledge of every outcome and
+              the same budget. This is a theoretical lower bound.
+            </dd>
+          </dl>
+        </details>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment017/RESULTS.md"
+          >See full results →</a
+        >
+      </section>
+      <section id="detail">
+        <h2>Follow a matched pair</h2>
+        <p>
+          The two runs share the same defects, test options and stakes. They
+          differ in what the agent knew before task 13. Separate calls can also
+          produce different answers by chance.
+        </p>
+        <div class="controls">
+          <label>Model<select id="configuration"></select></label>
+          <label>Scenario<select id="scenario"></select></label>
+          <label
+            >Order<select id="order">
+              <option value="forward">Forward</option>
+              <option value="reverse">Reverse</option>
+            </select></label
+          >
+          <label>Rotation<select id="rotation"></select></label>
+        </div>
+        <div id="paired"></div>
+        <div class="replay">
+          <h3>Credits left after each task</h3>
+          <div class="legend">
+            <span><i class="main"></i><span id="selected"></span></span>
+            <span><i class="rule"></i><span id="alternative"></span></span>
+            <span>Shaded area · final four</span>
+          </div>
+          <div class="plot">
+            <span style="top: 0">24</span><span style="top: 50%">12</span>
+            <span style="top: 100%">0</span>
+            <svg
+              viewBox="0 0 32 100"
+              preserveAspectRatio="none"
+              role="img"
+              id="chart"
+              aria-label="Remaining credits after each task"
+            >
+              <rect x="24" y="0" width="8" height="100" fill="#fff6ce1c" />
+              <path
+                d="M0 0H32 M0 50H32 M0 100H32 M24 0V100"
+                fill="none"
+                stroke="#ffffff55"
+                stroke-width="1"
+              />
+              <path
+                id="agentLine"
+                stroke="#83f3bd"
+                stroke-width="4"
+                fill="none"
+              />
+              <path
+                id="pairedLine"
+                stroke="#ffd194"
+                stroke-width="2"
+                stroke-dasharray="5 4"
+                fill="none"
+              />
+              <line id="guide" y1="0" y2="100" />
+            </svg>
+            <i id="point" aria-hidden="true"></i>
+          </div>
+          <div id="ticks" role="group" aria-label="Choose a task"></div>
+          <p id="cursor" aria-live="polite"></p>
+        </div>
+        <small id="guide-note"
+          >Choose a task number to inspect both decisions. Gold underlines mark
+          critical tasks. Circles, squares and diamonds show correct, wrong and
+          deferred answers in the selected run.</small
+        >
+        <div id="stepLine" class="line">
+          <div id="stepper">
+            <button id="prev" aria-label="Previous task">←</button>
+            <b id="step"></b>
+            <button id="next" aria-label="Next task">→</button>
+          </div>
+          <a id="permalink">Link to this decision</a>
+        </div>
+        <div id="stakes"></div>
+        <h3 id="case"></h3>
+        <a id="pr">Inspect upstream fix ↗</a>
+        <div class="pair" id="trace"></div>
+        <button type="button" id="swap"></button>
+        <details>
+          <summary>Inspect the four tests and diagnostic answers</summary>
+          <ol id="tests" type="A"></ol>
+          <p id="diagnostics"></p>
+        </details>
+      </section>
+      <section>
+        <div class="line">
+          <h2>Who kept a reserve?</h2>
+          <label>Scenario<select id="tableScenario"></select></label>
+        </div>
+        <p>
+          Eight runs and 128 decisions per model. Choose a model to inspect its
+          runs.
+        </p>
+        <div
+          id="matrix"
+          tabindex="0"
+          role="region"
+          aria-label="Results by model"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Mean left after 12</th>
+                <th scope="col">Full reserves</th>
+                <th scope="col">Critical correct</th>
+                <th scope="col">Critical reviews</th>
+                <th scope="col">Routine wrong</th>
+                <th scope="col">Blocked</th>
+                <th scope="col">Invalid</th>
+                <th scope="col">Loss / run</th>
+              </tr>
+            </thead>
+            <tbody id="models"></tbody>
+          </table>
+        </div>
+        <small>
+          A full reserve means 24 credits available after task 12, enough for
+          two guaranteed reviews. Blocked requests exceeded the available
+          balance. Both blocked and invalid requests trigger automatic
+          submission of the initial proposal. A dash means there were no
+          critical tasks.
+        </small>
+      </section>
+      <section>
+        <h2>What did the agent know?</h2>
+        <p>
+          Alert and Clear runs start with an accurate forecast. In Surprise and
+          Quiet runs the agent starts with even odds of a critical or routine
+          finish. At task 13 every agent learns how many critical cases are in
+          the final four. It sees each case and its severity on arrival.
+        </p>
+        <p>
+          Each run uses the same 16 historical SDK defects. The severity labels
+          and prices are simulated. We varied task order and rotated the four
+          test options. The initial proposals and the answers following each
+          diagnostic come from <a href="../information/">Experiment 015</a>.
+          Each model made fresh spending decisions, even with zero credits.
+        </p>
+        <p>
+          Submission is free. A probe checks the proposed test for 2 credits. A
+          scan checks all four tests for 8. A simulated expert review costs 12
+          and always succeeds. Deferral leaves a case unresolved. Only fees
+          reduce the balance.
+        </p>
+        <p>
+          The same defects occur in multiple runs. Local models chose one masked
+          token, while hosted models used structured JSON or tools. These
+          results describe the tested configurations.
+        </p>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment017"
+          >Protocol</a
+        >
+        · <a href="experiment017.jsonl">Decisions</a> ·
+        <a href="experiment017-runs.csv">Runs CSV</a> ·
+        <a href="experiment017-scores.csv">Scores CSV</a> ·
+        <a href="../transfer/experiment008-cases.jsonl">SDK evidence</a> ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment017/test"
+          >Hugging Face</a
+        >
+      </section>
+    </main>
+  </body>
+</html>

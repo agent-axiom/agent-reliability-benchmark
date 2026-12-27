@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[017 · Can an Agent Save Budget for What Matters?]({site}lab/reserve/)** · [5,120 decisions]({site}lab/reserve/experiment017.jsonl) · [40 scores]({site}lab/reserve/experiment017-scores.csv) · [320 runs]({site}lab/reserve/experiment017-runs.csv)
+
+An early warning raised the number of hosted runs that saved all 24 credits from 9 to 14 out of 32. Critical errors stayed at three per 64 decisions. Explore all ten models and [the two-credit check GPT-6.2 Sol skipped]({site}lab/reserve/?run=gpt-6.2-sol/alert-forward-1&step=13#detail).
+
 **[016 · Can an Agent Manage a Limited Budget?]({site}lab/budget/)** · [5,120 decisions]({site}lab/budget/experiment016.jsonl) · [40 scores]({site}lab/budget/experiment016-scores.csv) · [320 runs]({site}lab/budget/experiment016-runs.csv)
 
 With one budget for 16 tasks, four hosted configurations cut simulated loss by 11.5% against capped replay of 015 decisions. They spent less on checks and made three more errors. Explore 320 sequences in both task orders.
@@ -167,6 +171,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[017 · Умеет ли агент сберечь бюджет для важных задач?]({site}lab/reserve/)** · [5 120 решений]({site}lab/reserve/experiment017.jsonl) · [40 оценок]({site}lab/reserve/experiment017-scores.csv) · [320 прогонов]({site}lab/reserve/experiment017-runs.csv)
+
+С предупреждением облачные модели сохранили все 24 кредита в 14 сериях из 32, без предупреждения — в девяти. В обоих случаях на 64 критичные задачи пришлось по три ошибки. Сравните десять моделей и [разберите пропущенную проверку GPT-6.2 Sol]({site}lab/reserve/?run=gpt-6.2-sol/alert-forward-1&step=13#detail).
 
 **[016 · Умеет ли агент распоряжаться ограниченным бюджетом?]({site}lab/budget/)** · [5 120 решений]({site}lab/budget/experiment016.jsonl) · [40 оценок]({site}lab/budget/experiment016-scores.csv) · [320 прогонов]({site}lab/budget/experiment016-runs.csv)
 
@@ -276,6 +284,18 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment017
+  data_files:
+  - split: test
+    path: experiment017.jsonl
+- config_name: experiment017_scores
+  data_files:
+  - split: test
+    path: experiment017-scores.jsonl
+- config_name: experiment017_runs
+  data_files:
+  - split: test
+    path: experiment017-runs.jsonl
 - config_name: experiment016
   data_files:
   - split: test
@@ -439,7 +459,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment016` (5,120 decisions), `experiment016_scores` (40 model and budget combinations) and `experiment016_runs` (320 sequences of 16 tasks) with split `test`. Each `model` and `id` pair identifies one decision. Join `case_id` to `experiment008_cases.id` for the SDK defect. Each run starts with a fresh simulated balance. Ten models made new spending decisions using the proposals and diagnostic responses recorded in 015. The same defects appear in two opposite orders with four rotations of the test choices. [Explore budget allocation]({site}lab/budget/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment016)
+        + f"""Load `experiment017` (5,120 decisions), `experiment017_runs` (320 sequences) and `experiment017_scores` (40 model and scenario combinations) with split `test`. Join decisions to runs by `model` and `run_id`, and join `case_id` to `experiment008_cases.id`. Match runs by `model`, `order` and `rotation`. Compare `alert` with `surprise` when two critical tasks arrive in the final four steps, and `clear` with `quiet` when all 16 tasks are routine. Only `alert` and `clear` provide a forecast before step 13. All ten models made fresh spending decisions using the proposals and diagnostic answers recorded in 015. Severity and prices are simulated. [Explore reserves]({site}lab/reserve/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment017)
+
+Load `experiment016` (5,120 decisions), `experiment016_scores` (40 model and budget combinations) and `experiment016_runs` (320 sequences of 16 tasks) with split `test`. Each `model` and `id` pair identifies one decision. Join `case_id` to `experiment008_cases.id` for the SDK defect. Each run starts with a fresh simulated balance. Ten models made new spending decisions using the proposals and diagnostic responses recorded in 015. The same defects appear in two opposite orders with four rotations of the test choices. [Explore budget allocation]({site}lab/budget/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment016)
 
 Load `experiment015` (3,200 episodes), `experiment015_scores` (50 rows) and `experiment015_pairs` (10 model summaries) with split `test`. Each `model` and `id` pair identifies one episode. Join `case_id` to `experiment008_cases.id` for the underlying SDK defect. The five pricing schemes use simulated units. API usage is accounted for separately. [Explore the cost of information]({site}lab/information/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment015)
 

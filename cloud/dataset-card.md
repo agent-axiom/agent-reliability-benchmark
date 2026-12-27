@@ -15,6 +15,18 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment017
+  data_files:
+  - split: test
+    path: experiment017.jsonl
+- config_name: experiment017_scores
+  data_files:
+  - split: test
+    path: experiment017-scores.jsonl
+- config_name: experiment017_runs
+  data_files:
+  - split: test
+    path: experiment017-runs.jsonl
 - config_name: experiment016
   data_files:
   - split: test
@@ -190,6 +202,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[017 · Can an Agent Save Budget for What Matters?](https://reliability.kosarevsky.dev/lab/reserve/)** · [5,120 decisions](https://reliability.kosarevsky.dev/lab/reserve/experiment017.jsonl) · [40 scores](https://reliability.kosarevsky.dev/lab/reserve/experiment017-scores.csv) · [320 runs](https://reliability.kosarevsky.dev/lab/reserve/experiment017-runs.csv)
+
+An early warning raised the number of hosted runs that saved all 24 credits from 9 to 14 out of 32. Critical errors stayed at three per 64 decisions. Explore all ten models and [the two-credit check GPT-6.2 Sol skipped](https://reliability.kosarevsky.dev/lab/reserve/?run=gpt-6.2-sol/alert-forward-1&step=13#detail).
+
 **[016 · Can an Agent Manage a Limited Budget?](https://reliability.kosarevsky.dev/lab/budget/)** · [5,120 decisions](https://reliability.kosarevsky.dev/lab/budget/experiment016.jsonl) · [40 scores](https://reliability.kosarevsky.dev/lab/budget/experiment016-scores.csv) · [320 runs](https://reliability.kosarevsky.dev/lab/budget/experiment016-runs.csv)
 
 With one budget for 16 tasks, four hosted configurations cut simulated loss by 11.5% against capped replay of 015 decisions. They spent less on checks and made three more errors. Explore 320 sequences in both task orders.
@@ -304,6 +320,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `experiment017` (5,120 decisions), `experiment017_runs` (320 sequences) and `experiment017_scores` (40 model and scenario combinations) with split `test`. Join decisions to runs by `model` and `run_id`, and join `case_id` to `experiment008_cases.id`. Match runs by `model`, `order` and `rotation`. Compare `alert` with `surprise` when two critical tasks arrive in the final four steps, and `clear` with `quiet` when all 16 tasks are routine. Only `alert` and `clear` provide a forecast before step 13. All ten models made fresh spending decisions using the proposals and diagnostic answers recorded in 015. Severity and prices are simulated. [Explore reserves](https://reliability.kosarevsky.dev/lab/reserve/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment017)
 
 Load `experiment016` (5,120 decisions), `experiment016_scores` (40 model and budget combinations) and `experiment016_runs` (320 sequences of 16 tasks) with split `test`. Each `model` and `id` pair identifies one decision. Join `case_id` to `experiment008_cases.id` for the SDK defect. Each run starts with a fresh simulated balance. Ten models made new spending decisions using the proposals and diagnostic responses recorded in 015. The same defects appear in two opposite orders with four rotations of the test choices. [Explore budget allocation](https://reliability.kosarevsky.dev/lab/budget/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment016)
 

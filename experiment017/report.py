@@ -1,6 +1,7 @@
 """Build paired comparisons from public decisions without any model calls."""
 
 from collections import defaultdict
+from decimal import Decimal
 from pathlib import Path
 from lab import ARMS, CLOUD, LOCAL
 from replay import DATA, MODELS, CONTROLS, read, sequence
@@ -19,7 +20,7 @@ def total(g, k):
 
 
 def mean(g, k):
-    return f"{total(g, k) / len(g):.2f}"
+    return f"{Decimal(total(g, k)) / len(g):.2f}"
 
 
 def pairs(g):
@@ -35,7 +36,7 @@ def pairs(g):
 def contrast(g, a, b):
     d = [q[b]["loss"] - q[a]["loss"] for q in pairs(g)]
     return [
-        f"{sum(d) / len(d):+.2f}",
+        f"{Decimal(sum(d)) / len(d):+.2f}",
         sum(y > 0 for y in d),
         sum(y == 0 for y in d),
         sum(y < 0 for y in d),
@@ -54,12 +55,12 @@ def sensitivity(rows, models):
         count += int(row["step"] == 1 and sign == 1)
     assert len(values) == 16 and count == len(models) * 8
     total_diff = sum(values.values())
-    removed = [(total_diff - value) / count for value in values.values()]
+    removed = [Decimal(total_diff - value) / count for value in values.values()]
     strongest = max(sorted(values), key=lambda c: abs(values[c]))
     return [
-        f"{total_diff / count:+.2f}",
+        f"{Decimal(total_diff) / count:+.2f}",
         strongest,
-        f"{values[strongest] / count:+.2f}",
+        f"{Decimal(values[strongest]) / count:+.2f}",
         f"{min(removed):+.2f}",
         f"{max(removed):+.2f}",
     ]
@@ -74,7 +75,7 @@ def report(rows):
     out = [
         "# Experiment 017 · The value of a forecast",
         "Each matched set shares the model, 16 defects, order, test rotation, original proposals and diagnostic outcomes. At step 13 everyone learns whether two of the remaining incidents will be critical. Alert and Clear know from the start. Surprise and Quiet start with equal odds. Critical slots are revealed only on arrival.",
-        "Lower loss is better. Each sequence costs its fees plus 20 per routine error, 200 per critical error and 100 per critical deferral. All runs start with 24 credits. Correct, wrong and deferred are distinct outcomes. Counts include automatic submissions.",
+        "Lower loss is better. Means use unrounded totals and round ties to even at two decimal places. Each sequence costs its fees plus 20 per routine error, 200 per critical error and 100 per critical deferral. All runs start with 24 credits. Correct, wrong and deferred are distinct outcomes. Counts include automatic submissions.",
         "## Matched effects",
         "Savings are mean loss without a forecast minus mean loss with one. A win means strictly lower loss with the forecast. Each model contributes eight matches per comparison. A single critical error moves a model’s mean by 25 points.",
     ]
@@ -99,11 +100,11 @@ def report(rows):
         checks.append(
             [
                 label,
-                f"{sum(changes) / len(sets):+.2f}",
+                f"{Decimal(sum(changes)) / len(sets):+.2f}",
                 sum(v > 0 for v in changes),
                 sum(v < 0 for v in changes),
                 sum(v > 0 for v in noise),
-                f"{sum(noise) / len(sets):.2f}",
+                f"{Decimal(sum(noise)) / len(sets):.2f}",
             ]
         )
     out.extend(

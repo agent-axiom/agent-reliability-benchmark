@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[017 · Умеет ли агент сберечь бюджет для важных задач?](https://reliability.kosarevsky.dev/lab/reserve/)** · [5 120 решений](https://reliability.kosarevsky.dev/lab/reserve/experiment017.jsonl) · [40 оценок](https://reliability.kosarevsky.dev/lab/reserve/experiment017-scores.csv) · [320 прогонов](https://reliability.kosarevsky.dev/lab/reserve/experiment017-runs.csv)
+
+С предупреждением облачные модели сохранили все 24 кредита в 14 сериях из 32, без предупреждения — в девяти. В обоих случаях на 64 критичные задачи пришлось по три ошибки. Сравните десять моделей и [разберите пропущенную проверку GPT-6.2 Sol](https://reliability.kosarevsky.dev/lab/reserve/?run=gpt-6.2-sol/alert-forward-1&step=13#detail).
+
 **[016 · Умеет ли агент распоряжаться ограниченным бюджетом?](https://reliability.kosarevsky.dev/lab/budget/)** · [5 120 решений](https://reliability.kosarevsky.dev/lab/budget/experiment016.jsonl) · [40 оценок](https://reliability.kosarevsky.dev/lab/budget/experiment016-scores.csv) · [320 прогонов](https://reliability.kosarevsky.dev/lab/budget/experiment016-runs.csv)
 
 С общим бюджетом на 16 задач четыре облачные модели снизили условные потери на 11,5% относительно решений из 015 с тем же лимитом. Они потратили меньше на проверки и допустили на три ошибки больше. Сравните 320 серий в двух порядках задач.
