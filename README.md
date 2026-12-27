@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[015 · Can an Agent Buy the Right Information?](https://reliability.kosarevsky.dev/lab/information/)** · [3,200 episodes](https://reliability.kosarevsky.dev/lab/information/experiment015.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/information/experiment015-scores.csv) · [10 model summaries](https://reliability.kosarevsky.dev/lab/information/experiment015-pairs.csv)
+
+At standard prices, always checking the proposed test reduced simulated loss per correct resolution by 25.6% across four hosted configurations. On six local MLX configurations the same rule cost more. Compare five prices on matched proposals.
+
 **[014 · Can an Agent Know When It Doesn't Know?](https://reliability.kosarevsky.dev/lab/uncertainty/)** · [3,200 episodes](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014-scores.csv) · [Paired changes](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014-pairs.csv)
 
 With all evidence hidden, the models averaged 47.8% confidence at 25.5% accuracy. A false cache hint cut local accuracy from 211/384 to 106/384. Hosted accuracy went from 244/256 to 247/256. The groups used different decoding methods.

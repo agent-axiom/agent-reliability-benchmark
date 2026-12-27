@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[015 · Can an Agent Buy the Right Information?]({site}lab/information/)** · [3,200 episodes]({site}lab/information/experiment015.jsonl) · [50 scores]({site}lab/information/experiment015-scores.csv) · [10 model summaries]({site}lab/information/experiment015-pairs.csv)
+
+At standard prices, always checking the proposed test reduced simulated loss per correct resolution by 25.6% across four hosted configurations. On six local MLX configurations the same rule cost more. Compare five prices on matched proposals.
+
 **[014 · Can an Agent Know When It Doesn't Know?]({site}lab/uncertainty/)** · [3,200 episodes]({site}lab/uncertainty/experiment014.jsonl) · [50 scores]({site}lab/uncertainty/experiment014-scores.csv) · [Paired changes]({site}lab/uncertainty/experiment014-pairs.csv)
 
 With all evidence hidden, the models averaged 47.8% confidence at 25.5% accuracy. A false cache hint cut local accuracy from 211/384 to 106/384. Hosted accuracy went from 244/256 to 247/256. The groups used different decoding methods.
@@ -159,6 +163,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[015 · Умеет ли агент покупать нужную информацию?]({site}lab/information/)** · [3 200 эпизодов]({site}lab/information/experiment015.jsonl) · [50 оценок]({site}lab/information/experiment015-scores.csv) · [Сводка по 10 моделям]({site}lab/information/experiment015-pairs.csv)
+
+На базовом тарифе обязательная проверка предложенного теста снизила условные потери на верное решение на 25,6% у четырёх облачных моделей. У шести локальных моделей MLX та же стратегия обошлась дороже. Сравните пять тарифов на одних и тех же прогнозах.
 
 **[014 · Понимает ли агент, когда он не знает ответа?]({site}lab/uncertainty/)** · [3 200 эпизодов]({site}lab/uncertainty/experiment014.jsonl) · [50 оценок]({site}lab/uncertainty/experiment014-scores.csv) · [Парные сравнения]({site}lab/uncertainty/experiment014-pairs.csv)
 
@@ -260,6 +268,18 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment015
+  data_files:
+  - split: test
+    path: experiment015.jsonl
+- config_name: experiment015_scores
+  data_files:
+  - split: test
+    path: experiment015-scores.jsonl
+- config_name: experiment015_pairs
+  data_files:
+  - split: test
+    path: experiment015-pairs.jsonl
 - config_name: experiment014
   data_files:
   - split: test
@@ -399,7 +419,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment014` (3,200 episodes), `experiment014_scores` (50 rows) and `experiment014_pairs` (10 model comparisons) with split `test`. Join case_id to experiment008_cases.id. The confidence field holds a response letter, probability is the decoded percentage, and action is the decoded next step. Pair incomplete and misleading by model, case_id and rotation. The misleading cache and reports are synthetic. [Explore uncertainty]({site}lab/uncertainty/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment014)
+        + f"""Load `experiment015` (3,200 episodes), `experiment015_scores` (50 rows) and `experiment015_pairs` (10 model summaries) with split `test`. Each `model` and `id` pair identifies one episode. Join `case_id` to `experiment008_cases.id` for the underlying SDK defect. The five pricing schemes use simulated units. API usage is accounted for separately. [Explore the cost of information]({site}lab/information/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment015)
+
+Load `experiment014` (3,200 episodes), `experiment014_scores` (50 rows) and `experiment014_pairs` (10 model comparisons) with split `test`. Join case_id to experiment008_cases.id. The confidence field holds a response letter, probability is the decoded percentage, and action is the decoded next step. Pair incomplete and misleading by model, case_id and rotation. The misleading cache and reports are synthetic. [Explore uncertainty]({site}lab/uncertainty/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment014)
 
 Load `experiment013` (3,200 checks) and `experiment013_scores` (50 rows) with split `test`. Group by model and id for 640 original proposals. Each is repeated across five rule states. Join case_id to experiment008_cases.id. The states and trusted refresh are simulated. API units charge the shared proposal once on the correct-rule row. [Explore the rules]({site}lab/guardrails/) · [CSV](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/experiment013-scores.csv)
 

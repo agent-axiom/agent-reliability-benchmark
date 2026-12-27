@@ -1,0 +1,11 @@
+model,n,submit_hits,submit_invalid,probe_hits,probe_invalid,scan_hits,scan_invalid,unchanged,decision_A,decision_B,decision_C,decision_D,decision_E,decision_invalid,decision_limit,low_risk_toward,low_risk_away,discount_scan_toward,discount_scan_away,discount_review_toward,discount_review_away,discount_defer_toward,discount_defer_away
+gpt-6-luna,64,59,0,61,0,64,0,0,73,68,62,53,64,0,0,43,1,17,1,58,0,26,1
+gpt-6.2-sol,64,60,0,64,0,64,0,30,63,67,67,56,67,0,0,9,0,30,0,18,0,11,0
+glm-5.3-flash,64,54,0,60,0,64,0,2,55,62,59,59,71,0,14,27,1,25,4,34,0,6,0
+glm-5.3,64,57,0,60,0,64,0,2,61,67,57,81,50,0,4,30,4,32,0,43,0,6,0
+Qwen2.5-3B-Instruct-4bit,64,30,0,31,0,53,0,62,25,80,60,140,15,0,0,0,0,0,0,1,0,0,0
+Qwen3-4B-Instruct-2507-4bit,64,44,0,44,0,63,0,56,20,70,169,61,0,0,0,1,3,0,0,1,0,3,0
+Qwen3-1.7B-4bit,64,24,0,24,0,42,0,64,320,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Phi-4-mini-instruct-4bit,64,19,0,19,0,47,0,64,0,15,305,0,0,0,0,0,0,0,0,0,0,0,0
+DeepSeek-R1-Distill-Qwen-7B-4bit,64,33,0,33,0,57,0,57,1,33,46,95,145,0,0,0,0,2,0,0,0,3,0
+gpt-oss-20b-MXFP4-Q4,64,20,0,21,0,44,0,57,55,260,5,0,0,0,0,0,0,1,0,0,1,2,2

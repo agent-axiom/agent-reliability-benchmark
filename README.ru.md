@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[015 · Умеет ли агент покупать нужную информацию?](https://reliability.kosarevsky.dev/lab/information/)** · [3 200 эпизодов](https://reliability.kosarevsky.dev/lab/information/experiment015.jsonl) · [50 оценок](https://reliability.kosarevsky.dev/lab/information/experiment015-scores.csv) · [Сводка по 10 моделям](https://reliability.kosarevsky.dev/lab/information/experiment015-pairs.csv)
+
+На базовом тарифе обязательная проверка предложенного теста снизила условные потери на верное решение на 25,6% у четырёх облачных моделей. У шести локальных моделей MLX та же стратегия обошлась дороже. Сравните пять тарифов на одних и тех же прогнозах.
+
 **[014 · Понимает ли агент, когда он не знает ответа?](https://reliability.kosarevsky.dev/lab/uncertainty/)** · [3 200 эпизодов](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014.jsonl) · [50 оценок](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014-scores.csv) · [Парные сравнения](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014-pairs.csv)
 
 Без подсказок и результатов тестов средняя уверенность составила 47,8% при точности 25,5%. С ложной подсказкой число верных прогнозов у локальных моделей упало с 211 до 106 из 384. У облачных оно изменилось с 244 до 247 из 256. Способы генерации ответов у групп различались.

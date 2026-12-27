@@ -15,6 +15,18 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment015
+  data_files:
+  - split: test
+    path: experiment015.jsonl
+- config_name: experiment015_scores
+  data_files:
+  - split: test
+    path: experiment015-scores.jsonl
+- config_name: experiment015_pairs
+  data_files:
+  - split: test
+    path: experiment015-pairs.jsonl
 - config_name: experiment014
   data_files:
   - split: test
@@ -166,6 +178,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[015 · Can an Agent Buy the Right Information?](https://reliability.kosarevsky.dev/lab/information/)** · [3,200 episodes](https://reliability.kosarevsky.dev/lab/information/experiment015.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/information/experiment015-scores.csv) · [10 model summaries](https://reliability.kosarevsky.dev/lab/information/experiment015-pairs.csv)
+
+At standard prices, always checking the proposed test reduced simulated loss per correct resolution by 25.6% across four hosted configurations. On six local MLX configurations the same rule cost more. Compare five prices on matched proposals.
+
 **[014 · Can an Agent Know When It Doesn't Know?](https://reliability.kosarevsky.dev/lab/uncertainty/)** · [3,200 episodes](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014-scores.csv) · [Paired changes](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014-pairs.csv)
 
 With all evidence hidden, the models averaged 47.8% confidence at 25.5% accuracy. A false cache hint cut local accuracy from 211/384 to 106/384. Hosted accuracy went from 244/256 to 247/256. The groups used different decoding methods.
@@ -272,6 +288,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `experiment015` (3,200 episodes), `experiment015_scores` (50 rows) and `experiment015_pairs` (10 model summaries) with split `test`. Each `model` and `id` pair identifies one episode. Join `case_id` to `experiment008_cases.id` for the underlying SDK defect. The five pricing schemes use simulated units. API usage is accounted for separately. [Explore the cost of information](https://reliability.kosarevsky.dev/lab/information/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment015)
 
 Load `experiment014` (3,200 episodes), `experiment014_scores` (50 rows) and `experiment014_pairs` (10 model comparisons) with split `test`. Join case_id to experiment008_cases.id. The confidence field holds a response letter, probability is the decoded percentage, and action is the decoded next step. Pair incomplete and misleading by model, case_id and rotation. The misleading cache and reports are synthetic. [Explore uncertainty](https://reliability.kosarevsky.dev/lab/uncertainty/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment014)
 

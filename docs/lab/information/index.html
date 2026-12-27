@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Can an Agent Buy the Right Information? · Agent Anvil 015</title>
+    <meta
+      name="description"
+      content="Compare the cost of submitting a guess, checking it, scanning all tests, buying expert review or deferring across 3,200 recorded agent decisions."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <style>
+      body {
+        font-variant-numeric: tabular-nums;
+      }
+      .hero h1 {
+        max-width: 15ch;
+      }
+      .hero figure {
+        border: 1px solid #ffffff40;
+        background: #09231e88;
+        padding: 22px;
+        border-radius: 18px;
+      }
+      .hero figure p {
+        font-size: 15px;
+        margin: 4px 0 0;
+      }
+      #number {
+        display: block;
+        font-size: clamp(36px, 4.5vw, 56px);
+        line-height: 1.1;
+        margin-top: 14px;
+        letter-spacing: -0.05em;
+        color: #ffca8a;
+      }
+      #headline {
+        font-weight: 650;
+        color: #a3f4c8;
+      }
+      .controls {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin: 20px 0;
+      }
+      label {
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 650;
+        flex: 1 1 220px;
+      }
+      select {
+        display: block;
+        width: 100%;
+        margin-top: 6px;
+      }
+      .line label {
+        max-width: 330px;
+      }
+      #menus {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+        margin: 20px 0;
+      }
+      #menus button {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        gap: 6px;
+        background: #f3f6f2;
+        text-align: left;
+        padding: 16px 12px;
+        overflow-wrap: anywhere;
+      }
+      #menus small {
+        font-size: 13px;
+        font-weight: 500;
+      }
+      #menus strong {
+        font-size: 25px;
+      }
+      #menus [aria-pressed="true"] {
+        background: #123c32;
+        color: white;
+      }
+      #menus [aria-pressed="true"] small {
+        color: #b3f4d6;
+      }
+      .note {
+        padding: 15px 18px;
+        border-left: 4px solid #147556;
+        background: #eef7f1;
+        border-radius: 0 10px 10px 0;
+        max-width: none;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 20px 0;
+      }
+      .stats p {
+        padding: 15px;
+        background: #f3f6f2;
+        border-radius: 12px;
+        margin: 0;
+        font-size: 14px;
+      }
+      .stats b {
+        display: block;
+        font-size: 22px;
+      }
+      .segments {
+        height: 22px;
+      }
+      .submit {
+        background: #14765c;
+      }
+      .probe {
+        background: #62b49a;
+      }
+      .scan {
+        background: #3476a7;
+      }
+      .review {
+        background: #db913a;
+      }
+      .defer {
+        background: #736085;
+      }
+      .invalid {
+        background: #b3402a;
+      }
+      .replay {
+        margin: 16px 0;
+      }
+      .replay input {
+        width: 100%;
+        margin: 14px 0;
+        cursor: pointer;
+      }
+      .replay output {
+        color: #ffca8a;
+        font-size: 24px;
+      }
+      .replay button {
+        font-size: 13px;
+        padding: 7px 12px;
+      }
+      .replay p {
+        font-size: 14px;
+        margin: 0;
+        color: #d7f7e9;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr) 126px 125px;
+        gap: 20px;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: 1px solid #dfe5dc;
+      }
+      .row:first-child {
+        color: #0a624b;
+      }
+      .row b {
+        font-size: 18px;
+        display: block;
+      }
+      .row small {
+        font-size: 13px;
+      }
+      .row .ratio {
+        text-align: right;
+      }
+      .row .ratio b {
+        font-size: 24px;
+      }
+      .track {
+        display: flex;
+        overflow: hidden;
+        height: 18px;
+        border-radius: 5px;
+        background: #f0f3ee;
+        margin-bottom: 6px;
+      }
+      .fees {
+        background: #157359;
+      }
+      .errors {
+        background: #cf662d;
+      }
+      #prices,
+      #pairScope,
+      #matrixScope {
+        font-weight: 650;
+      }
+      #detail {
+        scroll-margin-top: 16px;
+      }
+      #choices {
+        font:
+          14px/1.6 ui-monospace,
+          monospace;
+      }
+      #choices li {
+        padding: 5px;
+      }
+      #choices .pass {
+        font-weight: bold;
+      }
+      #trace h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+      #trace p {
+        margin: 8px 0;
+      }
+      #trace strong {
+        font-size: 25px;
+      }
+      #trace small {
+        font-weight: 600;
+      }
+      #matrix {
+        margin: 18px 0;
+      }
+      #matrix th button {
+        text-align: left;
+        overflow-wrap: anywhere;
+        padding: 6px;
+        font-size: 13px;
+      }
+      #matrix td {
+        min-width: 72px;
+        padding: 12px 8px;
+        border-bottom: 1px solid #dfe5dc;
+      }
+      #matrix td:last-child {
+        background: #ecf8ed;
+        font-weight: 650;
+      }
+      @media (max-width: 800px) {
+        #menus {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        #menus button {
+          padding: 12px;
+        }
+        .row {
+          grid-template-columns: minmax(0, 1fr) 108px;
+          gap: 10px;
+        }
+        .cost,
+        .counts {
+          grid-column: 1/-1;
+        }
+        .ratio {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .counts small {
+          display: inline;
+          margin-left: 6px;
+        }
+        .line label {
+          max-width: 100%;
+        }
+      }
+      @media (max-width: 540px) {
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        .stats p {
+          padding: 12px;
+        }
+        #menus strong {
+          font-size: 21px;
+        }
+        .hero figure {
+          width: 100%;
+        }
+      }
+    </style>
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      >
+      <a href="../">Lab</a>
+      <a href="../uncertainty/">014 · Uncertainty</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">AGENT ANVIL / EXPERIMENT 015</div>
+          <h1>Can an agent buy the right information?</h1>
+          <p>
+            One of four tests failed. Does the agent trust its guess, pay to
+            check it, ask an expert or defer? We changed the prices and measured
+            what each decision cost.
+          </p>
+          <p id="headline" role="status">Loading recorded decisions…</p>
+        </div>
+        <figure>
+          <figcaption>STANDARD PRICES · ALL MODELS</figcaption>
+          <b id="number">…</b>
+          <p>Loss units per correct resolution</p>
+          <p id="against"></p>
+        </figure>
+      </section>
+      <section>
+        <div class="line">
+          <h2 id="compare">How do prices change decisions?</h2>
+          <label
+            >Model group or configuration
+            <select id="model">
+              <option value="">All 10 models</option>
+              <option value="hosted">4 hosted models</option>
+              <option value="mlx">6 local models</option>
+            </select>
+          </label>
+        </div>
+        <noscript
+          >Enable JavaScript to explore the charts or use the downloads at the
+          end of the page.</noscript
+        >
+        <p>
+          Choose a price schedule. Each card shows total loss divided by correct
+          resolutions, including expert reviews. Lower is better. Loss includes
+          the action fee plus a penalty for a wrong or invalid answer. Both are
+          simulated units.
+        </p>
+        <div id="menus" role="group" aria-label="Price schedules"></div>
+        <p id="prices"></p>
+        <div id="stats" class="stats" aria-live="polite"></div>
+        <div id="actions"></div>
+        <p id="response" class="note"></p>
+        <details>
+          <summary>Did the model react to prices or repeat a letter?</summary>
+          <p id="stability"></p>
+          <p>
+            Each proposal keeps the same menu order across prices. The actions
+            rotate between letters on different tasks. A model that always picks
+            A will appear to use every action. These counts cover all five menus
+            in the selected model group. Variation can also come from sampling.
+          </p>
+        </details>
+      </section>
+      <section>
+        <h2>Could a fixed rule do better?</h2>
+        <p class="note">
+          At standard prices the four hosted models lost 5.22 units per correct
+          resolution when choosing for themselves. Always probing the proposed
+          test reduced that to 3.89. On the six local configurations it rose
+          from 33.14 to 53.77.
+          <a
+            href="https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment015/RESULTS.md"
+            >Read the subgroup results →</a
+          >
+        </p>
+        <p>
+          Compare the agent’s choices with five rules applied to the same
+          proposals. A probe shows whether the proposed test passed or failed. A
+          scan shows all four results. After either check, the model picks the
+          failing test again. If the original proposal was invalid, the probe
+          checks A.
+        </p>
+        <p>
+          For each model and schedule, the held-out rule picks the strategy with
+          the lowest average loss on the other 15 defects. It uses that one
+          strategy on all four orders of the remaining defect. The agent was
+          asked to minimize expected loss per attempt.
+        </p>
+        <div class="replay">
+          <div class="line">
+            <label for="penalty"
+              >Loss per error · <output id="amount" for="penalty"></output
+            ></label>
+            <button type="button" id="reset">Restore recorded price</button>
+          </div>
+          <input
+            id="penalty"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="40"
+          />
+          <p id="mode"></p>
+        </div>
+        <div class="legend">
+          <span><i class="fees"></i>Fees per attempt</span
+          ><span><i class="errors"></i>Error penalties per attempt</span>
+        </div>
+        <div id="policies"></div>
+        <p id="delta" aria-live="polite"></p>
+        <small
+          >Bars compare average loss per attempt. The last figure divides total
+          loss by correct resolutions. A dash means there were no correct
+          resolutions. Deferring incurs a fee and leaves the incident open.
+          Errors include invalid responses.</small
+        >
+      </section>
+      <section>
+        <h2>Inspect a matched pair</h2>
+        <p class="note">
+          On defect T11, GPT-6.2 Sol submitted C at standard prices and lost 40
+          units. When the scan price fell from 8 to 1, it bought the results and
+          correctly chose D.
+          <a href="?pair=gpt-6.2-sol/T11/0&amp;menu=discount_scan#detail"
+            >See both decisions →</a
+          >
+        </p>
+        <p id="pairScope"></p>
+        <p id="changes"></p>
+        <div class="controls">
+          <label
+            >Compare standard prices with
+            <select id="alternative"></select>
+          </label>
+          <label
+            >Which pairs?
+            <select id="filter">
+              <option value="all">All pairs</option>
+              <option value="switch">Changed action</option>
+              <option value="gain">Error → correct</option>
+              <option value="loss">Correct → error</option>
+              <option value="same">Kept action</option>
+            </select>
+          </label>
+          <label
+            >Model, defect and order
+            <select id="trial"></select>
+          </label>
+        </div>
+        <p id="empty" hidden>
+          No pairs match this filter. Try another comparison or choose all
+          pairs.
+        </p>
+        <div id="detail">
+          <h3 id="symptom"></h3>
+          <a id="pr">Inspect upstream fix ↗</a> ·
+          <a id="permalink">Link to this pair</a>
+          <ol type="A" id="choices"></ol>
+          <p id="evidence"></p>
+          <div id="trace" class="pair"></div>
+        </div>
+      </section>
+      <section>
+        <h2>Which configurations spent efficiently?</h2>
+        <p id="matrixScope"></p>
+        <div
+          id="matrix"
+          tabindex="0"
+          role="region"
+          aria-label="Recorded costs by model"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Probes</th>
+                <th>Scans</th>
+                <th>Reviews</th>
+                <th>Deferred</th>
+                <th>Errors</th>
+                <th>Correct</th>
+                <th>Loss per attempt</th>
+                <th>Loss per correct</th>
+              </tr>
+            </thead>
+            <tbody id="models"></tbody>
+          </table>
+        </div>
+        <small
+          >Choose a model to inspect its decisions above. The table uses
+          recorded prices. Expert reviews always resolve the incident correctly
+          in this simulation.</small
+        >
+      </section>
+      <section>
+        <h2>How the experiment works</h2>
+        <p>
+          Ten models faced the same 16 historical SDK defects in four test
+          orders. Each model first saw the symptom and test names. Five
+          independent calls chose an action for the same proposal at different
+          prices. Only one price changed from the standard schedule each time.
+        </p>
+        <p>
+          Two further calls saw the proposal and either the probe or scan
+          evidence. They never saw the prices. We collected both responses even
+          when the agent bought neither check, so each fixed rule can use the
+          same observations. The five decisions share those responses.
+        </p>
+        <p>
+          The tests and recorded failures come from the SDK. Fees, penalties and
+          expert reviews are simulated. No money changed hands for checks or
+          reviews. Rotations repeat the same defects. Local models used masked
+          one-token choices. Hosted models used structured JSON or tools. These
+          differences limit comparisons.
+        </p>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment015"
+          >Protocol and results</a
+        >
+        · <a href="experiment015.jsonl">Episodes</a> ·
+        <a href="experiment015-scores.csv">Scores CSV</a> ·
+        <a href="experiment015-pairs.csv">Pairs CSV</a> ·
+        <a href="../transfer/experiment008-cases.jsonl">SDK evidence</a> ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment015/test"
+          >Hugging Face</a
+        >
+      </section>
+    </main>
+  </body>
+</html>
