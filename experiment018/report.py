@@ -205,6 +205,8 @@ def report(rows, pairs, models):
             ["Model", *[str(p) + "%" for p in RATES], "X", "Y", "Z", "Invalid"], details
         ),
     ]
+    if not local:
+        out.append("[Do choices survive changes to the action menu?](STABILITY.md)")
     return "\n\n".join(out) + "\n"
 
 

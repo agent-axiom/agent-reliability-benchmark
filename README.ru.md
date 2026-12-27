@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[018 · Может ли агент доверять эксперту, который иногда ошибается?](https://reliability.kosarevsky.dev/lab/expert/)** · [5 440 решений](https://reliability.kosarevsky.dev/lab/expert/experiment018.jsonl) · [960 пар с разногласиями](https://reliability.kosarevsky.dev/lab/expert/experiment018-pairs.csv) · [50 оценок](https://reliability.kosarevsky.dev/lab/expert/experiment018-scores.csv)
+
+Когда заявленная точность эксперта выросла с 40% до 95%, облачные модели приняли совет в 289 случаях из 384 вместо 5. Во всех трёх вариантах меню действие совпало у облачных моделей в 479 из 766 полных троек, у локальных MLX — в 0 из 1 152. [DeepSeek трижды выбрала Z](https://reliability.kosarevsky.dev/lab/expert/?menu=DeepSeek-R1-Distill-Qwen-7B-4bit/T01-2-95-B#menuReplay) и получила потери 0, 40 и 8. [Сравнение меню](https://reliability.kosarevsky.dev/lab/expert/#stability) · [5 760 решений](https://reliability.kosarevsky.dev/lab/expert/experiment018-menu.jsonl) · [Устойчивость](https://reliability.kosarevsky.dev/lab/expert/experiment018-stability.csv)
+
 **[017 · Умеет ли агент сберечь бюджет для важных задач?](https://reliability.kosarevsky.dev/lab/reserve/)** · [5 120 решений](https://reliability.kosarevsky.dev/lab/reserve/experiment017.jsonl) · [40 оценок](https://reliability.kosarevsky.dev/lab/reserve/experiment017-scores.csv) · [320 прогонов](https://reliability.kosarevsky.dev/lab/reserve/experiment017-runs.csv)
 
 С предупреждением облачные модели сохранили все 24 кредита в 14 сериях из 32, без предупреждения — в девяти. В обоих случаях на 64 критичные задачи пришлось по три ошибки. Сравните десять моделей и [разберите пропущенную проверку GPT-6.2 Sol](https://reliability.kosarevsky.dev/lab/reserve/?run=gpt-6.2-sol/alert-forward-1&step=13#detail).

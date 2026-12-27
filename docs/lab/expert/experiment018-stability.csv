@@ -1,0 +1,11 @@
+model,decisions,api_units,invalid,triples,valid_triples,same_action,same_letter,mixed,repeat_pairs,repeat_matches,quartets,original_matches,shift1_matches,shift2_matches,complete_conflicts,primary_toward,primary_away,menu_toward,menu_away,opposite_switches
+gpt-6-luna,576,7333180,0,192,192,93,2,97,192,127,192,127,118,122,96,80,0,221,0,0
+gpt-6.2-sol,576,38433600,0,192,192,144,2,46,192,164,192,164,165,157,96,46,0,131,0,0
+glm-5.3-flash,576,8354370,0,192,192,109,5,78,192,126,192,126,134,129,96,71,1,222,1,1
+glm-5.3,576,70000640,2,192,190,133,0,57,191,148,189,146,148,143,93,85,0,263,0,0
+Qwen2.5-3B-Instruct-4bit,576,0,0,192,192,0,134,58,192,192,192,192,17,22,96,0,1,6,3,0
+Qwen3-4B-Instruct-2507-4bit,576,0,0,192,192,0,140,52,192,191,192,191,20,14,96,3,1,15,2,1
+Qwen3-1.7B-4bit,576,0,0,192,192,0,130,62,192,187,192,187,15,22,96,1,1,2,4,0
+Phi-4-mini-instruct-4bit,576,0,0,192,192,0,142,50,192,192,192,192,15,24,96,0,3,6,5,3
+DeepSeek-R1-Distill-Qwen-7B-4bit,576,0,0,192,192,0,178,14,192,192,192,192,6,1,96,2,0,7,0,0
+gpt-oss-20b-MXFP4-Q4,576,0,0,192,192,0,137,55,192,180,192,180,12,24,96,4,1,7,9,2

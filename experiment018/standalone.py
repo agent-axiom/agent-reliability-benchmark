@@ -7,6 +7,7 @@ from pathlib import Path
 from lab import ROOT, LOCAL, MODELS
 from replay import OUT, read, score
 from menu_check import check, MODEL
+from stability import replay_menu
 
 
 def build(src, target):
@@ -34,7 +35,13 @@ def build(src, target):
         "<style>" + css + "\n[hidden]{display:none!important}</style>",
     )
     page = page.replace('<script defer src="view.js"></script>', "")
-    if (src / "menu-check.jsonl").exists():
+    if (src / "experiment018-menu.jsonl").exists():
+        menu, stability = replay_menu(
+            rows, read(src / "experiment018-menu.jsonl"), models, published=True
+        )
+        assert stability == read(src / "experiment018-stability.jsonl")
+        assets["experiment018-menu.jsonl"] = menu
+    elif (src / "menu-check.jsonl").exists():
         m = check(src / "menu-check.jsonl", src / "experiment018.jsonl")
         primary = [r for r in rows if r["model"] == MODEL]
         count = sum(r["code"] == "Z" for r in primary)

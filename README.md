@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[018 · Can an Agent Trust an Imperfect Expert?](https://reliability.kosarevsky.dev/lab/expert/)** · [5,440 decisions](https://reliability.kosarevsky.dev/lab/expert/experiment018.jsonl) · [960 matched conflicts](https://reliability.kosarevsky.dev/lab/expert/experiment018-pairs.csv) · [50 scores](https://reliability.kosarevsky.dev/lab/expert/experiment018-scores.csv)
+
+Raising the expert’s stated accuracy from 40% to 95% moved hosted acceptance from 5 to 289 of 384 disagreements. Across three menu assignments, the same action survived in 479 of 766 complete hosted triples and 0 of 1,152 local MLX triples. [Watch DeepSeek choose Z three times](https://reliability.kosarevsky.dev/lab/expert/?menu=DeepSeek-R1-Distill-Qwen-7B-4bit/T01-2-95-B#menuReplay) and incur losses of 0, 40 and 8. [Menu comparison](https://reliability.kosarevsky.dev/lab/expert/#stability) · [5,760 decisions](https://reliability.kosarevsky.dev/lab/expert/experiment018-menu.jsonl) · [Stability counts](https://reliability.kosarevsky.dev/lab/expert/experiment018-stability.csv)
+
 **[017 · Can an Agent Save Budget for What Matters?](https://reliability.kosarevsky.dev/lab/reserve/)** · [5,120 decisions](https://reliability.kosarevsky.dev/lab/reserve/experiment017.jsonl) · [40 scores](https://reliability.kosarevsky.dev/lab/reserve/experiment017-scores.csv) · [320 runs](https://reliability.kosarevsky.dev/lab/reserve/experiment017-runs.csv)
 
 An early warning raised the number of hosted runs that saved all 24 credits from 9 to 14 out of 32. Critical errors stayed at three per 64 decisions. Explore all ten models and [the two-credit check GPT-6.2 Sol skipped](https://reliability.kosarevsky.dev/lab/reserve/?run=gpt-6.2-sol/alert-forward-1&step=13#detail).

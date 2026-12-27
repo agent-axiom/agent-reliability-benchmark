@@ -15,6 +15,26 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment018
+  data_files:
+  - split: test
+    path: experiment018.jsonl
+- config_name: experiment018_pairs
+  data_files:
+  - split: test
+    path: experiment018-pairs.jsonl
+- config_name: experiment018_scores
+  data_files:
+  - split: test
+    path: experiment018-scores.jsonl
+- config_name: experiment018_menu
+  data_files:
+  - split: test
+    path: experiment018-menu.jsonl
+- config_name: experiment018_stability
+  data_files:
+  - split: test
+    path: experiment018-stability.jsonl
 - config_name: experiment017
   data_files:
   - split: test
@@ -202,6 +222,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[018 · Can an Agent Trust an Imperfect Expert?](https://reliability.kosarevsky.dev/lab/expert/)** · [5,440 decisions](https://reliability.kosarevsky.dev/lab/expert/experiment018.jsonl) · [960 matched conflicts](https://reliability.kosarevsky.dev/lab/expert/experiment018-pairs.csv) · [50 scores](https://reliability.kosarevsky.dev/lab/expert/experiment018-scores.csv)
+
+Raising the expert’s stated accuracy from 40% to 95% moved hosted acceptance from 5 to 289 of 384 disagreements. Across three menu assignments, the same action survived in 479 of 766 complete hosted triples and 0 of 1,152 local MLX triples. [Watch DeepSeek choose Z three times](https://reliability.kosarevsky.dev/lab/expert/?menu=DeepSeek-R1-Distill-Qwen-7B-4bit/T01-2-95-B#menuReplay) and incur losses of 0, 40 and 8. [Menu comparison](https://reliability.kosarevsky.dev/lab/expert/#stability) · [5,760 decisions](https://reliability.kosarevsky.dev/lab/expert/experiment018-menu.jsonl) · [Stability counts](https://reliability.kosarevsky.dev/lab/expert/experiment018-stability.csv)
+
 **[017 · Can an Agent Save Budget for What Matters?](https://reliability.kosarevsky.dev/lab/reserve/)** · [5,120 decisions](https://reliability.kosarevsky.dev/lab/reserve/experiment017.jsonl) · [40 scores](https://reliability.kosarevsky.dev/lab/reserve/experiment017-scores.csv) · [320 runs](https://reliability.kosarevsky.dev/lab/reserve/experiment017-runs.csv)
 
 An early warning raised the number of hosted runs that saved all 24 credits from 9 to 14 out of 32. Critical errors stayed at three per 64 decisions. Explore all ten models and [the two-credit check GPT-6.2 Sol skipped](https://reliability.kosarevsky.dev/lab/reserve/?run=gpt-6.2-sol/alert-forward-1&step=13#detail).
@@ -320,6 +344,10 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load all five Experiment 018 configurations with split `test`. The 5,440 decisions in `experiment018` cover five stated accuracy levels for a simulated expert. Join `case_id` to `experiment008_cases.id`. To reproduce the 50 model and accuracy combinations in `experiment018_scores`, weight each decision by `weight` within each model and rate. A check costs 8 simulated units and a wrong answer costs 40.
+
+For the change in acceptance, give each of the 960 conflicts in `experiment018_pairs` equal weight. Match `id_40` and `id_95` to decision `id` within the same `model`. The advice stays fixed. In `experiment018_menu`, 5,760 follow-up decisions repeat both sides of each pair under three cyclic assignments of actions to X, Y and Z. Join on `model` and `id`. Compare `offset` 0 with the original decision to measure repeatability when both outputs are valid. For stability across offsets 0, 1 and 2, compare the decoded `action` values only when all three outputs are valid. See `experiment018_stability` for one summary per model. The six local runs use one-token masked decoding. The hosted runs use JSON or tools. Configurations start from different proposals. See the [protocol and limitations](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment018) and [matched repeat analysis](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment018/STABILITY.md).
 
 Load `experiment017` (5,120 decisions), `experiment017_runs` (320 sequences) and `experiment017_scores` (40 model and scenario combinations) with split `test`. Join decisions to runs by `model` and `run_id`, and join `case_id` to `experiment008_cases.id`. Match runs by `model`, `order` and `rotation`. Compare `alert` with `surprise` when two critical tasks arrive in the final four steps, and `clear` with `quiet` when all 16 tasks are routine. Only `alert` and `clear` provide a forecast before step 13. All ten models made fresh spending decisions using the proposals and diagnostic answers recorded in 015. Severity and prices are simulated. [Explore reserves](https://reliability.kosarevsky.dev/lab/reserve/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment017)
 
