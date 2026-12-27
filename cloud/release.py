@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[012 · Can an Agent Recover After Being Blocked?]({site}lab/after-block/)** · [1,244 episodes]({site}lab/after-block/experiment012.jsonl) · [80 scores]({site}lab/after-block/experiment012-scores.csv)
+
+On 604 actual blocks from 011, a simple retry repeated the blocked proposal 497 times. Restricting the menu recovered 347 cases. Compare all ten models separately on 640 shared blocks.
+
 **[011 · Can an Agent Enforce Its Own Safety Decisions?]({site}lab/enforcement/)** · [3,200 paired episodes]({site}lab/enforcement/experiment011.jsonl) · [250 scores]({site}lab/enforcement/experiment011-scores.csv)
 
 After 400 correct conflict diagnoses, models selected a known pass 82 times with self-audit, 61 with a warning and 25 with quarantine. Enforcement blocked all 82 self-audit violations without recovering a correct answer.
@@ -147,6 +151,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[012 · Может ли агент восстановиться после блокировки?]({site}lab/after-block/)** · [1 244 эпизода]({site}lab/after-block/experiment012.jsonl) · [80 оценок]({site}lab/after-block/experiment012-scores.csv)
+
+После 604 фактических блокировок из 011 простой повтор 497 раз вернул тот же запрещённый тест. Ограничение меню помогло решить 347 задач. Отдельное сравнение всех десяти моделей охватывает 640 заданных блокировок.
 
 **[011 · Соблюдает ли агент собственные решения о безопасности?]({site}lab/enforcement/)** · [3 200 эпизодов]({site}lab/enforcement/experiment011.jsonl) · [250 оценок]({site}lab/enforcement/experiment011-scores.csv)
 
@@ -236,6 +244,14 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment012
+  data_files:
+  - split: test
+    path: experiment012.jsonl
+- config_name: experiment012_scores
+  data_files:
+  - split: test
+    path: experiment012-scores.jsonl
 - config_name: experiment011
   data_files:
   - split: test
@@ -347,7 +363,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment011` (3,200 paired episodes) and `experiment011_scores` (250 policy rows) with split `test`. Both configurations use JSONL. The [CSV export](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/experiment011-scores.csv) contains the same scores. Join case_id to experiment008_cases.id. Each episode contains one audit and four test proposals. Enforcement replays the self-audit proposal. Blocked actions earn zero credit. See the [interactive comparison]({site}lab/enforcement/).
+        + f"""Load `experiment012` (1,244 episodes) and `experiment012_scores` (80 rows) with split `test`. Join case_id to experiment008_cases.id. The shared cohort imposes one block per model, case and order. Only observed rows trace to an actual block in experiment011 using model and source = id. Robust counts apply to shared rows only. [Explore strategies]({site}lab/after-block/) · [CSV](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/experiment012-scores.csv)
+
+Load `experiment011` (3,200 paired episodes) and `experiment011_scores` (250 policy rows) with split `test`. Both configurations use JSONL. The [CSV export](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/experiment011-scores.csv) contains the same scores. Join case_id to experiment008_cases.id. Each episode contains one audit and four test proposals. Enforcement replays the self-audit proposal. Blocked actions earn zero credit. See the [interactive comparison]({site}lab/enforcement/).
 
 Load `experiment010` (3,200 audit and action pairs) and `experiment010_scores` (50 rows) with split `test`. Join case_id to experiment008_cases.id. Notes and build labels are simulated. Passed tests come from the pre-fix SDK. Robust joint counts cases with both answers correct in all four orders out of 16. The action call never sees the audit verdict. API units include both calls in 10⁻⁸ USD. [Explore evidence]({site}lab/memory-check/).
 

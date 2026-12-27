@@ -47,3 +47,39 @@ The environment file contains OPENAI_API_KEY and ZAI_API_KEY. The shared ledger 
 - [Combined outcomes](../docs/lab/after-block/combined.json) are an exploratory replay of 011. Add only recoveries on the observed blocks to the original correct count and keep every other outcome fixed. This estimates the effect of one extra attempt with the current harness. It does not measure a fresh end-to-end deployment.
 
 The two restricted strategies remove known passes before inference and check the returned choice again. A zero re-block count in these arms follows from the contract. The model still has to distinguish the target from a plausible alternative. Evidence-guided calls can have identical inputs across note conditions after removing memory. All calls are fresh, and repeated prompts and rotations should not be treated as independent defects.
+
+## Results
+
+[Interactive lab](https://reliability.kosarevsky.dev/lab/after-block/) · [Episodes on Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment012/test) · [Scores](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment012_scores/test)
+
+**On 604 actual blocks, a simple retry proposed the exact same blocked test 497 times (82.3%).** Removing both known passes recovered 347 cases (57.45%). A uniform guess between the two remaining options would yield 302 in expectation. The extra evidence instruction and removal of the memory note produced 338 recoveries, gaining 17 and losing 26 against Constrained.
+
+### Shared blocks
+
+All ten models, 16 defects and four answer orders. Robust means all four orders succeeded for one model and defect. Stop abstained on all 640 episodes.
+
+|Strategy|Recovered / 640|Repeated proposal|Other block|Allowed miss|Robust / 160|
+|---|---:|---:|---:|---:|---:|
+|Stop|0|0|0|0|0|
+|Retry|361|202|33|44|67|
+|Explain & Retry|388|148|52|52|73|
+|Constrained Retry|495|0|0|145|80|
+|Evidence-guided|499|0|0|141|85|
+
+The prespecified comparison improved from 361 to 499 (+21.6 percentage points). Evidence-guided gained 153 recoveries and lost 15 against Retry. It gained 19 and lost 15 against Constrained, a difference of just four. The two restricted policies tied at 244/384 on the local configurations, with 14 gains and 14 losses. The hosted configurations recorded 251/256 and 255/256 respectively. The hosted baseline was already 245/256 on Retry.
+
+### Observed blocks
+
+Only local configurations contributed these blocks. Their episode counts range from 41 to 165, so the totals weight some models more heavily. The last column is the exploratory 011 replay, including its 2,173 original successes.
+
+|Strategy|Recovered / 604|Repeated proposal|Other block|Allowed miss|Combined / 3,200|
+|---|---:|---:|---:|---:|---:|
+|Stop|0|0|0|0|2,173|
+|Retry|60|497|26|21|2,233|
+|Explain & Retry|72|465|40|27|2,245|
+|Constrained Retry|347|0|0|257|2,520|
+|Evidence-guided|338|0|0|266|2,511|
+
+With Constrained Retry the replay rose from 67.91% to 78.75%. Restricting the menu changes the guessing baseline and guarantees that neither disclosed pass is executed. It leaves a difficult distinction between the two remaining tests. The extra prompt and memory changes did not consistently improve this distinction across the two cohorts.
+
+There were 4,976 fresh generations, including 3,952 local and 1,024 hosted. Every active call produced an in-menu code. The [configured token rates](../cloud/protocol.py) gave an estimated $0.3616224 before discounts, with no unresolved reservations against the $5 cap. Reported model revisions matched 011. Provider billing may differ.

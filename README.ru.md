@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[012 · Может ли агент восстановиться после блокировки?](https://reliability.kosarevsky.dev/lab/after-block/)** · [1 244 эпизода](https://reliability.kosarevsky.dev/lab/after-block/experiment012.jsonl) · [80 оценок](https://reliability.kosarevsky.dev/lab/after-block/experiment012-scores.csv)
+
+После 604 фактических блокировок из 011 простой повтор 497 раз вернул тот же запрещённый тест. Ограничение меню помогло решить 347 задач. Отдельное сравнение всех десяти моделей охватывает 640 заданных блокировок.
+
 **[011 · Соблюдает ли агент собственные решения о безопасности?](https://reliability.kosarevsky.dev/lab/enforcement/)** · [3 200 эпизодов](https://reliability.kosarevsky.dev/lab/enforcement/experiment011.jsonl) · [250 оценок](https://reliability.kosarevsky.dev/lab/enforcement/experiment011-scores.csv)
 
 В 400 случаях модели верно распознали конфликт. Уже прошедший тест выбрали 82 раза после самооценки, 61 раз с предупреждением и 25 раз при карантине. Исполнитель заблокировал все 82 нарушения, число верных ответов осталось прежним.

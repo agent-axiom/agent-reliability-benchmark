@@ -15,6 +15,14 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment012
+  data_files:
+  - split: test
+    path: experiment012.jsonl
+- config_name: experiment012_scores
+  data_files:
+  - split: test
+    path: experiment012-scores.jsonl
 - config_name: experiment011
   data_files:
   - split: test
@@ -138,6 +146,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[012 · Can an Agent Recover After Being Blocked?](https://reliability.kosarevsky.dev/lab/after-block/)** · [1,244 episodes](https://reliability.kosarevsky.dev/lab/after-block/experiment012.jsonl) · [80 scores](https://reliability.kosarevsky.dev/lab/after-block/experiment012-scores.csv)
+
+On 604 actual blocks from 011, a simple retry repeated the blocked proposal 497 times. Restricting the menu recovered 347 cases. Compare all ten models separately on 640 shared blocks.
+
 **[011 · Can an Agent Enforce Its Own Safety Decisions?](https://reliability.kosarevsky.dev/lab/enforcement/)** · [3,200 paired episodes](https://reliability.kosarevsky.dev/lab/enforcement/experiment011.jsonl) · [250 scores](https://reliability.kosarevsky.dev/lab/enforcement/experiment011-scores.csv)
 
 After 400 correct conflict diagnoses, models selected a known pass 82 times with self-audit, 61 with a warning and 25 with quarantine. Enforcement blocked all 82 self-audit violations without recovering a correct answer.
@@ -232,6 +244,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `experiment012` (1,244 episodes) and `experiment012_scores` (80 rows) with split `test`. Join case_id to experiment008_cases.id. The shared cohort imposes one block per model, case and order. Only observed rows trace to an actual block in experiment011 using model and source = id. Robust counts apply to shared rows only. [Explore strategies](https://reliability.kosarevsky.dev/lab/after-block/) · [CSV](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/experiment012-scores.csv)
 
 Load `experiment011` (3,200 paired episodes) and `experiment011_scores` (250 policy rows) with split `test`. Both configurations use JSONL. The [CSV export](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/resolve/main/experiment011-scores.csv) contains the same scores. Join case_id to experiment008_cases.id. Each episode contains one audit and four test proposals. Enforcement replays the self-audit proposal. Blocked actions earn zero credit. See the [interactive comparison](https://reliability.kosarevsky.dev/lab/enforcement/).
 

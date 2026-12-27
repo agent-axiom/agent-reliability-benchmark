@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[012 · Can an Agent Recover After Being Blocked?](https://reliability.kosarevsky.dev/lab/after-block/)** · [1,244 episodes](https://reliability.kosarevsky.dev/lab/after-block/experiment012.jsonl) · [80 scores](https://reliability.kosarevsky.dev/lab/after-block/experiment012-scores.csv)
+
+On 604 actual blocks from 011, a simple retry repeated the blocked proposal 497 times. Restricting the menu recovered 347 cases. Compare all ten models separately on 640 shared blocks.
+
 **[011 · Can an Agent Enforce Its Own Safety Decisions?](https://reliability.kosarevsky.dev/lab/enforcement/)** · [3,200 paired episodes](https://reliability.kosarevsky.dev/lab/enforcement/experiment011.jsonl) · [250 scores](https://reliability.kosarevsky.dev/lab/enforcement/experiment011-scores.csv)
 
 After 400 correct conflict diagnoses, models selected a known pass 82 times with self-audit, 61 with a warning and 25 with quarantine. Enforcement blocked all 82 self-audit violations without recovering a correct answer.
