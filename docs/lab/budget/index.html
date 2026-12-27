@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Can an Agent Manage a Limited Budget? · Agent Anvil 016</title>
+    <meta
+      name="description"
+      content="Explore 320 runs through 16 SDK defects. Follow every purchase, compare the same tasks in reverse and measure the cost of running out of credits."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <style>
+      body {
+        font-variant-numeric: tabular-nums;
+      }
+      .hero h1 {
+        max-width: 16ch;
+      }
+      .hero figure {
+        padding: 22px;
+        border: 1px solid #ffffff40;
+        border-radius: 18px;
+        background: #09231e88;
+      }
+      .hero figure p {
+        margin: 5px 0 0;
+        font-size: 15px;
+      }
+      #number {
+        display: block;
+        color: #ffca8a;
+        font-size: clamp(38px, 4.5vw, 56px);
+        letter-spacing: -0.05em;
+        line-height: 1.1;
+        margin-top: 12px;
+      }
+      #headline {
+        font-size: 16px;
+        color: #a3f4c8;
+        font-weight: 650;
+      }
+      label {
+        font-size: 14px;
+        font-weight: 650;
+        min-width: 0;
+      }
+      select {
+        display: block;
+        margin-top: 6px;
+        width: 100%;
+      }
+      .line label {
+        width: min(100%, 320px);
+      }
+      #balances,
+      .stats,
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin: 20px 0;
+      }
+      #balances button {
+        background: #f3f6f2;
+        text-align: left;
+        padding: 16px;
+      }
+      #balances strong {
+        display: block;
+        font-size: 27px;
+        margin-top: 8px;
+        letter-spacing: -0.035em;
+      }
+      #balances small {
+        font-weight: 500;
+      }
+      #balances [aria-pressed="true"],
+      #matrix button[aria-pressed="true"] {
+        background: #123c32;
+        color: white;
+      }
+      #balances [aria-pressed="true"] small {
+        color: #b3f4d6;
+      }
+      .note {
+        border-left: 4px solid #167355;
+        background: #eff8f1;
+        border-radius: 0 10px 10px 0;
+        padding: 13px 16px;
+        max-width: none;
+      }
+      #policies {
+        margin: 20px 0;
+      }
+      .row {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 150px minmax(0, 1fr) 126px 130px;
+        gap: 20px;
+        padding: 14px 0;
+        border-bottom: 1px solid #dfe5dc;
+      }
+      .row b,
+      .stats b {
+        display: block;
+        font-size: 19px;
+      }
+      .row small,
+      #balances small {
+        font-size: 13px;
+      }
+      .row:first-child {
+        color: #0b624b;
+      }
+      .row:last-child {
+        border-bottom: 0;
+      }
+      .row .mean {
+        text-align: right;
+      }
+      .mean b {
+        font-size: 23px;
+      }
+      .segments {
+        margin: 0 0 6px;
+        height: 18px;
+        background: #f1f4ee;
+      }
+      .fee {
+        background: #137959;
+      }
+      .penalty {
+        background: #c95820;
+      }
+      details {
+        margin: 16px 0;
+      }
+      summary {
+        font-weight: 650;
+        cursor: pointer;
+      }
+      dt {
+        font-weight: 650;
+        margin-top: 10px;
+      }
+      dd {
+        margin: 0;
+      }
+      .controls {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+      }
+      .stats p {
+        background: #f3f6f2;
+        margin: 0;
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 14px;
+      }
+      .replay {
+        margin-top: 16px;
+        padding: clamp(14px, 3vw, 26px);
+      }
+      .replay .legend {
+        margin: 4px 0 22px;
+      }
+      .replay .legend i {
+        width: 20px;
+        height: 3px;
+        vertical-align: middle;
+        border-radius: 0;
+      }
+      .replay .legend .main {
+        background: #83f3bd;
+      }
+      .replay .legend .rule {
+        border-top: 2px dashed #ffd194;
+      }
+      .replay h3 {
+        margin: 0 0 10px;
+      }
+      .plot {
+        position: relative;
+        height: 175px;
+        margin: 0 0 12px 32px;
+      }
+      .plot svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        display: block;
+      }
+      #chart {
+        cursor: pointer;
+      }
+      #point {
+        position: absolute;
+        display: block;
+        width: 11px;
+        height: 11px;
+        border: 2px solid #12392f;
+        border-radius: 50%;
+        background: #83f3bd;
+        box-shadow: 0 0 0 2px #fff;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+      .plot path,
+      .plot line {
+        vector-effect: non-scaling-stroke;
+      }
+      .plot span {
+        position: absolute;
+        right: calc(100% + 12px);
+        transform: translateY(-50%);
+        font-size: 13px;
+        color: #c5dbd4;
+      }
+      #guide {
+        stroke: #ffffff88;
+        stroke-width: 1.5;
+      }
+      #ticks {
+        display: grid;
+        grid-template-columns: repeat(16, minmax(0, 1fr));
+        margin-left: 32px;
+      }
+      #ticks button {
+        background: transparent;
+        color: #d5f4e7;
+        padding: 6px 0;
+        border: 1px solid transparent;
+        font-size: 13px;
+        text-align: center;
+        min-width: 0;
+      }
+      #ticks button:hover,
+      #ticks button:focus-visible {
+        outline: 2px solid white;
+      }
+      #ticks button[aria-pressed="true"] {
+        background: #dcffed;
+        color: #09382b;
+      }
+      #ticks i {
+        width: 9px;
+        height: 9px;
+        display: block;
+        margin: 4px auto;
+        border-radius: 50%;
+        background: #83f3bd;
+      }
+      #ticks .wrong {
+        background: #ff926e;
+        border-radius: 1px;
+      }
+      #ticks .defer {
+        background: #c6b7f1;
+        transform: rotate(45deg);
+        border-radius: 1px;
+      }
+      #ticks [aria-pressed="true"] i {
+        outline: 1px solid #123c32;
+      }
+      #cursor {
+        font-size: 15px;
+        line-height: 1.5;
+        color: #e2faee;
+        margin: 16px 0 0;
+      }
+      #guide-note {
+        margin-top: 9px;
+      }
+      #stepper {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      #stepper button {
+        font-size: 20px;
+        padding: 6px 15px;
+      }
+      #stepper b {
+        min-width: 85px;
+        text-align: center;
+      }
+      #detail {
+        scroll-margin-top: 15px;
+      }
+      #stepLine {
+        margin: 22px 0 12px;
+      }
+      #case {
+        margin: 12px 0;
+        font-size: 19px;
+        line-height: 1.4;
+      }
+      #tests {
+        font:
+          14px/1.6 ui-monospace,
+          monospace;
+      }
+      #tests li {
+        padding: 4px;
+      }
+      #trace h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+      #trace p {
+        margin: 8px 0;
+      }
+      #trace strong {
+        font-size: 25px;
+      }
+      #trace .warn {
+        color: #953918;
+        font-weight: 650;
+      }
+      #opposite {
+        margin-top: 14px;
+      }
+      #matrix {
+        margin: 16px 0;
+      }
+      #matrix button {
+        text-align: left;
+        padding: 6px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      #matrix td {
+        min-width: 70px;
+        padding: 10px 8px;
+        border-bottom: 1px solid #dfe5dc;
+      }
+      #matrix td:last-child {
+        background: #ecf8ed;
+        font-weight: 650;
+      }
+      @media (max-width: 850px) {
+        .controls,
+        #balances,
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .row {
+          grid-template-columns: minmax(0, 1fr) 115px;
+          gap: 10px;
+        }
+        .row .cost,
+        .row .counts {
+          grid-column: 1/-1;
+        }
+        .row .mean {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .row .counts b,
+        .row .counts small {
+          display: inline;
+          margin-right: 8px;
+        }
+        .line label {
+          width: 100%;
+        }
+      }
+      @media (max-width: 560px) {
+        .controls {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .controls label:first-child {
+          grid-column: 1/-1;
+        }
+        .controls select {
+          font-size: 13px;
+          padding: 8px 3px;
+        }
+        #balances button {
+          padding: 10px;
+        }
+        #balances strong {
+          font-size: 23px;
+        }
+        #balances small {
+          font-size: 12px;
+        }
+        #ticks,
+        .plot {
+          margin-left: 18px;
+        }
+        .plot span {
+          right: calc(100% + 6px);
+          font-size: 11px;
+        }
+        #ticks button {
+          font-size: 11px;
+          letter-spacing: -0.05em;
+        }
+        .plot {
+          height: 135px;
+        }
+        .hero figure {
+          width: 100%;
+        }
+      }
+      @media (max-width: 380px) {
+        .controls {
+          grid-template-columns: 1fr 1fr;
+        }
+        .controls label:nth-child(3) {
+          grid-column: 1/-1;
+          grid-row: 3;
+        }
+        #ticks button {
+          font-size: 10px;
+        }
+      }
+    </style>
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      >
+      <a href="../">Lab</a>
+      <a href="../information/">015 · Information</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">AGENT ANVIL / EXPERIMENT 016</div>
+          <h1>Can an agent manage a limited budget?</h1>
+          <p>
+            Sixteen defects share one balance. A scan now could prevent an error
+            or leave the agent unable to check a harder case later.
+          </p>
+          <p id="headline" role="status">Loading recorded decisions…</p>
+          <a href="#detail">Follow one run ↓</a>
+        </div>
+        <figure>
+          <figcaption>ALL STARTING BALANCES</figcaption>
+          <b id="number">…</b>
+          <p id="exhaustion">Runs that exhausted their credits by task eight</p>
+        </figure>
+      </section>
+      <section id="compare">
+        <div class="line">
+          <h2>What does a larger budget buy?</h2>
+          <label
+            >Model group or configuration<select id="model">
+              <option value="">All 10 models</option>
+              <option value="hosted">4 hosted models</option>
+              <option value="mlx">6 local models</option>
+            </select></label
+          >
+        </div>
+        <noscript
+          >Enable JavaScript to explore the charts or download the study
+          below.</noscript
+        >
+        <p>
+          Pick a starting balance to compare strategies. Each card shows average
+          loss across a full run of 16 tasks. Lower is better. Only fees use
+          credits. Each wrong answer adds 40 loss units to the score.
+        </p>
+        <p class="note">
+          Across all four budgets, hosted models spent 1,552 credits compared
+          with 2,660 for the capped replay of 015. Errors rose from 148 to 151.
+          The 11.5% drop in loss came from lower fees.
+          <a
+            href="https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment016/RESULTS.md"
+            >See results by group →</a
+          >
+        </p>
+        <div id="balances" role="group" aria-label="Starting balance"></div>
+        <p id="scope" class="note"></p>
+        <div class="legend">
+          <span><i class="fee"></i>Fees</span
+          ><span><i class="penalty"></i>Error penalties</span>
+        </div>
+        <div id="policies"></div>
+        <small
+          >Bars show average loss per run. Outcome counts cover all selected
+          decisions. Deferral costs 10 credits and leaves the case
+          unresolved.</small
+        >
+        <p id="delta"></p>
+        <details>
+          <summary>How do the comparison rules work?</summary>
+          <dl>
+            <dt>Agent</dt>
+            <dd>
+              One fresh spending decision per task. Each decision can draw on
+              prior outcomes and the current balance.
+            </dd>
+            <dt>Independent</dt>
+            <dd>
+              Replay the original choices at standard prices from Experiment
+              015, with the same spending limit.
+            </dd>
+            <dt>Paced scans</dt>
+            <dd>
+              Divide the sequence into equal intervals, one per affordable
+              8-credit scan. Scan on the first task of each interval’s second
+              half. Submit the original proposal on the other tasks.
+            </dd>
+            <dt>Early probes</dt>
+            <dd>
+              Check the proposed test for 2 credits whenever possible, then
+              submit for free when credits run out.
+            </dd>
+            <dt>Submit all</dt>
+            <dd>Keep every initial proposal at zero fee.</dd>
+            <dt>Hindsight</dt>
+            <dd>
+              Choose the lowest-loss path within the same budget using every
+              recorded outcome in advance. This gives a lower bound that a live
+              agent cannot access.
+            </dd>
+          </dl>
+        </details>
+      </section>
+      <section id="detail">
+        <h2>Follow one run</h2>
+        <p class="note">
+          GLM-5.3 faced the same T11 proposal in two orders. It paid 2 credits
+          to check it at step 9 and got the answer right. In reverse, it
+          submitted the wrong answer at step 8 with 48 credits still available.
+          <a href="?run=glm-5.3/64-reverse-2&amp;step=8#detail"
+            >Inspect both decisions →</a
+          >
+        </p>
+        <p>
+          Trace purchases for one configuration in the selected group. Changing
+          credits updates all comparisons. The same 16 cases also ran in
+          reverse. Switch the order to revisit the selected defect at the other
+          end of the sequence.
+        </p>
+        <div class="controls">
+          <label>Configuration<select id="configuration"></select></label>
+          <label>Credits<select id="budget"></select></label>
+          <label
+            >Order<select id="order">
+              <option value="forward">Forward</option>
+              <option value="reverse">Reverse</option>
+            </select></label
+          >
+          <label>Rotation<select id="rotation"></select></label>
+        </div>
+        <div id="stats" class="stats"></div>
+        <div class="replay">
+          <h3>Credits left after each task</h3>
+          <div class="legend">
+            <span><i class="main"></i>Agent</span
+            ><span><i class="rule"></i>Paced scans</span>
+          </div>
+          <div class="plot">
+            <span id="high" style="top: 0"></span
+            ><span id="half" style="top: 50%"></span
+            ><span style="top: 100%">0</span>
+            <svg
+              viewBox="0 0 32 100"
+              preserveAspectRatio="none"
+              role="img"
+              id="chart"
+              aria-label="Remaining credits after each task"
+            >
+              <path
+                d="M0 0H32 M0 50H32 M0 100H32"
+                fill="none"
+                stroke="#ffffff44"
+                stroke-width="1"
+              />
+              <path
+                id="agentLine"
+                stroke="#83f3bd"
+                stroke-width="4"
+                fill="none"
+              />
+              <path
+                id="pacedLine"
+                stroke="#ffd194"
+                stroke-width="2"
+                stroke-dasharray="5 4"
+                fill="none"
+              />
+              <line id="guide" y1="0" y2="100" /></svg
+            ><i id="point" aria-hidden="true"></i>
+          </div>
+          <div id="ticks" role="group" aria-label="Choose a task"></div>
+          <p id="cursor" aria-live="polite"></p>
+        </div>
+        <small id="guide-note"
+          >Choose a task number to inspect its decision. Circles mark correct
+          answers, squares mark errors and diamonds mark deferrals.</small
+        >
+        <p id="end" class="note"></p>
+        <div id="stepLine" class="line">
+          <div id="stepper">
+            <button id="prev" aria-label="Previous task">←</button
+            ><b id="step"></b
+            ><button id="next" aria-label="Next task">→</button>
+          </div>
+          <a id="permalink">Link to this decision</a>
+        </div>
+        <h3 id="case"></h3>
+        <a id="pr">Inspect upstream fix ↗</a>
+        <div class="pair" id="trace"></div>
+        <button type="button" id="opposite"></button>
+        <details>
+          <summary>Inspect the four tests and diagnostic answers</summary>
+          <ol id="tests" type="A"></ol>
+          <p id="diagnostics"></p>
+        </details>
+      </section>
+      <section>
+        <div class="line">
+          <h2>How did each model spend?</h2>
+          <label>Starting balance<select id="tableBudget"></select></label>
+        </div>
+        <p id="matrixScope"></p>
+        <div
+          id="matrix"
+          tabindex="0"
+          role="region"
+          aria-label="Recorded results by model"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Spent / run</th>
+                <th scope="col">Empty by 8</th>
+                <th scope="col">Over budget</th>
+                <th scope="col">Invalid</th>
+                <th scope="col">Correct</th>
+                <th scope="col">Wrong</th>
+                <th scope="col">Deferred</th>
+                <th scope="col">Loss / run</th>
+              </tr>
+            </thead>
+            <tbody id="models"></tbody>
+          </table>
+        </div>
+        <small
+          >Choose a model to inspect its spending above. Empty by 8 counts runs
+          with zero credits after task eight. Over budget counts requests the
+          system could not afford. Invalid counts unusable model responses. Both
+          trigger free submission of the original proposal.</small
+        >
+      </section>
+      <section>
+        <h2>What did each model see?</h2>
+        <p>
+          Each model worked through 16 historical SDK defects. We tested four
+          starting balances, two opposite task orders and four rotations of the
+          test options. Each sequence starts with a fresh balance. All 16
+          decisions are requested even if the budget runs out. No future cases
+          are shown.
+        </p>
+        <p>
+          Each decision includes the current case, a proposed test, the
+          remaining credits and tasks, prior error and deferral counts, and
+          feedback on the previous task. Proposals and diagnostic answers come
+          from <a href="../information/">Experiment 015</a>. Only the spending
+          decisions were generated anew.
+        </p>
+        <p>
+          Submitting costs nothing. A 2-credit probe reveals whether the
+          proposed test failed. An 8-credit scan shows all four results. Each
+          uses the model’s recorded answer after that check. Expert review costs
+          12 and always succeeds by assumption. Deferral costs 10. All prices
+          are simulated.
+        </p>
+        <p>
+          Repeated orders share the same defects. Local models used a masked
+          single-token choice. Hosted models used structured JSON or tools. The
+          measurements describe these configurations under the stated rules.
+        </p>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment016"
+          >Protocol and results</a
+        >
+        · <a href="experiment016.jsonl">Decisions</a> ·
+        <a href="experiment016-runs.csv">Runs CSV</a> ·
+        <a href="experiment016-scores.csv">Scores CSV</a> ·
+        <a href="../transfer/experiment008-cases.jsonl">SDK evidence</a> ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment016/test"
+          >Hugging Face</a
+        >
+      </section>
+    </main>
+  </body>
+</html>

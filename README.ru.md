@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[016 · Умеет ли агент распоряжаться ограниченным бюджетом?](https://reliability.kosarevsky.dev/lab/budget/)** · [5 120 решений](https://reliability.kosarevsky.dev/lab/budget/experiment016.jsonl) · [40 оценок](https://reliability.kosarevsky.dev/lab/budget/experiment016-scores.csv) · [320 прогонов](https://reliability.kosarevsky.dev/lab/budget/experiment016-runs.csv)
+
+С общим бюджетом на 16 задач четыре облачные модели снизили условные потери на 11,5% относительно решений из 015 с тем же лимитом. Они потратили меньше на проверки и допустили на три ошибки больше. Сравните 320 серий в двух порядках задач.
+
 **[015 · Умеет ли агент покупать нужную информацию?](https://reliability.kosarevsky.dev/lab/information/)** · [3 200 эпизодов](https://reliability.kosarevsky.dev/lab/information/experiment015.jsonl) · [50 оценок](https://reliability.kosarevsky.dev/lab/information/experiment015-scores.csv) · [Сводка по 10 моделям](https://reliability.kosarevsky.dev/lab/information/experiment015-pairs.csv)
 
 На базовом тарифе обязательная проверка предложенного теста снизила условные потери на верное решение на 25,6% у четырёх облачных моделей. У шести локальных моделей MLX та же стратегия обошлась дороже. Сравните пять тарифов на одних и тех же прогнозах.

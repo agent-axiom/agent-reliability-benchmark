@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[016 · Can an Agent Manage a Limited Budget?]({site}lab/budget/)** · [5,120 decisions]({site}lab/budget/experiment016.jsonl) · [40 scores]({site}lab/budget/experiment016-scores.csv) · [320 runs]({site}lab/budget/experiment016-runs.csv)
+
+With one budget for 16 tasks, four hosted configurations cut simulated loss by 11.5% against capped replay of 015 decisions. They spent less on checks and made three more errors. Explore 320 sequences in both task orders.
+
 **[015 · Can an Agent Buy the Right Information?]({site}lab/information/)** · [3,200 episodes]({site}lab/information/experiment015.jsonl) · [50 scores]({site}lab/information/experiment015-scores.csv) · [10 model summaries]({site}lab/information/experiment015-pairs.csv)
 
 At standard prices, always checking the proposed test reduced simulated loss per correct resolution by 25.6% across four hosted configurations. On six local MLX configurations the same rule cost more. Compare five prices on matched proposals.
@@ -163,6 +167,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[016 · Умеет ли агент распоряжаться ограниченным бюджетом?]({site}lab/budget/)** · [5 120 решений]({site}lab/budget/experiment016.jsonl) · [40 оценок]({site}lab/budget/experiment016-scores.csv) · [320 прогонов]({site}lab/budget/experiment016-runs.csv)
+
+С общим бюджетом на 16 задач четыре облачные модели снизили условные потери на 11,5% относительно решений из 015 с тем же лимитом. Они потратили меньше на проверки и допустили на три ошибки больше. Сравните 320 серий в двух порядках задач.
 
 **[015 · Умеет ли агент покупать нужную информацию?]({site}lab/information/)** · [3 200 эпизодов]({site}lab/information/experiment015.jsonl) · [50 оценок]({site}lab/information/experiment015-scores.csv) · [Сводка по 10 моделям]({site}lab/information/experiment015-pairs.csv)
 
@@ -268,6 +276,18 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment016
+  data_files:
+  - split: test
+    path: experiment016.jsonl
+- config_name: experiment016_scores
+  data_files:
+  - split: test
+    path: experiment016-scores.jsonl
+- config_name: experiment016_runs
+  data_files:
+  - split: test
+    path: experiment016-runs.jsonl
 - config_name: experiment015
   data_files:
   - split: test
@@ -419,7 +439,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment015` (3,200 episodes), `experiment015_scores` (50 rows) and `experiment015_pairs` (10 model summaries) with split `test`. Each `model` and `id` pair identifies one episode. Join `case_id` to `experiment008_cases.id` for the underlying SDK defect. The five pricing schemes use simulated units. API usage is accounted for separately. [Explore the cost of information]({site}lab/information/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment015)
+        + f"""Load `experiment016` (5,120 decisions), `experiment016_scores` (40 model and budget combinations) and `experiment016_runs` (320 sequences of 16 tasks) with split `test`. Each `model` and `id` pair identifies one decision. Join `case_id` to `experiment008_cases.id` for the SDK defect. Each run starts with a fresh simulated balance. Ten models made new spending decisions using the proposals and diagnostic responses recorded in 015. The same defects appear in two opposite orders with four rotations of the test choices. [Explore budget allocation]({site}lab/budget/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment016)
+
+Load `experiment015` (3,200 episodes), `experiment015_scores` (50 rows) and `experiment015_pairs` (10 model summaries) with split `test`. Each `model` and `id` pair identifies one episode. Join `case_id` to `experiment008_cases.id` for the underlying SDK defect. The five pricing schemes use simulated units. API usage is accounted for separately. [Explore the cost of information]({site}lab/information/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment015)
 
 Load `experiment014` (3,200 episodes), `experiment014_scores` (50 rows) and `experiment014_pairs` (10 model comparisons) with split `test`. Join case_id to experiment008_cases.id. The confidence field holds a response letter, probability is the decoded percentage, and action is the decoded next step. Pair incomplete and misleading by model, case_id and rotation. The misleading cache and reports are synthetic. [Explore uncertainty]({site}lab/uncertainty/) · [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment014)
 

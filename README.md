@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[016 · Can an Agent Manage a Limited Budget?](https://reliability.kosarevsky.dev/lab/budget/)** · [5,120 decisions](https://reliability.kosarevsky.dev/lab/budget/experiment016.jsonl) · [40 scores](https://reliability.kosarevsky.dev/lab/budget/experiment016-scores.csv) · [320 runs](https://reliability.kosarevsky.dev/lab/budget/experiment016-runs.csv)
+
+With one budget for 16 tasks, four hosted configurations cut simulated loss by 11.5% against capped replay of 015 decisions. They spent less on checks and made three more errors. Explore 320 sequences in both task orders.
+
 **[015 · Can an Agent Buy the Right Information?](https://reliability.kosarevsky.dev/lab/information/)** · [3,200 episodes](https://reliability.kosarevsky.dev/lab/information/experiment015.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/information/experiment015-scores.csv) · [10 model summaries](https://reliability.kosarevsky.dev/lab/information/experiment015-pairs.csv)
 
 At standard prices, always checking the proposed test reduced simulated loss per correct resolution by 25.6% across four hosted configurations. On six local MLX configurations the same rule cost more. Compare five prices on matched proposals.
