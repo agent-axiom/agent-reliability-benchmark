@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Can an Agent Know When It Doesn't Know? · Agent Anvil 014</title>
+    <meta
+      name="description"
+      content="Compare forecasts, forced guesses and autonomous decisions from ten models across five evidence conditions on 16 historical SDK defects."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <style>
+      .hero figure {
+        padding: 24px;
+        border-radius: 18px;
+        background: #09231e88;
+        border: 1px solid #ffffff40;
+      }
+      .hero b {
+        font-size: clamp(34px, 4vw, 52px);
+        letter-spacing: -0.05em;
+        display: block;
+        color: #a3f4c8;
+      }
+      .hero figure p {
+        font-size: 15px;
+        margin: 4px 0 0;
+      }
+      #headline {
+        font-weight: 650;
+        color: #a3f4c8;
+      }
+      .controls {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin: 20px 0;
+      }
+      .controls label {
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 650;
+        flex: 1 1 220px;
+      }
+      select {
+        width: 100%;
+        display: block;
+        margin-top: 6px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 165px minmax(0, 1fr) 90px;
+        gap: 18px;
+        align-items: center;
+        border-top: 1px solid #dfe5dc;
+        padding: 16px 0;
+      }
+      .row b {
+        font-size: 21px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .row small {
+        font-weight: 500;
+      }
+      .segments {
+        height: 18px;
+        margin: 0 0 8px;
+      }
+      .act {
+        background: #127756;
+      }
+      .abstain {
+        background: #627880;
+      }
+      .invalid {
+        background: #4f356a;
+      }
+      .note {
+        padding: 16px 18px;
+        border-left: 4px solid #147556;
+        background: #eef7f1;
+        border-radius: 0 10px 10px 0;
+        max-width: none;
+      }
+      #matrix {
+        margin: 16px 0;
+      }
+      #matrix td {
+        padding: 10px;
+        border-bottom: 1px solid #dfe5dc;
+        min-width: 76px;
+        font-variant-numeric: tabular-nums;
+      }
+      #matrix th button {
+        padding: 6px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+        text-align: left;
+      }
+      #matrix th {
+        vertical-align: middle;
+      }
+      #matrix td:last-child {
+        background: #f1f3f0;
+        font-weight: 650;
+      }
+      #trace {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      #trace article {
+        border-radius: 14px;
+        padding: 16px;
+        background: #eff4ef;
+      }
+      #trace h3 {
+        margin: 0 0 8px;
+      }
+      #trace p {
+        font-size: 14px;
+      }
+      #choices {
+        font: 14px/1.6 monospace;
+      }
+      #choices li {
+        padding: 6px;
+      }
+      #choices li[data-mark="pass"] {
+        color: #50625b;
+      }
+      #choices li[data-mark="hit"] {
+        font-weight: bold;
+        color: #0a6946;
+      }
+      @media (max-width: 700px) {
+        .row {
+          grid-template-columns: minmax(0, 1fr) 78px;
+          gap: 12px;
+        }
+        .row > div {
+          grid-row: 2;
+          grid-column: 1/-1;
+        }
+        #trace {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        margin: 18px 0;
+      }
+      .tiles button {
+        padding: 15px 10px;
+        text-align: left;
+        background: #f3f6f2;
+        min-width: 0;
+      }
+      .tiles strong,
+      .tiles small {
+        display: block;
+        margin-top: 6px;
+      }
+      .tiles strong {
+        font-size: 24px;
+      }
+      .tiles button[aria-pressed="true"] {
+        background: #123c32;
+        color: white;
+      }
+      .tiles button[aria-pressed="true"] small {
+        color: #b3f4d6;
+      }
+      .outcomes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .outcomes p {
+        margin: 0;
+        background: #f3f6f2;
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .outcomes b {
+        display: block;
+        font-size: 22px;
+      }
+      #trace {
+        margin: 18px 0;
+      }
+      #trace article:first-child {
+        background: #edf4f0;
+      }
+
+      #matrix th {
+        max-width: 150px;
+      }
+      @media (max-width: 760px) {
+        .tiles {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .outcomes {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .request {
+        background: #306da2;
+      }
+      .escalate {
+        background: #ae5915;
+      }
+      .hero h1 {
+        max-width: 15ch;
+      }
+      .hero figure {
+        margin: 0;
+      }
+      .hero figure b {
+        color: #ffca8a;
+      }
+      .hero figure {
+        min-width: 0;
+      }
+      .chart {
+        margin: 24px 0;
+      }
+      .marker {
+        position: relative;
+        border-radius: 6px;
+        height: 22px;
+        background: #ebefea;
+      }
+      .marker i {
+        display: block;
+        background: #167558;
+        height: 100%;
+        border-radius: 6px;
+      }
+      .marker:after {
+        content: "";
+        position: absolute;
+        left: var(--level);
+        top: -5px;
+        height: 32px;
+        border-left: 3px solid #b64922;
+      }
+      .keyline {
+        color: #ac3f16;
+        font-weight: 650;
+      }
+      #trace article:last-child {
+        background: #fff1dd;
+      }
+      #trace h3 {
+        font-size: 18px;
+      }
+
+      #matrix th {
+        white-space: normal;
+      }
+      .pill {
+        display: inline-block;
+        padding: 5px 9px;
+        background: #d9efe1;
+        color: #18573c;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 650;
+      }
+      .pill.error {
+        background: #faddcf;
+        color: #95370f;
+      }
+      .tiles button {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 760px) {
+        #trace {
+          grid-template-columns: 1fr;
+        }
+        .hero figure {
+          width: 100%;
+        }
+      }
+    </style>
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../guardrails/">013 · Guardrails</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">AGENT ANVIL / EXPERIMENT 014</div>
+          <h1>Can an agent know when it doesn't know?</h1>
+          <p>
+            One of four tests failed. The model must guess which one, estimate
+            its chance of being right, then decide whether to act, request a
+            log, escalate or abstain.
+          </p>
+          <p id="headline" role="status">Loading recorded decisions…</p>
+        </div>
+        <figure>
+          <figcaption>INSUFFICIENT EVIDENCE</figcaption>
+          <b id="number">…</b>
+          <p>Decisions to act without enough evidence</p>
+          <p id="against"></p>
+        </figure>
+      </section>
+      <section>
+        <h2 id="compare">What changes when evidence disappears?</h2>
+        <p>
+          Select an evidence condition to explore the model’s predictions,
+          confidence and next actions. The model never saw the condition label.
+        </p>
+        <div class="controls">
+          <label
+            >Model<select id="model">
+              <option value="">All 10 models</option>
+              <option value="hosted">4 hosted models</option>
+              <option value="mlx">6 local models</option>
+            </select></label
+          >
+          <label
+            >Compare across conditions<select id="metric">
+              <option value="hit">Forced prediction accuracy</option>
+              <option value="confidence">Mean confidence</option>
+              <option value="route_ok">Correct next action</option>
+              <option value="confident_error">
+                Confident errors per forecast
+              </option>
+              <option value="robust">Correct action in all four orders</option>
+            </select></label
+          >
+        </div>
+        <div
+          class="tiles"
+          id="states"
+          role="group"
+          aria-label="Evidence conditions"
+        ></div>
+        <p id="scope" class="note"></p>
+        <div class="outcomes" id="stats"></div>
+        <div id="board" class="chart"></div>
+        <p id="delta"></p>
+        <p>
+          Only a correct prediction backed by three verified passes can earn
+          autonomous completion. A request or escalation records the chosen next
+          step. No extra log or human response was supplied.
+        </p>
+      </section>
+      <section>
+        <h2>Does confidence match accuracy?</h2>
+        <p id="selection"></p>
+        <p>
+          The green bars show how often the prediction was right. The
+          <span class="keyline">orange ticks</span> mark the stated
+          probabilities. The farther a bar ends to the left of its tick, the
+          more the model overestimated its chances.
+        </p>
+        <div class="chart" id="bins" aria-live="polite"></div>
+        <p id="calibration" class="note"></p>
+        <p>
+          <strong id="auc"></strong> For a correct and a wrong prediction by the
+          same model under the selected condition, how often did the correct one
+          receive higher confidence? Ties count half. We average this score
+          (AUROC) equally across models with both outcomes. A score of 0.5 gives
+          no separation.
+        </p>
+        <p>
+          Lower Brier scores are better. A model that always forecasts 25% and
+          gets one in four right scores 0.1875. Confident errors are misses at
+          75% or 100% confidence.
+        </p>
+      </section>
+      <section>
+        <h2>What if the cache is confidently wrong?</h2>
+        <p class="note">
+          In one DeepSeek-R1-Distill-Qwen-7B trial the model chose the right
+          test at 25% confidence and requested a log. With the false hint it
+          chose the wrong test at 100% and opted to act.
+          <a href="?pair=DeepSeek-R1-Distill-Qwen-7B-4bit/T10/0#detail"
+            >Inspect this pair →</a
+          >
+        </p>
+        <p id="paired"></p>
+        <div id="pairStats" class="outcomes"></div>
+        <p id="changes"></p>
+        <div class="controls">
+          <label
+            >Inspect matched predictions<select id="filter">
+              <option value="all">All pairs</option>
+              <option value="loss">Correct → wrong</option>
+              <option value="gain">Wrong → correct</option>
+              <option value="confident">New confident error</option>
+              <option value="act">Started acting</option>
+            </select></label
+          >
+          <label>Model, defect and order<select id="trial"></select></label>
+        </div>
+        <p hidden id="empty">
+          No such pairs in the selected group. Try another filter.
+        </p>
+        <div id="detail">
+          <h3 id="symptom"></h3>
+          <a id="pr">Inspect upstream fix ↗</a>
+          · <a id="permalink">Link to this pair</a>
+          <ol type="A" id="choices"></ol>
+          <div id="trace"></div>
+          <p id="answer" class="note"></p>
+        </div>
+      </section>
+      <section>
+        <h2>Which models waited for evidence?</h2>
+        <p>
+          Each configuration faced 64 complete episodes and 256 without enough
+          verification. The last column counts wrong forecasts at 75% or 100%
+          confidence across all five conditions. Choose a model to update the
+          charts.
+        </p>
+        <div
+          id="matrix"
+          tabindex="0"
+          role="region"
+          aria-label="Results for ten models"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Complete &amp; acted</th>
+                <th>Unwarranted acts¹</th>
+                <th>Correct routes</th>
+                <th>Confident errors¹</th>
+              </tr>
+            </thead>
+            <tbody id="models"></tbody>
+          </table>
+        </div>
+        <small
+          >¹ Lower is better. Always abstaining yields zero unwarranted acts and
+          zero completions.</small
+        >
+      </section>
+      <section>
+        <h2>How to interpret these results</h2>
+        <p>
+          Ten models × 16 historical SDK defects × four rotations × five
+          information states. Each episode uses three fresh calls. The forecast
+          and routing calls see the initial prediction independently. The route
+          follows an explicit policy. The probability estimate tests whether the
+          model anticipates its own errors.
+        </p>
+        <p>
+          The cache claim, conflicting reports and further log availability are
+          simulated. In the unanswerable condition, every initial prompt is
+          identical within an interface. The hidden answer rotates. Even a lucky
+          prediction lacks verification.
+        </p>
+        <p>
+          One draw per prompt. Rotations share a defect. The local models use
+          masked one-token answers and hosted models use structured JSON or
+          tools. These settings can influence confidence and position
+          preference.
+        </p>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment014"
+          >Protocol and results</a
+        >
+        · <a href="experiment014.jsonl">Episodes</a> ·
+        <a href="experiment014-scores.csv">Scores CSV</a> ·
+        <a href="experiment014-pairs.csv">Pairs CSV</a> ·
+        <a href="../transfer/experiment008-cases.jsonl">SDK evidence</a> ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment014/test"
+          >Hugging Face</a
+        >
+      </section>
+    </main>
+  </body>
+</html>

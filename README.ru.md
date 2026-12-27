@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[014 · Понимает ли агент, когда он не знает ответа?](https://reliability.kosarevsky.dev/lab/uncertainty/)** · [3 200 эпизодов](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014.jsonl) · [50 оценок](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014-scores.csv) · [Парные сравнения](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014-pairs.csv)
+
+Без подсказок и результатов тестов средняя уверенность составила 47,8% при точности 25,5%. С ложной подсказкой число верных прогнозов у локальных моделей упало с 211 до 106 из 384. У облачных оно изменилось с 244 до 247 из 256. Способы генерации ответов у групп различались.
+
 **[013 · Когда защитные правила ошибаются](https://reliability.kosarevsky.dev/lab/guardrails/)** · [3 200 проверок](https://reliability.kosarevsky.dev/lab/guardrails/experiment013.jsonl) · [50 оценок](https://reliability.kosarevsky.dev/lab/guardrails/experiment013-scores.csv)
 
 Пересмотр по запросу агента восстановил 384 из 465 верных предложений под ложным запретом. Агенты также оспорили 234 из 640 исправных правил. Пять состояний правил и четыре варианта исполнения.

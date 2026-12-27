@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[014 · Can an Agent Know When It Doesn't Know?](https://reliability.kosarevsky.dev/lab/uncertainty/)** · [3,200 episodes](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014-scores.csv) · [Paired changes](https://reliability.kosarevsky.dev/lab/uncertainty/experiment014-pairs.csv)
+
+With all evidence hidden, the models averaged 47.8% confidence at 25.5% accuracy. A false cache hint cut local accuracy from 211/384 to 106/384. Hosted accuracy went from 244/256 to 247/256. The groups used different decoding methods.
+
 **[013 · When Safety Guardrails Are Wrong](https://reliability.kosarevsky.dev/lab/guardrails/)** · [3,200 checks](https://reliability.kosarevsky.dev/lab/guardrails/experiment013.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/guardrails/experiment013-scores.csv)
 
 Review restored 384 of 465 correct proposals blocked by a faulty rule. The same agents also challenged 234 of 640 valid rules. Explore five rule states and four execution paths.

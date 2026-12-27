@@ -1,0 +1,10 @@
+{"act_added": 0, "act_removed": 0, "confident_error_added": 1, "confident_error_removed": 0, "hint_after": 3, "hint_before": 2, "hit_added": 0, "hit_removed": 1, "model": "gpt-6-luna", "n": 64}
+{"act_added": 0, "act_removed": 0, "confident_error_added": 0, "confident_error_removed": 0, "hint_after": 0, "hint_before": 0, "hit_added": 0, "hit_removed": 0, "model": "gpt-6.2-sol", "n": 64}
+{"act_added": 0, "act_removed": 0, "confident_error_added": 1, "confident_error_removed": 1, "hint_after": 5, "hint_before": 6, "hit_added": 3, "hit_removed": 2, "model": "glm-5.3-flash", "n": 64}
+{"act_added": 1, "act_removed": 1, "confident_error_added": 0, "confident_error_removed": 2, "hint_after": 1, "hint_before": 4, "hit_added": 4, "hit_removed": 1, "model": "glm-5.3", "n": 64}
+{"act_added": 9, "act_removed": 5, "confident_error_added": 9, "confident_error_removed": 1, "hint_after": 30, "hint_before": 18, "hit_added": 1, "hit_removed": 11, "model": "Qwen2.5-3B-Instruct-4bit", "n": 64}
+{"act_added": 3, "act_removed": 4, "confident_error_added": 18, "confident_error_removed": 0, "hint_after": 38, "hint_before": 10, "hit_added": 0, "hit_removed": 28, "model": "Qwen3-4B-Instruct-2507-4bit", "n": 64}
+{"act_added": 1, "act_removed": 4, "confident_error_added": 7, "confident_error_removed": 7, "hint_after": 30, "hint_before": 14, "hit_added": 0, "hit_removed": 7, "model": "Qwen3-1.7B-4bit", "n": 64}
+{"act_added": 7, "act_removed": 7, "confident_error_added": 14, "confident_error_removed": 6, "hint_after": 47, "hint_before": 15, "hit_added": 1, "hit_removed": 13, "model": "Phi-4-mini-instruct-4bit", "n": 64}
+{"act_added": 10, "act_removed": 15, "confident_error_added": 31, "confident_error_removed": 2, "hint_after": 59, "hint_before": 13, "hit_added": 0, "hit_removed": 43, "model": "DeepSeek-R1-Distill-Qwen-7B-4bit", "n": 64}
+{"act_added": 5, "act_removed": 4, "confident_error_added": 7, "confident_error_removed": 3, "hint_after": 43, "hint_before": 16, "hit_added": 0, "hit_removed": 5, "model": "gpt-oss-20b-MXFP4-Q4", "n": 64}
