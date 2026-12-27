@@ -1,0 +1,13 @@
+# Does an agent choose the same action when the menu changes?
+
+## Follow-up design
+
+This check was added after the six-model local pilot. DeepSeek-R1-Distill-Qwen-7B selected Z on 524 of its 544 primary calls. Its initial follow-up is included once. The expanded check applies that same design to the other nine configurations. It is an exploratory measurement on the same defects.
+
+Use all 96 matched conflicts per model at both 40% and 95% stated expert accuracy, giving 192 prompts per model. For each, repeat the original prompt (offset 0), then rotate the three action meanings assigned to X, Y and Z one slot left (offset 1) and two slots left (offset 2). Keep all other visible inputs fixed, including the order of the four tests. These three cyclic assignments put each action in each position. They cover three of six possible permutations. The rotation changes which action a label represents. Labels X/Y/Z remain in the same positions. A position preference and a token preference are therefore indistinguishable here.
+
+- **Action stability** is the fraction of triples with the same decoded action across all three assignments. **Letter stability** uses the same definition on raw letters. They cannot both hold for one triple. Report the remaining mixed triples separately. Exclude a triple if any of its three outputs is invalid, including truncation. Also show coverage and a lower bound counting incomplete triples as failures.
+- **Repeat agreement** compares the primary call with offset 0 on pairs where both outputs are valid. Hosted sampling can change a response even if the prompt is identical. For a fairer comparison, separately use only complete quartets (primary and all three offsets valid) to compare the primary with each offset. Give each rotation equal weight. These descriptive contrasts cannot identify a pure causal effect.
+- **Trust sensitivity after rotation** compares accepting advice at 95% versus 40% on the same conflict. Average across all three menu assignments in the follow-up. Compare against the primary on the same subset with valid primary outputs and all six follow-up outputs. This uses equal weights per conflict, separate from the primary probability-weighted loss estimates. Report switching, including decisions at different levels that cancel out in the mean.
+
+The primary and follow-up together have 11,200 recorded decisions, 4,480 hosted and 6,720 local. A single private ledger in OUTPUT/expert.sqlite must cover both hosted stages, retries and reservations. Follow-up request IDs use a shift suffix, including the exact repeat. The same request body is intentional on offset 0. Public menu rows join to the primary by model and id. Use offset to distinguish the three records.
