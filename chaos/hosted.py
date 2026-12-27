@@ -48,6 +48,12 @@ def parse(mode, word, limited):
 
 
 def request(model, job):
+    schema = SCHEMA
+    if hasattr(job, "allowed"):
+        schema = dict(
+            SCHEMA, properties=dict(action=dict(type="string", enum=list(job.allowed)))
+        )
+    fn = dict(FN, parameters=schema)
     if model.startswith("gpt"):
         data = dict(
             model=model,
@@ -68,15 +74,15 @@ def request(model, job):
         data["tool_choice"] = "auto"
         if model.startswith("gpt"):
             data.update(
-                tools=[dict(type="function", strict=False, **FN)],
+                tools=[dict(type="function", strict=False, **fn)],
                 parallel_tool_calls=False,
             )
         else:
-            data["tools"] = [dict(type="function", function=FN)]
+            data["tools"] = [dict(type="function", function=fn)]
     if job.mode == "constrained":
         assert model.startswith("gpt")
         data["text"] = dict(
-            format=dict(type="json_schema", name="refund", schema=SCHEMA, strict=True)
+            format=dict(type="json_schema", name="refund", schema=schema, strict=True)
         )
     return json.dumps(data).encode()
 
