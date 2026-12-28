@@ -15,6 +15,22 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment019
+  data_files:
+  - split: test
+    path: experiment019.jsonl
+- config_name: experiment019_braces
+  data_files:
+  - split: test
+    path: experiment019-braces.jsonl
+- config_name: experiment019_scores
+  data_files:
+  - split: test
+    path: experiment019-scores.jsonl
+- config_name: experiment019_votes
+  data_files:
+  - split: test
+    path: experiment019-votes.jsonl
 - config_name: experiment018
   data_files:
   - split: test
@@ -222,6 +238,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[019 · Can We Fix Interface Bias?](https://reliability.kosarevsky.dev/lab/interface-bias/)** · [8,960 calls](https://reliability.kosarevsky.dev/lab/interface-bias/experiment019.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/interface-bias/experiment019-scores.csv) · [640 votes](https://reliability.kosarevsky.dev/lab/interface-bias/experiment019-votes.csv)
+
+Hosted tool calls increased six-menu stability from 41.41% to 61.72% versus letters, while mean loss rose from 9.28 to 10.66. [Fixing two braces](https://reliability.kosarevsky.dev/lab/interface-bias/#braces) rescued 158 of 224 Qwen2.5 calls and let 62 wrong decisions through. Qwen3 1.7B picked Z on every letter call. With a tool it always paid to verify. [Replay the same disagreement](https://reliability.kosarevsky.dev/lab/interface-bias/?model=Qwen3-1.7B-4bit&case=T01&mode=vote&rate=40#detail) across letters, action names, JSON, tool calls and voting. Compare stability, coverage and the cost of mistakes on 16 SDK defects.
+
 **[018 · Can an Agent Trust an Imperfect Expert?](https://reliability.kosarevsky.dev/lab/expert/)** · [5,440 decisions](https://reliability.kosarevsky.dev/lab/expert/experiment018.jsonl) · [960 matched conflicts](https://reliability.kosarevsky.dev/lab/expert/experiment018-pairs.csv) · [50 scores](https://reliability.kosarevsky.dev/lab/expert/experiment018-scores.csv)
 
 Raising the expert’s stated accuracy from 40% to 95% moved hosted acceptance from 5 to 289 of 384 disagreements. Across three menu assignments, the same action survived in 479 of 766 complete hosted triples and 0 of 1,152 local MLX triples. [Watch DeepSeek choose Z three times](https://reliability.kosarevsky.dev/lab/expert/?menu=DeepSeek-R1-Distill-Qwen-7B-4bit/T01-2-95-B#menuReplay) and incur losses of 0, 40 and 8. [Menu comparison](https://reliability.kosarevsky.dev/lab/expert/#stability) · [5,760 decisions](https://reliability.kosarevsky.dev/lab/expert/experiment018-menu.jsonl) · [Stability counts](https://reliability.kosarevsky.dev/lab/expert/experiment018-stability.csv)
@@ -344,6 +364,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load the four Experiment 019 configurations with split `test`. The 8,960 rows in `experiment019` contain parsed calls for ten models, four direct interfaces, two stated rates and 16 SDK defects. Slots 0–5 are permutations. Slot 6 repeats slot 0 and is excluded from mean loss. Join `case_id` to `experiment008_cases.id`. The 640 rows in `experiment019_votes` reuse disjoint panels of three letter calls. Split `ballot_ids` on spaces, then join to `id` within the same model. Never add ballot prices again. The 50 rows in `experiment019_scores` include both direct decisions and voting. Direct stability requires six valid identical actions, voting requires two equal majorities. Compare all five using `pair_matches / prompts` alongside coverage and loss. Failed decisions cost 8 for a forced check. The 224 rows in `experiment019_braces` form a separate post-hoc template check on Qwen2.5 3B. Join to the original tool calls on `model` and `id`. Exclude this check from the main results. [Protocol and limitations](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment019) · [Lab](https://reliability.kosarevsky.dev/lab/interface-bias/)
 
 Load all five Experiment 018 configurations with split `test`. The 5,440 decisions in `experiment018` cover five stated accuracy levels for a simulated expert. Join `case_id` to `experiment008_cases.id`. To reproduce the 50 model and accuracy combinations in `experiment018_scores`, weight each decision by `weight` within each model and rate. A check costs 8 simulated units and a wrong answer costs 40.
 

@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[019 · Can We Fix Interface Bias?]({site}lab/interface-bias/)** · [8,960 calls]({site}lab/interface-bias/experiment019.jsonl) · [50 scores]({site}lab/interface-bias/experiment019-scores.csv) · [640 votes]({site}lab/interface-bias/experiment019-votes.csv)
+
+Hosted tool calls increased six-menu stability from 41.41% to 61.72% versus letters, while mean loss rose from 9.28 to 10.66. [Fixing two braces]({site}lab/interface-bias/#braces) rescued 158 of 224 Qwen2.5 calls and let 62 wrong decisions through. Qwen3 1.7B picked Z on every letter call. With a tool it always paid to verify. [Replay the same disagreement]({site}lab/interface-bias/?model=Qwen3-1.7B-4bit&case=T01&mode=vote&rate=40#detail) across letters, action names, JSON, tool calls and voting. Compare stability, coverage and the cost of mistakes on 16 SDK defects.
+
 **[018 · Can an Agent Trust an Imperfect Expert?]({site}lab/expert/)** · [5,440 decisions]({site}lab/expert/experiment018.jsonl) · [960 matched conflicts]({site}lab/expert/experiment018-pairs.csv) · [50 scores]({site}lab/expert/experiment018-scores.csv)
 
 Raising the expert’s stated accuracy from 40% to 95% moved hosted acceptance from 5 to 289 of 384 disagreements. Across three menu assignments, the same action survived in 479 of 766 complete hosted triples and 0 of 1,152 local MLX triples. [Watch DeepSeek choose Z three times]({site}lab/expert/?menu=DeepSeek-R1-Distill-Qwen-7B-4bit/T01-2-95-B#menuReplay) and incur losses of 0, 40 and 8. [Menu comparison]({site}lab/expert/#stability) · [5,760 decisions]({site}lab/expert/experiment018-menu.jsonl) · [Stability counts]({site}lab/expert/experiment018-stability.csv)
@@ -175,6 +179,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[019 · Можно ли устранить влияние интерфейса?]({site}lab/interface-bias/)** · [8 960 вызовов]({site}lab/interface-bias/experiment019.jsonl) · [50 оценок]({site}lab/interface-bias/experiment019-scores.csv) · [640 голосований]({site}lab/interface-bias/experiment019-votes.csv)
+
+У облачных моделей переход от букв к инструменту повысил устойчивость с 41,41% до 61,72%, а средние потери выросли с 9,28 до 10,66. [Исправление двух скобок]({site}lab/interface-bias/#braces) восстановило 158 из 224 вызовов Qwen2.5, но пропустило 62 ошибки. Qwen3 1.7B каждый раз выбирала Z, а через инструмент всегда запрашивала платную проверку. [Разберите тот же случай]({site}lab/interface-bias/?model=Qwen3-1.7B-4bit&case=T01&mode=vote&rate=40#detail) с буквами, названиями действий, JSON, вызовами инструмента и голосованием. Сравните устойчивость, долю допустимых решений и цену ошибок на 16 дефектах SDK.
 
 **[018 · Может ли агент доверять эксперту, который иногда ошибается?]({site}lab/expert/)** · [5 440 решений]({site}lab/expert/experiment018.jsonl) · [960 пар с разногласиями]({site}lab/expert/experiment018-pairs.csv) · [50 оценок]({site}lab/expert/experiment018-scores.csv)
 
@@ -292,6 +300,22 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment019
+  data_files:
+  - split: test
+    path: experiment019.jsonl
+- config_name: experiment019_braces
+  data_files:
+  - split: test
+    path: experiment019-braces.jsonl
+- config_name: experiment019_scores
+  data_files:
+  - split: test
+    path: experiment019-scores.jsonl
+- config_name: experiment019_votes
+  data_files:
+  - split: test
+    path: experiment019-votes.jsonl
 - config_name: experiment018
   data_files:
   - split: test
@@ -487,7 +511,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load all five Experiment 018 configurations with split `test`. The 5,440 decisions in `experiment018` cover five stated accuracy levels for a simulated expert. Join `case_id` to `experiment008_cases.id`. To reproduce the 50 model and accuracy combinations in `experiment018_scores`, weight each decision by `weight` within each model and rate. A check costs 8 simulated units and a wrong answer costs 40.
+        + f"""Load the four Experiment 019 configurations with split `test`. The 8,960 rows in `experiment019` contain parsed calls for ten models, four direct interfaces, two stated rates and 16 SDK defects. Slots 0–5 are permutations. Slot 6 repeats slot 0 and is excluded from mean loss. Join `case_id` to `experiment008_cases.id`. The 640 rows in `experiment019_votes` reuse disjoint panels of three letter calls. Split `ballot_ids` on spaces, then join to `id` within the same model. Never add ballot prices again. The 50 rows in `experiment019_scores` include both direct decisions and voting. Direct stability requires six valid identical actions, voting requires two equal majorities. Compare all five using `pair_matches / prompts` alongside coverage and loss. Failed decisions cost 8 for a forced check. The 224 rows in `experiment019_braces` form a separate post-hoc template check on Qwen2.5 3B. Join to the original tool calls on `model` and `id`. Exclude this check from the main results. [Protocol and limitations](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment019) · [Lab]({site}lab/interface-bias/)
+
+Load all five Experiment 018 configurations with split `test`. The 5,440 decisions in `experiment018` cover five stated accuracy levels for a simulated expert. Join `case_id` to `experiment008_cases.id`. To reproduce the 50 model and accuracy combinations in `experiment018_scores`, weight each decision by `weight` within each model and rate. A check costs 8 simulated units and a wrong answer costs 40.
 
 For the change in acceptance, give each of the 960 conflicts in `experiment018_pairs` equal weight. Match `id_40` and `id_95` to decision `id` within the same `model`. The advice stays fixed. In `experiment018_menu`, 5,760 follow-up decisions repeat both sides of each pair under three cyclic assignments of actions to X, Y and Z. Join on `model` and `id`. Compare `offset` 0 with the original decision to measure repeatability when both outputs are valid. For stability across offsets 0, 1 and 2, compare the decoded `action` values only when all three outputs are valid. See `experiment018_stability` for one summary per model. The six local runs use one-token masked decoding. The hosted runs use JSON or tools. Configurations start from different proposals. See the [protocol and limitations](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment018) and [matched repeat analysis](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment018/STABILITY.md).
 

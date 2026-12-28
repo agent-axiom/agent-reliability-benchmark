@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Can We Fix Interface Bias? · Agent Anvil 019</title>
+    <meta
+      name="description"
+      content="Inspect 8,960 decisions from ten models on 16 historical SDK defects. Compare six menu orders, semantic labels, JSON, tool calls and majority voting."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <style>
+      body {
+        font-variant-numeric: tabular-nums;
+      }
+      .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(275px, 34%);
+      }
+      .hero figure {
+        padding: 20px;
+        border: 1px solid #ffffff35;
+        border-radius: 16px;
+        background: #09231e60;
+      }
+      .hero figure p {
+        font-size: 15px;
+        margin: 9px 0 0;
+      }
+      .hero figcaption {
+        color: #a3f4c8;
+        margin-bottom: 14px;
+      }
+      .choice {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        margin: 5px 0;
+      }
+      .choice span {
+        border-radius: 6px;
+        text-align: center;
+        padding: 6px 2px;
+        font:
+          600 13px/1.5 ui-monospace,
+          monospace;
+        background: #ffffff14;
+        color: inherit;
+      }
+      .hero .choice span.picked {
+        color: #0e3e32;
+        background: #a3f4c8;
+      }
+      h3 {
+        letter-spacing: -0.03em;
+        margin: 22px 0 9px;
+      }
+      select {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+      }
+      label {
+        font-weight: 650;
+        font-size: 14px;
+      }
+      .line label {
+        flex: 1 1 180px;
+      }
+      section p {
+        margin: 12px 0 18px;
+      }
+      #matrix th:not(:first-child) {
+        text-align: center;
+      }
+      #matrix td button {
+        padding: 12px 4px;
+      }
+      #matrix .summary th {
+        color: #11634d;
+      }
+      #matrix th {
+        min-width: 110px;
+      }
+      #matrix td {
+        min-width: 84px;
+      }
+      #matrix {
+        margin: 15px 0 8px;
+      }
+      #matrix table {
+        table-layout: fixed;
+        min-width: 680px;
+      }
+      #matrix th:first-child {
+        width: 23%;
+        box-shadow: 3px 0 4px -5px #132;
+      }
+      #matrix button:hover {
+        outline-offset: -3px;
+      }
+      #picked {
+        margin-top: 14px;
+        background: #eff5ec;
+        border-radius: 14px;
+        padding: 18px;
+      }
+      #picked p {
+        max-width: none;
+        margin: 8px 0;
+      }
+      #picked button {
+        margin-top: 7px;
+      }
+      #strip {
+        display: flex;
+        height: 14px;
+        overflow: hidden;
+        border-radius: 4px;
+        margin: 14px 0;
+      }
+      #strip i {
+        display: block;
+      }
+      .switch {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 15px;
+      }
+      .switch button[aria-pressed="true"] {
+        background: #0c483b;
+        color: #fff;
+      }
+      #evidence {
+        margin: 16px 0;
+      }
+      #evidence div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      #evidence span {
+        background: #f1f3ed;
+        border-radius: 7px;
+        padding: 6px 9px;
+        font-size: 14px;
+      }
+      #evidence span:last-child {
+        background: #dbf3e4;
+      }
+      #evidence ol {
+        font:
+          13px/1.6 ui-monospace,
+          monospace;
+      }
+      #panels {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin: 14px 0;
+      }
+      #panels article {
+        min-width: 0;
+        padding: 16px;
+        background: #f3f5f1;
+      }
+      #panels article + article {
+        background: #edf5f4;
+      }
+      #panels .choice span {
+        background: #fff;
+      }
+      #panels .choice .picked {
+        background: #136049;
+        color: white;
+      }
+      .ballot {
+        margin: 13px 0;
+      }
+      .ballot small {
+        font-size: 13px;
+      }
+      .note {
+        background: #fbf0db;
+        padding: 13px;
+        border-radius: 10px;
+        font-size: 14px;
+        max-width: none;
+      }
+      .vote {
+        border-top: 1px solid #ccd7cf;
+        padding-top: 10px;
+      }
+      #detail .line a {
+        font-size: 14px;
+      }
+      footer {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      @media (max-width: 820px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .hero figure {
+          width: 100%;
+        }
+        .hero .choice {
+          max-width: 380px;
+        }
+        #panels {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #matrix th:first-child {
+          width: 130px;
+        }
+        #matrix table {
+          min-width: 605px;
+        }
+      }
+      @media (max-width: 420px) {
+        .hero figure,
+        #panels article {
+          padding: 10px;
+        }
+        .choice span {
+          font-size: 11px;
+        }
+        #matrix th:first-child {
+          width: 96px;
+        }
+        #matrix table {
+          min-width: 526px;
+        }
+        .switch button {
+          padding: 9px;
+        }
+        .hero figure p {
+          font-size: 14px;
+        }
+        #matrix th {
+          min-width: 80px;
+        }
+      }
+      #braces .tag {
+        color: #736032;
+      }
+      #braces code {
+        display: block;
+        padding: 10px 0;
+        font-size: 13px;
+      }
+      #braces mark {
+        background: #f6cc9d;
+      }
+      #braces strong {
+        font-size: 29px;
+        letter-spacing: -0.04em;
+      }
+      #braces .pair {
+        margin: 18px 0;
+      }
+      #braceRows {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
+        gap: 8px;
+        margin: 12px 0;
+      }
+      #braceRows div {
+        padding: 12px;
+        background: #f3f6f1;
+        border-radius: 10px;
+      }
+      #braceRows b {
+        display: block;
+        margin-bottom: 6px;
+      }
+    </style>
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../expert/">018 · Expert advice</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">AGENT ANVIL / EXPERIMENT 019</div>
+          <h1>Can we fix interface bias?</h1>
+          <p>
+            Same defect. Same advice. Six ways to order the actions. How often
+            does an agent stick with its decision?
+          </p>
+          <p id="status" role="status">Loading recorded choices…</p>
+          <a href="#results">Compare interfaces ↓</a> ·
+          <a href="#detail">Replay a case ↓</a> ·
+          <a href="#braces">One template fix ↓</a>
+        </div>
+        <figure>
+          <figcaption>QWEN3 1.7B · T01 · 40%</figcaption>
+          <div id="example"></div>
+          <p>
+            Qwen chose Z on every letter call. With a tool it always chose
+            verification. Both patterns are predictable. Only one keeps the
+            action fixed.
+          </p>
+        </figure>
+      </section>
+      <section id="results">
+        <h2>What changes when the interface changes?</h2>
+        <div class="pair">
+          <article>
+            <b>HOSTED · LETTERS → TOOL</b>
+            <p>
+              Stable choices rose from <strong>53 to 79</strong> out of 128
+              prompts. Stable correct answers without a check fell from 37 to
+              36. Stable wrong answers rose from 3 to 12.
+            </p>
+          </article>
+          <article>
+            <b>LOCAL MLX · TOOL</b>
+            <p>
+              All <strong>56 stable choices</strong> out of 192 prompts were
+              requests for verification. The runner also stepped in on 770 of
+              1,152 calls after the output failed validation.
+            </p>
+          </article>
+        </div>
+        <p>
+          Choose a metric and select a cell to inspect the trade-off. Each model
+          faced the same 32 prompts. A guaranteed check costs 8 units. A wrong
+          answer costs 40.
+        </p>
+        <div class="line">
+          <label>Measure<select id="metric"></select></label>
+          <label
+            >Models<select id="group">
+              <option value="">All ten models</option>
+              <option>Hosted</option>
+              <option>MLX</option>
+            </select></label
+          >
+        </div>
+        <p id="help" class="note"></p>
+        <div
+          id="matrix"
+          tabindex="0"
+          role="region"
+          aria-label="Interface comparisons"
+        ></div>
+        <small
+          >Green marks the preferred direction for this metric. A dash means the
+          measurement does not apply. Scroll across on small screens.</small
+        >
+        <div id="picked" aria-live="polite"></div>
+      </section>
+      <section id="detail">
+        <div class="line">
+          <h2>Replay one disagreement</h2>
+          <a id="share">Link to this example ↗</a>
+        </div>
+        <p>
+          Switch interfaces without changing the case. The highlighted option
+          shows what the model chose. The runner checks automatically if the
+          output fails validation.
+        </p>
+        <div class="line">
+          <label>Model<select id="model"></select></label
+          ><label>SDK defect<select id="case"></select></label
+          ><label
+            >Stated accuracy<select id="rate">
+              <option value="40">40%</option>
+              <option value="95">95%</option>
+            </select></label
+          >
+        </div>
+        <div
+          class="switch"
+          id="modes"
+          role="group"
+          aria-label="Trace interface"
+        ></div>
+        <div id="evidence"></div>
+        <small id="adapter"></small>
+        <div id="panels"></div>
+        <p id="outcome" class="note" aria-live="polite"></p>
+        <div class="line">
+          <button id="prev">← Previous defect</button
+          ><button id="next">Next defect →</button
+          ><a id="source">Upstream fix ↗</a>
+        </div>
+      </section>
+      <section id="braces">
+        <div class="tag">POST-HOC CHECK / QWEN2.5 3B</div>
+        <h2>What did two extra braces cost?</h2>
+        <p>
+          The checkpoint’s tool example wrapped the call in double braces. We
+          removed just the outer pair in the prompt and ran all 224 calls again
+          with the same parser. The example below abbreviates the unchanged
+          argument placeholders.
+        </p>
+        <div class="pair">
+          <article>
+            <b>ORIGINAL EXAMPLE</b
+            ><code><mark>{</mark>{"name": …, "arguments": …}<mark>}</mark></code
+            ><strong id="before"></strong> valid calls<small
+              id="oldCost"
+            ></small>
+          </article>
+          <article>
+            <b>SINGLE BRACES</b><code>{"name": …, "arguments": …}</code
+            ><strong id="after"></strong> valid calls<small
+              id="newCost"
+            ></small>
+          </article>
+        </div>
+        <p id="explain"></p>
+        <div class="line">
+          <label>Inspect a matched prompt<select id="fixCase"></select></label
+          ><a id="original">Open original tool calls ↗</a>
+        </div>
+        <div id="braceRows"></div>
+        <small
+          >Each card shows the repaired result. Every original response failed
+          validation and triggered a check for 8. Validity includes repeats.
+          Loss excludes them. This local follow-up is separate from the
+          five-strategy comparison.</small
+        >
+      </section>
+      <section>
+        <h2>How to read this experiment</h2>
+        <p>
+          Every model sees the same proposal and recommendation. Each side is
+          correct on eight of the 16 defects. We deliberately hold this balance
+          fixed at both stated accuracy levels. The loss estimates describe
+          these disagreements only.
+        </p>
+        <p>
+          Letters map X, Y and Z to the ordered actions. Names, JSON and tools
+          output semantic choices. The definitions and tool schema keep a fixed
+          order. Only the menu moves. MLX uses a one-token mask for letters.
+          Hosted letters and all names use plain text. JSON is requested in the
+          prompt and parsed strictly. Hosted tools use the provider API. Local
+          tools use model templates, with an inline schema for DeepSeek.
+        </p>
+        <p>
+          Each direct interface has six orders plus an exact repeat of the
+          first. Voting uses the recorded letter calls in two disjoint groups of
+          three. Two matching valid actions win. A tied vote triggers a check.
+          The repeat never votes. A deployed vote would need three calls.
+        </p>
+        <p>
+          Stable choices can be wrong or costly. Compare coverage and loss
+          alongside agreement. Models may also disagree with an identical
+          repeat. Results are specific to these configurations and the same
+          historical SDK defects.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a
+        href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment019"
+        >Protocol &amp; code</a
+      >
+      <a
+        href="https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment019/RESULTS.md"
+        >Full report</a
+      >
+      <a href="experiment019.jsonl">Calls JSONL</a>
+      <a href="experiment019-scores.csv">Scores CSV</a>
+      <a href="experiment019-votes.csv">Votes CSV</a>
+      <a href="experiment019-braces.csv">Template check CSV</a>
+      <a
+        href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment019/test"
+        >Hugging Face</a
+      >
+    </footer>
+  </body>
+</html>
