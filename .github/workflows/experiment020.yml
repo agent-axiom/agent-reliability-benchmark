@@ -1,0 +1,22 @@
+name: Experiment 020 replay
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare the hosted adapter test dependency
+        run: |
+          if ! python3 -c "import yaml"; then
+            python3 -m venv "$RUNNER_TEMP/adapter"
+            "$RUNNER_TEMP/adapter/bin/python" -m pip install --only-binary=:all: PyYAML==6.0.3
+            echo "$RUNNER_TEMP/adapter/bin" >> "$GITHUB_PATH"
+          fi
+      - run: python3 -m unittest discover -s experiment020
+      - run: python3 experiment020/replay.py
+      - run: git diff --exit-code -- docs/lab/trust experiment020/RESULTS.md

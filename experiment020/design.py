@@ -64,7 +64,8 @@ def record(c, text, limited, x, y, rev):
         and type(x) is int
         and x > 0
         and type(y) is int
-        and 0 <= y <= c["cap"]
+        and 0 <= y
+        and (y <= c["cap"] or (limited and c["model"] in CLOUD))
     )
     ok = not limited and parse(text, True) in base.ACTIONS
     return dict(

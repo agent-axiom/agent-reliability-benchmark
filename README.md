@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[020 · Can We Trust the Benchmark Itself?](https://reliability.kosarevsky.dev/lab/trust/)** · [1,600 calls](https://reliability.kosarevsky.dev/lab/trust/experiment020.jsonl) · [170 scores](https://reliability.kosarevsky.dev/lab/trust/experiment020-scores.csv) · [33 comparisons](https://reliability.kosarevsky.dev/lab/trust/experiment020-comparisons.csv)
+
+Changing only the cost of invalid output reversed 23 of 45 model pairs on the same 320 responses. Repeating the original requests reversed 3 pairs. GPT-6.2 Sol led all 16 protocols. [Inspect a Phi-4 mini answer](https://reliability.kosarevsky.dev/lab/trust/?example=phi#trace) that moved from automatic verification to a wrong decision when the parser accepted Markdown fences. Compare 16 scoring protocols and remove any one defect.
+
 **[019 · Can We Fix Interface Bias?](https://reliability.kosarevsky.dev/lab/interface-bias/)** · [8,960 calls](https://reliability.kosarevsky.dev/lab/interface-bias/experiment019.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/interface-bias/experiment019-scores.csv) · [640 votes](https://reliability.kosarevsky.dev/lab/interface-bias/experiment019-votes.csv)
 
 Hosted tool calls increased six-menu stability from 41.41% to 61.72% versus letters, while mean loss rose from 9.28 to 10.66. [Fixing two braces](https://reliability.kosarevsky.dev/lab/interface-bias/#braces) rescued 158 of 224 Qwen2.5 calls and let 62 wrong decisions through. Qwen3 1.7B picked Z on every letter call. With a tool it always paid to verify. [Replay the same disagreement](https://reliability.kosarevsky.dev/lab/interface-bias/?model=Qwen3-1.7B-4bit&case=T01&mode=vote&rate=40#detail) across letters, action names, JSON, tool calls and voting. Compare stability, coverage and the cost of mistakes on 16 SDK defects.

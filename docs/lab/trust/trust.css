@@ -1,0 +1,261 @@
+body {
+  font-variant-numeric: tabular-nums;
+}
+.hero {
+  grid-template-columns: minmax(0, 1fr) 265px;
+}
+.hero figure {
+  padding: 22px;
+  border: 1px solid #ffffff48;
+  background: #0e302b80;
+  border-radius: 18px;
+}
+.hero figcaption {
+  color: #a3f4c8;
+}
+#ratio {
+  font-size: 44px;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+#dots {
+  grid-template-columns: repeat(9, 1fr);
+  gap: 5px;
+  margin-top: 4px;
+}
+#dots .tie,
+.key.tie:before {
+  background: #98aead;
+}
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.controls label {
+  font-weight: 650;
+  font-size: 14px;
+}
+select {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+}
+#summary {
+  padding: 14px 18px;
+  margin: 18px 0;
+  background: #e1f5ec;
+  border-radius: 12px;
+}
+#ranks {
+  background: #f5f6f1;
+  padding: 14px;
+  border-radius: 14px;
+  margin: 16px 0;
+}
+#chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15%, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  margin-top: 10px;
+}
+#chart button {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 2px 6px;
+  text-align: left;
+  line-height: 1.15;
+  width: 100%;
+}
+#chart button[aria-pressed="true"] {
+  background: #15493f;
+  color: white;
+}
+#chart button span {
+  min-width: 23px;
+  font:
+    700 15px ui-monospace,
+    monospace;
+  text-align: center;
+}
+#chart svg {
+  width: 100%;
+  height: 420px;
+  pointer-events: none;
+}
+#chart path {
+  stroke: #a9b8b2;
+  fill: none;
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+#chart path.active {
+  stroke: #c2531a;
+  stroke-width: 3.5;
+}
+#matrix {
+  margin: 22px 0 12px;
+}
+td {
+  min-width: 52px;
+  text-align: right;
+  white-space: nowrap;
+}
+th:not(:first-child) {
+  text-align: right;
+}
+th button {
+  font-size: inherit;
+  text-align: left;
+  border: 0;
+  padding: 6px;
+  background: none;
+}
+tr.selected td,
+tr.selected th {
+  background: #e1f5ec;
+}
+.correct {
+  background: #a1e5be;
+}
+.wrong {
+  background: #ffb395;
+}
+.verified {
+  background: #cee4fd;
+}
+.failed {
+  background: #e1e3df;
+}
+#cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: 38px repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+  align-items: center;
+  font: 600 12px system-ui;
+}
+.tiles button {
+  border: 1px solid transparent;
+  font-size: 13px;
+  padding: 8px 0;
+  border-radius: 6px;
+}
+.tiles button.changed {
+  border-color: #526761;
+}
+.tiles button[aria-pressed="true"] {
+  outline: 2px solid #062e21;
+  outline-offset: 1px;
+}
+#detail {
+  margin-top: 24px;
+}
+#detail pre {
+  padding: 12px;
+  border: 1px solid #c8d9d1;
+  border-radius: 8px;
+  background: white;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#detail h3 {
+  margin-bottom: 4px;
+}
+footer {
+  display: flex;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+@media (max-width: 930px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .controls,
+  #cases {
+    grid-template-columns: 1fr 1fr;
+  }
+  #cases {
+    grid-template-columns: 1fr;
+  }
+  #chart {
+    grid-template-columns: 40% 20% 40%;
+  }
+}
+@media (max-width: 610px) {
+  #chart button {
+    font-size: 11px;
+    padding: 2px;
+    gap: 2px;
+  }
+  #chart button span {
+    min-width: 15px;
+    font-size: 12px;
+  }
+  #ranks {
+    padding: 8px;
+  }
+  #chart {
+    grid-template-columns: 42% 16% 42%;
+  }
+  .tiles {
+    grid-template-columns: 32px repeat(8, minmax(0, 1fr));
+    gap: 3px;
+    font-size: 10px;
+  }
+  .tiles button {
+    font-size: 11px;
+  }
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .controls select {
+    font-size: 12px;
+    padding: 8px 3px;
+  }
+}
+@media (max-width: 375px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+#detail details {
+  margin: 12px 0;
+}
+#detail summary {
+  cursor: pointer;
+  color: #11634d;
+  font-weight: 650;
+}
+
+.scroll {
+  overflow: auto;
+}
+#grid th {
+  font-size: 12px;
+  text-align: center;
+}
+#grid th:first-child {
+  text-align: left;
+  min-width: 105px;
+}
+#grid button {
+  padding: 9px 4px;
+  color: #0c3028;
+}
+#sweep summary {
+  cursor: pointer;
+  color: #11634d;
+  font-weight: 650;
+}

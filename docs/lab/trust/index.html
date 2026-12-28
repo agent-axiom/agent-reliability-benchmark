@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Can We Trust the Benchmark Itself? · Agent Anvil 020</title>
+    <meta
+      name="description"
+      content="Re-score 1,600 model calls on 16 SDK defects. Inspect rank reversals caused by the scoring policy, parser, token limit and prompt."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="trust.css" />
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a
+      ><a href="../interface-bias/">019 · Interface bias</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">AGENT ANVIL / EXPERIMENT 020</div>
+          <h1>Can we trust the benchmark itself?</h1>
+          <p id="finding">
+            GPT-6.2 Sol led all 16 protocols. Changing the cost of a failed
+            response reversed 23 of 45 model pairs on exactly the same answers.
+            Repeating the requests reversed three.
+          </p>
+          <a href="#compare">Re-score the leaderboard ↓</a>
+        </div>
+        <figure>
+          <figcaption>PAIRS THAT SWITCH ORDER</figcaption>
+          <div id="ratio">… / 45</div>
+          <div id="dots" aria-hidden="true"></div>
+          <div class="key fix">Strict reversal</div>
+          <div class="key">Same order</div>
+          <div class="key tie">Tie in either ranking</div>
+        </figure>
+      </section>
+      <p id="loading" role="status">Loading the recorded calls…</p>
+      <noscript
+        ><a href="experiment020-scores.csv"
+          >Download the full table</a
+        ></noscript
+      >
+      <div id="ready" hidden>
+        <section id="compare">
+          <div class="line">
+            <h2>What moves the leaderboard?</h2>
+            <button id="reset">Reset comparison</button>
+          </div>
+          <p>
+            The reference uses a plain prompt, 256 tokens, strict JSON and
+            automatic verification for 8 units. Change the comparison below.
+            Lower mean loss wins. Ties share a rank.
+          </p>
+          <div class="controls">
+            <label
+              >Generation<select id="arm">
+                <option value="plain256">Plain · 256 tokens</option>
+                <option value="hint256">Shape hint · 256 tokens</option>
+                <option value="plain32">Plain · 32 tokens</option>
+                <option value="hint32">Shape hint · 32 tokens</option>
+                <option value="repeat">Repeat · plain 256</option>
+              </select></label
+            >
+            <label
+              >Parser<select id="parser">
+                <option value="strict">Strict JSON</option>
+                <option value="compatible">Compatible</option>
+              </select></label
+            >
+            <label
+              >Invalid output<select id="cost">
+                <option value="40">Unresolved · 40</option>
+                <option value="8">Verify · 8</option>
+              </select></label
+            >
+            <label
+              >Exclude defect<select id="omit">
+                <option value="none">Keep all 16</option>
+              </select></label
+            >
+          </div>
+          <div id="summary" aria-live="polite"></div>
+          <div id="ranks">
+            <div class="line"><b>Reference</b><b>Comparison</b></div>
+            <div id="chart"></div>
+          </div>
+          <small
+            >Follow a line to see a model’s new rank. Select a model to inspect
+            its decisions. Equal scores are listed in cohort order.</small
+          >
+          <div
+            id="matrix"
+            tabindex="0"
+            role="region"
+            aria-label="Counts and mean losses by model"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th>Rank</th>
+                  <th>Loss</th>
+                  <th>Correct</th>
+                  <th>Wrong</th>
+                  <th>Verify</th>
+                  <th>Failed</th>
+                </tr>
+              </thead>
+              <tbody id="scores"></tbody>
+            </table>
+          </div>
+          <small
+            >Rank and loss show reference → comparison. Counts describe the
+            comparison. Correct means a correct unassisted answer. Failed
+            includes length stops.</small
+          >
+        </section>
+        <section id="sweep">
+          <h2>Who stays on top?</h2>
+          <p id="leaders"></p>
+          <details>
+            <summary>Inspect all 16 rankings</summary>
+            <p>
+              Every row uses all 16 defects. The last number in each setting is
+              the failure cost. Choose a rank to load that comparison and
+              restore all defects.
+            </p>
+            <div
+              tabindex="0"
+              role="region"
+              aria-label="All protocol ranks"
+              class="scroll"
+            >
+              <table id="grid"></table>
+            </div>
+          </details>
+        </section>
+        <section id="phi">
+          <h2>32 failures hidden by one number</h2>
+          <p>
+            Phi-4 mini put every baseline answer inside a Markdown code block.
+            Strict JSON rejected all 32. DeepSeek also scored 32 failures,
+            including 18 length stops. With guaranteed verification, both
+            averaged 8 loss units.
+          </p>
+          <div class="pair">
+            <article>
+              <b>STRICT · PHI-4 MINI</b>
+              <p><strong>8.00</strong> mean loss</p>
+              Automatic checks handled every case. The model made zero usable
+              decisions.
+            </article>
+            <article>
+              <b>COMPATIBLE · SAME OUTPUTS</b>
+              <p><strong>18.75</strong> mean loss</p>
+              All 32 answers parsed. There were 13 correct choices, 14 wrong
+              choices and five requests to verify.
+            </article>
+          </div>
+          <p>
+            <a href="?example=phi#trace"
+              >See one wrong answer pass the parser →</a
+            >
+          </p>
+        </section>
+        <section id="trace">
+          <div class="line">
+            <h2>Trace a decision</h2>
+            <label
+              >Model
+              <select id="model"></select
+            ></label>
+          </div>
+          <p>
+            Each column represents one historical SDK defect. Choose a cell to
+            see why the two scores agree or diverge.
+          </p>
+          <div class="legend">
+            <span><i class="correct"></i>Correct</span
+            ><span><i class="wrong"></i>Wrong</span
+            ><span><i class="verified"></i>Verify</span
+            ><span><i class="failed"></i>Failed</span>
+          </div>
+          <div id="cases"></div>
+          <small
+            >Rows show the expert’s stated accuracy. A tile’s number is the
+            comparison loss. Outlined changes are marked with an
+            asterisk.</small
+          >
+          <div id="detail"></div>
+        </section>
+      </div>
+      <section>
+        <h2>How to read the audit</h2>
+        <p>
+          Ten model configurations saw the same 16 disagreements twice, once at
+          each stated rate. The proposal wins eight cases and the recommendation
+          wins eight. The two percentages are claims in the prompt. Neither
+          predicts the outcome here.
+        </p>
+        <div class="pair">
+          <article>
+            <b>NEW GENERATIONS</b>
+            <p>
+              The shape hint adds an example with a placeholder. The token cap
+              includes hosted reasoning. Local models use their final-answer
+              templates. The repeat reissues the reference request to expose
+              variation under identical inputs.
+            </p>
+          </article>
+          <article>
+            <b>OFFLINE REPLAY</b>
+            <p>
+              Strict JSON requires one action field. The compatible parser also
+              accepts a single fenced JSON object or an exact action name. A
+              failed response can trigger a guaranteed check for 8 or an
+              unresolved penalty of 40. A voluntary check always costs 8. A
+              wrong decision costs 40.
+            </p>
+          </article>
+        </div>
+        <p id="robust"></p>
+        <p>
+          Each pair counts once. Ties never count as reversals. The 16 protocols
+          cross two prompts, two caps, two parsers and two failure costs. The
+          separate repeat uses the reference scoring rules. The 16 defects limit
+          how far these findings generalize.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a
+        href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment020"
+        >Protocol &amp; code</a
+      >
+      <a
+        href="https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment020/RESULTS.md"
+        >Full report</a
+      >
+      <a href="experiment020.jsonl">Calls JSONL</a>
+      <a href="experiment020-scores.csv">Scores CSV</a>
+      <a href="experiment020-comparisons.csv">Comparisons CSV</a>
+      <a
+        href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment020/test"
+        >Hugging Face</a
+      >
+    </footer>
+  </body>
+</html>

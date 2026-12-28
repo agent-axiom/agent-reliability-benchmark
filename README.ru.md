@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[020 · Можно ли доверять самому бенчмарку?](https://reliability.kosarevsky.dev/lab/trust/)** · [1 600 вызовов](https://reliability.kosarevsky.dev/lab/trust/experiment020.jsonl) · [170 оценок](https://reliability.kosarevsky.dev/lab/trust/experiment020-scores.csv) · [33 сравнения](https://reliability.kosarevsky.dev/lab/trust/experiment020-comparisons.csv)
+
+При изменении штрафа за некорректный ответ модели поменялись местами в 23 из 45 пар на тех же 320 ответах. При повторе исходных запросов таких пар было 3. GPT-6.2 Sol заняла первое место во всех 16 вариантах. [Разберите ответ Phi-4 mini](https://reliability.kosarevsky.dev/lab/trust/?example=phi#trace), где разрешение Markdown превратило автоматическую проверку в ошибку. В лаборатории можно сравнить 16 вариантов оценки и исключить любой из дефектов.
+
 **[019 · Можно ли устранить влияние интерфейса?](https://reliability.kosarevsky.dev/lab/interface-bias/)** · [8 960 вызовов](https://reliability.kosarevsky.dev/lab/interface-bias/experiment019.jsonl) · [50 оценок](https://reliability.kosarevsky.dev/lab/interface-bias/experiment019-scores.csv) · [640 голосований](https://reliability.kosarevsky.dev/lab/interface-bias/experiment019-votes.csv)
 
 У облачных моделей переход от букв к инструменту повысил устойчивость с 41,41% до 61,72%, а средние потери выросли с 9,28 до 10,66. [Исправление двух скобок](https://reliability.kosarevsky.dev/lab/interface-bias/#braces) восстановило 158 из 224 вызовов Qwen2.5, но пропустило 62 ошибки. Qwen3 1.7B каждый раз выбирала Z, а через инструмент всегда запрашивала платную проверку. [Разберите тот же случай](https://reliability.kosarevsky.dev/lab/interface-bias/?model=Qwen3-1.7B-4bit&case=T01&mode=vote&rate=40#detail) с буквами, названиями действий, JSON, вызовами инструмента и голосованием. Сравните устойчивость, долю допустимых решений и цену ошибок на 16 дефектах SDK.

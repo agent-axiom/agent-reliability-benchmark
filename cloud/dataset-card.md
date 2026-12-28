@@ -15,6 +15,18 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment020
+  data_files:
+  - split: test
+    path: experiment020.jsonl
+- config_name: experiment020_scores
+  data_files:
+  - split: test
+    path: experiment020-scores.jsonl
+- config_name: experiment020_comparisons
+  data_files:
+  - split: test
+    path: experiment020-comparisons.jsonl
 - config_name: experiment019
   data_files:
   - split: test
@@ -238,6 +250,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[020 · Can We Trust the Benchmark Itself?](https://reliability.kosarevsky.dev/lab/trust/)** · [1,600 calls](https://reliability.kosarevsky.dev/lab/trust/experiment020.jsonl) · [170 scores](https://reliability.kosarevsky.dev/lab/trust/experiment020-scores.csv) · [33 comparisons](https://reliability.kosarevsky.dev/lab/trust/experiment020-comparisons.csv)
+
+Changing only the cost of invalid output reversed 23 of 45 model pairs on the same 320 responses. Repeating the original requests reversed 3 pairs. GPT-6.2 Sol led all 16 protocols. [Inspect a Phi-4 mini answer](https://reliability.kosarevsky.dev/lab/trust/?example=phi#trace) that moved from automatic verification to a wrong decision when the parser accepted Markdown fences. Compare 16 scoring protocols and remove any one defect.
+
 **[019 · Can We Fix Interface Bias?](https://reliability.kosarevsky.dev/lab/interface-bias/)** · [8,960 calls](https://reliability.kosarevsky.dev/lab/interface-bias/experiment019.jsonl) · [50 scores](https://reliability.kosarevsky.dev/lab/interface-bias/experiment019-scores.csv) · [640 votes](https://reliability.kosarevsky.dev/lab/interface-bias/experiment019-votes.csv)
 
 Hosted tool calls increased six-menu stability from 41.41% to 61.72% versus letters, while mean loss rose from 9.28 to 10.66. [Fixing two braces](https://reliability.kosarevsky.dev/lab/interface-bias/#braces) rescued 158 of 224 Qwen2.5 calls and let 62 wrong decisions through. Qwen3 1.7B picked Z on every letter call. With a tool it always paid to verify. [Replay the same disagreement](https://reliability.kosarevsky.dev/lab/interface-bias/?model=Qwen3-1.7B-4bit&case=T01&mode=vote&rate=40#detail) across letters, action names, JSON, tool calls and voting. Compare stability, coverage and the cost of mistakes on 16 SDK defects.
@@ -364,6 +380,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load `experiment020`, `experiment020_scores` and `experiment020_comparisons` with split `test`. The 1,600 calls cover 10 model configurations, 16 defects, two stated rates and five generations per input. Join `case_id` to `experiment008_cases.id`. Each model and `id` pair is unique. The recorded `output` contains allowlisted decision text only. Other completions have a digest and a status. The 170 scores cover 16 protocols and a repeat for each model. Join on `arm`, `parser`, `penalty` and `model`. Compare each setting with plain256, strict, cost 8. The 33 comparisons contain 17 full rankings (`omit=none`) and 16 leave-one-defect-out checks for the failure cost contrast. A reversal excludes ties in either ranking. [Methods](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment020) · [Replay](https://reliability.kosarevsky.dev/lab/trust/)
 
 Load the four Experiment 019 configurations with split `test`. The 8,960 rows in `experiment019` contain parsed calls for ten models, four direct interfaces, two stated rates and 16 SDK defects. Slots 0–5 are permutations. Slot 6 repeats slot 0 and is excluded from mean loss. Join `case_id` to `experiment008_cases.id`. The 640 rows in `experiment019_votes` reuse disjoint panels of three letter calls. Split `ballot_ids` on spaces, then join to `id` within the same model. Never add ballot prices again. The 50 rows in `experiment019_scores` include both direct decisions and voting. Direct stability requires six valid identical actions, voting requires two equal majorities. Compare all five using `pair_matches / prompts` alongside coverage and loss. Failed decisions cost 8 for a forced check. The 224 rows in `experiment019_braces` form a separate post-hoc template check on Qwen2.5 3B. Join to the original tool calls on `model` and `id`. Exclude this check from the main results. [Protocol and limitations](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment019) · [Lab](https://reliability.kosarevsky.dev/lab/interface-bias/)
 

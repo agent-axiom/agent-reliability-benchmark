@@ -31,6 +31,11 @@ def decode(c, body):
         limited = node["finish_reason"] == "length"
         x, y = body["usage"]["prompt_tokens"], body["usage"]["completion_tokens"]
     assert type(x) is int and type(y) is int and x > 0 and y >= 0
+    # Keep provider-reported usage for billing even if it exceeds the requested cap.
+    # Disqualify such responses exactly like other length stops.
+    if y > c["cap"]:
+        print(c["model"], c["id"], "reported over cap", y, flush=True)
+        limited = True
     return record(c, text, limited, x, y, body["model"])
 
 

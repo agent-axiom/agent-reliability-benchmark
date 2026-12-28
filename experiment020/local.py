@@ -38,7 +38,7 @@ def main(path, out):
     revision = (path / "revision").read_text().strip()
     assert len(cells) == 160 and all(c["revision"] == revision for c in cells)
     if dest.exists():
-        assert [json.loads(l)["id"] for l in dest.read_text().splitlines()] == [
+        assert [json.loads(line)["id"] for line in dest.read_text().splitlines()] == [
             c["id"] for c in cells
         ]
         return
