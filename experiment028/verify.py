@@ -32,8 +32,15 @@ if __name__ == "__main__":
         removed = set(re.findall(r"^-\s*(?:async )?def (test_\w+)\(", diff, re.M))
         if added.intersection(c["choices"]) != {c["test"]} or c["test"] in removed:
             raise ValueError(f"Ambiguous menu on {c['id']}")
+        # The subject can cite a closed issue before the actual pull request.
+        title = git(
+            folder / c["repo"].split("/")[1], "show", "-s", "--format=%s", c["fix"]
+        )
+        pr = re.search(r"\(#(\d+)\)\s*$", title)
+        if not pr or pr[1] != c["pr"]:
+            raise ValueError(c["id"])
         if not any(
-            all(c[k] == v for k, v in row.items())
+            all(c[k] == v for k, v in row.items() if k != "pr")
             for row in evidence(folder, c["repo"], c["fix"])
         ):
             raise ValueError(c["id"])

@@ -72,7 +72,7 @@ def cases():
     path = OUT / "experiment028-cases.jsonl"
     assert (
         sha(path.read_bytes())
-        == "18674f26ec10c99528c10a8dfd274696419576a28604578ea849e2af1a8f1cc5"
+        == "1188b2c7f91eb767172ef3c9f33af8405bf8e0e797e01266a798db40b19191b0"
     )
     items = list(map(json.loads, path.read_text().splitlines()))
     old = previous() + old_bank()
