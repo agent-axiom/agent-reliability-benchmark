@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[022 · How Many Tests Are Enough?](https://reliability.kosarevsky.dev/lab/sample-size/)** · [128 fixes](https://reliability.kosarevsky.dev/lab/sample-size/experiment022-cases.jsonl) · [2,560 calls](https://reliability.kosarevsky.dev/lab/sample-size/experiment022.jsonl) · [Selection curves](https://reliability.kosarevsky.dev/lab/sample-size/experiment022-curves.jsonl)
+
+Ten model stacks matched symptoms to tests added in real fixes across OpenAI Agents, Pydantic AI, LangGraph and Agno. Across 4,096 overlapping splits, 32 tests picked a model within one answer of the best on 32 held-out questions 86.74% of the time. At 96 tests the rate was 84.51%. No original size sustained 90%. With answer choices rotated throughout, 48 tests qualified. Labels come from Git history. We did not run the historical tests.
+
 **[021 · Can a Benchmark Recommend the Wrong Model?](https://reliability.kosarevsky.dev/lab/selection/)** · [1,280 calls](https://reliability.kosarevsky.dev/lab/selection/experiment021.jsonl) · [Held-out results](https://reliability.kosarevsky.dev/lab/selection/experiment021-summary.csv) · [Split decisions](https://reliability.kosarevsky.dev/lab/selection/experiment021-splits.csv)
 
 Pick a model on eight SDK defects and test it on the other eight. Removing automatic verification changed the recommendations in only 4 of 256 overlapping splits. When voluntary checks cost 24, matching conditions reduced mean loss from 14.442 to 3.750. [See why one defect mattered](https://reliability.kosarevsky.dev/lab/selection/?env=stakes&split=S033&pick=gpt-6.2-sol#result) when errors cost 160.

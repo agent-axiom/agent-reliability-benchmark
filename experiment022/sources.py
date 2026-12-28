@@ -146,6 +146,24 @@ if __name__ == "__main__":
             .splitlines()
         ):
             c = json.loads(line)
+            if c["repo"] not in REPOS or any(
+                not re.fullmatch("[a-f0-9]{40}", c[key]) for key in ("parent", "fix")
+            ):
+                raise ValueError(c["id"])
+            diff = git(
+                folder / c["repo"].split("/")[1],
+                "diff",
+                "--no-renames",
+                "-U0",
+                c["parent"],
+                c["fix"],
+                "--",
+                "*.py",
+            )
+            added = set(re.findall(r"^\+\s*(?:async )?def (test_\w+)\(", diff, re.M))
+            removed = set(re.findall(r"^-\s*(?:async )?def (test_\w+)\(", diff, re.M))
+            if added.intersection(c["choices"]) != {c["test"]} or c["test"] in removed:
+                raise ValueError(f"Ambiguous menu on {c['id']}")
             if not any(
                 all(c[k] == v for k, v in row.items())
                 for row in evidence(folder, c["repo"], c["fix"])

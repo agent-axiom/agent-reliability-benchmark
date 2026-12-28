@@ -1,3 +1,4 @@
+import hashlib
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -10,6 +11,12 @@ from design import cases, MODELS, jobs, messages, record  # noqa: E402
 
 class SizeTests(unittest.TestCase):
     def test_blocks(self):
+        self.assertEqual(
+            hashlib.sha256(
+                (OUT / "experiment022-cases.jsonl").read_bytes()
+            ).hexdigest(),
+            "abf0094a70e52bbc7784b9d408dba76481fc8cc10705f2ee98ea52dac1e5d308",
+        )
         bank = cases()
         validate(bank)
         for seed in (0, 1, 100, 4095):

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>How Many Tests Are Enough? · Agent Anvil 022</title>
+    <meta
+      name="description"
+      content="Choose a model with 4 to 96 tests, then measure the cost of picking the wrong one on 32 held-out defects from four agent frameworks."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="size.css" />
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../selection/">021 · Model selection</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="tag">AGENT ANVIL / EXPERIMENT 022</div>
+        <h1>How many tests<br />are <span>enough?</span></h1>
+        <p id="finding">
+          Even 96 tests missed our 90% target. Rotate the choices throughout and
+          48 tests clear it. Explore how often a pick comes within one answer of
+          the best model on 32 other defects.
+        </p>
+        <div class="facts">
+          <span>128 fixes</span><span>4 frameworks</span><span>10 models</span
+          ><span>2,560 responses</span>
+        </div>
+      </section>
+      <noscript
+        ><a href="experiment022-curves.jsonl">Read the curve data</a></noscript
+      >
+      <p role="alert" id="error"></p>
+      <section>
+        <div class="line">
+          <h2>Choose a test budget</h2>
+          <label
+            >Success
+            <select id="measure">
+              <option value="near">Within one answer</option>
+              <option value="exact">Match best score</option>
+            </select></label
+          >
+          <label
+            >Answer order
+            <select id="mode">
+              <option value="original">Original throughout</option>
+              <option value="shift">Rotate at evaluation</option>
+              <option value="rotated">Rotated throughout</option>
+            </select></label
+          >
+        </div>
+        <p>
+          Each bar shows the share of 4,096 splits where the pick met your
+          criterion on 32 unseen questions. The line marks our 90% target.
+          Select a bar to see the trade-offs.
+        </p>
+        <div
+          class="curve"
+          id="bars"
+          aria-label="Success by number of selection tests"
+        ></div>
+        <div class="line"><b>Selection tests</b><span id="target"></span></div>
+        <div id="metrics" aria-live="polite"></div>
+        <p id="detail"></p>
+        <p>
+          In the original order, 32 tests gave the highest observed rate at
+          86.74%. The rate at 96 was 84.51%. As a follow-up, always picking
+          GPT-6.2 Sol gave 98.12% on the same holdouts. Choosing that fixed
+          policy after seeing the results would give it an unfair advantage.
+        </p>
+        <details>
+          <summary>How the comparison works</summary>
+          <p>
+            Hold out eight defects per framework. Keep all questions with the
+            same four choices together on one side. Pick the highest accuracy on
+            a balanced sample of the rest. Divide credit evenly across ties. One
+            mistake on 32 questions costs 3.125 percentage points. The first
+            size at or above 90% that stays there at all larger sizes qualifies.
+          </p>
+          <p>
+            All splits reuse one bank. A rotation moves the first option to the
+            end. Each order was run once, so order and sampling noise can both
+            change the answer. The observed leader on a small holdout can also
+            be lucky.
+          </p>
+        </details>
+      </section>
+      <section>
+        <h2>Who gets picked?</h2>
+        <p id="explain"></p>
+        <p>
+          For context, a random answer scores 25%. Picking the name with the
+          most distinct words in common with the symptom scores 56.1% with ties
+          shared.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Pick share</th>
+                <th>Original</th>
+                <th>Rotated</th>
+                <th>Both right</th>
+                <th>Changed</th>
+                <th>Invalid</th>
+              </tr>
+            </thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+        <p>
+          Scores and changed predictions use all 128 questions. We compare test
+          identities after undoing the shift. Invalid responses count as misses
+          and are totaled across 256 requests per model. Local models use
+          constrained letter decoding. Hosted models use free text.
+        </p>
+      </section>
+      <section>
+        <h2>Will it transfer?</h2>
+        <p>
+          Choose on 96 questions from three projects. Evaluate on all 32 from
+          the fourth. Each row is a single split under the answer order selected
+          above.
+        </p>
+        <div id="transfer"></div>
+        <p>
+          In the original order, GPT-6 Luna wins 95 to 94 against GPT-6.2 Sol
+          when Pydantic AI is left out. On that project, Luna scores 30/32
+          against Sol’s 32/32. Inspect D051 for a wrong choice and D054 for a
+          length stop.
+        </p>
+      </section>
+      <section>
+        <div class="line">
+          <h2>Inspect a defect</h2>
+          <label
+            >Question
+            <select id="case"></select
+          ></label>
+        </div>
+        <p id="symptom"></p>
+        <div id="choices"></div>
+        <p id="source"></p>
+        <button id="trace">Show the ten models’ choices</button>
+        <div id="answers" aria-live="polite"></div>
+        <p>
+          Match the symptom to the regression test added in the same fix. We
+          paraphrased symptoms and kept the original test names. We checked Git
+          history without running the old test suites. This measures test
+          attribution. It cannot establish whether a model can fix the bug.
+        </p>
+      </section>
+      <footer>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment022"
+          >Protocol and replay</a
+        >
+        ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment022/test"
+          >Hugging Face</a
+        >
+        · <a href="experiment022.jsonl">Calls</a> ·
+        <a href="experiment022-cases.jsonl">Defects</a> ·
+        <a href="experiment022-curves.jsonl">Curves</a> ·
+        <a href="experiment022-scores.jsonl">Models</a> ·
+        <a href="experiment022-transfer.jsonl">Transfer</a>
+      </footer>
+    </main>
+  </body>
+</html>

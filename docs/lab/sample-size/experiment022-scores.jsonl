@@ -1,0 +1,10 @@
+{"api_units": 1027950, "both": 125, "changed": 3, "invalid": 2, "model": "gpt-6-luna", "original": 125, "rotated": 127}
+{"api_units": 7756000, "both": 125, "changed": 3, "invalid": 0, "model": "gpt-6.2-sol", "original": 126, "rotated": 126}
+{"api_units": 591220, "both": 122, "changed": 3, "invalid": 0, "model": "glm-5.3-flash", "original": 124, "rotated": 123}
+{"api_units": 6660040, "both": 113, "changed": 12, "invalid": 4, "model": "glm-5.3", "original": 119, "rotated": 117}
+{"api_units": 0, "both": 47, "changed": 74, "invalid": 0, "model": "Qwen2.5-3B-Instruct-4bit", "original": 78, "rotated": 73}
+{"api_units": 0, "both": 76, "changed": 47, "invalid": 0, "model": "Qwen3-4B-Instruct-2507-4bit", "original": 95, "rotated": 104}
+{"api_units": 0, "both": 2, "changed": 126, "invalid": 0, "model": "Qwen3-1.7B-4bit", "original": 34, "rotated": 34}
+{"api_units": 0, "both": 32, "changed": 93, "invalid": 0, "model": "Phi-4-mini-instruct-4bit", "original": 67, "rotated": 71}
+{"api_units": 0, "both": 26, "changed": 89, "invalid": 0, "model": "DeepSeek-R1-Distill-Qwen-7B-4bit", "original": 57, "rotated": 56}
+{"api_units": 0, "both": 15, "changed": 102, "invalid": 0, "model": "gpt-oss-20b-MXFP4-Q4", "original": 47, "rotated": 43}

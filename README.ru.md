@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[022 · Сколько нужно тестов?](https://reliability.kosarevsky.dev/lab/sample-size/)** · [128 исправлений](https://reliability.kosarevsky.dev/lab/sample-size/experiment022-cases.jsonl) · [2 560 ответов](https://reliability.kosarevsky.dev/lab/sample-size/experiment022.jsonl) · [Кривые отбора](https://reliability.kosarevsky.dev/lab/sample-size/experiment022-curves.jsonl)
+
+Десять моделей по описанию сбоя выбирали тест, добавленный при исправлении в OpenAI Agents, Pydantic AI, LangGraph или Agno. В 4 096 пересекающихся разбиениях при отборе по 32 вопросам выбранная модель отставала от лучшей максимум на один ответ из 32 отложенных в 86,74% случаев. При отборе по 96 вопросам доля составила 84,51%. В исходном порядке порог 90% не достигнут. После перестановки вариантов на обоих этапах хватило 48 тестов. Эталон проверен по истории Git без запуска старых версий тестов.
+
 **[021 · Может ли бенчмарк порекомендовать не ту модель?](https://reliability.kosarevsky.dev/lab/selection/)** · [1 280 вызовов](https://reliability.kosarevsky.dev/lab/selection/experiment021.jsonl) · [Сводка](https://reliability.kosarevsky.dev/lab/selection/experiment021-summary.csv) · [Все разбиения](https://reliability.kosarevsky.dev/lab/selection/experiment021-splits.csv)
 
 Выберите модель на восьми дефектах SDK и проверьте её на остальных восьми. Отмена автоматической проверки изменила рекомендации лишь в 4 из 256 разбиений. Когда проверка стоила 24 единицы, подбор под целевые условия снизил средние потери с 14,442 до 3,750. [Разбор влияния одного дефекта](https://reliability.kosarevsky.dev/lab/selection/?env=stakes&split=S033&pick=gpt-6.2-sol#result) при штрафе за ошибку 160.
