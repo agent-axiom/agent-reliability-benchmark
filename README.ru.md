@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[021 · Может ли бенчмарк порекомендовать не ту модель?](https://reliability.kosarevsky.dev/lab/selection/)** · [1 280 вызовов](https://reliability.kosarevsky.dev/lab/selection/experiment021.jsonl) · [Сводка](https://reliability.kosarevsky.dev/lab/selection/experiment021-summary.csv) · [Все разбиения](https://reliability.kosarevsky.dev/lab/selection/experiment021-splits.csv)
+
+Выберите модель на восьми дефектах SDK и проверьте её на остальных восьми. Отмена автоматической проверки изменила рекомендации лишь в 4 из 256 разбиений. Когда проверка стоила 24 единицы, подбор под целевые условия снизил средние потери с 14,442 до 3,750. [Разбор влияния одного дефекта](https://reliability.kosarevsky.dev/lab/selection/?env=stakes&split=S033&pick=gpt-6.2-sol#result) при штрафе за ошибку 160.
+
 **[020 · Можно ли доверять самому бенчмарку?](https://reliability.kosarevsky.dev/lab/trust/)** · [1 600 вызовов](https://reliability.kosarevsky.dev/lab/trust/experiment020.jsonl) · [170 оценок](https://reliability.kosarevsky.dev/lab/trust/experiment020-scores.csv) · [33 сравнения](https://reliability.kosarevsky.dev/lab/trust/experiment020-comparisons.csv)
 
 При изменении штрафа за некорректный ответ модели поменялись местами в 23 из 45 пар на тех же 320 ответах. При повторе исходных запросов таких пар было 3. GPT-6.2 Sol заняла первое место во всех 16 вариантах. [Разберите ответ Phi-4 mini](https://reliability.kosarevsky.dev/lab/trust/?example=phi#trace), где разрешение Markdown превратило автоматическую проверку в ошибку. В лаборатории можно сравнить 16 вариантов оценки и исключить любой из дефектов.

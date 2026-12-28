@@ -1,0 +1,6 @@
+environment,arm,wrong_cost,verify_cost,invalid_cost,full_winners,splits,changed_sets,hindsight_loss,reference_loss,reference_regret,reference_miss,matched_loss,matched_regret,matched_miss,saving,matched_better,same,matched_worse
+reference,standard,40,8,8,gpt-6.2-sol,256,0,6.46875,9.11523438,2.64648438,0.77148438,9.11523438,2.64648438,0.77148438,0.0,0,256,0
+no_fallback,standard,40,8,40,gpt-6.2-sol,256,4,6.46875,9.17903646,2.71028646,0.77148438,9.04166667,2.57291667,0.77083333,0.13736979,4,252,0
+short,short,40,8,40,gpt-6.2-sol,256,100,5.4375,8.0218099,2.5843099,0.49023438,6.68033854,1.24283854,0.21940104,1.34147135,100,156,0
+stakes,stakes,160,8,160,Qwen3-4B-Instruct-2507-4bit,256,104,4.875,16.14453125,11.26953125,0.79622396,19.875,15.0,1.0,-3.73046875,5,152,99
+scarce,scarce,40,24,40,gpt-6.2-sol,256,128,3.75,14.44238281,10.69238281,0.42773438,3.75,0.0,0.0,10.69238281,128,128,0

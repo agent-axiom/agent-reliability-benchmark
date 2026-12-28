@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[021 · Can a Benchmark Recommend the Wrong Model?]({site}lab/selection/)** · [1,280 calls]({site}lab/selection/experiment021.jsonl) · [Held-out results]({site}lab/selection/experiment021-summary.csv) · [Split decisions]({site}lab/selection/experiment021-splits.csv)
+
+Pick a model on eight SDK defects and test it on the other eight. Removing automatic verification changed the recommendations in only 4 of 256 overlapping splits. When voluntary checks cost 24, matching conditions reduced mean loss from 14.442 to 3.750. [See why one defect mattered]({site}lab/selection/?env=stakes&split=S033&pick=gpt-6.2-sol#result) when errors cost 160.
+
 **[020 · Can We Trust the Benchmark Itself?]({site}lab/trust/)** · [1,600 calls]({site}lab/trust/experiment020.jsonl) · [170 scores]({site}lab/trust/experiment020-scores.csv) · [33 comparisons]({site}lab/trust/experiment020-comparisons.csv)
 
 Changing only the cost of invalid output reversed 23 of 45 model pairs on the same 320 responses. Repeating the original requests reversed 3 pairs. GPT-6.2 Sol led all 16 protocols. [Inspect a Phi-4 mini answer]({site}lab/trust/?example=phi#trace) that moved from automatic verification to a wrong decision when the parser accepted Markdown fences. Compare 16 scoring protocols and remove any one defect.
@@ -183,6 +187,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[021 · Может ли бенчмарк порекомендовать не ту модель?]({site}lab/selection/)** · [1 280 вызовов]({site}lab/selection/experiment021.jsonl) · [Сводка]({site}lab/selection/experiment021-summary.csv) · [Все разбиения]({site}lab/selection/experiment021-splits.csv)
+
+Выберите модель на восьми дефектах SDK и проверьте её на остальных восьми. Отмена автоматической проверки изменила рекомендации лишь в 4 из 256 разбиений. Когда проверка стоила 24 единицы, подбор под целевые условия снизил средние потери с 14,442 до 3,750. [Разбор влияния одного дефекта]({site}lab/selection/?env=stakes&split=S033&pick=gpt-6.2-sol#result) при штрафе за ошибку 160.
 
 **[020 · Можно ли доверять самому бенчмарку?]({site}lab/trust/)** · [1 600 вызовов]({site}lab/trust/experiment020.jsonl) · [170 оценок]({site}lab/trust/experiment020-scores.csv) · [33 сравнения]({site}lab/trust/experiment020-comparisons.csv)
 
@@ -308,6 +316,26 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment021_sensitivity
+  data_files:
+  - split: test
+    path: experiment021-sensitivity.jsonl
+- config_name: experiment021
+  data_files:
+  - split: test
+    path: experiment021.jsonl
+- config_name: experiment021_scores
+  data_files:
+  - split: test
+    path: experiment021-scores.jsonl
+- config_name: experiment021_splits
+  data_files:
+  - split: test
+    path: experiment021-splits.jsonl
+- config_name: experiment021_summary
+  data_files:
+  - split: test
+    path: experiment021-summary.jsonl
 - config_name: experiment020
   data_files:
   - split: test
@@ -531,7 +559,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Load `experiment020`, `experiment020_scores` and `experiment020_comparisons` with split `test`. The 1,600 calls cover 10 model configurations, 16 defects, two stated rates and five generations per input. Join `case_id` to `experiment008_cases.id`. Each model and `id` pair is unique. The recorded `output` contains allowlisted decision text only. Other completions have a digest and a status. The 170 scores cover 16 protocols and a repeat for each model. Join on `arm`, `parser`, `penalty` and `model`. Compare each setting with plain256, strict, cost 8. The 33 comparisons contain 17 full rankings (`omit=none`) and 16 leave-one-defect-out checks for the failure cost contrast. A reversal excludes ties in either ranking. [Methods](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment020) · [Replay]({site}lab/trust/)
+        + f"""Load the five Experiment 021 configurations with split `test`. The 1,280 fresh calls in `experiment021` cover 10 models, 16 SDK defects, two stated expert rates and four generation conditions. Join `case_id` to `experiment008_cases.id`. The 50 rows in `experiment021_scores` give full-bank scores and selection shares. Use `experiment021_splits` for all 1,280 decisions about model selection (256 overlapping splits × five environments). Selection and held-out IDs are space-separated. Tied models share equal weight. The five rows in `experiment021_summary` report mean held-out losses, miss rates and savings. Positive saving favors the selector that matches deployment. Reference and no fallback share the same outputs. Count API costs only once in the calls table. The 68 rows of `experiment021_sensitivity` are a separate exploratory analysis of four targets with and without individual defects. Removing T11 changed the matched high-stakes miss rate from 100% to 0%. [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment021) · [Interactive lab]({site}lab/selection/)
+
+Load `experiment020`, `experiment020_scores` and `experiment020_comparisons` with split `test`. The 1,600 calls cover 10 model configurations, 16 defects, two stated rates and five generations per input. Join `case_id` to `experiment008_cases.id`. Each model and `id` pair is unique. The recorded `output` contains allowlisted decision text only. Other completions have a digest and a status. The 170 scores cover 16 protocols and a repeat for each model. Join on `arm`, `parser`, `penalty` and `model`. Compare each setting with plain256, strict, cost 8. The 33 comparisons contain 17 full rankings (`omit=none`) and 16 leave-one-defect-out checks for the failure cost contrast. A reversal excludes ties in either ranking. [Methods](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment020) · [Replay]({site}lab/trust/)
 
 Load the four Experiment 019 configurations with split `test`. The 8,960 rows in `experiment019` contain parsed calls for ten models, four direct interfaces, two stated rates and 16 SDK defects. Slots 0–5 are permutations. Slot 6 repeats slot 0 and is excluded from mean loss. Join `case_id` to `experiment008_cases.id`. The 640 rows in `experiment019_votes` reuse disjoint panels of three letter calls. Split `ballot_ids` on spaces, then join to `id` within the same model. Never add ballot prices again. The 50 rows in `experiment019_scores` include both direct decisions and voting. Direct stability requires six valid identical actions, voting requires two equal majorities. Compare all five using `pair_matches / prompts` alongside coverage and loss. Failed decisions cost 8 for a forced check. The 224 rows in `experiment019_braces` form a separate post-hoc template check on Qwen2.5 3B. Join to the original tool calls on `model` and `id`. Exclude this check from the main results. [Protocol and limitations](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment019) · [Lab]({site}lab/interface-bias/)
 

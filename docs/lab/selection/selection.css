@@ -1,0 +1,274 @@
+body {
+  font-variant-numeric: tabular-nums;
+}
+.hero {
+  grid-template-columns: minmax(0, 1fr) 252px;
+}
+.hero figure {
+  padding: 22px;
+  border: 1px solid #ffffff48;
+  background: #0e302b80;
+  border-radius: 18px;
+}
+.hero figcaption {
+  color: #a3f4c8;
+}
+.hero figure p {
+  font-size: 15px;
+  margin: 14px 0 0;
+  border-top: 1px solid #ffffff40;
+  padding-top: 12px;
+}
+.deck {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 19px 0;
+}
+.deck i {
+  background: #a3f4c8;
+  border-radius: 4px;
+  height: 19px;
+}
+.deck i:nth-child(n + 9) {
+  background: #ffb16d;
+}
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+#metrics strong {
+  display: block;
+}
+#metrics article {
+  padding: 18px;
+}
+#effect,
+#outcome {
+  color: #164b3a;
+  font-weight: 650;
+  font-size: 18px;
+}
+#frequency,
+#legend,
+footer,
+.nav {
+  display: flex;
+  gap: 8px;
+}
+#frequency {
+  gap: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 14px;
+}
+#legend,
+footer {
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+#legend span:before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: var(--key);
+}
+#policy,
+.design {
+  padding: 16px;
+  background: #f4f6f1;
+  border-radius: 12px;
+  font-weight: 550;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: #126449;
+}
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+select {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+}
+.nav select {
+  margin: 0;
+}
+.design {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+  font:
+    600 14px/1.6 ui-monospace,
+    monospace;
+}
+.design b {
+  display: block;
+  color: #14694a;
+}
+.design div + div b {
+  color: #9c4316;
+}
+.scroll,
+#matrix {
+  overflow: auto;
+  margin-top: 16px;
+}
+table {
+  border-spacing: 0;
+}
+th,
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e3eae5;
+}
+td {
+  min-width: 65px;
+}
+th:not(:first-child),
+td {
+  text-align: right;
+}
+th:first-child {
+  max-width: 190px;
+}
+th button {
+  border: 0;
+  padding: 4px;
+  color: #11634d;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: inherit;
+}
+tr.active td,
+tr.active th,
+tr.active button {
+  background: #ddf5ea;
+}
+td.best {
+  font-weight: 700;
+  color: #125842;
+}
+td.best:before {
+  content: "● ";
+  font-size: 11px;
+}
+.commit {
+  margin-top: 20px;
+}
+#reveal {
+  background: #15493f;
+  color: white;
+  padding: 14px 18px;
+}
+#result {
+  margin-top: 20px;
+  border-top: 1px solid #d1ded5;
+  padding-top: 20px;
+}
+#picks strong {
+  display: block;
+  font-size: 28px;
+}
+#tiles {
+  display: grid;
+  grid-template-columns: 40px repeat(8, 1fr);
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+#tiles button {
+  border: 1px solid transparent;
+  background: #b4edca;
+  padding: 10px 0;
+}
+#tiles .wrong {
+  background: #ffb395;
+}
+#tiles .failed {
+  background: #e1e3df;
+}
+#tiles .verified {
+  background: #cfe4fc;
+}
+#tiles [aria-pressed="true"] {
+  outline: 2px solid #0d302a;
+}
+#tiles + small {
+  margin-top: 10px;
+}
+#trace {
+  border-radius: 14px;
+  background: #f3f6f2;
+  padding: 18px;
+  margin-top: 16px;
+}
+#trace pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+}
+@media (max-width: 930px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero figure {
+    max-width: 300px;
+  }
+  .hero .deck {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+@media (max-width: 660px) {
+  #metrics,
+  .design {
+    grid-template-columns: 1fr;
+  }
+  #metrics article {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+  }
+  #metrics strong {
+    font-size: 24px;
+  }
+  #tiles {
+    gap: 3px;
+    font-size: 10px;
+    grid-template-columns: 29px repeat(8, minmax(0, 1fr));
+  }
+  #tiles button {
+    font-size: 10px;
+  }
+  th,
+  td {
+    font-size: 12px;
+    padding: 7px 4px;
+    min-width: 54px;
+  }
+  th:first-child {
+    min-width: 76px;
+    max-width: 100px;
+  }
+  th button {
+    padding: 3px 0;
+  }
+  #metrics article b {
+    font-size: 11px;
+  }
+}

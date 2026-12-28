@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[021 · Can a Benchmark Recommend the Wrong Model?](https://reliability.kosarevsky.dev/lab/selection/)** · [1,280 calls](https://reliability.kosarevsky.dev/lab/selection/experiment021.jsonl) · [Held-out results](https://reliability.kosarevsky.dev/lab/selection/experiment021-summary.csv) · [Split decisions](https://reliability.kosarevsky.dev/lab/selection/experiment021-splits.csv)
+
+Pick a model on eight SDK defects and test it on the other eight. Removing automatic verification changed the recommendations in only 4 of 256 overlapping splits. When voluntary checks cost 24, matching conditions reduced mean loss from 14.442 to 3.750. [See why one defect mattered](https://reliability.kosarevsky.dev/lab/selection/?env=stakes&split=S033&pick=gpt-6.2-sol#result) when errors cost 160.
+
 **[020 · Can We Trust the Benchmark Itself?](https://reliability.kosarevsky.dev/lab/trust/)** · [1,600 calls](https://reliability.kosarevsky.dev/lab/trust/experiment020.jsonl) · [170 scores](https://reliability.kosarevsky.dev/lab/trust/experiment020-scores.csv) · [33 comparisons](https://reliability.kosarevsky.dev/lab/trust/experiment020-comparisons.csv)
 
 Changing only the cost of invalid output reversed 23 of 45 model pairs on the same 320 responses. Repeating the original requests reversed 3 pairs. GPT-6.2 Sol led all 16 protocols. [Inspect a Phi-4 mini answer](https://reliability.kosarevsky.dev/lab/trust/?example=phi#trace) that moved from automatic verification to a wrong decision when the parser accepted Markdown fences. Compare 16 scoring protocols and remove any one defect.

@@ -15,6 +15,26 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment021_sensitivity
+  data_files:
+  - split: test
+    path: experiment021-sensitivity.jsonl
+- config_name: experiment021
+  data_files:
+  - split: test
+    path: experiment021.jsonl
+- config_name: experiment021_scores
+  data_files:
+  - split: test
+    path: experiment021-scores.jsonl
+- config_name: experiment021_splits
+  data_files:
+  - split: test
+    path: experiment021-splits.jsonl
+- config_name: experiment021_summary
+  data_files:
+  - split: test
+    path: experiment021-summary.jsonl
 - config_name: experiment020
   data_files:
   - split: test
@@ -250,6 +270,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[021 · Can a Benchmark Recommend the Wrong Model?](https://reliability.kosarevsky.dev/lab/selection/)** · [1,280 calls](https://reliability.kosarevsky.dev/lab/selection/experiment021.jsonl) · [Held-out results](https://reliability.kosarevsky.dev/lab/selection/experiment021-summary.csv) · [Split decisions](https://reliability.kosarevsky.dev/lab/selection/experiment021-splits.csv)
+
+Pick a model on eight SDK defects and test it on the other eight. Removing automatic verification changed the recommendations in only 4 of 256 overlapping splits. When voluntary checks cost 24, matching conditions reduced mean loss from 14.442 to 3.750. [See why one defect mattered](https://reliability.kosarevsky.dev/lab/selection/?env=stakes&split=S033&pick=gpt-6.2-sol#result) when errors cost 160.
+
 **[020 · Can We Trust the Benchmark Itself?](https://reliability.kosarevsky.dev/lab/trust/)** · [1,600 calls](https://reliability.kosarevsky.dev/lab/trust/experiment020.jsonl) · [170 scores](https://reliability.kosarevsky.dev/lab/trust/experiment020-scores.csv) · [33 comparisons](https://reliability.kosarevsky.dev/lab/trust/experiment020-comparisons.csv)
 
 Changing only the cost of invalid output reversed 23 of 45 model pairs on the same 320 responses. Repeating the original requests reversed 3 pairs. GPT-6.2 Sol led all 16 protocols. [Inspect a Phi-4 mini answer](https://reliability.kosarevsky.dev/lab/trust/?example=phi#trace) that moved from automatic verification to a wrong decision when the parser accepted Markdown fences. Compare 16 scoring protocols and remove any one defect.
@@ -380,6 +404,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Load the five Experiment 021 configurations with split `test`. The 1,280 fresh calls in `experiment021` cover 10 models, 16 SDK defects, two stated expert rates and four generation conditions. Join `case_id` to `experiment008_cases.id`. The 50 rows in `experiment021_scores` give full-bank scores and selection shares. Use `experiment021_splits` for all 1,280 decisions about model selection (256 overlapping splits × five environments). Selection and held-out IDs are space-separated. Tied models share equal weight. The five rows in `experiment021_summary` report mean held-out losses, miss rates and savings. Positive saving favors the selector that matches deployment. Reference and no fallback share the same outputs. Count API costs only once in the calls table. The 68 rows of `experiment021_sensitivity` are a separate exploratory analysis of four targets with and without individual defects. Removing T11 changed the matched high-stakes miss rate from 100% to 0%. [Protocol](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment021) · [Interactive lab](https://reliability.kosarevsky.dev/lab/selection/)
 
 Load `experiment020`, `experiment020_scores` and `experiment020_comparisons` with split `test`. The 1,600 calls cover 10 model configurations, 16 defects, two stated rates and five generations per input. Join `case_id` to `experiment008_cases.id`. Each model and `id` pair is unique. The recorded `output` contains allowlisted decision text only. Other completions have a digest and a status. The 170 scores cover 16 protocols and a repeat for each model. Join on `arm`, `parser`, `penalty` and `model`. Compare each setting with plain256, strict, cost 8. The 33 comparisons contain 17 full rankings (`omit=none`) and 16 leave-one-defect-out checks for the failure cost contrast. A reversal excludes ties in either ranking. [Methods](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment020) · [Replay](https://reliability.kosarevsky.dev/lab/trust/)
 

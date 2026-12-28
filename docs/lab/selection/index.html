@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Can a Benchmark Recommend the Wrong Model? · Agent Anvil 021</title>
+    <meta
+      name="description"
+      content="Pick a model on eight SDK defects and test it on eight unseen cases. Explore 256 paired splits and five simulated environments."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="selection.css" />
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../trust/">020 · Benchmark audit</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">AGENT ANVIL / EXPERIMENT 021</div>
+          <h1>Can a benchmark recommend the wrong model?</h1>
+          <p id="finding">
+            Removing automatic checks changed the recommendation in just 4 of
+            256 splits. When voluntary checks became expensive, matching the new
+            conditions cut mean loss from 14.44 to 3.75.
+          </p>
+          <a href="#pick">Make your own pick ↓</a>
+        </div>
+        <figure>
+          <figcaption>THE HELD-OUT TEST</figcaption>
+          <div class="deck" aria-hidden="true"></div>
+          <div class="key">8 defects to choose</div>
+          <div class="key fix">8 defects to test</div>
+          <p>
+            256 balanced splits<br />10 model configurations<br />1,280 fresh
+            calls
+          </p>
+        </figure>
+      </section>
+      <p id="loading" role="status">Loading recorded decisions…</p>
+      <noscript
+        ><a href="experiment021-summary.csv">Download the findings</a></noscript
+      >
+      <div id="ready" hidden>
+        <section id="overview">
+          <div class="line">
+            <h2>Does matching conditions help?</h2>
+            <label
+              >Target environment<select id="env">
+                <option value="no_fallback">No fallback · primary</option>
+                <option value="short">Short budget</option>
+                <option value="stakes">High stakes</option>
+                <option value="scarce">Scarce review</option>
+                <option value="reference">Reference · control</option>
+              </select></label
+            >
+          </div>
+          <p id="policy"></p>
+          <p>
+            Both selectors see the same eight selection defects. The reference
+            selector uses the standard benchmark. The matched selector uses
+            target conditions. We score both picks on the other eight defects
+            under target conditions.
+          </p>
+          <div id="metrics" aria-live="polite"></div>
+          <p id="effect"></p>
+          <div id="frequency"></div>
+          <div id="legend"></div>
+          <p class="hint" id="context"></p>
+          <details>
+            <summary>Compare all five environments</summary>
+            <div
+              class="scroll"
+              role="region"
+              aria-label="All environments"
+              tabindex="0"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th>Environment</th>
+                    <th>Reference</th>
+                    <th>Matched</th>
+                    <th>Saving</th>
+                    <th>Hindsight</th>
+                    <th>Always verify</th>
+                  </tr>
+                </thead>
+                <tbody id="environments"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+        <section id="pick">
+          <div class="line">
+            <h2>Which model would you ship?</h2>
+            <div class="nav">
+              <button id="prev" aria-label="Previous split">←</button
+              ><select id="split" aria-label="Split"></select
+              ><button id="next" aria-label="Next split">→</button>
+            </div>
+          </div>
+          <p id="instructions"></p>
+          <div class="design" id="sets"></div>
+          <p>
+            Pick a row using only the selection scores. Each column shows mean
+            loss. A lower value wins. A dot marks each column minimum.
+          </p>
+          <div
+            id="matrix"
+            tabindex="0"
+            role="region"
+            aria-label="Model selection and held-out results"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Reference<br />selection</th>
+                  <th>Matched<br />selection</th>
+                  <th id="last">Held out<br />hidden</th>
+                </tr>
+              </thead>
+              <tbody id="models"></tbody>
+            </table>
+          </div>
+          <div class="line commit">
+            <span id="chosen"></span
+            ><button id="reveal">Reveal held-out results</button>
+          </div>
+          <div id="result" hidden aria-live="polite">
+            <div id="outcome"></div>
+            <div class="pair" id="picks"></div>
+            <p id="comparison"></p>
+            <h3>Inspect a held-out decision</h3>
+            <div id="tiles"></div>
+            <small
+              >Each tile shows your model’s loss for one input. The percentage
+              is the expert’s claimed accuracy.</small
+            >
+            <div id="trace"></div>
+          </div>
+        </section>
+        <section id="fragility">
+          <h2>How one defect changed the result</h2>
+          <p>
+            With a wrong answer priced at 160, GPT-6.2 Sol made both mistakes on
+            T11. Whenever T11 was held out, the matched selector picked Sol.
+            Whenever T11 was in the selection half, a Qwen model won there and
+            Sol won on the other half. The selected model missed the best
+            held-out score in all 256 splits.
+          </p>
+          <div class="pair">
+            <article>
+              <b>ALL 16 DEFECTS</b>
+              <p><strong>100%</strong> missed</p>
+              Matching increased loss by 3.73 units. Simply verifying every time
+              cost 8, compared with 19.875 for the matched pick.
+            </article>
+            <article>
+              <b>REMOVE T11 · EXPLORATORY</b>
+              <p><strong>0%</strong> missed</p>
+              Matching saved 3.23 units. We removed both rates from whichever
+              half contained T11, then selected again. This leaves unequal
+              halves.
+            </article>
+          </div>
+          <p>
+            <a href="?env=stakes&amp;split=S033&amp;pick=gpt-6.2-sol#result"
+              >Inspect the two T11 errors in split S033 →</a
+            >
+          </p>
+          <small
+            >We ran this extra check after seeing the results. Removing any
+            other single defect left the high-stakes miss rate at 100%.
+            <a href="experiment021-sensitivity.csv"
+              >All deletion checks</a
+            ></small
+          >
+        </section>
+        <section id="distribution">
+          <h2>How often was each model picked?</h2>
+          <p>
+            Shares include all 256 splits. Each tied winner receives an equal
+            fraction. The last two columns use all 16 defects together in the
+            target environment.
+          </p>
+          <div
+            class="scroll"
+            role="region"
+            aria-label="Selection shares"
+            tabindex="0"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Reference</th>
+                  <th>Matched</th>
+                  <th>Hindsight</th>
+                  <th>Full loss</th>
+                  <th>Invalid</th>
+                </tr>
+              </thead>
+              <tbody id="share"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <section>
+        <h2>What this test can tell us</h2>
+        <p>
+          The evidence comes from 16 historical OpenAI Agents SDK defects. A
+          proposal and an expert recommendation disagree about which of four
+          tests failed. The proposal is right in eight cases. We show the same
+          conflicts with two claimed expert rates, 40% and 95%. Neither claim is
+          calibrated here.
+        </p>
+        <p>
+          Each half contains two defects per answer letter. Within each letter
+          one favors the proposal and one favors the expert. Both rate variants
+          stay together. This gives 256 overlapping splits of a single small
+          bank. The splits share observations, so their frequencies describe
+          this design only.
+        </p>
+        <p>
+          All models receive a JSON shape hint. Strict parsing rejects malformed
+          or incomplete responses. The 32-token budget includes hosted
+          reasoning. Local models use final-answer templates. We simulate costs
+          and guaranteed checks. Loss units are separate from API dollars.
+        </p>
+        <p>
+          Hindsight picks the best single model after seeing test labels. It
+          measures the gap to a perfect choice for that split. The matched
+          selector only sees the selection half. A constant policy can also pay
+          for verification every time.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a
+        href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment021"
+        >Protocol &amp; code</a
+      >
+      <a
+        href="https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment021/RESULTS.md"
+        >Full report</a
+      >
+      <a href="experiment021.jsonl">Calls JSONL</a>
+      <a href="experiment021-scores.csv">Scores CSV</a>
+      <a href="experiment021-splits.csv">Splits CSV</a>
+      <a href="experiment021-summary.csv">Summary CSV</a>
+      <a
+        href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment021_summary/test"
+        >Hugging Face</a
+      >
+    </footer>
+  </body>
+</html>
