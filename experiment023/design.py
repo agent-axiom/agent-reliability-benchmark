@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from experiment022 import design as pilot  # noqa: E402
-from experiment022.design import (
+from experiment022.design import (  # noqa: E402, F401
     CLOUD,
     LOCAL,
     MODELS,
@@ -19,7 +19,7 @@ from experiment022.design import (
     URLS,
     USD,
     sha,
-)  # noqa: E402,F401
+)
 
 OUT = ROOT / "docs/lab/difficulty"
 ARMS = ("plus2", "plus3")

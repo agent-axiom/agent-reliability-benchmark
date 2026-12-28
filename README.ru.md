@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[023 · Помогают ли сложные тесты надёжнее выбирать модель?](https://reliability.kosarevsky.dev/lab/difficulty/)** · [128 задач](https://reliability.kosarevsky.dev/lab/difficulty/experiment023-cases.jsonl) · [2 560 новых ответов](https://reliability.kosarevsky.dev/lab/difficulty/experiment023.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/difficulty/experiment023-results.jsonl)
+
+По ошибкам в 022 выбрали 20 сложных вопросов и сравнили их с 20 случайными на 4 096 пересекающихся разбиениях. На 32 отложенных вопросах выбранная модель отстала от лучшей максимум на один ответ в 97,73% и 83,28% случаев соответственно. При другой перестановке вариантов доли составили 87,47% и 87,42%. В лаборатории есть отдельное сравнение 20 и 100 вопросов с меньшей проверочной выборкой.
+
 **[022 · Сколько нужно тестов?](https://reliability.kosarevsky.dev/lab/sample-size/)** · [128 исправлений](https://reliability.kosarevsky.dev/lab/sample-size/experiment022-cases.jsonl) · [2 560 ответов](https://reliability.kosarevsky.dev/lab/sample-size/experiment022.jsonl) · [Кривые отбора](https://reliability.kosarevsky.dev/lab/sample-size/experiment022-curves.jsonl)
 
 Десять моделей по описанию сбоя выбирали тест, добавленный при исправлении в OpenAI Agents, Pydantic AI, LangGraph или Agno. В 4 096 пересекающихся разбиениях при отборе по 32 вопросам выбранная модель отставала от лучшей максимум на один ответ из 32 отложенных в 86,74% случаев. При отборе по 96 вопросам доля составила 84,51%. В исходном порядке порог 90% не достигнут. После перестановки вариантов на обоих этапах хватило 48 тестов. Эталон проверен по истории Git без запуска старых версий тестов.

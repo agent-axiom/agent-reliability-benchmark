@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[023 · Can Harder Tests Make Benchmarks More Reliable?](https://reliability.kosarevsky.dev/lab/difficulty/)** · [128 pilot profiles](https://reliability.kosarevsky.dev/lab/difficulty/experiment023-cases.jsonl) · [2,560 fresh calls](https://reliability.kosarevsky.dev/lab/difficulty/experiment023.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/difficulty/experiment023-results.jsonl)
+
+Using prior errors from 022, we selected 20 hard questions and compared them with 20 random ones across 4,096 overlapping splits. The pick came within one answer of the best on 32 held-out questions 97.73% versus 83.28% of the time. With a second order of choices the rates were 87.47% versus 87.42%. The lab also compares 20 against 100 on a smaller holdout.
+
 **[022 · How Many Tests Are Enough?](https://reliability.kosarevsky.dev/lab/sample-size/)** · [128 fixes](https://reliability.kosarevsky.dev/lab/sample-size/experiment022-cases.jsonl) · [2,560 calls](https://reliability.kosarevsky.dev/lab/sample-size/experiment022.jsonl) · [Selection curves](https://reliability.kosarevsky.dev/lab/sample-size/experiment022-curves.jsonl)
 
 Ten model stacks matched symptoms to tests added in real fixes across OpenAI Agents, Pydantic AI, LangGraph and Agno. Across 4,096 overlapping splits, 32 tests picked a model within one answer of the best on 32 held-out questions 86.74% of the time. At 96 tests the rate was 84.51%. No original size sustained 90%. With answer choices rotated throughout, 48 tests qualified. Labels come from Git history. We did not run the historical tests.

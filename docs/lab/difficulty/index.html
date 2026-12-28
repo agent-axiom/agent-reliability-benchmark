@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Can Harder Tests Make Benchmarks More Reliable? · Agent Anvil 023
+    </title>
+    <meta
+      name="description"
+      content="Try five ways to select agent tests. Compare 20 hard questions against 20 or 100 random ones on 128 real fixes and ten model stacks."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="difficulty.css" />
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../sample-size/">022 · Sample size</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="tag">AGENT ANVIL / EXPERIMENT 023</div>
+        <h1>Do harder tests pick <span>better models?</span></h1>
+        <p id="finding">
+          Twenty hard questions beat twenty random ones by
+          <span>14.45 percentage points</span> in the primary run. On the second
+          order, the lead fell to <span>0.05 points</span>.
+        </p>
+        <div class="facts">
+          <span>128 fixes</span><span>10 models</span><span>5 strategies</span
+          ><span>4,096 splits</span>
+        </div>
+      </section>
+      <noscript
+        ><a href="experiment023-results.jsonl"
+          >Download the results</a
+        ></noscript
+      >
+      <p id="error" role="alert"></p>
+      <section>
+        <div class="line">
+          <h2>Build a test suite</h2>
+          <label
+            >Comparison
+            <select id="mode">
+              <option value="primary">Primary · order +2</option>
+              <option value="repeat">Repeat · order +3</option>
+              <option value="shift">Change order at evaluation</option>
+              <option value="cloud_only">Hosted candidates only</option>
+              <option value="hundred">20 vs 100 tests</option>
+            </select></label
+          >
+        </div>
+        <p>
+          We rank questions using two earlier answers per model from Experiment
+          022. Then we score the models using fresh answers. Each suite draws
+          equally from all four projects.
+        </p>
+        <div class="line">
+          <div id="sizes" role="group" aria-label="Selection size"></div>
+          <label
+            >Success
+            <select id="metric">
+              <option value="near">Within one answer</option>
+              <option value="exact">Match the best score</option>
+            </select></label
+          >
+        </div>
+        <p id="objective"></p>
+        <div id="bars"></div>
+        <p id="definition"></p>
+        <div id="metrics" aria-live="polite"></div>
+        <p id="comparison"></p>
+        <details>
+          <summary>Read the chart</summary>
+          <p>
+            Each bar shows how often the selected model meets the chosen
+            criterion on separate questions. The last number compares the rate
+            with random sampling in percentage points. Pick any row to see its
+            selection ties and average accuracy gap to the best available model.
+          </p>
+          <p>
+            The best model on a small holdout can be lucky. Where several models
+            tie during selection, each gets equal weight. Better and worse
+            compare the average gap after sharing ties on each paired split. All
+            splits reuse the same 128 defects.
+          </p>
+          <p>
+            Each new order shifts the four choices left by two or three
+            positions from the original. A change between runs can reflect both
+            answer order and decoding noise. In the hosted-only comparison the
+            six local pilot models are separate from the four candidates.
+          </p>
+        </details>
+      </section>
+      <section>
+        <h2>Which models win?</h2>
+        <p id="pick"></p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Pick share</th>
+                <th>Random pick share</th>
+                <th>+2 hits</th>
+                <th>+3 hits</th>
+                <th>Both right</th>
+                <th>Invalid</th>
+              </tr>
+            </thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+        <p>
+          Raw hits use all 128 questions per order. Invalid replies count as
+          misses across 256 calls. Hosted models use free text. Local models
+          choose among four single tokens.
+        </p>
+      </section>
+      <section>
+        <div class="line">
+          <h2>Inside the 20-test suite</h2>
+          <label
+            >Inspect
+            <select id="case"></select
+          ></label>
+        </div>
+        <p>
+          Each square is a defect. Darker squares appear more often in the
+          selected strategy’s 20-test suite, counting only splits where that
+          question was available. This view always uses the 32-question holdout.
+        </p>
+        <div id="map"></div>
+        <div id="caseinfo"></div>
+        <div id="answers"></div>
+        <button id="trace">Load individual predictions</button>
+        <div id="responses" aria-live="polite"></div>
+      </section>
+      <section>
+        <h2>Where the results apply</h2>
+        <p>
+          GPT-6.2 Sol got all 128 questions right on +2. Selecting on harder
+          tests reduced ties from 70.73% to 4.15%. A follow-up calculation
+          excluding Sol from the candidates still showed an 11.36 point
+          advantage on +2.
+        </p>
+        <p>
+          In the separate 20 vs 100 check, the hardest 20 reached 100% against
+          99.72% for 100 random questions. Only 16 questions remained for
+          evaluation. Both scores leave little room for improvement.
+        </p>
+        <p id="lesson">
+          The pilot and evaluation share the same models and defects. We check
+          which test was added in a real fix using Git history. Historical test
+          suites were not executed. Results concern test attribution and cannot
+          certify safe deployment.
+        </p>
+        <p>
+          Test counts mean questions per candidate. A smaller selection suite
+          can save calls on later runs if earlier results already exist.
+          Building the pilot itself took 2,560 responses. This study used
+          another 2,560 to simulate all selections and holdouts.
+        </p>
+      </section>
+      <footer>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment023"
+          >Report and replay</a
+        >
+        ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment023_results/test"
+          >Hugging Face</a
+        >
+        · <a href="experiment023-results.jsonl">Results</a> ·
+        <a href="experiment023-cases.jsonl">Cases</a> ·
+        <a href="experiment023-frequency.jsonl">Selection counts</a> ·
+        <a href="experiment023-scores.jsonl">Model scores</a> ·
+        <a href="experiment023.jsonl">Calls</a>
+      </footer>
+    </main>
+  </body>
+</html>
