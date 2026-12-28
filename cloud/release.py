@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[028 · Is a Benchmark Better Than a Prior?]({site}lab/prior/)** · [128 new fixes]({site}lab/prior/experiment028-cases.jsonl) · [3,584 responses]({site}lab/prior/experiment028.jsonl) · [Results]({site}lab/prior/experiment028-results.jsonl)
+
+**The historical pick won on this bank.** Keeping GPT-6.2 Sol from 027 gave 92.22% mean held-out accuracy. A weighted 20-question benchmark scored 91.38% across 4,096 overlapping splits of 128 new fixes. It changed the pick 597 times. Nine switches helped, 576 hurt and 12 tied. Among six pairs, the test beat the historical rule only for GPT-6 Luna vs GLM-5.3 Flash.
+
 **[027 · Can We Correct Benchmark Selection Bias?]({site}lab/bias/)** · [128 fixes]({site}lab/bias/experiment027-cases.jsonl) · [3,584 new responses]({site}lab/bias/experiment027.jsonl) · [Results]({site}lab/bias/experiment027-results.jsonl)
 
 On the same 20 questions, weighting by inverse sampling probability cut the mean absolute error of the GLM-5.3 Flash vs GLM-5.3 gap from 3.645 to 2.921 percentage points. The winner score on 32 separate questions fell from 59.33% to 57.73% with half credit for tied picks. Across six pairs, weighting improved gap estimates on all six and winner scores on two.
@@ -211,6 +215,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[028 · Стоит ли тестировать модели заново?]({site}lab/prior/)** · [128 новых исправлений]({site}lab/prior/experiment028-cases.jsonl) · [3 584 ответа]({site}lab/prior/experiment028.jsonl) · [Результаты]({site}lab/prior/experiment028-results.jsonl)
+
+**На этом наборе выиграл выбор по прошлым результатам.** С GPT-6.2 Sol, лидером 027, средняя точность на отложенных задачах составила 92,22%. После выбора по взвешенному тесту из 20 вопросов она снизилась до 91,38%. На 4 096 пересекающихся разбиениях 128 новых исправлений тест поменял выбор 597 раз. В 9 случаях стало лучше, в 576 хуже, в 12 результат совпал. Из шести пар тест обошёл исторический выбор только в паре GPT-6 Luna и GLM-5.3 Flash.
 
 **[027 · Можно ли исправить смещение при отборе задач?]({site}lab/bias/)** · [128 исправлений]({site}lab/bias/experiment027-cases.jsonl) · [3 584 новых ответа]({site}lab/bias/experiment027.jsonl) · [Результаты]({site}lab/bias/experiment027-results.jsonl)
 
@@ -364,6 +372,26 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment028
+  data_files:
+  - split: test
+    path: experiment028.jsonl
+- config_name: experiment028_cases
+  data_files:
+  - split: test
+    path: experiment028-cases.jsonl
+- config_name: experiment028_scores
+  data_files:
+  - split: test
+    path: experiment028-scores.jsonl
+- config_name: experiment028_results
+  data_files:
+  - split: test
+    path: experiment028-results.jsonl
+- config_name: experiment028_profiles
+  data_files:
+  - split: test
+    path: experiment028-profiles.jsonl
 - config_name: experiment027
   data_files:
   - split: test
@@ -727,7 +755,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Experiment 027 uses split `test` for five configurations. Join the 128 `experiment027_cases` by `id` to `case_id` in 3,584 new `experiment027` responses and 128 `experiment027_profiles`. The ten `experiment027_scores` rows report model totals. In the 150 `experiment027_results` rows filter by `left == "glm-5.3-flash"`, `right == "glm-5.3"`, `mode == "full"` and `size == 20`. Compare policies `tilted` and `weighted` on the same answers. Signed bias and absolute error use the eligible pool as reference. Winner scores use separate questions and give half credit for a tied prediction. Fields ending in `_pp` use percentage points. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment027).
+        + f"""Experiment 028 uses split `test` for five configurations. The 128 new `experiment028_cases` join on `id` to `case_id` in the 3,584 responses in `experiment028` and the 128 `experiment028_profiles`. The ten rows of `experiment028_scores` include historical totals for hosted models. For the primary decision, filter the 140 rows of `experiment028_results` to four entries in `candidates` and `size == 20`. Compare `weighted` with `prior`. Lower `regret_pp` is better. Positive `gain_pp` indicates improvement over the historical leader. `picks` follows candidate order. See the [protocol, results and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment028).
+
+Experiment 027 uses split `test` for five configurations. Join the 128 `experiment027_cases` by `id` to `case_id` in 3,584 new `experiment027` responses and 128 `experiment027_profiles`. The ten `experiment027_scores` rows report model totals. In the 150 `experiment027_results` rows filter by `left == "glm-5.3-flash"`, `right == "glm-5.3"`, `mode == "full"` and `size == 20`. Compare policies `tilted` and `weighted` on the same answers. Signed bias and absolute error use the eligible pool as reference. Winner scores use separate questions and give half credit for a tied prediction. Fields ending in `_pp` use percentage points. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment027).
 
 Experiment 026 uses split `test` for five configurations. Join the 128 `experiment026_cases` by `id` to `case_id` in 3,584 fresh `experiment026` calls and 128 `experiment026_profiles`. The ten `experiment026_scores` rows report model totals. For the primary contrast in the 504 `experiment026_results` rows, filter by `left == "glm-5.3-flash"`, `right == "glm-5.3"`, `mode == "full"`, `policy == "hard"` and `size == 20`. Compare `three` with `pooled`. Risk is the fraction of recommendations that were wrong. Coverage is the fraction of decisive holdouts receiving a pick. Risk is null at zero coverage. Tied holdouts are reported separately. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment026).
 

@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[028 · Is a Benchmark Better Than a Prior?](https://reliability.kosarevsky.dev/lab/prior/)** · [128 new fixes](https://reliability.kosarevsky.dev/lab/prior/experiment028-cases.jsonl) · [3,584 responses](https://reliability.kosarevsky.dev/lab/prior/experiment028.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/prior/experiment028-results.jsonl)
+
+**The historical pick won on this bank.** Keeping GPT-6.2 Sol from 027 gave 92.22% mean held-out accuracy. A weighted 20-question benchmark scored 91.38% across 4,096 overlapping splits of 128 new fixes. It changed the pick 597 times. Nine switches helped, 576 hurt and 12 tied. Among six pairs, the test beat the historical rule only for GPT-6 Luna vs GLM-5.3 Flash.
+
 **[027 · Can We Correct Benchmark Selection Bias?](https://reliability.kosarevsky.dev/lab/bias/)** · [128 fixes](https://reliability.kosarevsky.dev/lab/bias/experiment027-cases.jsonl) · [3,584 new responses](https://reliability.kosarevsky.dev/lab/bias/experiment027.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/bias/experiment027-results.jsonl)
 
 On the same 20 questions, weighting by inverse sampling probability cut the mean absolute error of the GLM-5.3 Flash vs GLM-5.3 gap from 3.645 to 2.921 percentage points. The winner score on 32 separate questions fell from 59.33% to 57.73% with half credit for tied picks. Across six pairs, weighting improved gap estimates on all six and winner scores on two.

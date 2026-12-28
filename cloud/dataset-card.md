@@ -15,6 +15,26 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment028
+  data_files:
+  - split: test
+    path: experiment028.jsonl
+- config_name: experiment028_cases
+  data_files:
+  - split: test
+    path: experiment028-cases.jsonl
+- config_name: experiment028_scores
+  data_files:
+  - split: test
+    path: experiment028-scores.jsonl
+- config_name: experiment028_results
+  data_files:
+  - split: test
+    path: experiment028-results.jsonl
+- config_name: experiment028_profiles
+  data_files:
+  - split: test
+    path: experiment028-profiles.jsonl
 - config_name: experiment027
   data_files:
   - split: test
@@ -390,6 +410,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[028 · Is a Benchmark Better Than a Prior?](https://reliability.kosarevsky.dev/lab/prior/)** · [128 new fixes](https://reliability.kosarevsky.dev/lab/prior/experiment028-cases.jsonl) · [3,584 responses](https://reliability.kosarevsky.dev/lab/prior/experiment028.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/prior/experiment028-results.jsonl)
+
+**The historical pick won on this bank.** Keeping GPT-6.2 Sol from 027 gave 92.22% mean held-out accuracy. A weighted 20-question benchmark scored 91.38% across 4,096 overlapping splits of 128 new fixes. It changed the pick 597 times. Nine switches helped, 576 hurt and 12 tied. Among six pairs, the test beat the historical rule only for GPT-6 Luna vs GLM-5.3 Flash.
+
 **[027 · Can We Correct Benchmark Selection Bias?](https://reliability.kosarevsky.dev/lab/bias/)** · [128 fixes](https://reliability.kosarevsky.dev/lab/bias/experiment027-cases.jsonl) · [3,584 new responses](https://reliability.kosarevsky.dev/lab/bias/experiment027.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/bias/experiment027-results.jsonl)
 
 On the same 20 questions, weighting by inverse sampling probability cut the mean absolute error of the GLM-5.3 Flash vs GLM-5.3 gap from 3.645 to 2.921 percentage points. The winner score on 32 separate questions fell from 59.33% to 57.73% with half credit for tied picks. Across six pairs, weighting improved gap estimates on all six and winner scores on two.
@@ -548,6 +572,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Experiment 028 uses split `test` for five configurations. The 128 new `experiment028_cases` join on `id` to `case_id` in the 3,584 responses in `experiment028` and the 128 `experiment028_profiles`. The ten rows of `experiment028_scores` include historical totals for hosted models. For the primary decision, filter the 140 rows of `experiment028_results` to four entries in `candidates` and `size == 20`. Compare `weighted` with `prior`. Lower `regret_pp` is better. Positive `gain_pp` indicates improvement over the historical leader. `picks` follows candidate order. See the [protocol, results and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment028).
 
 Experiment 027 uses split `test` for five configurations. Join the 128 `experiment027_cases` by `id` to `case_id` in 3,584 new `experiment027` responses and 128 `experiment027_profiles`. The ten `experiment027_scores` rows report model totals. In the 150 `experiment027_results` rows filter by `left == "glm-5.3-flash"`, `right == "glm-5.3"`, `mode == "full"` and `size == 20`. Compare policies `tilted` and `weighted` on the same answers. Signed bias and absolute error use the eligible pool as reference. Winner scores use separate questions and give half credit for a tied prediction. Fields ending in `_pp` use percentage points. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment027).
 

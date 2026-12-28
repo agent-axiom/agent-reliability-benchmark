@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Is a Benchmark Better Than a Prior? · Agent Anvil 028</title>
+    <meta
+      name="description"
+      content="Compare five ways to choose a model on 128 new fixes. Replay what a new benchmark changes relative to historical scores."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="../difficulty/difficulty.css" />
+    <link rel="stylesheet" href="../curation/curation.css" />
+    <link rel="stylesheet" href="prior.css" />
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../bias/">027 · Selection bias</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="tag">AGENT ANVIL / EXPERIMENT 028</div>
+        <h1>Is a benchmark <span>better than a prior?</span></h1>
+        <p id="finding">
+          The historical pick scored 92.22% on held-out questions. A fresh
+          20-question weighted test changed the pick 597 times. Only 9 switches
+          helped. Explore which model pairs benefited.
+        </p>
+        <div class="facts">
+          <span>128 new fixes</span><span>10 models</span
+          ><span>5 strategies</span><span>4,096 splits</span>
+        </div>
+      </section>
+      <noscript
+        ><a href="experiment028-results.jsonl">Download results</a></noscript
+      >
+      <p id="error" role="alert"></p>
+      <section>
+        <div class="line">
+          <h2>Should you test again?</h2>
+          <label>Candidate models<select id="pair"></select></label>
+        </div>
+        <p id="prior"></p>
+        <div class="line">
+          <div>
+            <b>Questions per short test</b>
+            <div id="sizes" role="group" aria-label="Questions per test"></div>
+          </div>
+          <label
+            >Compare<select id="metric">
+              <option value="gain_pp">Gain over prior</option>
+              <option value="regret_pp">Regret</option>
+              <option value="accuracy">Held-out accuracy</option>
+              <option value="best_rate">Best pick rate</option>
+              <option value="cost_usd">Benchmark API cost</option>
+            </select></label
+          >
+        </div>
+        <p id="objective"></p>
+        <div id="bars"></div>
+        <p id="definition"></p>
+        <div id="metrics" aria-live="polite"></div>
+        <details>
+          <summary>How do these choices work?</summary>
+          <p>
+            Prior takes the highest historical accuracy. Cheapest uses
+            historical API spending for the same number of calls. Both read only
+            Experiment 027. Random samples equally from each project. Weighted
+            uses six local models to rank questions by difficulty, samples extra
+            hard cases and gives all three tiers equal total weight. Blend adds
+            the historical accuracy with the weight of 20 questions.
+          </p>
+          <p>
+            Score ties go to the cheaper historical model. After selection we
+            measure accuracy on 32 separate questions in four answer orders.
+            Regret is the gap to the best available model on this holdout. Joint
+            winners get full credit. API cost covers only the new short test,
+            excluding the evaluation of the holdout and local inference.
+          </p>
+        </details>
+      </section>
+      <section>
+        <h2>What changes when you switch?</h2>
+        <p id="comparison"></p>
+        <div id="switches"></div>
+        <div id="projects"></div>
+        <p id="explain"></p>
+      </section>
+      <section>
+        <div class="line">
+          <h2>Replay one split</h2>
+          <div>
+            <label
+              >Seed
+              <input
+                type="number"
+                id="seed"
+                min="0"
+                max="4095"
+                value="0"
+                step="1"
+                required
+            /></label>
+            <button id="runButton">Replay</button>
+          </div>
+        </div>
+        <p>
+          Choose a split from 0 to 4095, or jump to an example below. Replay
+          reads published responses without calling a model.
+        </p>
+        <div id="examples"></div>
+        <div id="run" aria-live="polite"></div>
+      </section>
+      <section>
+        <div class="line">
+          <h2>Which questions make the cut?</h2>
+          <label
+            >Inspect
+            <select id="case"></select
+          ></label>
+        </div>
+        <p id="mapnote"></p>
+        <div id="map"></div>
+        <div id="caseinfo"></div>
+        <div id="answers"></div>
+        <button id="trace">Compare all ten models</button>
+        <div id="responses" aria-live="polite"></div>
+      </section>
+      <section>
+        <h2>What was tested?</h2>
+        <p>
+          Each question describes a real fix. The task is to match a symptom to
+          the regression test added in the same patch. We verified the Git diff
+          and test source without executing old test suites. These 128 patches
+          have no overlap with earlier banks by commit, pull request or test
+          name. The split keeps related menus together. The 4,096 splits reuse
+          the same questions, so this comparison describes one bank.
+        </p>
+        <p>
+          Local models picked among four letter tokens. Hosted models returned
+          text. Invalid answers and length stops count as misses. The pilots
+          never compete for a place on the hosted leaderboard. These results
+          concern test attribution and cannot establish readiness for
+          deployment.
+        </p>
+      </section>
+      <footer>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment028"
+          >Report and replay</a
+        >
+        ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment028_results/test"
+          >Hugging Face</a
+        >
+        · <a href="experiment028-results.jsonl">Results</a> ·
+        <a href="experiment028-cases.jsonl">Cases</a> ·
+        <a href="experiment028-profiles.jsonl">Pilot profiles</a> ·
+        <a href="experiment028-scores.jsonl">Model scores</a> ·
+        <a href="experiment028.jsonl">Calls</a>
+      </footer>
+    </main>
+  </body>
+</html>

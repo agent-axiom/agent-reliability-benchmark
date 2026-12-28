@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[028 · Стоит ли тестировать модели заново?](https://reliability.kosarevsky.dev/lab/prior/)** · [128 новых исправлений](https://reliability.kosarevsky.dev/lab/prior/experiment028-cases.jsonl) · [3 584 ответа](https://reliability.kosarevsky.dev/lab/prior/experiment028.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/prior/experiment028-results.jsonl)
+
+**На этом наборе выиграл выбор по прошлым результатам.** С GPT-6.2 Sol, лидером 027, средняя точность на отложенных задачах составила 92,22%. После выбора по взвешенному тесту из 20 вопросов она снизилась до 91,38%. На 4 096 пересекающихся разбиениях 128 новых исправлений тест поменял выбор 597 раз. В 9 случаях стало лучше, в 576 хуже, в 12 результат совпал. Из шести пар тест обошёл исторический выбор только в паре GPT-6 Luna и GLM-5.3 Flash.
+
 **[027 · Можно ли исправить смещение при отборе задач?](https://reliability.kosarevsky.dev/lab/bias/)** · [128 исправлений](https://reliability.kosarevsky.dev/lab/bias/experiment027-cases.jsonl) · [3 584 новых ответа](https://reliability.kosarevsky.dev/lab/bias/experiment027.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/bias/experiment027-results.jsonl)
 
 На тех же 20 задачах поправка на вероятность отбора снизила среднюю абсолютную ошибку оценки разрыва между GLM-5.3 Flash и GLM-5.3 с 3,645 до 2,921 п. п. Балл за прогноз победителя на 32 отложенных задачах снизился с 59,33% до 57,73% с учётом половины балла за ничью в прогнозе. Оценка разрыва улучшилась во всех шести парах, прогноз победителя — в двух.
