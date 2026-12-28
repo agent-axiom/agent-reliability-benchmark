@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[026 · Знает ли бенчмарк, когда воздержаться?](https://reliability.kosarevsky.dev/lab/abstain/)** · [128 задач](https://reliability.kosarevsky.dev/lab/abstain/experiment026-cases.jsonl) · [3 584 новых ответа](https://reliability.kosarevsky.dev/lab/abstain/experiment026.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/abstain/experiment026-results.jsonl)
+
+На 20 сложных вопросах для GLM-5.3 Flash и GLM-5.3 требование победить по сумме и минимум в трёх из четырёх порядков ответов отсеяло 383 ошибочные и 255 верных рекомендаций. **Охват упал с 99,38% до 82,21%. Доля ошибок среди рекомендаций выросла с 69,31% до 71,25%.** В лаборатории можно повторить любое из 4 096 разбиений и изменить цену отказа.
+
 **[025 · Различают ли дешёвые модели сильных соперников?](https://reliability.kosarevsky.dev/lab/duels/)** · [128 дефектов](https://reliability.kosarevsky.dev/lab/duels/experiment025-cases.jsonl) · [3 584 новых ответа](https://reliability.kosarevsky.dev/lab/duels/experiment025.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/duels/experiment025-results.jsonl)
 
 Заранее выбрали GPT-6 Luna и GLM-5.3 Flash, ближайших соперников в 024. На 20 сложных вопросах оценка с половиной балла за ничью выросла с **67,60% до 72,69%**. Ничьих стало меньше (17,35% против 35,73%), ошибочных прогнозов больше (18,64% против 14,54%). Постоянный выбор Luna дал 98,97% на контрольных выборках с победителем. В лаборатории можно повторить любое из 4 096 разбиений для каждой из шести пар.

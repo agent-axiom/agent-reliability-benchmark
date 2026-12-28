@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Can a Benchmark Know When to Abstain? · Agent Anvil 026</title>
+    <meta
+      name="description"
+      content="Explore the cost of naming the wrong winner. Compare seven decision rules and replay 4,096 splits on 128 real fixes."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="../difficulty/difficulty.css" />
+    <link rel="stylesheet" href="../curation/curation.css" />
+    <link rel="stylesheet" href="abstain.css" />
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../duels/">025 · Close rivals</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="tag">AGENT ANVIL / EXPERIMENT 026</div>
+        <h1>Can a benchmark know <span>when to abstain?</span></h1>
+        <p id="finding">
+          For the two GLM models, requiring a win in three of four orders
+          blocked 383 wrong picks. The error rate among the remaining
+          recommendations rose from 69.31% to 71.25%.
+        </p>
+        <div class="facts">
+          <span>6 model pairs</span><span>7 decision rules</span
+          ><span>128 real fixes</span><span>3,584 fresh calls</span>
+        </div>
+      </section>
+      <noscript
+        ><a href="experiment026-results.jsonl"
+          >Download the results</a
+        ></noscript
+      >
+      <p role="alert" id="error"></p>
+      <section>
+        <div class="line">
+          <h2>Make a call or defer?</h2>
+          <label
+            >Model pair
+            <select id="pair"></select
+          ></label>
+        </div>
+        <p>
+          Each rule sees the short test. A separate set of 32 defects determines
+          the winner across four answer orders. Coverage is the share of these
+          comparisons that receive a recommendation. Risk is the error rate
+          among recommendations.
+        </p>
+        <div class="line">
+          <div>
+            <b>Questions per model</b>
+            <div id="sizes" role="group" aria-label="Questions per model"></div>
+          </div>
+          <label
+            >Test selection
+            <select id="policy">
+              <option value="hard">Hardest first</option>
+              <option value="random">Random</option>
+            </select></label
+          >
+        </div>
+        <p id="objective"></p>
+        <div class="keys">
+          <b>Rule</b><span><i></i>Right <i></i>Deferred <i></i>Wrong</span
+          ><b>Coverage</b><b>Risk</b>
+        </div>
+        <div id="bars"></div>
+        <p id="definition"></p>
+        <div id="metrics" aria-live="polite"></div>
+        <p id="comparison"></p>
+        <details>
+          <summary>Why compare against pooled scores?</summary>
+          <p>
+            Pooled uses the highest total across all four orders and defers on a
+            tie. If we randomly discard some of its picks, the expected error
+            rate among the remaining picks stays the same. A useful filter
+            should reduce that rate. A dash means the denominator is zero.
+          </p>
+          <p>
+            The target set before collection was lower risk than pooling, at
+            most 5% errors and at least 50% coverage. This is a descriptive
+            check. The 4,096 overlapping splits reuse the same bank. The chosen
+            primary pair was the closest in 025.
+          </p>
+        </details>
+      </section>
+      <section>
+        <h2>What does waiting cost?</h2>
+        <p>
+          Suppose a wrong recommendation costs one unit and a correct one costs
+          zero. Set the cost of deferring for review. These are illustrative
+          decision costs, independent of API spend.
+        </p>
+        <label for="penalty"
+          ><b>Cost per deferral</b> <output id="cost"></output
+        ></label>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value="20"
+          id="penalty"
+        />
+        <div id="projects" aria-live="polite"></div>
+        <p id="trade"></p>
+      </section>
+      <section>
+        <h2>Why did agreement fail?</h2>
+        <p>
+          On the 20 hard questions, GLM-5.3 averaged 79.51% correct and Flash
+          70.08%. On the held-out questions, Flash led 91.43% to 90.25%.
+          Agreement across orders preserved a preference for the winner on hard
+          questions.
+        </p>
+        <p>
+          Of 3,054 recommendations with a held-out winner, the three-order rule
+          chose GLM-5.3 on 3,052. Flash won 2,549 of the 3,715 decisive
+          holdouts.
+        </p>
+        <h3>What counts as an error?</h3>
+        <p>
+          Across the full bank, GLM-5.3 Flash beat GLM-5.3 by 468 to 462 hits
+          out of 512. GLM-5.3 produced seven off-format replies and two length
+          stops. Remove those nine paired presentations and GLM-5.3 wins by 462
+          to 459 out of 503.
+        </p>
+        <p id="valid"></p>
+      </section>
+      <section>
+        <div class="line">
+          <h2>Replay one split</h2>
+          <div>
+            <label
+              >Seed
+              <input
+                type="number"
+                id="seed"
+                min="0"
+                max="4095"
+                value="0"
+                step="1"
+                required
+            /></label>
+            <button id="runButton">Replay</button>
+          </div>
+        </div>
+        <p>
+          With the default settings, seed 0 produces a wrong pick. Seed 8 avoids
+          one, while seed 31 withholds a correct pick. Try any seed from 0 to
+          4095. The replay shows all answers for context, including orders the
+          selected rule ignores. The first replay downloads about 3 MB and makes
+          no model calls.
+        </p>
+        <div id="run" aria-live="polite"></div>
+      </section>
+      <section>
+        <div class="line">
+          <h2>Which questions make the cut?</h2>
+          <label
+            >Inspect
+            <select id="case"></select
+          ></label>
+        </div>
+        <p id="mapnote"></p>
+        <div id="map"></div>
+        <div id="caseinfo"></div>
+        <div id="answers"></div>
+        <button id="trace">Compare all ten models</button>
+        <div id="responses" aria-live="polite"></div>
+      </section>
+      <section>
+        <h2>What was tested?</h2>
+        <p>
+          Each question describes a real fix. The task is to match a symptom to
+          the regression test added in the same patch. We verified the Git diff
+          and test source without executing old test suites. All 128 cases come
+          from 024. We swapped the two middle options in the 024 menu, then
+          rotated it to produce new prompts. Only fresh local answers determined
+          the rankings.
+        </p>
+        <p>
+          Local models picked among four letter tokens. Hosted models returned
+          text. Invalid answers and length stops count as misses. The pilots
+          never compete for a place on the hosted leaderboard. These results
+          concern test attribution and cannot establish readiness for
+          deployment.
+        </p>
+      </section>
+      <footer>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment026"
+          >Report and replay</a
+        >
+        ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment026_results/test"
+          >Hugging Face</a
+        >
+        · <a href="experiment026-results.jsonl">Results</a> ·
+        <a href="experiment026-cases.jsonl">Cases</a> ·
+        <a href="experiment026-profiles.jsonl">Pilot profiles</a> ·
+        <a href="experiment026-scores.jsonl">Model scores</a> ·
+        <a href="experiment026.jsonl">Calls</a>
+      </footer>
+    </main>
+  </body>
+</html>

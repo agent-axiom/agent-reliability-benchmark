@@ -1,0 +1,128 @@
+label {
+  max-width: 100%;
+}
+#sizes {
+  margin-top: 6px;
+}
+#metrics {
+  margin-top: 0;
+}
+#metrics div:nth-child(3) {
+  background: #ffe5d2;
+}
+#metrics div:last-child {
+  background: #e7eef4;
+}
+@media (max-width: 540px) {
+  #pair {
+    display: block;
+    width: 100%;
+    font-size: 12px;
+  }
+  #metrics strong {
+    font-size: 23px;
+  }
+}
+#seed {
+  width: 86px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #b6cdc3;
+  font: inherit;
+}
+#runButton {
+  background: #124f40;
+  color: white;
+}
+.rounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 8px;
+}
+.rounds div {
+  display: grid;
+  gap: 3px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #ddede5;
+}
+.rounds strong {
+  font-size: 26px;
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chips button {
+  padding: 6px 9px;
+}
+.hero h1 {
+  max-width: 23ch;
+}
+.keys {
+  display: grid;
+  grid-template-columns: 145px 1fr 75px 90px;
+  gap: 14px;
+  align-items: center;
+  color: #425e55;
+  font-size: 13px;
+  text-align: right;
+  padding: 6px 13px;
+}
+.keys b:first-child,
+.keys span {
+  text-align: left;
+}
+.keys i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 2px 0 5px;
+  border-radius: 2px;
+}
+#bars i {
+  display: flex;
+}
+#bars button i em,
+.keys i {
+  background: #1d805e;
+}
+#bars button i em:nth-child(2),
+.keys i:nth-child(2) {
+  background: #dce2dd;
+}
+#bars button i em:last-child,
+.keys i:last-child {
+  background: #d46635;
+}
+#penalty {
+  display: block;
+  width: 100%;
+  accent-color: #14634a;
+  cursor: pointer;
+  margin: 15px 0 22px;
+}
+#cost {
+  font-weight: bold;
+  background: #d3efdb;
+  border-radius: 6px;
+  padding: 4px 12px;
+}
+#decision {
+  background: #e3f3eb;
+  padding: 12px;
+  font-weight: bold;
+  border-radius: 10px;
+}
+@media (max-width: 760px) {
+  .keys {
+    grid-template-columns: 1fr 57px 72px;
+    gap: 5px;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  .keys span {
+    grid-area: 1/1/2/4;
+  }
+}

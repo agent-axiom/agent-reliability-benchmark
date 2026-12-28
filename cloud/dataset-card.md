@@ -15,6 +15,26 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment026
+  data_files:
+  - split: test
+    path: experiment026.jsonl
+- config_name: experiment026_cases
+  data_files:
+  - split: test
+    path: experiment026-cases.jsonl
+- config_name: experiment026_scores
+  data_files:
+  - split: test
+    path: experiment026-scores.jsonl
+- config_name: experiment026_results
+  data_files:
+  - split: test
+    path: experiment026-results.jsonl
+- config_name: experiment026_profiles
+  data_files:
+  - split: test
+    path: experiment026-profiles.jsonl
 - config_name: experiment025
   data_files:
   - split: test
@@ -350,6 +370,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[026 · Can a Benchmark Know When to Abstain?](https://reliability.kosarevsky.dev/lab/abstain/)** · [128 cases](https://reliability.kosarevsky.dev/lab/abstain/experiment026-cases.jsonl) · [3,584 new responses](https://reliability.kosarevsky.dev/lab/abstain/experiment026.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/abstain/experiment026-results.jsonl)
+
+For GLM-5.3 Flash vs GLM-5.3 on 20 hard questions, requiring the pooled winner to win three of four answer orders withheld 383 wrong and 255 right picks. **Coverage fell from 99.38% to 82.21%. Risk among recommendations rose from 69.31% to 71.25%.** Replay any of 4,096 splits and vary the cost of deferral.
+
 **[025 · Can Cheap Models Tell Strong Models Apart?](https://reliability.kosarevsky.dev/lab/duels/)** · [128 fixes](https://reliability.kosarevsky.dev/lab/duels/experiment025-cases.jsonl) · [3,584 fresh calls](https://reliability.kosarevsky.dev/lab/duels/experiment025.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/duels/experiment025-results.jsonl)
 
 We chose GPT-6 Luna and GLM-5.3 Flash before inference because their scores were closest in 024. Selecting 20 questions with the most local errors raised the tie-adjusted score from **67.60% to 72.69%**. Ties fell from 35.73% to 17.35%, while wrong picks rose from 14.54% to 18.64%. Always picking Luna scored 98.97% on decisive holdouts. Replay any of 4,096 splits across all six pairs.
@@ -500,6 +524,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Experiment 026 uses split `test` for five configurations. Join the 128 `experiment026_cases` by `id` to `case_id` in 3,584 fresh `experiment026` calls and 128 `experiment026_profiles`. The ten `experiment026_scores` rows report model totals. For the primary contrast in the 504 `experiment026_results` rows, filter by `left == "glm-5.3-flash"`, `right == "glm-5.3"`, `mode == "full"`, `policy == "hard"` and `size == 20`. Compare `three` with `pooled`. Risk is the fraction of recommendations that were wrong. Coverage is the fraction of decisive holdouts receiving a pick. Risk is null at zero coverage. Tied holdouts are reported separately. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment026).
 
 Experiment 025 uses split `test` for five configurations. The 128 `experiment025_cases` reverse the initial option order from 024. Join `id` to `case_id` in 3,584 fresh `experiment025` calls and 128 `experiment025_profiles`. The ten `experiment025_scores` rows list hits and invalid answers. For the primary comparison in the 1,305 `experiment025_results` rows, filter by `left == "gpt-6-luna"`, `right == "glm-5.3-flash"`, `mode == "mean"`, `size == 20` and compare `hard` with `random`. Accuracy gives half credit for tied picks and excludes tied holdouts. Rates are fractions and `delta_pp` uses percentage points. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment025).
 

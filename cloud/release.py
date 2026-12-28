@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[026 · Can a Benchmark Know When to Abstain?]({site}lab/abstain/)** · [128 cases]({site}lab/abstain/experiment026-cases.jsonl) · [3,584 new responses]({site}lab/abstain/experiment026.jsonl) · [Results]({site}lab/abstain/experiment026-results.jsonl)
+
+For GLM-5.3 Flash vs GLM-5.3 on 20 hard questions, requiring the pooled winner to win three of four answer orders withheld 383 wrong and 255 right picks. **Coverage fell from 99.38% to 82.21%. Risk among recommendations rose from 69.31% to 71.25%.** Replay any of 4,096 splits and vary the cost of deferral.
+
 **[025 · Can Cheap Models Tell Strong Models Apart?]({site}lab/duels/)** · [128 fixes]({site}lab/duels/experiment025-cases.jsonl) · [3,584 fresh calls]({site}lab/duels/experiment025.jsonl) · [Results]({site}lab/duels/experiment025-results.jsonl)
 
 We chose GPT-6 Luna and GLM-5.3 Flash before inference because their scores were closest in 024. Selecting 20 questions with the most local errors raised the tie-adjusted score from **67.60% to 72.69%**. Ties fell from 35.73% to 17.35%, while wrong picks rose from 14.54% to 18.64%. Always picking Luna scored 98.97% on decisive holdouts. Replay any of 4,096 splits across all six pairs.
@@ -203,6 +207,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[026 · Знает ли бенчмарк, когда воздержаться?]({site}lab/abstain/)** · [128 задач]({site}lab/abstain/experiment026-cases.jsonl) · [3 584 новых ответа]({site}lab/abstain/experiment026.jsonl) · [Результаты]({site}lab/abstain/experiment026-results.jsonl)
+
+На 20 сложных вопросах для GLM-5.3 Flash и GLM-5.3 требование победить по сумме и минимум в трёх из четырёх порядков ответов отсеяло 383 ошибочные и 255 верных рекомендаций. **Охват упал с 99,38% до 82,21%. Доля ошибок среди рекомендаций выросла с 69,31% до 71,25%.** В лаборатории можно повторить любое из 4 096 разбиений и изменить цену отказа.
 
 **[025 · Различают ли дешёвые модели сильных соперников?]({site}lab/duels/)** · [128 дефектов]({site}lab/duels/experiment025-cases.jsonl) · [3 584 новых ответа]({site}lab/duels/experiment025.jsonl) · [Результаты]({site}lab/duels/experiment025-results.jsonl)
 
@@ -348,6 +356,26 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment026
+  data_files:
+  - split: test
+    path: experiment026.jsonl
+- config_name: experiment026_cases
+  data_files:
+  - split: test
+    path: experiment026-cases.jsonl
+- config_name: experiment026_scores
+  data_files:
+  - split: test
+    path: experiment026-scores.jsonl
+- config_name: experiment026_results
+  data_files:
+  - split: test
+    path: experiment026-results.jsonl
+- config_name: experiment026_profiles
+  data_files:
+  - split: test
+    path: experiment026-profiles.jsonl
 - config_name: experiment025
   data_files:
   - split: test
@@ -671,7 +699,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Experiment 025 uses split `test` for five configurations. The 128 `experiment025_cases` reverse the initial option order from 024. Join `id` to `case_id` in 3,584 fresh `experiment025` calls and 128 `experiment025_profiles`. The ten `experiment025_scores` rows list hits and invalid answers. For the primary comparison in the 1,305 `experiment025_results` rows, filter by `left == "gpt-6-luna"`, `right == "glm-5.3-flash"`, `mode == "mean"`, `size == 20` and compare `hard` with `random`. Accuracy gives half credit for tied picks and excludes tied holdouts. Rates are fractions and `delta_pp` uses percentage points. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment025).
+        + f"""Experiment 026 uses split `test` for five configurations. Join the 128 `experiment026_cases` by `id` to `case_id` in 3,584 fresh `experiment026` calls and 128 `experiment026_profiles`. The ten `experiment026_scores` rows report model totals. For the primary contrast in the 504 `experiment026_results` rows, filter by `left == "glm-5.3-flash"`, `right == "glm-5.3"`, `mode == "full"`, `policy == "hard"` and `size == 20`. Compare `three` with `pooled`. Risk is the fraction of recommendations that were wrong. Coverage is the fraction of decisive holdouts receiving a pick. Risk is null at zero coverage. Tied holdouts are reported separately. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment026).
+
+Experiment 025 uses split `test` for five configurations. The 128 `experiment025_cases` reverse the initial option order from 024. Join `id` to `case_id` in 3,584 fresh `experiment025` calls and 128 `experiment025_profiles`. The ten `experiment025_scores` rows list hits and invalid answers. For the primary comparison in the 1,305 `experiment025_results` rows, filter by `left == "gpt-6-luna"`, `right == "glm-5.3-flash"`, `mode == "mean"`, `size == 20` and compare `hard` with `random`. Accuracy gives half credit for tied picks and excludes tied holdouts. Rates are fractions and `delta_pp` uses percentage points. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment025).
 
 Experiment 024 uses split `test` for five configurations. Join 3,584 responses in `experiment024` and 128 `experiment024_profiles` rows by `case_id` to `experiment024_cases.id`. Only the six local pilots determined difficulty. The ten `experiment024_scores` rows list candidates first, in the order of the four pick shares. Filter the 230 `experiment024_results` rows by `mode == "mean"` and `size == 20` for the primary comparison. Rates are fractions. Fields ending in `_pp` use percentage points. The [protocol](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment024/PROTOCOL.md) describes order-specific and project transfer checks. All questions use new fixes verified in Git.
 

@@ -1,0 +1,10 @@
+{"always_right": 116, "api_units": 2332390, "by_order": [119, 121, 121, 119], "calls": 512, "changed": 9, "hits": 480, "invalid": 9, "model": "gpt-6-luna", "role": "candidate"}
+{"always_right": 123, "api_units": 15804800, "by_order": [124, 126, 124, 123], "calls": 512, "changed": 3, "hits": 497, "invalid": 0, "model": "gpt-6.2-sol", "role": "candidate"}
+{"always_right": 111, "api_units": 1261380, "by_order": [116, 116, 120, 116], "calls": 512, "changed": 13, "hits": 468, "invalid": 0, "model": "glm-5.3-flash", "role": "candidate"}
+{"always_right": 103, "api_units": 13524480, "by_order": [112, 118, 115, 117], "calls": 512, "changed": 21, "hits": 462, "invalid": 9, "model": "glm-5.3", "role": "candidate"}
+{"always_right": 48, "api_units": 0, "by_order": [75, 74], "calls": 256, "changed": 73, "hits": 149, "invalid": 0, "model": "Qwen2.5-3B-Instruct-4bit", "role": "pilot"}
+{"always_right": 79, "api_units": 0, "by_order": [97, 94], "calls": 256, "changed": 36, "hits": 191, "invalid": 0, "model": "Qwen3-4B-Instruct-2507-4bit", "role": "pilot"}
+{"always_right": 3, "api_units": 0, "by_order": [36, 36], "calls": 256, "changed": 125, "hits": 72, "invalid": 0, "model": "Qwen3-1.7B-4bit", "role": "pilot"}
+{"always_right": 44, "api_units": 0, "by_order": [73, 72], "calls": 256, "changed": 82, "hits": 145, "invalid": 0, "model": "Phi-4-mini-instruct-4bit", "role": "pilot"}
+{"always_right": 21, "api_units": 0, "by_order": [59, 51], "calls": 256, "changed": 96, "hits": 110, "invalid": 0, "model": "DeepSeek-R1-Distill-Qwen-7B-4bit", "role": "pilot"}
+{"always_right": 18, "api_units": 0, "by_order": [48, 48], "calls": 256, "changed": 100, "hits": 96, "invalid": 0, "model": "gpt-oss-20b-MXFP4-Q4", "role": "pilot"}
