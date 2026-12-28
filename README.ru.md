@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[025 · Различают ли дешёвые модели сильных соперников?](https://reliability.kosarevsky.dev/lab/duels/)** · [128 дефектов](https://reliability.kosarevsky.dev/lab/duels/experiment025-cases.jsonl) · [3 584 новых ответа](https://reliability.kosarevsky.dev/lab/duels/experiment025.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/duels/experiment025-results.jsonl)
+
+Заранее выбрали GPT-6 Luna и GLM-5.3 Flash, ближайших соперников в 024. На 20 сложных вопросах оценка с половиной балла за ничью выросла с **67,60% до 72,69%**. Ничьих стало меньше (17,35% против 35,73%), ошибочных прогнозов больше (18,64% против 14,54%). Постоянный выбор Luna дал 98,97% на контрольных выборках с победителем. В лаборатории можно повторить любое из 4 096 разбиений для каждой из шести пар.
+
 **[024 · Могут ли дешёвые модели отбирать тесты для дорогих?](https://reliability.kosarevsky.dev/lab/curation/)** · [128 новых дефектов](https://reliability.kosarevsky.dev/lab/curation/experiment024-cases.jsonl) · [3 584 ответа](https://reliability.kosarevsky.dev/lab/curation/experiment024.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/curation/experiment024-results.jsonl)
 
 Шесть локальных моделей отобрали 20 сложных вопросов для сравнения четырёх облачных моделей. Доля случаев, когда выбранная модель отставала от лучшей максимум на четыре ответа из 128 контрольных, выросла с **73,26% до 96,63%**. Когда из сравнения исключили GPT-6.2 Sol, преимущество сократилось с 23,36 до **1,78 п. п.**

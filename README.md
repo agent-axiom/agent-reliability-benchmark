@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[025 · Can Cheap Models Tell Strong Models Apart?](https://reliability.kosarevsky.dev/lab/duels/)** · [128 fixes](https://reliability.kosarevsky.dev/lab/duels/experiment025-cases.jsonl) · [3,584 fresh calls](https://reliability.kosarevsky.dev/lab/duels/experiment025.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/duels/experiment025-results.jsonl)
+
+We chose GPT-6 Luna and GLM-5.3 Flash before inference because their scores were closest in 024. Selecting 20 questions with the most local errors raised the tie-adjusted score from **67.60% to 72.69%**. Ties fell from 35.73% to 17.35%, while wrong picks rose from 14.54% to 18.64%. Always picking Luna scored 98.97% on decisive holdouts. Replay any of 4,096 splits across all six pairs.
+
 **[024 · Can Cheap Models Build Benchmarks for Expensive Models?](https://reliability.kosarevsky.dev/lab/curation/)** · [128 new fixes](https://reliability.kosarevsky.dev/lab/curation/experiment024-cases.jsonl) · [3,584 calls](https://reliability.kosarevsky.dev/lab/curation/experiment024.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/curation/experiment024-results.jsonl)
 
 Six local models ranked the tests for four hosted candidates. With 20 tests, selecting the hardest raised the chance of picking a model within four hits of the best on 128 held-out calls from **73.26% to 96.63%**. Removing GPT-6.2 Sol in a follow-up check reduced the gain from 23.36 to **1.78 percentage points**.

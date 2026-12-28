@@ -15,6 +15,26 @@ configs:
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment025
+  data_files:
+  - split: test
+    path: experiment025.jsonl
+- config_name: experiment025_cases
+  data_files:
+  - split: test
+    path: experiment025-cases.jsonl
+- config_name: experiment025_scores
+  data_files:
+  - split: test
+    path: experiment025-scores.jsonl
+- config_name: experiment025_results
+  data_files:
+  - split: test
+    path: experiment025-results.jsonl
+- config_name: experiment025_profiles
+  data_files:
+  - split: test
+    path: experiment025-profiles.jsonl
 - config_name: experiment024
   data_files:
   - split: test
@@ -330,6 +350,10 @@ configs:
 ---
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[025 · Can Cheap Models Tell Strong Models Apart?](https://reliability.kosarevsky.dev/lab/duels/)** · [128 fixes](https://reliability.kosarevsky.dev/lab/duels/experiment025-cases.jsonl) · [3,584 fresh calls](https://reliability.kosarevsky.dev/lab/duels/experiment025.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/duels/experiment025-results.jsonl)
+
+We chose GPT-6 Luna and GLM-5.3 Flash before inference because their scores were closest in 024. Selecting 20 questions with the most local errors raised the tie-adjusted score from **67.60% to 72.69%**. Ties fell from 35.73% to 17.35%, while wrong picks rose from 14.54% to 18.64%. Always picking Luna scored 98.97% on decisive holdouts. Replay any of 4,096 splits across all six pairs.
+
 **[024 · Can Cheap Models Build Benchmarks for Expensive Models?](https://reliability.kosarevsky.dev/lab/curation/)** · [128 new fixes](https://reliability.kosarevsky.dev/lab/curation/experiment024-cases.jsonl) · [3,584 calls](https://reliability.kosarevsky.dev/lab/curation/experiment024.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/curation/experiment024-results.jsonl)
 
 Six local models ranked the tests for four hosted candidates. With 20 tests, selecting the hardest raised the chance of picking a model within four hits of the best on 128 held-out calls from **73.26% to 96.63%**. Removing GPT-6.2 Sol in a follow-up check reduced the gain from 23.36 to **1.78 percentage points**.
@@ -476,6 +500,8 @@ python3 recovery/arb.py --adapter recovery/example.py --json report.json --html 
 Filter failures by payout or policy and inspect each worker’s decisions offline. With a compatible Chat Completions endpoint configured, run `python3 recovery/arb.py --llm --html model.html`.
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
+
+Experiment 025 uses split `test` for five configurations. The 128 `experiment025_cases` reverse the initial option order from 024. Join `id` to `case_id` in 3,584 fresh `experiment025` calls and 128 `experiment025_profiles`. The ten `experiment025_scores` rows list hits and invalid answers. For the primary comparison in the 1,305 `experiment025_results` rows, filter by `left == "gpt-6-luna"`, `right == "glm-5.3-flash"`, `mode == "mean"`, `size == 20` and compare `hard` with `random`. Accuracy gives half credit for tied picks and excludes tied holdouts. Rates are fractions and `delta_pp` uses percentage points. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment025).
 
 Experiment 024 uses split `test` for five configurations. Join 3,584 responses in `experiment024` and 128 `experiment024_profiles` rows by `case_id` to `experiment024_cases.id`. Only the six local pilots determined difficulty. The ten `experiment024_scores` rows list candidates first, in the order of the four pick shares. Filter the 230 `experiment024_results` rows by `mode == "mean"` and `size == 20` for the primary comparison. Rates are fractions. Fields ending in `_pp` use percentage points. The [protocol](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment024/PROTOCOL.md) describes order-specific and project transfer checks. All questions use new fixes verified in Git.
 

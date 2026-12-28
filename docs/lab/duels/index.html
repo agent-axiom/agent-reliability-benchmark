@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Can Cheap Models Tell Strong Models Apart? · Agent Anvil 025</title>
+    <meta
+      name="description"
+      content="Can six local models pick tests that predict a head-to-head winner? Explore six pairs, five strategies and 128 real fixes."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="../difficulty/difficulty.css" />
+    <link rel="stylesheet" href="../curation/curation.css" />
+    <link rel="stylesheet" href="duels.css" />
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../curation/">024 · Local selection</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="tag">AGENT ANVIL / EXPERIMENT 025</div>
+        <h1>Can cheap models tell <span>strong models apart?</span></h1>
+        <p id="finding">
+          For Luna versus Flash, 20 hard questions cut ties from 35.73% to
+          17.35%. Wrong picks also rose, from 14.54% to 18.64%. Try the same
+          test in four different orders.
+        </p>
+        <div class="facts">
+          <span>6 pairs</span><span>128 shared fixes</span
+          ><span>6 local pilots</span><span>3,584 fresh calls</span>
+        </div>
+      </section>
+      <noscript
+        ><a href="experiment025-results.jsonl"
+          >Download the results</a
+        ></noscript
+      >
+      <p role="alert" id="error"></p>
+      <section>
+        <div class="line">
+          <h2>Predict the winner</h2>
+          <label
+            >Head-to-head
+            <select id="pair"></select
+          ></label>
+        </div>
+        <p>
+          Use a short test to choose a winner. Check that prediction on 32
+          separate defects shown in four orders. The first pair was the closest
+          in 024, just eight hits apart out of 512.
+        </p>
+        <div class="line">
+          <div>
+            <b>Questions per model</b>
+            <div id="sizes" role="group" aria-label="Questions per model"></div>
+          </div>
+          <label
+            >Answer order
+            <select id="mode">
+              <option value="mean">Average of four runs</option>
+              <option value="r0">Initial menu</option>
+              <option value="r1">Rotate by one</option>
+              <option value="r2">Rotate by two</option>
+              <option value="r3">Rotate by three</option>
+              <option value="pooled">Pool all four orders</option>
+            </select></label
+          >
+        </div>
+        <p id="objective"></p>
+        <div id="bars"></div>
+        <p id="definition"></p>
+        <div id="outcomes" aria-hidden="true"></div>
+        <div id="metrics" aria-live="polite"></div>
+        <p id="comparison"></p>
+        <details>
+          <summary>What counts as a win?</summary>
+          <p>
+            We compare correct answer counts. A prediction earns one point for
+            the right winner, half for a tied prediction and zero for the wrong
+            winner. We omit tied holdouts. The last column shows the change in
+            this score versus random sampling, in percentage points.
+          </p>
+          <p>
+            Each of 4,096 overlapping splits keeps related questions together,
+            with equal counts per project. Averaging four runs means choosing
+            once per order. Pooling combines all four before choosing. The local
+            pilots saw only the first two orders. The full matrix was collected
+            once. Call counts describe the cost of selection alone.
+          </p>
+        </details>
+      </section>
+      <section>
+        <div class="line">
+          <h2>Replay one split</h2>
+          <div>
+            <label
+              >Seed
+              <input
+                type="number"
+                id="seed"
+                min="0"
+                max="4095"
+                value="0"
+                step="1"
+                required
+            /></label>
+            <button id="runButton">Replay</button>
+          </div>
+        </div>
+        <p>
+          Start with seed 0. Under the default settings, rotating the answers by
+          two flips the prediction. Try any seed from 0 to 4095. The browser
+          uses your settings above and the published responses. The first replay
+          downloads about 3 MB and makes no model calls.
+        </p>
+        <div id="run" aria-live="polite"></div>
+      </section>
+      <section>
+        <h2>Would a fixed choice do better?</h2>
+        <p id="fixed"></p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate</th>
+                <th>Hits / 512</th>
+                <th>Invalid</th>
+                <th>Always pick</th>
+              </tr>
+            </thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+        <h3>How much does format matter?</h3>
+        <p id="valid"></p>
+        <h3>Does the winning margin matter?</h3>
+        <p>
+          Only for GPT-6 Luna versus GLM-5.3 Flash. Compare 20 questions per
+          model, averaged over four runs. Each margin measures the lead on 128
+          held-out calls per model.
+        </p>
+        <div id="projects"></div>
+      </section>
+      <section>
+        <div class="line">
+          <h2>Which questions make the cut?</h2>
+          <label
+            >Inspect
+            <select id="case"></select
+          ></label>
+        </div>
+        <p id="mapnote"></p>
+        <div id="map"></div>
+        <div id="caseinfo"></div>
+        <div id="answers"></div>
+        <button id="trace">Compare all ten models</button>
+        <div id="responses" aria-live="polite"></div>
+      </section>
+      <section>
+        <h2>What was tested?</h2>
+        <p>
+          Each question describes a real fix. The task is to match a symptom to
+          the regression test added in the same patch. We verified the Git diff
+          and test source without executing old test suites. All 128 cases come
+          from 024. We reversed the initial menu on each case, then rotated it
+          to produce new prompts. Only fresh local answers determined the
+          rankings.
+        </p>
+        <p>
+          Local models picked among four letter tokens. Hosted models returned
+          text. Invalid answers and length stops count as misses. The pilots
+          never compete for a place on the hosted leaderboard. These results
+          concern test attribution and cannot establish readiness for
+          deployment.
+        </p>
+      </section>
+      <footer>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment025"
+          >Report and replay</a
+        >
+        ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment025_results/test"
+          >Hugging Face</a
+        >
+        · <a href="experiment025-results.jsonl">Results</a> ·
+        <a href="experiment025-cases.jsonl">Cases</a> ·
+        <a href="experiment025-profiles.jsonl">Pilot profiles</a> ·
+        <a href="experiment025-scores.jsonl">Model scores</a> ·
+        <a href="experiment025.jsonl">Calls</a>
+      </footer>
+    </main>
+  </body>
+</html>

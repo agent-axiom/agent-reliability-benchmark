@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[025 · Can Cheap Models Tell Strong Models Apart?]({site}lab/duels/)** · [128 fixes]({site}lab/duels/experiment025-cases.jsonl) · [3,584 fresh calls]({site}lab/duels/experiment025.jsonl) · [Results]({site}lab/duels/experiment025-results.jsonl)
+
+We chose GPT-6 Luna and GLM-5.3 Flash before inference because their scores were closest in 024. Selecting 20 questions with the most local errors raised the tie-adjusted score from **67.60% to 72.69%**. Ties fell from 35.73% to 17.35%, while wrong picks rose from 14.54% to 18.64%. Always picking Luna scored 98.97% on decisive holdouts. Replay any of 4,096 splits across all six pairs.
+
 **[024 · Can Cheap Models Build Benchmarks for Expensive Models?]({site}lab/curation/)** · [128 new fixes]({site}lab/curation/experiment024-cases.jsonl) · [3,584 calls]({site}lab/curation/experiment024.jsonl) · [Results]({site}lab/curation/experiment024-results.jsonl)
 
 Six local models ranked the tests for four hosted candidates. With 20 tests, selecting the hardest raised the chance of picking a model within four hits of the best on 128 held-out calls from **73.26% to 96.63%**. Removing GPT-6.2 Sol in a follow-up check reduced the gain from 23.36 to **1.78 percentage points**.
@@ -199,6 +203,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[025 · Различают ли дешёвые модели сильных соперников?]({site}lab/duels/)** · [128 дефектов]({site}lab/duels/experiment025-cases.jsonl) · [3 584 новых ответа]({site}lab/duels/experiment025.jsonl) · [Результаты]({site}lab/duels/experiment025-results.jsonl)
+
+Заранее выбрали GPT-6 Luna и GLM-5.3 Flash, ближайших соперников в 024. На 20 сложных вопросах оценка с половиной балла за ничью выросла с **67,60% до 72,69%**. Ничьих стало меньше (17,35% против 35,73%), ошибочных прогнозов больше (18,64% против 14,54%). Постоянный выбор Luna дал 98,97% на контрольных выборках с победителем. В лаборатории можно повторить любое из 4 096 разбиений для каждой из шести пар.
 
 **[024 · Могут ли дешёвые модели отбирать тесты для дорогих?]({site}lab/curation/)** · [128 новых дефектов]({site}lab/curation/experiment024-cases.jsonl) · [3 584 ответа]({site}lab/curation/experiment024.jsonl) · [Результаты]({site}lab/curation/experiment024-results.jsonl)
 
@@ -340,6 +348,26 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment025
+  data_files:
+  - split: test
+    path: experiment025.jsonl
+- config_name: experiment025_cases
+  data_files:
+  - split: test
+    path: experiment025-cases.jsonl
+- config_name: experiment025_scores
+  data_files:
+  - split: test
+    path: experiment025-scores.jsonl
+- config_name: experiment025_results
+  data_files:
+  - split: test
+    path: experiment025-results.jsonl
+- config_name: experiment025_profiles
+  data_files:
+  - split: test
+    path: experiment025-profiles.jsonl
 - config_name: experiment024
   data_files:
   - split: test
@@ -643,7 +671,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Experiment 024 uses split `test` for five configurations. Join 3,584 responses in `experiment024` and 128 `experiment024_profiles` rows by `case_id` to `experiment024_cases.id`. Only the six local pilots determined difficulty. The ten `experiment024_scores` rows list candidates first, in the order of the four pick shares. Filter the 230 `experiment024_results` rows by `mode == "mean"` and `size == 20` for the primary comparison. Rates are fractions. Fields ending in `_pp` use percentage points. The [protocol](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment024/PROTOCOL.md) describes order-specific and project transfer checks. All questions use new fixes verified in Git.
+        + f"""Experiment 025 uses split `test` for five configurations. The 128 `experiment025_cases` reverse the initial option order from 024. Join `id` to `case_id` in 3,584 fresh `experiment025` calls and 128 `experiment025_profiles`. The ten `experiment025_scores` rows list hits and invalid answers. For the primary comparison in the 1,305 `experiment025_results` rows, filter by `left == "gpt-6-luna"`, `right == "glm-5.3-flash"`, `mode == "mean"`, `size == 20` and compare `hard` with `random`. Accuracy gives half credit for tied picks and excludes tied holdouts. Rates are fractions and `delta_pp` uses percentage points. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment025).
+
+Experiment 024 uses split `test` for five configurations. Join 3,584 responses in `experiment024` and 128 `experiment024_profiles` rows by `case_id` to `experiment024_cases.id`. Only the six local pilots determined difficulty. The ten `experiment024_scores` rows list candidates first, in the order of the four pick shares. Filter the 230 `experiment024_results` rows by `mode == "mean"` and `size == 20` for the primary comparison. Rates are fractions. Fields ending in `_pp` use percentage points. The [protocol](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment024/PROTOCOL.md) describes order-specific and project transfer checks. All questions use new fixes verified in Git.
 
 Experiment 023 uses split `test` for five configurations. Join 2,560 fresh `experiment023` responses and 128 `experiment023_frequency` rows by `case_id` to `experiment023_cases.id`. The 128 questions reuse the exact fixes from 022. Pilot error counts and pair disagreements use only 022 answers. The 10 `experiment023_scores` rows define model order for the `pick_share` arrays in the 125 `experiment023_results` rows. Selection and holdout sizes count questions per candidate. Rates are fractions. Regret and differences use percentage points. Filter for `mode == "primary"` and `size == 20` to reproduce the headline. See the [frozen protocol](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment023/PROTOCOL.md) for the separate 100-question comparison.
 

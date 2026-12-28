@@ -1,0 +1,82 @@
+label {
+  max-width: 100%;
+}
+#sizes {
+  margin-top: 6px;
+}
+#outcomes {
+  display: flex;
+  overflow: hidden;
+  border-radius: 8px;
+  height: 16px;
+  gap: 0;
+  margin: 22px 0 10px;
+}
+#outcomes i {
+  background: #197052;
+}
+#outcomes i:nth-child(2) {
+  background: #d9ded6;
+}
+#outcomes i:last-child {
+  background: #da7942;
+}
+#metrics {
+  margin-top: 0;
+}
+#metrics div:nth-child(3) {
+  background: #ffe5d2;
+}
+#metrics div:last-child {
+  background: #e7eef4;
+}
+td:first-of-type {
+  background: #eef4ee;
+}
+#scores th {
+  text-align: left;
+}
+@media (max-width: 540px) {
+  #pair {
+    display: block;
+    width: 100%;
+    font-size: 12px;
+  }
+  #metrics strong {
+    font-size: 23px;
+  }
+}
+#seed {
+  width: 86px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #b6cdc3;
+  font: inherit;
+}
+#runButton {
+  background: #124f40;
+  color: white;
+}
+.rounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 8px;
+}
+.rounds div {
+  display: grid;
+  gap: 3px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #ddede5;
+}
+.rounds strong {
+  font-size: 26px;
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chips button {
+  padding: 6px 9px;
+}
