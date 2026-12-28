@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[024 · Могут ли дешёвые модели отбирать тесты для дорогих?](https://reliability.kosarevsky.dev/lab/curation/)** · [128 новых дефектов](https://reliability.kosarevsky.dev/lab/curation/experiment024-cases.jsonl) · [3 584 ответа](https://reliability.kosarevsky.dev/lab/curation/experiment024.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/curation/experiment024-results.jsonl)
+
+Шесть локальных моделей отобрали 20 сложных вопросов для сравнения четырёх облачных моделей. Доля случаев, когда выбранная модель отставала от лучшей максимум на четыре ответа из 128 контрольных, выросла с **73,26% до 96,63%**. Когда из сравнения исключили GPT-6.2 Sol, преимущество сократилось с 23,36 до **1,78 п. п.**
+
 **[023 · Помогают ли сложные тесты надёжнее выбирать модель?](https://reliability.kosarevsky.dev/lab/difficulty/)** · [128 задач](https://reliability.kosarevsky.dev/lab/difficulty/experiment023-cases.jsonl) · [2 560 новых ответов](https://reliability.kosarevsky.dev/lab/difficulty/experiment023.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/difficulty/experiment023-results.jsonl)
 
 По ошибкам в 022 выбрали 20 сложных вопросов и сравнили их с 20 случайными на 4 096 пересекающихся разбиениях. На 32 отложенных вопросах выбранная модель отстала от лучшей максимум на один ответ в 97,73% и 83,28% случаев соответственно. При другой перестановке вариантов доли составили 87,47% и 87,42%. В лаборатории есть отдельное сравнение 20 и 100 вопросов с меньшей проверочной выборкой.

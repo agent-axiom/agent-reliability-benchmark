@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Can Cheap Models Build Benchmarks for Expensive Models? · Agent Anvil 024
+    </title>
+    <meta
+      name="description"
+      content="Six local models choose the tests. Four cloud models take them. Compare selection strategies, answer order and transfer on 128 new defects."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="../difficulty/difficulty.css" />
+    <link rel="stylesheet" href="curation.css" />
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../difficulty/">023 · Harder tests</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="tag">AGENT ANVIL / EXPERIMENT 024</div>
+        <h1>Can cheap models <span>pick the tests?</span></h1>
+        <p id="finding">
+          Six local models ranked 128 questions. The 20 they missed most often
+          picked a near-best cloud model 96.63% of the time, versus 73.26% for a
+          random set of 20.
+        </p>
+        <div class="facts">
+          <span>128 new fixes</span><span>6 local pilots</span
+          ><span>4 candidates</span><span>3,584 calls</span>
+        </div>
+      </section>
+      <noscript
+        ><a href="experiment024-results.jsonl"
+          >Download the comparisons</a
+        ></noscript
+      >
+      <p id="error" role="alert"></p>
+      <section>
+        <div class="line">
+          <h2>Choose a shortlist of tests</h2>
+          <label
+            >Selection order
+            <select id="mode">
+              <option value="mean">Average of four runs</option>
+              <option value="r0">Original</option>
+              <option value="r1">Rotate by one</option>
+              <option value="r2">Rotate by two</option>
+              <option value="r3">Rotate by three</option>
+              <option value="pooled">Pool all four orders</option>
+            </select></label
+          >
+        </div>
+        <p>
+          We choose a model by accuracy on your suite. We then test that pick on
+          32 other defects, each shown in all four orders. The reference is the
+          best of the four candidates on those same 128 answers.
+        </p>
+        <div class="line">
+          <div id="sizes" role="group" aria-label="Questions per suite"></div>
+          <label
+            >Success
+            <select id="metric">
+              <option value="near">Within four hits</option>
+              <option value="exact">Match the best score</option>
+            </select></label
+          >
+        </div>
+        <p id="objective"></p>
+        <div id="bars"></div>
+        <p id="definition"></p>
+        <div id="metrics" aria-live="polite"></div>
+        <p id="comparison"></p>
+        <details>
+          <summary>How do order and cost affect the result?</summary>
+          <p>
+            Average of four runs gives equal weight to four separate model
+            selections, each using one order. Pooling uses all four orders
+            before picking a winner and costs four times as many calls. A left
+            rotation moves the top option to the end. The local pilots saw only
+            the original and first rotation.
+          </p>
+          <p>
+            The seeded splits keep sets of related questions together at
+            evaluation and draw equally from each project for selection. A tie
+            divides the pick evenly among leaders. The gap is the loss in
+            accuracy against the best held-out score. All 4,096 splits reuse one
+            bank. One completion per order cannot separate sampling noise from
+            presentation effects.
+          </p>
+          <p>
+            Cheap means no API fee on available local hardware. The pilot cost
+            1,536 local calls, plus energy and time. We collected the complete
+            candidate matrix for comparisons. Smaller suites save hosted calls
+            only in later use.
+          </p>
+        </details>
+      </section>
+      <section>
+        <h2>Who gets picked?</h2>
+        <p>
+          GPT-6.2 Sol led this field with 498 correct answers out of 512. Always
+          picking Sol was within four hits of the best on every split. In a
+          follow-up check without Sol, the advantage of hard tests fell from
+          23.36 to 1.78 percentage points (83.66% versus 81.89%).
+        </p>
+        <p id="pick"></p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Hosted model</th>
+                <th>Pick share</th>
+                <th>Random suite</th>
+                <th>Hits / 512</th>
+                <th>All four right / 128</th>
+                <th>Invalid</th>
+              </tr>
+            </thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+        <h3>Does the choice transfer?</h3>
+        <p>
+          Leave out the named project entirely. Use eight questions per
+          remaining project and test on all 32 in the omitted one. These checks
+          use 24 selection questions and average the four orders over 256
+          shuffles per project.
+        </p>
+        <div id="projects"></div>
+      </section>
+      <section>
+        <div class="line">
+          <h2>Which questions make the cut?</h2>
+          <label
+            >Inspect
+            <select id="case"></select
+          ></label>
+        </div>
+        <p id="mapnote"></p>
+        <div id="map"></div>
+        <div id="caseinfo"></div>
+        <div id="answers"></div>
+        <button id="trace">Compare all ten models</button>
+        <div id="responses" aria-live="polite"></div>
+      </section>
+      <section>
+        <h2>What was tested?</h2>
+        <p>
+          Each question describes a real fix. The task is to match a symptom to
+          the regression test added in the same patch. We verified the Git diff
+          and test source without executing old test suites. The four projects
+          also appeared in 022 and 023. All 128 PRs and targets here are
+          different.
+        </p>
+        <p>
+          Local models picked among four letter tokens. Hosted models returned
+          text. Invalid answers and length stops count as misses. The pilots
+          never compete for a place on the hosted leaderboard. These results
+          concern test attribution and cannot establish readiness for
+          deployment.
+        </p>
+      </section>
+      <footer>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment024"
+          >Report and replay</a
+        >
+        ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment024_results/test"
+          >Hugging Face</a
+        >
+        · <a href="experiment024-results.jsonl">Results</a> ·
+        <a href="experiment024-cases.jsonl">Cases</a> ·
+        <a href="experiment024-profiles.jsonl">Pilot profiles</a> ·
+        <a href="experiment024-scores.jsonl">Model scores</a> ·
+        <a href="experiment024.jsonl">Calls</a>
+      </footer>
+    </main>
+  </body>
+</html>

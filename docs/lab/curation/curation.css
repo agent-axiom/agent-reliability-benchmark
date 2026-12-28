@@ -1,0 +1,49 @@
+.hero h1 {
+  max-width: 22ch;
+  text-wrap: balance;
+}
+#projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+#projects div {
+  display: grid;
+  gap: 6px;
+  background: #eff4ef;
+  border-radius: 10px;
+  padding: 15px;
+}
+#projects strong {
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+#responses div {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) repeat(4, minmax(40px, 85px));
+  gap: 4px;
+}
+#responses b {
+  min-width: 0;
+  font: 600 13px/2 system-ui;
+}
+#responses span {
+  font-size: 14px;
+}
+#responses {
+  margin-top: 14px;
+}
+#bars button {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 470px) {
+  #responses div {
+    grid-template-columns: 1fr repeat(4, 32px);
+  }
+  #responses b {
+    font-size: 10px;
+  }
+  #responses span {
+    font-size: 12px;
+  }
+}

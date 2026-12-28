@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[024 · Can Cheap Models Build Benchmarks for Expensive Models?]({site}lab/curation/)** · [128 new fixes]({site}lab/curation/experiment024-cases.jsonl) · [3,584 calls]({site}lab/curation/experiment024.jsonl) · [Results]({site}lab/curation/experiment024-results.jsonl)
+
+Six local models ranked the tests for four hosted candidates. With 20 tests, selecting the hardest raised the chance of picking a model within four hits of the best on 128 held-out calls from **73.26% to 96.63%**. Removing GPT-6.2 Sol in a follow-up check reduced the gain from 23.36 to **1.78 percentage points**.
+
 **[023 · Can Harder Tests Make Benchmarks More Reliable?]({site}lab/difficulty/)** · [128 pilot profiles]({site}lab/difficulty/experiment023-cases.jsonl) · [2,560 fresh calls]({site}lab/difficulty/experiment023.jsonl) · [Results]({site}lab/difficulty/experiment023-results.jsonl)
 
 Using prior errors from 022, we selected 20 hard questions and compared them with 20 random ones across 4,096 overlapping splits. The pick came within one answer of the best on 32 held-out questions 97.73% versus 83.28% of the time. With a second order of choices the rates were 87.47% versus 87.42%. The lab also compares 20 against 100 on a smaller holdout.
@@ -195,6 +199,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[024 · Могут ли дешёвые модели отбирать тесты для дорогих?]({site}lab/curation/)** · [128 новых дефектов]({site}lab/curation/experiment024-cases.jsonl) · [3 584 ответа]({site}lab/curation/experiment024.jsonl) · [Результаты]({site}lab/curation/experiment024-results.jsonl)
+
+Шесть локальных моделей отобрали 20 сложных вопросов для сравнения четырёх облачных моделей. Доля случаев, когда выбранная модель отставала от лучшей максимум на четыре ответа из 128 контрольных, выросла с **73,26% до 96,63%**. Когда из сравнения исключили GPT-6.2 Sol, преимущество сократилось с 23,36 до **1,78 п. п.**
 
 **[023 · Помогают ли сложные тесты надёжнее выбирать модель?]({site}lab/difficulty/)** · [128 задач]({site}lab/difficulty/experiment023-cases.jsonl) · [2 560 новых ответов]({site}lab/difficulty/experiment023.jsonl) · [Результаты]({site}lab/difficulty/experiment023-results.jsonl)
 
@@ -332,6 +340,26 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment024
+  data_files:
+  - split: test
+    path: experiment024.jsonl
+- config_name: experiment024_cases
+  data_files:
+  - split: test
+    path: experiment024-cases.jsonl
+- config_name: experiment024_scores
+  data_files:
+  - split: test
+    path: experiment024-scores.jsonl
+- config_name: experiment024_results
+  data_files:
+  - split: test
+    path: experiment024-results.jsonl
+- config_name: experiment024_profiles
+  data_files:
+  - split: test
+    path: experiment024-profiles.jsonl
 - config_name: experiment023
   data_files:
   - split: test
@@ -615,7 +643,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Experiment 023 uses split `test` for five configurations. Join 2,560 fresh `experiment023` responses and 128 `experiment023_frequency` rows by `case_id` to `experiment023_cases.id`. The 128 questions reuse the exact fixes from 022. Pilot error counts and pair disagreements use only 022 answers. The 10 `experiment023_scores` rows define model order for the `pick_share` arrays in the 125 `experiment023_results` rows. Selection and holdout sizes count questions per candidate. Rates are fractions. Regret and differences use percentage points. Filter for `mode == "primary"` and `size == 20` to reproduce the headline. See the [frozen protocol](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment023/PROTOCOL.md) for the separate 100-question comparison.
+        + f"""Experiment 024 uses split `test` for five configurations. Join 3,584 responses in `experiment024` and 128 `experiment024_profiles` rows by `case_id` to `experiment024_cases.id`. Only the six local pilots determined difficulty. The ten `experiment024_scores` rows list candidates first, in the order of the four pick shares. Filter the 230 `experiment024_results` rows by `mode == "mean"` and `size == 20` for the primary comparison. Rates are fractions. Fields ending in `_pp` use percentage points. The [protocol](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment024/PROTOCOL.md) describes order-specific and project transfer checks. All questions use new fixes verified in Git.
+
+Experiment 023 uses split `test` for five configurations. Join 2,560 fresh `experiment023` responses and 128 `experiment023_frequency` rows by `case_id` to `experiment023_cases.id`. The 128 questions reuse the exact fixes from 022. Pilot error counts and pair disagreements use only 022 answers. The 10 `experiment023_scores` rows define model order for the `pick_share` arrays in the 125 `experiment023_results` rows. Selection and holdout sizes count questions per candidate. Rates are fractions. Regret and differences use percentage points. Filter for `mode == "primary"` and `size == 20` to reproduce the headline. See the [frozen protocol](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment023/PROTOCOL.md) for the separate 100-question comparison.
 
 Experiment 022 uses the `test` split for five configurations. Join `experiment022.case_id` to `experiment022_cases.id` for 2,560 responses and 128 new defect questions. Each response includes a serialized prompt, output letter (blank for failures) and cost in units of $0.00000001. `experiment022_scores` lists the ten stacks in the order of all model arrays. `experiment022_curves` contains 24 estimates and `experiment022_transfer` holds 12 framework checks. Near, exact, tied, uniform and pick shares are fractions. Regret is in percentage points. Read the [frozen design](https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/experiment022/PROTOCOL.md) before interpreting the curves. The labels identify tests added by fixes. Historical tests were not executed.
 

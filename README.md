@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[024 · Can Cheap Models Build Benchmarks for Expensive Models?](https://reliability.kosarevsky.dev/lab/curation/)** · [128 new fixes](https://reliability.kosarevsky.dev/lab/curation/experiment024-cases.jsonl) · [3,584 calls](https://reliability.kosarevsky.dev/lab/curation/experiment024.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/curation/experiment024-results.jsonl)
+
+Six local models ranked the tests for four hosted candidates. With 20 tests, selecting the hardest raised the chance of picking a model within four hits of the best on 128 held-out calls from **73.26% to 96.63%**. Removing GPT-6.2 Sol in a follow-up check reduced the gain from 23.36 to **1.78 percentage points**.
+
 **[023 · Can Harder Tests Make Benchmarks More Reliable?](https://reliability.kosarevsky.dev/lab/difficulty/)** · [128 pilot profiles](https://reliability.kosarevsky.dev/lab/difficulty/experiment023-cases.jsonl) · [2,560 fresh calls](https://reliability.kosarevsky.dev/lab/difficulty/experiment023.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/difficulty/experiment023-results.jsonl)
 
 Using prior errors from 022, we selected 20 hard questions and compared them with 20 random ones across 4,096 overlapping splits. The pick came within one answer of the best on 32 held-out questions 97.73% versus 83.28% of the time. With a second order of choices the rates were 87.47% versus 87.42%. The lab also compares 20 against 100 on a smaller holdout.
