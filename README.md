@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[027 · Can We Correct Benchmark Selection Bias?](https://reliability.kosarevsky.dev/lab/bias/)** · [128 fixes](https://reliability.kosarevsky.dev/lab/bias/experiment027-cases.jsonl) · [3,584 new responses](https://reliability.kosarevsky.dev/lab/bias/experiment027.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/bias/experiment027-results.jsonl)
+
+On the same 20 questions, weighting by inverse sampling probability cut the mean absolute error of the GLM-5.3 Flash vs GLM-5.3 gap from 3.645 to 2.921 percentage points. The winner score on 32 separate questions fell from 59.33% to 57.73% with half credit for tied picks. Across six pairs, weighting improved gap estimates on all six and winner scores on two.
+
 **[026 · Can a Benchmark Know When to Abstain?](https://reliability.kosarevsky.dev/lab/abstain/)** · [128 cases](https://reliability.kosarevsky.dev/lab/abstain/experiment026-cases.jsonl) · [3,584 new responses](https://reliability.kosarevsky.dev/lab/abstain/experiment026.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/abstain/experiment026-results.jsonl)
 
 For GLM-5.3 Flash vs GLM-5.3 on 20 hard questions, requiring the pooled winner to win three of four answer orders withheld 383 wrong and 255 right picks. **Coverage fell from 99.38% to 82.21%. Risk among recommendations rose from 69.31% to 71.25%.** Replay any of 4,096 splits and vary the cost of deferral.

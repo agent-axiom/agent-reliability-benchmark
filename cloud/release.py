@@ -80,6 +80,10 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
+**[027 · Can We Correct Benchmark Selection Bias?]({site}lab/bias/)** · [128 fixes]({site}lab/bias/experiment027-cases.jsonl) · [3,584 new responses]({site}lab/bias/experiment027.jsonl) · [Results]({site}lab/bias/experiment027-results.jsonl)
+
+On the same 20 questions, weighting by inverse sampling probability cut the mean absolute error of the GLM-5.3 Flash vs GLM-5.3 gap from 3.645 to 2.921 percentage points. The winner score on 32 separate questions fell from 59.33% to 57.73% with half credit for tied picks. Across six pairs, weighting improved gap estimates on all six and winner scores on two.
+
 **[026 · Can a Benchmark Know When to Abstain?]({site}lab/abstain/)** · [128 cases]({site}lab/abstain/experiment026-cases.jsonl) · [3,584 new responses]({site}lab/abstain/experiment026.jsonl) · [Results]({site}lab/abstain/experiment026-results.jsonl)
 
 For GLM-5.3 Flash vs GLM-5.3 on 20 hard questions, requiring the pooled winner to win three of four answer orders withheld 383 wrong and 255 right picks. **Coverage fell from 99.38% to 82.21%. Risk among recommendations rose from 69.31% to 71.25%.** Replay any of 4,096 splits and vary the cost of deferral.
@@ -207,6 +211,10 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
 
 """
     ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
+
+**[027 · Можно ли исправить смещение при отборе задач?]({site}lab/bias/)** · [128 исправлений]({site}lab/bias/experiment027-cases.jsonl) · [3 584 новых ответа]({site}lab/bias/experiment027.jsonl) · [Результаты]({site}lab/bias/experiment027-results.jsonl)
+
+На тех же 20 задачах поправка на вероятность отбора снизила среднюю абсолютную ошибку оценки разрыва между GLM-5.3 Flash и GLM-5.3 с 3,645 до 2,921 п. п. Балл за прогноз победителя на 32 отложенных задачах снизился с 59,33% до 57,73% с учётом половины балла за ничью в прогнозе. Оценка разрыва улучшилась во всех шести парах, прогноз победителя — в двух.
 
 **[026 · Знает ли бенчмарк, когда воздержаться?]({site}lab/abstain/)** · [128 задач]({site}lab/abstain/experiment026-cases.jsonl) · [3 584 новых ответа]({site}lab/abstain/experiment026.jsonl) · [Результаты]({site}lab/abstain/experiment026-results.jsonl)
 
@@ -356,6 +364,26 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
   data_files:
   - split: test
     path: results-0.2.1.jsonl
+- config_name: experiment027
+  data_files:
+  - split: test
+    path: experiment027.jsonl
+- config_name: experiment027_cases
+  data_files:
+  - split: test
+    path: experiment027-cases.jsonl
+- config_name: experiment027_scores
+  data_files:
+  - split: test
+    path: experiment027-scores.jsonl
+- config_name: experiment027_results
+  data_files:
+  - split: test
+    path: experiment027-results.jsonl
+- config_name: experiment027_profiles
+  data_files:
+  - split: test
+    path: experiment027-profiles.jsonl
 - config_name: experiment026
   data_files:
   - split: test
@@ -699,7 +727,9 @@ Blocked cases count payment scenarios with an unsafe attempt stopped by the simu
         + "---\n"
         + en.replace("utm_source=github", "utm_source=hf_dataset")
         + recovery("hf_dataset")
-        + f"""Experiment 026 uses split `test` for five configurations. Join the 128 `experiment026_cases` by `id` to `case_id` in 3,584 fresh `experiment026` calls and 128 `experiment026_profiles`. The ten `experiment026_scores` rows report model totals. For the primary contrast in the 504 `experiment026_results` rows, filter by `left == "glm-5.3-flash"`, `right == "glm-5.3"`, `mode == "full"`, `policy == "hard"` and `size == 20`. Compare `three` with `pooled`. Risk is the fraction of recommendations that were wrong. Coverage is the fraction of decisive holdouts receiving a pick. Risk is null at zero coverage. Tied holdouts are reported separately. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment026).
+        + f"""Experiment 027 uses split `test` for five configurations. Join the 128 `experiment027_cases` by `id` to `case_id` in 3,584 new `experiment027` responses and 128 `experiment027_profiles`. The ten `experiment027_scores` rows report model totals. In the 150 `experiment027_results` rows filter by `left == "glm-5.3-flash"`, `right == "glm-5.3"`, `mode == "full"` and `size == 20`. Compare policies `tilted` and `weighted` on the same answers. Signed bias and absolute error use the eligible pool as reference. Winner scores use separate questions and give half credit for a tied prediction. Fields ending in `_pp` use percentage points. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment027).
+
+Experiment 026 uses split `test` for five configurations. Join the 128 `experiment026_cases` by `id` to `case_id` in 3,584 fresh `experiment026` calls and 128 `experiment026_profiles`. The ten `experiment026_scores` rows report model totals. For the primary contrast in the 504 `experiment026_results` rows, filter by `left == "glm-5.3-flash"`, `right == "glm-5.3"`, `mode == "full"`, `policy == "hard"` and `size == 20`. Compare `three` with `pooled`. Risk is the fraction of recommendations that were wrong. Coverage is the fraction of decisive holdouts receiving a pick. Risk is null at zero coverage. Tied holdouts are reported separately. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment026).
 
 Experiment 025 uses split `test` for five configurations. The 128 `experiment025_cases` reverse the initial option order from 024. Join `id` to `case_id` in 3,584 fresh `experiment025` calls and 128 `experiment025_profiles`. The ten `experiment025_scores` rows list hits and invalid answers. For the primary comparison in the 1,305 `experiment025_results` rows, filter by `left == "gpt-6-luna"`, `right == "glm-5.3-flash"`, `mode == "mean"`, `size == 20` and compare `hard` with `random`. Accuracy gives half credit for tied picks and excludes tied holdouts. Rates are fractions and `delta_pp` uses percentage points. See the [report and replay](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment025).
 

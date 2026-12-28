@@ -1,5 +1,9 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+**[027 · Можно ли исправить смещение при отборе задач?](https://reliability.kosarevsky.dev/lab/bias/)** · [128 исправлений](https://reliability.kosarevsky.dev/lab/bias/experiment027-cases.jsonl) · [3 584 новых ответа](https://reliability.kosarevsky.dev/lab/bias/experiment027.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/bias/experiment027-results.jsonl)
+
+На тех же 20 задачах поправка на вероятность отбора снизила среднюю абсолютную ошибку оценки разрыва между GLM-5.3 Flash и GLM-5.3 с 3,645 до 2,921 п. п. Балл за прогноз победителя на 32 отложенных задачах снизился с 59,33% до 57,73% с учётом половины балла за ничью в прогнозе. Оценка разрыва улучшилась во всех шести парах, прогноз победителя — в двух.
+
 **[026 · Знает ли бенчмарк, когда воздержаться?](https://reliability.kosarevsky.dev/lab/abstain/)** · [128 задач](https://reliability.kosarevsky.dev/lab/abstain/experiment026-cases.jsonl) · [3 584 новых ответа](https://reliability.kosarevsky.dev/lab/abstain/experiment026.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/abstain/experiment026-results.jsonl)
 
 На 20 сложных вопросах для GLM-5.3 Flash и GLM-5.3 требование победить по сумме и минимум в трёх из четырёх порядков ответов отсеяло 383 ошибочные и 255 верных рекомендаций. **Охват упал с 99,38% до 82,21%. Доля ошибок среди рекомендаций выросла с 69,31% до 71,25%.** В лаборатории можно повторить любое из 4 096 разбиений и изменить цену отказа.

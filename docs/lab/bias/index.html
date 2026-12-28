@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Can We Correct Benchmark Selection Bias? · Agent Anvil 027</title>
+    <meta
+      name="description"
+      content="Estimate a model gap from a small test. Try five sampling plans and replay 4,096 splits on 128 real fixes."
+    />
+    <link rel="icon" href="../../mark.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="../difficulty/difficulty.css" />
+    <link rel="stylesheet" href="../curation/curation.css" />
+    <link rel="stylesheet" href="bias.css" />
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../"
+        ><img src="../../mark.svg" width="30" alt="" />Agent Axiom</a
+      ><a href="../">Lab</a><a href="../abstain/">026 · Abstention</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="tag">AGENT ANVIL / EXPERIMENT 027</div>
+        <h1>Can we correct <span>selection bias?</span></h1>
+        <p id="finding">
+          Weighting the same 20 questions reduced the mean absolute error in the
+          GLM accuracy gap from 3.65 to 2.92 points. The score for predicting
+          the winner fell from 59.33% to 57.73%.
+        </p>
+        <div class="facts">
+          <span>128 real fixes</span><span>6 model pairs</span
+          ><span>5 sampling plans</span><span>3,584 new calls</span>
+        </div>
+      </section>
+      <noscript
+        ><a href="experiment027-results.jsonl">Download results</a></noscript
+      >
+      <p id="error" role="alert"></p>
+      <section>
+        <div class="line">
+          <h2>How far off is the short test?</h2>
+          <label
+            >Model pair
+            <select id="pair"></select
+          ></label>
+        </div>
+        <p>
+          Use a short test to estimate the accuracy gap across 96 eligible
+          questions. The target includes the sample. We reserve 32 other
+          questions to check the winner separately.
+        </p>
+        <div class="line">
+          <div>
+            <b>Questions per model</b>
+            <div id="sizes" role="group" aria-label="Questions per model"></div>
+          </div>
+          <label
+            >Compare
+            <select id="metric">
+              <option value="bias_pp">Signed bias</option>
+              <option value="mae_pp">Mean absolute error</option>
+              <option value="rmse_pp">Root mean square error</option>
+              <option value="accuracy">Held-out winner score</option>
+            </select></label
+          >
+        </div>
+        <p id="objective"></p>
+        <div id="bars"></div>
+        <p id="definition"></p>
+        <div id="metrics" aria-live="polite"></div>
+        <p id="comparison"></p>
+        <details>
+          <summary>What does a smaller bias tell us?</summary>
+          <p>
+            Signed bias is the average estimate minus the average target, in
+            percentage points. Opposite errors can cancel. Mean absolute error
+            measures the typical miss. Root mean square error gives large misses
+            more weight. All three use the pool of 96 as the reference.
+          </p>
+          <p>
+            The winner score uses only the separate 32 questions. It gives one
+            point for the correct winner, half for a tie on the short test and
+            zero for a reversal. We exclude ties on the held-out questions from
+            the winner score.
+          </p>
+          <p>
+            For the GLM pair, Flash won 2,910 of the 3,750 decisive holdouts.
+            Always choosing Flash would have scored 77.60% on those splits. This
+            retrospective comparison shows why winner scores alone can reward a
+            preference for one model. All splits reuse the same 128 fixes.
+          </p>
+        </details>
+      </section>
+      <section>
+        <h2>Same answers, different weights</h2>
+        <p id="tiers"></p>
+        <div id="allocation"></div>
+        <div class="legend">
+          <span>Hard</span><span>Middle</span><span>Easy</span>
+        </div>
+        <p id="paired"></p>
+        <p id="valid"></p>
+      </section>
+      <section>
+        <div class="line">
+          <h2>Replay one split</h2>
+          <div>
+            <label
+              >Seed
+              <input
+                type="number"
+                id="seed"
+                min="0"
+                max="4095"
+                value="0"
+                step="1"
+                required
+            /></label>
+            <button id="runButton">Replay</button>
+          </div>
+        </div>
+        <p>
+          With Weighted and the default GLM pair at 20 questions, seed 4 flips a
+          correct pick to a wrong one. Seed 6 fixes a wrong pick. Try any seed
+          from 0 to 4095. Compare the gap on your sample with the whole eligible
+          pool and with 32 separate questions. The first replay downloads about
+          3 MB and makes no model calls.
+        </p>
+        <div id="run" aria-live="polite"></div>
+      </section>
+      <section>
+        <div class="line">
+          <h2>Which questions make the cut?</h2>
+          <label
+            >Inspect
+            <select id="case"></select
+          ></label>
+        </div>
+        <p id="mapnote"></p>
+        <div id="map"></div>
+        <div id="caseinfo"></div>
+        <div id="answers"></div>
+        <button id="trace">Compare all ten models</button>
+        <div id="responses" aria-live="polite"></div>
+      </section>
+      <section>
+        <h2>What was tested?</h2>
+        <p>
+          Each question describes a real fix. The task is to match a symptom to
+          the regression test added in the same patch. We verified the Git diff
+          and test source without executing old test suites. All 128 cases come
+          from 024. We swapped the last two options in the 024 menu, then
+          rotated it to produce new prompts. Only fresh local answers determined
+          the rankings.
+        </p>
+        <p>
+          Local models picked among four letter tokens. Hosted models returned
+          text. Invalid answers and length stops count as misses. The pilots
+          never compete for a place on the hosted leaderboard. These results
+          concern test attribution and cannot establish readiness for
+          deployment.
+        </p>
+      </section>
+      <footer>
+        <a
+          href="https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/experiment027"
+          >Report and replay</a
+        >
+        ·
+        <a
+          href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark/viewer/experiment027_results/test"
+          >Hugging Face</a
+        >
+        · <a href="experiment027-results.jsonl">Results</a> ·
+        <a href="experiment027-cases.jsonl">Cases</a> ·
+        <a href="experiment027-profiles.jsonl">Pilot profiles</a> ·
+        <a href="experiment027-scores.jsonl">Model scores</a> ·
+        <a href="experiment027.jsonl">Calls</a>
+      </footer>
+    </main>
+  </body>
+</html>
