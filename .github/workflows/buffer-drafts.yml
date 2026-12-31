@@ -1,0 +1,53 @@
+name: Buffer X drafts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/lab/*/index.html'
+      - 'social/buffer_drafts.py'
+      - '.github/workflows/buffer-drafts.yml'
+  # The live Worker can be deployed later than the repository change.
+  schedule:
+    - cron: '23 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: buffer-benchmark-drafts
+  cancel-in-progress: false
+
+jobs:
+  drafts:
+    if: >-
+      github.repository == 'agent-axiom/agent-reliability-benchmark' &&
+      github.ref == 'refs/heads/main' &&
+      vars.BUFFER_DRAFTS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    environment: buffer-x
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Find last successful scan on main
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          path="repos/$GITHUB_REPOSITORY/actions/workflows/buffer-drafts.yml/runs"
+          sha=$(gh api "$path?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // "initial"')
+          [[ "$sha" == initial || "$sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - run: python3 -m unittest discover -s social
+      - name: Save new public experiments as unscheduled drafts
+        env:
+          PREVIOUS: ${{ steps.previous.outputs.sha }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CHANNEL_ID: ${{ vars.BUFFER_CHANNEL_ID }}
+          BUFFER_HANDLE: ${{ vars.BUFFER_HANDLE }}
+        run: python3 -Es social/buffer_drafts.py --since "$PREVIOUS" --save-drafts

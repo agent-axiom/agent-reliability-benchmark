@@ -45,7 +45,10 @@ ADD = """mutation Add($input: CreatePostInput!) {
 def read_post(path):
     if not re.fullmatch(r"[0-9]{3}\.txt", path.name) or path.is_symlink():
         raise Stop("Use a regular numbered post file.")
-    text = path.read_text(encoding="utf-8").strip()
+    return validate_post(path.read_text(encoding="utf-8").strip())
+
+
+def validate_post(text):
     body, _, url = text.rpartition("\n")
     if (not re.fullmatch(r"[ -~\n]{1,280}", text) or not body.strip()
             or re.search(r"@|://|www\.|[a-z0-9-]+\.[a-z]{2,}\b", body, re.I)
@@ -54,17 +57,22 @@ def read_post(path):
     return text, url
 
 
+TITLE = re.compile(r"<title>[^<]*?\bAgent Anvil\s+([0-9]{3})\s*</title>", re.I)
+BADGE = re.compile(r'>\s*Agent Anvil\s*/\s*Experiment\s+([0-9]{3})\s*<', re.I)
+
+
 def ensure_live(url, number):
     req = Request(url, headers={"User-Agent": CLIENT, "Accept": "text/html"})
     with build_opener(NoRedirect()).open(req, timeout=15) as response:
         page = response.read(512_000).decode("utf-8")
         # Lab pages discuss earlier experiments in the body. Only the page's own
         # title and experiment badge identify the result we intend to announce.
-        title = re.search(r"<title>[^<]*?\bAgent Anvil\s+([0-9]{3})\s*</title>", page, re.I)
-        badge = re.search(r'>\s*Agent Anvil\s*/\s*Experiment\s+([0-9]{3})\s*<', page, re.I)
+        title = TITLE.search(page)
+        badge = BADGE.search(page)
         if (response.status != 200 or response.headers.get_content_type() != "text/html"
                 or not title or not badge or title[1] != number or badge[1] != number):
             raise Stop("This experiment is not visible at its published lab URL.")
+        return page
 
 
 def buffer_api(query, variables):
