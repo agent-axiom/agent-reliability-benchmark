@@ -51,6 +51,13 @@ heading, a complete finding from `p#finding` or a shorter description,
 excluded. The reader chooses whether to post. No X credentials are required
 to build the site.
 
+After adding or editing a lab entry in the root READMEs, run
+`python3 site/sync_readme_shares.py` and review the Markdown diff. Each
+entry starts with a bold link to the public lab page, followed by a summary
+paragraph. The script places the localized button below that paragraph
+and uses the same English post and URL as the site's share button.
+Run it again after changing the text used for a lab post.
+
 Use the repository's `wrangler.jsonc` with `npx wrangler dev` or
 `npx wrangler deploy`. Serving `docs/` directly or overriding the assets
 directory with `--assets docs` bypasses the generated pages.

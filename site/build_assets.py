@@ -26,9 +26,13 @@ PROFILE = re.compile(
 )
 
 
-def render_share(text, url):
+def share_intent(text, url):
     params = urlencode({"text": text, "url": url}, quote_via=quote)
-    intent = escape("https://x.com/intent/tweet?" + params)
+    return "https://x.com/intent/tweet?" + params
+
+
+def render_share(text, url):
+    intent = escape(share_intent(text, url))
     if url == HOME_URL:
         # The homepage language switcher translates data-ru elements in place.
         return SHARE.format(
@@ -125,7 +129,7 @@ class LabPage(HTMLParser):
             return ""
         return unicodedata.normalize("NFC", text)
 
-    def share_button(self, path):
+    def share_post(self, path):
         # Only share the public directory, never a visitor's query, hash or local URL.
         url = HOME_URL + quote(path.parent.as_posix()) + "/"
         headline = self.field("h1") or self.field("title")
@@ -141,12 +145,12 @@ class LabPage(HTMLParser):
                 break
         else:
             text = "Explore this Agent Reliability Benchmark experiment via @abenchmar"
-        return render_share(text, url)
+        return text, url
 
 
 def with_profile(source, path=None):
     page = LabPage(source)
-    button = page.share_button(path) if path and not page.has_share else ""
+    button = render_share(*page.share_post(path)) if path and not page.has_share else ""
     if page.profile_end is not None:
         pos = page.profile_end
         return source[:pos] + button + source[pos:]

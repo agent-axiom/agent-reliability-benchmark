@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from html.parser import HTMLParser
@@ -5,9 +6,13 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from build_assets import HOME_POST, HOME_URL, ROOT, build, render_share, with_profile
-
+from sync_readme_shares import update
 
 LINK = '<a href="https://x.com/abenchmar" rel="me">@abenchmar on X ↗</a>'
+READMES = (
+    ("README.md", ".github/share-x.svg", "Share on X"),
+    ("README.ru.md", ".github/share-x.ru.svg", "Поделиться в X"),
+)
 
 
 class Shares(HTMLParser):
@@ -56,15 +61,55 @@ class SiteLinks(unittest.TestCase):
 
     def test_readme_buttons_match_the_homepage_share_link(self):
         (button,) = Shares(render_share(HOME_POST, HOME_URL)).buttons
-        for name, image, label in (
-            ("README.md", ".github/share-x.svg", "Share on X"),
-            ("README.ru.md", ".github/share-x.ru.svg", "Поделиться в X"),
-        ):
+        for name, image, label in READMES:
             with self.subTest(readme=name):
                 lines = (ROOT / name).read_text(encoding="utf-8").splitlines()
                 self.assertEqual(lines.count(f"[![{label}]({image})][share-on-x]"), 1)
                 self.assertEqual(lines.count(f"[share-on-x]: {button['href']}"), 1)
                 self.assertTrue((ROOT / image).is_file())
+
+    def test_readme_entries_share_their_own_lab_page(self):
+        docs = ROOT / "docs"
+        links = {}
+        for path in (docs / "lab").rglob("index.html"):
+            page = with_profile(
+                path.read_text(encoding="utf-8"), path.relative_to(docs)
+            )
+            (button,) = Shares(page).buttons
+            href = button["href"]
+            url = HOME_URL + path.parent.relative_to(docs).as_posix() + "/"
+            self.share_text(page, url)
+            links[url] = href
+        for name, image, label in READMES:
+            with self.subTest(readme=name):
+                source = (ROOT / name).read_text(encoding="utf-8")
+                entries = re.split(r"(?=^\*\*\[)", source, flags=re.M)
+                seen = []
+                for entry in entries:
+                    heading = re.match(r"\*\*\[[^\]]+\]\(([^)]+)\)", entry)
+                    if not heading or not heading[1].startswith(HOME_URL + "lab/"):
+                        continue
+                    url = HOME_URL + urlsplit(heading[1]).path.lstrip("/")
+                    seen.append(url)
+                    self.assertEqual(entry.count(f"[![{label}"), 1, url)
+                    self.assertIn(f"]({image})]({links[url]})", entry)
+                self.assertCountEqual(seen, links.keys())
+
+    def test_readme_sync_inserts_once_and_refreshes_after_an_edit(self):
+        url = HOME_URL + "lab/new/study/"
+        original = f"**[029 · Test]({url}?utm_source=github#demo)**\n\nSummary.\n"
+        links = {url: "https://x.com/intent/tweet?text=first"}
+
+        def sync(source):
+            return update(source, links, "Share on X", ".github/share-x.svg")
+
+        result = sync(original)
+        self.assertIn(links[url], result)
+        self.assertEqual(sync(result), result)
+        links[url] = "https://x.com/intent/tweet?text=second"
+        self.assertEqual(sync(result), result.replace("text=first", "text=second"))
+        with self.assertRaisesRegex(ValueError, "No lab page"):
+            sync(original.replace("/study/", "/unknown/"))
 
     def share(self, page, path="lab/study/index.html"):
         rendered = with_profile(page, Path(path))
