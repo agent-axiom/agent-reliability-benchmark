@@ -158,21 +158,51 @@ if the script is missing. It keeps any script you already supplied.
    leading zeros. If the page arrives first, the sync prepares the script
    and waits for observations before verifying and registering it.
 
-The generated script writes `experimentNNN-counts.json` with overall counts
-and a breakdown by available labels such as `model` and `arm`. It counts every
-record, including repeated IDs across models. It also writes a bilingual
-`experimentNNN-finding.json` when the observations have one clear outcome.
+The generated script writes `experimentNNN-counts.json` with the metric,
+totals and groups. It also writes a bilingual `experimentNNN-finding.json`
+when the observations support a finding. For simple outcomes it counts
+every record, including IDs repeated across models.
 
 - A single boolean `correct`, `passed` or `hit` field on every record yields
   the number of true values out of all records.
 - Integer `hits` and `calls` on every record yield the sum of each column
   when `0 <= hits <= calls` and `calls > 0`.
 
-These are counts of recorded outcomes. A study that scores raw answers,
-compares policies or rebuilds custom tables needs its own calculation.
-For mixed or unknown metrics the default script reports record counts
-and keeps the authored text on first registration. Further data changes
-stop publication until the script supplies a supported finding.
+#### Recognized study designs
+
+The generator bundles the reviewed calculations into a standalone script.
+It identifies the design from the fields, trial conditions and matched
+observations. The example numbers below identify the reference studies.
+Changing a page's number or URL does not select a formula.
+
+| Reference | Primary calculation |
+| --- | --- |
+| 004 | Model–defect pairs exposing a new release violation in the original menu and across all menu orders |
+| 005 | Correct test selection in the original order and in all four rotations |
+| 006 | Generated tests passing on the fix and confirmed reproductions after five paired runs and review |
+| 007 | Confirmed reproductions by repair strategy, with matched first drafts when available |
+| 010 | Correct memory audit and test selection together on every rotation of a model–defect pair |
+| 011 | Known passing tests selected after a correctly detected conflict, by policy |
+| 012 | Repeated blocked choices and successful recovery on observed local trials |
+| 013 | Correct choices restored after false blocks and appeals against valid rules |
+| 020 | Pairwise rank reversals after a penalty change and after repeat requests, excluding ties |
+| 021 | Changes in the set of winners and held-out losses across all 256 stratified splits, sharing ties equally |
+
+For the rotated test choices in 005, include `experimentNNN-cases.jsonl` with
+the four test names, expected failing test and before/after outcomes. The
+original 005 request panel also has a frozen answer key. It is used only
+when the request metadata matches its recorded fingerprint. Adding the
+case file later triggers a replay. The repair calculation uses the first
+drafts from 006 only for matching models, revisions and cases. Generated
+test source stays inert. The ranking and selection protocols require the
+complete ten-model, sixteen-case design at both advice rates.
+
+The [early](replay_early.py), [middle](replay_mid.py) and [late](replay_late.py)
+calculations reproduce these primary findings. The original experiments
+retain their own scripts and supporting analyses. Unknown formats keep the
+authored text on first registration. Subsequent changes without a supported
+finding, inconsistent matched observations or conflicting protocols stop
+publication.
 
 #### Custom calculations
 

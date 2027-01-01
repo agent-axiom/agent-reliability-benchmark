@@ -16,14 +16,29 @@ LAB_FOLDER = re.compile(r"docs/lab/(?:[a-z0-9-]+/)*[a-z0-9-]+")
 
 
 def default_method(folder):
-    """Only a validated relative lab path can enter the checked-in template."""
+    """Freeze the reviewed protocol functions into a standalone, auditable script."""
     if not LAB_FOLDER.fullmatch(folder.as_posix()):
         raise ValueError(f"Invalid replay directory: {folder}")
     template = Path(__file__).with_name("replay_template.py").read_bytes()
     marker = b"docs/lab/__SLUG__"
     if template.count(marker) != 1:
         raise ValueError("Expected exactly one lab path in the replay template")
-    return template.replace(marker, folder.as_posix().encode("ascii"))
+    template = template.replace(marker, folder.as_posix().encode("ascii"))
+    # A page may precede the observations. Keep all supported protocols available
+    # without importing code from the site or selecting source text from JSONL.
+    for family, imports in (
+        ("early", "_EARLY_CHOICES, early_metrics"),
+        ("late", "late_metrics"),
+        ("mid", "mid_metrics"),
+    ):
+        statement = f"from replay_{family} import {imports}".encode("ascii")
+        if template.count(statement) != 1:
+            raise ValueError(f"Missing or duplicate {family} protocol import")
+        module = Path(__file__).with_name(f"replay_{family}.py")
+        template = template.replace(
+            statement, b"\n" + module.read_bytes().strip() + b"\n"
+        )
+    return template
 
 
 def digest(path):

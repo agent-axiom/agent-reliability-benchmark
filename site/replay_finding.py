@@ -5,7 +5,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-from replay_template import metric_for
+from replay_template import simple_metric
 from translate_ru import validate
 
 
@@ -112,7 +112,7 @@ def finding(
 
     # Keep the raw-data fallback as strict as the generated replay. In
     # particular, do not pick "correct" if a different outcome is also present.
-    metric = metric_for(rows)
+    metric = simple_metric(rows)
     if metric not in ("correct", "passed"):
         return None
     total, count = len(rows), sum(row[metric] for row in rows)

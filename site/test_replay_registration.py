@@ -279,6 +279,54 @@ class Registration(unittest.TestCase):
             ("Score test.", "Проверка балла."),
         )
 
+    def test_rotated_choices_pick_up_late_answer_key_then_follow_data_edits(self):
+        choices = [
+            dict(
+                model="new",
+                backend="local",
+                revision="v1",
+                interface="letter",
+                id=f"case-{i}",
+                input_tokens=20,
+                output_tokens=1,
+                code="ADCB"[i],
+            )
+            for i in range(4)
+        ]
+        self.source.write_text("".join(json.dumps(row) + "\n" for row in choices))
+        self.cases.unlink()
+        sync_readmes(self.root)
+        script = self.method.read_bytes()
+        self.assertFalse(self.finding.exists())
+        self.cases.write_text(
+            json.dumps(
+                {
+                    "id": "case",
+                    "tests": ["one", "two", "three", "four"],
+                    "expected": "one",
+                    "before": ["failure", "pass", "pass", "pass"],
+                    "after": ["pass"] * 4,
+                }
+            )
+        )
+        sync_readmes(self.root)
+        self.assertIn(
+            str(self.cases.relative_to(self.root)),
+            data.inventory(self.root)[self.number]["inputs"],
+        )
+        self.assertEqual(json.loads(self.counts.read_text())["total"]["robust"], 1)
+        choices[2]["code"] = "A"
+        self.source.write_text("".join(json.dumps(row) + "\n" for row in choices))
+        sync_readmes(self.root)
+        self.assertEqual(self.method.read_bytes(), script)
+        total = json.loads(self.counts.read_text())["total"]
+        self.assertEqual((total["original"], total["robust"]), (1, 0))
+        en, ru = index_summaries(self.home.read_text())[self.number]
+        self.assertIn("0/1", en)
+        self.assertIn("0 из 1", ru)
+        self.assertIn(en, self.en.read_text())
+        self.assertIn(ru, self.ru.read_text())
+
     def test_follow_up_tracks_an_earlier_result_and_rebuilds_cases(self):
         self.method.write_text(self.replay)
         number = str(max(1000, int(self.number) + 1))

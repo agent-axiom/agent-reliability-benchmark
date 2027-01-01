@@ -1,7 +1,11 @@
-"""Recount recorded outcomes offline. Extend finding() for a study-specific metric."""
+"""Replay a recognized protocol or count explicit outcomes, using only recorded data."""
 
 import json
 from pathlib import Path
+
+from replay_early import _EARLY_CHOICES, early_metrics
+from replay_late import late_metrics
+from replay_mid import mid_metrics
 
 LAB = "docs/lab/__SLUG__"
 FLAGS = ("correct", "passed", "hit")
@@ -19,7 +23,7 @@ def invalid(value):
     raise ValueError(f"Invalid JSON number: {value}")
 
 
-def metric_for(rows):
+def simple_metric(rows):
     flags = [key for key in FLAGS if any(key in row for row in rows)]
     pairs = any("hits" in row or "calls" in row for row in rows)
     if len(flags) == 1 and not pairs:
@@ -52,8 +56,24 @@ def counts(rows, metric):
     return result
 
 
-def summarize(rows):
-    metric = metric_for(rows)
+def metric_for(rows, folder=None, stem=None):
+    """Identify a metric only after validating the observations it requires."""
+    return summarize(rows, folder, stem)["metric"]
+
+
+def summarize(rows, folder=None, stem=None):
+    """Study designs are identified by their observations, never by a lab number."""
+    matches = []
+    for protocol in (early_metrics, mid_metrics, late_metrics):
+        result = protocol(rows, folder, stem)
+        if result is not None:
+            matches.append(result)
+    metric = simple_metric(rows)
+    if matches:
+        if len(matches) != 1 or metric:
+            raise ValueError("Ambiguous replay protocol")
+        metric, total, groups, text = matches[0]
+        return {"metric": metric, "total": total, "groups": groups, "finding": text}
     keys = [
         k for k in GROUPS if all(type(row.get(k)) in (str, int, bool) for row in rows)
     ]
@@ -74,6 +94,8 @@ def summarize(rows):
 
 
 def finding(summary, rows):
+    if "finding" in summary:
+        return summary["finding"]
     # Describe exactly what was recorded, without inferring model roles or winners.
     metric, total = summary["metric"], summary["total"]
     if not metric:
@@ -118,12 +140,25 @@ def main():
         ]
     if not rows or not all(isinstance(row, dict) and row for row in rows):
         raise ValueError(f"Expected nonempty JSON objects in {raw.name}")
-    summary = summarize(rows)
-    for suffix, result in (("counts", summary), ("finding", finding(summary, rows))):
+    summary = summarize(rows, folder, experiment.name)
+    # The labels may arrive in a later push. Record that possibility even if
+    # the original, frozen answer key was sufficient for this first replay.
+    if rows[0].keys() == _EARLY_CHOICES:
+        summary["case_file"] = (folder / f"{experiment.name}-cases.jsonl").is_file()
+    text = finding(summary, rows)
+    summary.pop("finding", None)
+    for suffix, result in (("counts", summary), ("finding", text)):
         if result is not None:
             output = folder / f"{experiment.name}-{suffix}.json"
             output.write_text(
-                json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+                json.dumps(
+                    result,
+                    ensure_ascii=False,
+                    sort_keys=True,
+                    indent=2,
+                    allow_nan=False,
+                )
+                + "\n",
                 encoding="utf-8",
             )
 

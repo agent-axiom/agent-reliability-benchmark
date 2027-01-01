@@ -86,7 +86,7 @@ def inventory(root, methods=None):
 
 
 def changed(root, saved):
-    return {
+    pending = {
         n: [
             name
             for paths in group.values()
@@ -95,6 +95,21 @@ def changed(root, saved):
         ]
         for n, group in saved.items()
     }
+    # The probe traces reads, so it cannot hash an optional answer key until
+    # the first time it exists. Once used, it becomes a normal tracked input.
+    for n, group in saved.items():
+        if n in BUILTINS or pending[n]:
+            continue
+        for name in group["outputs"]:
+            if not name.endswith(f"/experiment{n}-counts.json"):
+                continue
+            cases = Path(name).with_name(f"experiment{n}-cases.jsonl")
+            if str(cases) in group["inputs"] or not (root / cases).is_file():
+                continue
+            summary = json.loads((root / name).read_text(encoding="utf-8"))
+            if isinstance(summary, dict) and summary.get("case_file") is False:
+                pending[n].append(str(cases))
+    return pending
 
 
 def copy_inputs(root, stage, methods=None):
