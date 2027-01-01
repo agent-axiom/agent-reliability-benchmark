@@ -44,7 +44,7 @@ jobs:
         run: |
           test -s site/experiment_sources.json
           test -s site/experiment_data.json
-          python3 -Es site/sync_readme_shares.py --translate
+          python3 -Es site/sync_readme_shares.py --translate --infer-metrics
           python3 -Es -m unittest discover -s site -p 'test_findings*.py'
           python3 -Es site/test_experiment_data.py
           python3 -Es -m unittest discover -s site -p 'test_replay*.py'

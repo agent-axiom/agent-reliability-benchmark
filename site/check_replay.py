@@ -19,6 +19,7 @@ from experiment_data import (
 )
 from lab_pages import lab_pages
 from replay_registry import default_method
+from replay_sources import description_files
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +95,48 @@ def new_scripts(pages, saved, paths, tracked):
         yield name
 
 
+def verified_plans(pages, saved, paths, tracked):
+    """Only a verified, reproducible plan may be published as a replay input."""
+    previous = None
+    for page in pages:
+        n = page.number
+        if not n or n in BUILTINS or n not in saved:
+            continue
+        experiment = Path(f"experiment{n}")
+        name = str(experiment / "replay-plan.json")
+        group = saved[n]
+        if name not in group["inputs"] or (name in tracked and name not in paths):
+            continue
+        folder = page.folder.relative_to(ROOT)
+        sources = description_files(folder, experiment)
+        if (
+            str(DATA) not in paths
+            or str(folder / f"experiment{n}.jsonl") not in tracked
+            or str(folder / "index.html") not in tracked
+            or any((ROOT / p).exists() and str(p) not in tracked for p in sources)
+        ):
+            raise ValueError(f"Incomplete replay plan registration: {name}")
+        if previous is None:
+            previous = json.loads(git("show", f"HEAD:{DATA}"))
+        old_inputs = previous.get(n, {}).get("inputs", {})
+        # An existing experiment may gain its first plan later. An author file
+        # already in Git must never be overwritten just because its name fits.
+        prior = None
+        if name in tracked:
+            if name not in old_inputs:
+                raise ValueError(f"Unregistered replay plan on HEAD: {name}")
+            prior = git("show", f"HEAD:{name}")
+            if hashlib.sha256(prior).hexdigest() != old_inputs[name]:
+                raise ValueError(f"Edited replay plan on HEAD: {name}")
+        elif name in old_inputs or name in paths:
+            raise ValueError(f"Missing replay plan on HEAD: {name}")
+
+        from replay_inference import validate_publication
+
+        validate_publication(ROOT, n, folder, group, prior)
+        yield name
+
+
 def main(mode):
     saved = inventory(ROOT)
     paths = set(git("diff", "--name-only", "-z", "HEAD", "--").decode().split("\0")) - {
@@ -118,6 +161,9 @@ def main(mode):
         for page in pages:
             if page.number in saved:
                 allowed.add(str(page.folder.relative_to(ROOT) / "index.html"))
+        plans = set(verified_plans(pages, saved, paths, tracked))
+        paths.update(plans)
+        allowed.update(plans)
         if paths - allowed or any(changed(ROOT, saved).values()):
             raise ValueError(
                 f"Unverified file changes before publication: {paths - allowed}"

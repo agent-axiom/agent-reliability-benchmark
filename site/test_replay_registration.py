@@ -5,7 +5,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from uuid import uuid4
 
 import check_replay
@@ -153,6 +153,7 @@ class Registration(unittest.TestCase):
                     "\0".join(changes).encode(),
                     "\0".join(tracked).encode(),
                     previous,
+                    previous,  # Initial publication may add both a script and a plan.
                 ],
             ),
             patch("sys.stdout", stdout),
@@ -362,6 +363,131 @@ class Registration(unittest.TestCase):
                 sync_readmes(self.root)
             self.assertEqual(self.snapshot(), before)
             self.assertFalse(self.method.exists())
+
+    def test_infer_free_text_once_reuse_offline_and_recheck_changed_method(self):
+        protocol = self.method.with_name("PROTOCOL.md")
+        protocol.write_text("Divide total tokens by total seconds for each model.")
+        self.source.write_text(
+            '{"model":"a","tokens":10,"seconds":2}\n'
+            '{"model":"b","tokens":50,"seconds":3}\n'
+        )
+        plan = self.method.with_name("replay-plan.json")
+        old_inventory = (self.root / data.DATA).read_bytes()
+        tracked = self.tracked()
+
+        def proposal(passages, rows):
+            i = next(i for i, (p, _) in enumerate(passages, 1) if p == "PROTOCOL.md")
+            expr = (
+                "sum(tokens) / sum(seconds)"
+                if "total tokens by" in passages[i - 1][1]
+                else "sum(seconds) / sum(tokens)"
+            )
+            return {"source": i, "expression": expr, "group_by": ["model"], "where": ""}
+
+        proposer = Mock(side_effect=proposal)
+        sync_readmes(self.root, proposer=proposer)
+        self.assertEqual(proposer.call_count, 1)
+        self.assertEqual(json.loads(self.counts.read_text())["total"]["value"], 12)
+        frozen = plan.read_bytes()
+        script = self.method.read_bytes()
+        self.assertNotIn(b"sum(tokens)", script)
+        name = str(plan.relative_to(self.root))
+        self.assertIn(name, data.inventory(self.root)[self.number]["inputs"])
+        self.assertIn(name, self.publish(tracked, old_inventory, str(data.DATA)))
+        sync_readmes(self.root, proposer=proposer)
+        self.source.write_text(self.source.read_text().replace("50", "60"))
+        sync_readmes(self.root)
+        self.assertEqual(json.loads(self.counts.read_text())["total"]["value"], 14)
+        self.assertIn("14", self.en.read_text())
+        self.assertIn("14", self.ru.read_text())
+        self.assertEqual(plan.read_bytes(), frozen)
+        self.assertEqual(proposer.call_count, 1)
+        protocol.write_text("Divide total seconds by total tokens for each model.")
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, "stale"):
+            sync_readmes(self.root)
+        self.assertEqual(self.snapshot(), before)
+        sync_readmes(self.root, proposer=proposer)
+        self.assertEqual(proposer.call_count, 2)
+        self.assertEqual(self.method.read_bytes(), script)
+        self.assertNotEqual(plan.read_bytes(), frozen)
+        self.assertAlmostEqual(
+            json.loads(self.counts.read_text())["total"]["value"], 1 / 14
+        )
+        self.source.write_text(self.source.read_text().replace("tokens", "bad"))
+        before = self.snapshot()
+        with self.assertRaises(ValueError):
+            sync_readmes(self.root, proposer=proposer)
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual(proposer.call_count, 2)
+
+    def test_local_model_only_after_recognition_misses(self):
+        proposer = Mock(side_effect=AssertionError("unexpected inference"))
+        self.source.write_text('{"correct":true,"x":2}\n')
+        sync_readmes(self.root, proposer=proposer)
+        protocol = self.method.with_name("PROTOCOL.md")
+        protocol.write_text("Primary metric: mean(x).")
+        sync_readmes(self.root, proposer=proposer)
+        self.assertIn("Mean x was 2", self.en.read_text())
+        before = self.snapshot()
+        for text in (
+            "Metric: sum(missing).",
+            "Metric: mean(x) / 0.",
+            "Metric: sum(x). Metric: mean(x).",
+            "Metric: __import__('sys').",
+        ):
+            protocol.write_text(text)
+            with self.assertRaises(ValueError):
+                sync_readmes(self.root, proposer=proposer)
+            self.assertEqual(before, self.snapshot())
+        proposer.assert_not_called()
+
+    def test_late_inference_abstention_and_new_evidence(self):
+        plan = self.method.with_name("replay-plan.json")
+        sync_readmes(self.root)
+        self.assertFalse(plan.exists())
+        abstain = Mock(return_value=None)
+        sync_readmes(self.root, proposer=abstain)
+        sync_readmes(self.root, proposer=abstain)
+        abstain.assert_called_once()
+        self.assertIsNone(json.loads(plan.read_text())["proposal"])
+        self.assertFalse(self.finding.exists())
+        protocol = self.method.with_name("PROTOCOL.md")
+        protocol.write_text("Primary metric: take the average of the answer values.")
+        before = self.snapshot()
+        original = plan.read_bytes()
+        for candidate in (
+            None,
+            {
+                "source": 1,
+                "expression": "__import__('sys')",
+                "where": "",
+                "group_by": [],
+            },
+        ):
+            with self.assertRaises(ValueError):
+                sync_readmes(self.root, proposer=Mock(return_value=candidate))
+            self.assertEqual(before, self.snapshot())
+            self.assertEqual(plan.read_bytes(), original)
+        sync_readmes(
+            self.root,
+            proposer=Mock(
+                return_value={
+                    "source": 1,
+                    "expression": "mean(answer)",
+                    "where": "",
+                    "group_by": [],
+                }
+            ),
+        )
+        self.assertIn("Mean answer was 3", self.en.read_text())
+
+    def test_author_method_never_calls_model(self):
+        self.method.write_text(self.replay)
+        sync_readmes(
+            self.root, proposer=Mock(side_effect=AssertionError("unexpected inference"))
+        )
+        self.assert_score(6)
 
     def test_ambiguous_metric_counts_records_without_replacing_authored_copy(self):
         self.source.write_text('{"correct":true,"hit":false}\n')

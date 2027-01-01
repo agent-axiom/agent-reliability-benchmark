@@ -172,9 +172,7 @@ def description_files(folder, experiment):
     return (folder / "index.html", experiment / "PROTOCOL.md", experiment / "README.md")
 
 
-def description_snapshot(folder, experiment):
-    """Fingerprint only declarations. Adding/removing a protocol is also observable."""
-    statements = set()
+def _description_groups(folder, experiment):
     for path in description_files(folder, experiment):
         if path.is_symlink() or path.parent.is_symlink():
             raise ValueError(f"Unsafe metric source: {path.name}")
@@ -189,10 +187,34 @@ def description_snapshot(folder, experiment):
             page = _MetricPage(source)
             blocks = [page.blocks_en, page.blocks_ru]
         for group in blocks:
-            for role, body in _metric_statements(group):
-                statements.add((path.name, role, body))
-                if len(statements) > 32 or len(body) > 800:
-                    raise ValueError("Too many or oversized metric definitions")
+            yield path.name, group
+
+
+def description_snapshot(folder, experiment):
+    """Fingerprint only declarations. Adding/removing a protocol is also observable."""
+    statements = set()
+    for source, group in _description_groups(folder, experiment):
+        for role, body in _metric_statements(group):
+            statements.add((source, role, body))
+            if len(statements) > 32 or len(body) > 800:
+                raise ValueError("Too many or oversized metric definitions")
     statements = sorted(statements)
     encoded = json.dumps(statements, separators=(",", ":")).encode()
     return statements, hashlib.sha256(encoded).hexdigest()
+
+
+def inference_context(folder, experiment, statements):
+    """Track exactly the evidence offered to the fallback, including unlabelled prose."""
+    if statements:
+        passages = [(source, body) for source, _, body in statements]
+    else:
+        passages = list(
+            dict.fromkeys(
+                (source, " ".join(block.split()))
+                for source, group in _description_groups(folder, experiment)
+                for block in group
+                if block.strip()
+            )
+        )
+    encoded = json.dumps(passages, separators=(",", ":")).encode()
+    return passages, hashlib.sha256(encoded).hexdigest()

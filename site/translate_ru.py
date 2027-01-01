@@ -1,7 +1,8 @@
-"""Translate missing Russian lab copy on the runner, without a hosted API."""
+"""Shared local JSON completions and Russian translation for lab pages."""
 
 import hashlib
 import json
+import math
 import os
 import platform
 import re
@@ -97,56 +98,108 @@ def prepare(directory):
     return directory / f"llama-{RELEASE}" / "llama-completion"
 
 
-def translate(parts, directory):
-    executable = prepare(directory)
-    data = json.dumps(parts, ensure_ascii=False).replace("<", r"\u003c")
+def _unique_object(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Duplicate key in local model response")
+    return obj
+
+
+def _finite_number(text):
+    number = float(text)
+    if not math.isfinite(number):
+        raise ValueError("Non-finite number in local model response")
+    return number
+
+
+def complete_json(system, payload, schema, directory):
+    """Generate strict JSON locally. Callers validate the requested shape and meaning."""
+    data = json.dumps(payload, ensure_ascii=False, allow_nan=False).replace(
+        "<", r"\u003c"
+    )
     prompt = (
-        f"<|im_start|>system\n{PROMPT}<|im_end|>\n<|im_start|>user\n{data}<|im_end|>\n"
+        f"<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\n{data}<|im_end|>\n"
         "<|im_start|>assistant\n<think>\n\n</think>\n\n"
     )
+    # Budget for byte fallback, an initial token and a complete response. A
+    # truncated prompt could silently discard the methodology or a qualifier.
+    output_tokens = 1024
+    needed = len(prompt.encode("utf-8")) + 1 + output_tokens
+    context = next((n for n in (4096, 8192, 16384) if n >= needed), None)
+    if context is None:
+        raise ValueError("Local model input exceeds the context budget")
+    grammar = json.dumps(schema, allow_nan=False)
+    executable = prepare(directory)
+    command = [
+        str(executable),
+        "-m",
+        str(directory / "translation.gguf"),
+        "--offline",
+        "--no-conversation",
+        "--device",
+        "none",
+        "-ngl",
+        "0",
+        "--no-warmup",
+        "--no-display-prompt",
+        "--no-escape",
+        "--temp",
+        "0",
+        "-c",
+        str(context),
+        "-n",
+        str(output_tokens),
+        "-t",
+        "4",
+        "--json-schema",
+        grammar,
+        "-p",
+        prompt,
+    ]
+    try:
+        response = subprocess.run(
+            command,
+            cwd=directory,
+            env={
+                "PATH": os.defpath,
+                "HOME": str(directory),
+                "LD_LIBRARY_PATH": str(executable.parent),
+            },
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            encoding="utf-8",
+            check=True,
+            timeout=180,
+        )
+    # Subprocess exceptions include the full prompt in their command line.
+    except subprocess.TimeoutExpired:
+        raise ValueError("Local model timed out after 180 seconds") from None
+    except subprocess.CalledProcessError as exc:
+        raise ValueError(f"Local model exited with status {exc.returncode}") from None
+    except OSError as exc:
+        raise ValueError(f"Cannot run local model (errno {exc.errno})") from None
+    except UnicodeDecodeError:
+        raise ValueError("Local model did not return UTF-8") from None
+    try:
+        return json.loads(
+            response.stdout.strip().removesuffix("[end of text]"),
+            object_pairs_hook=_unique_object,
+            parse_constant=_finite_number,
+            parse_float=_finite_number,
+        )
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            f"Invalid local model JSON at line {exc.lineno}, column {exc.colno}"
+        ) from None
+    except RecursionError:
+        raise ValueError("Local model JSON is too deeply nested") from None
+
+
+def translate(parts, directory):
     schema = {
         "type": "array",
         "items": {"type": "string"},
         "minItems": len(parts),
         "maxItems": len(parts),
     }
-    response = subprocess.run(
-        [
-            str(executable),
-            "-m",
-            str(directory / "translation.gguf"),
-            "--offline",
-            "--no-conversation",
-            "--device",
-            "none",
-            "-ngl",
-            "0",
-            "--no-warmup",
-            "--no-display-prompt",
-            "--no-escape",
-            "--temp",
-            "0",
-            "-c",
-            "4096",
-            "-n",
-            "1024",
-            "-t",
-            "4",
-            "--json-schema",
-            json.dumps(schema),
-            "-p",
-            prompt,
-        ],
-        cwd=directory,
-        env={
-            "PATH": os.defpath,
-            "HOME": str(directory),
-            "LD_LIBRARY_PATH": str(executable.parent),
-        },
-        stdin=subprocess.DEVNULL,
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=180,
-    )
-    return json.loads(response.stdout.strip().removesuffix("[end of text]"))
+    return complete_json(PROMPT, parts, schema, directory)

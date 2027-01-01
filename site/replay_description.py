@@ -59,6 +59,10 @@ def _measurement_plan(body, fields, arrays):
     if re.fullmatch(r"\x60[^\x60]+\x60", body):
         body = body[1:-1]
     plan = prose or _formula(body)
+    return _normalize_plan(plan, fields, arrays)
+
+
+def _normalize_plan(plan, fields, arrays):
     plan["expression"] = canonical_measure(plan["expression"])
     # A reference to samples.latency in a list of objects explicitly measures
     # events. Never join two event streams or expand on a group/filter alone.
@@ -217,6 +221,89 @@ def _measurement_finding(result):
     return {"en": plain(en, "below", "above"), "ru": plain(ru, "меньше", "больше")}
 
 
+class UnrecognizedMeasure(ValueError):
+    """A single unsupported prose definition, distinct from invalid observations."""
+
+
+def _ground_measure(plan, text):
+    """Reject invented columns, string labels and thresholds, including in filters."""
+    evidence = re.sub(r"[\s_-]+", " ", text.casefold())
+    columns = set(plan.get("group_by", ()))
+    for expr in (plan["expression"], plan.get("where")):
+        if not expr:
+            continue
+        tree = ast.parse(expr, mode="eval")
+        functions = {node.func for node in ast.walk(tree) if isinstance(node, ast.Call)}
+        structural = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+                structural.add(
+                    node.right
+                )  # Literal square validated by the interpreter.
+            if isinstance(node, ast.Call) and node.func.id == "where":
+                structural.update(
+                    arg
+                    for arg in node.args[1:]
+                    if isinstance(arg, ast.Constant)
+                    and type(arg.value) is int
+                    and arg.value in (0, 1)
+                )
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Name) and node not in functions:
+                columns.add(node.id)
+            if isinstance(node, ast.Call) and node.func.id == "field":
+                columns.add(node.args[0].value)
+            if not isinstance(node, ast.Constant) or node in structural:
+                continue
+            value = node.value
+            if isinstance(value, str):
+                if not value or not re.search(
+                    rf"(?<!\w){re.escape(value)}(?!\w)", text
+                ):
+                    raise ValueError("Unsubstantiated model label or field path")
+            elif type(value) in (int, float):
+                number = str(value)
+                if value == 100 and re.search(r"%|percent|процент", text, re.I):
+                    continue
+                if 0 < value < 1 and re.search(
+                    rf"(?<!\d){re.escape(f'{100 * value:g}')}(?!\d)", text
+                ):
+                    continue
+                if not re.search(rf"(?<![\d.]){re.escape(number)}(?!\d|\.\d)", text):
+                    raise ValueError("Unsubstantiated model constant")
+    if not columns:
+        raise ValueError("Inferred methods must reference observed fields")
+    for column in columns:
+        label = re.sub(r"[\s_-]+", " ", column.casefold())
+        if not re.search(rf"(?<!\w){re.escape(label)}(?!\w)", evidence):
+            raise ValueError("The cited passage does not identify every proposed field")
+
+
+def inferred_metrics(rows, passages, proposal):
+    """Revalidate the same small JSON language on generation and offline replay."""
+    if (
+        type(proposal) is not dict
+        or set(proposal) != {"source", "expression", "where", "group_by"}
+        or type(proposal["source"]) is not int
+        or not 1 <= proposal["source"] <= len(passages)
+        or type(proposal["expression"]) is not str
+        or type(proposal["where"]) is not str
+        or type(proposal["group_by"]) is not list
+        or not all(type(k) is str for k in proposal["group_by"])
+    ):
+        raise ValueError("Invalid proposed measurement")
+    source, text = passages[proposal["source"] - 1]
+    plan = {k: v for k, v in proposal.items() if k != "source" and v}
+    if "expression" not in plan:
+        raise ValueError("Empty inferred expression")
+    plan = _normalize_plan(plan, *_recorded_fields(rows))
+    _ground_measure(plan, text)
+    result = _calculate_measure(rows, plan)
+    result.update(metric="described", sources=[source], secondary=[])
+    result["finding"] = _measurement_finding(result)
+    return result
+
+
 def described_metrics(rows, statements):
     fields, arrays = _recorded_fields(rows)
     plans = {"primary": [], "secondary": []}
@@ -224,7 +311,18 @@ def described_metrics(rows, statements):
         try:
             plan = _measurement_plan(body, fields, arrays)
         except ValueError as exc:
-            raise ValueError(
+            # Never ask a model to repair a formula, resolve competing
+            # definitions, or reinterpret an error evaluating recorded data.
+            error = ValueError
+            if (
+                len(statements) == 1
+                and role == "primary"
+                and not re.search(
+                    r"__|[(){}\[\];\\]|(?:^|\s)(?:import|exec|eval)\b", body
+                )
+            ):
+                error = UnrecognizedMeasure
+            raise error(
                 f"Cannot resolve {role} metric in {source}: {body!r}. {exc}"
             ) from exc
         for other in plans[role]:

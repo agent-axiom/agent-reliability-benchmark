@@ -106,9 +106,9 @@ English post and URL. The cloud release generator updates only the separate
 stops the sync before it can commit. Unchanged files produce no commit.
 The workflow does not post to X or use Buffer.
 
-To preview locally, run `python3 site/sync_readme_shares.py --translate`
+To preview locally, run `python3 site/sync_readme_shares.py --translate --infer-metrics`
 (Python 3.11+, Linux x86-64 or macOS arm64) and `python3 site/test_build_assets.py`.
-Omit `--translate` to disallow downloads. Run `python3 site/test_readme_entries.py`
+Omit both flags to disallow downloads. Run `python3 site/test_readme_entries.py`
 for offline tests. To test real translation of a new page and a later edit, run
 the workflow manually with `test_translation` enabled. This skips both the
 push and deployment, even if `redeploy` is selected.
@@ -218,11 +218,48 @@ Use a decimal point, quote string values and put `where` before `by`.
 The sync checks definitions against the data before using the usual schema
 fallback. A definition change alone triggers replay, including a definition
 added later. Generated findings and fenced code blocks are excluded from
-the description fingerprint. Conflicting or unsupported explicit definitions,
+the description fingerprint. Conflicting or unresolved explicit definitions,
 missing fields, empty cohorts, invalid arithmetic and the loss of a registered
 primary metric stop publication. The parser uses a bounded grammar. For
 designs outside it, supply a custom replay. Metric calculation runs locally
 without a model and never executes descriptions or observations as code.
+
+#### Local model fallback
+
+The sync on `main` enables `--infer-metrics`. It uses the same pinned Qwen3.5-4B
+and llama.cpp download as translation, once per job and only when needed.
+No hosted inference API or key is required. Local runs use your CPU. GitHub
+Actions runs the model on the runner, inside the sync job.
+
+The fallback applies to scripts generated from the current template. It runs
+when a single primary description falls outside the prose grammar, or when
+the observations have no recognized protocol and the authored text may
+explain the metric. Use the field names and put the whole definition in one
+passage. For example, a protocol with fields `tokens`, `seconds` and `model`
+can say “Divide the sum of tokens by the sum of seconds, separately for each
+model.” The expected calculation is `sum(tokens) / sum(seconds)` grouped by
+`model`.
+
+1. The generator supplies authored text, column paths and types to the model.
+   Recorded answers and values stay out of the prompt. The first call cites
+   the relevant passage and proposes an expression, filter and grouping.
+2. A second call to the same model derives the formula from that passage
+   without seeing the proposal. The normalized calculations must agree.
+   The offline interpreter checks the references against the passage and
+   evaluates the plan on the full dataset, including each group.
+3. The sync stores a verified plan in `experimentNNN/replay-plan.json` and
+   runs the standalone replay twice. Changes to observations reuse the plan
+   offline. A change to the description triggers recognition again. A
+   supported explicit metric takes precedence over an inferred plan.
+
+Matching outputs do not guarantee a correct interpretation. Review the
+formula and sample sizes in `experimentNNN-counts.json`. To correct the
+method, write an explicit formula in the source description. Conflicting
+protocols, malformed formulas and invalid evidence stop the sync. If the
+model abstains on an unlabelled study, the initial registration retains the
+author's copy and records a null proposal. A new description can resolve it
+later. An unresolved explicit metric, a rejected proposal or a model runtime
+error blocks publication. Author-supplied replay scripts remain unchanged.
 
 #### Recognized study designs
 

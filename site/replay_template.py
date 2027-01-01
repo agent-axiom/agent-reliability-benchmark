@@ -3,11 +3,11 @@
 import json
 from pathlib import Path
 
-from replay_description import described_metrics
+from replay_description import UnrecognizedMeasure, described_metrics, inferred_metrics
 from replay_early import _EARLY_CHOICES, early_metrics
 from replay_late import late_metrics
 from replay_mid import mid_metrics
-from replay_sources import description_snapshot
+from replay_sources import description_snapshot, inference_context
 
 LAB = "docs/lab/__SLUG__"
 FLAGS = ("correct", "passed", "hit")
@@ -130,9 +130,7 @@ def finding(summary, rows):
     }
 
 
-def main():
-    experiment = Path(__file__).resolve().parent
-    folder = experiment.parent / LAB
+def observations(folder, experiment):
     raw = folder / f"{experiment.name}.jsonl"
     if not raw.is_file():
         raise SystemExit(f"Add {LAB}/{raw.name} before running this replay.")
@@ -144,8 +142,74 @@ def main():
         ]
     if not rows or not all(isinstance(row, dict) and row for row in rows):
         raise ValueError(f"Expected nonempty JSON objects in {raw.name}")
+    return rows
+
+
+def read_plan(raw, experiment):
+    document = json.loads(raw, object_pairs_hook=unique, parse_constant=invalid)
+    if (
+        not isinstance(document, dict)
+        or set(document)
+        != {"version", "model", "experiment", "context_sha256", "proposal"}
+        or type(document["version"]) is not int
+        or document["version"] != 1
+        or document["experiment"] != experiment.name
+        or document["model"] != "Qwen3.5-4B-Q4_K_M"
+        or not isinstance(document["context_sha256"], str)
+        or len(document["context_sha256"]) != 64
+        or any(c not in "0123456789abcdef" for c in document["context_sha256"])
+    ):
+        raise ValueError("Invalid frozen replay plan")
+    return document
+
+
+def replay_result(folder, experiment, propose=None):
+    """Only the generator can supply a proposer. Replays only read frozen data."""
+    rows = observations(folder, experiment)
     statements, fingerprint = description_snapshot(folder, experiment)
-    summary = summarize(rows, folder, experiment.name, statements)
+    path = experiment / "replay-plan.json"
+    document = None
+    if path.is_symlink():
+        raise ValueError("Unsafe replay plan path")
+    if path.exists():
+        # Keep the input tracked even while a newer explicit formula takes precedence.
+        if not path.is_file() or path.stat().st_size > 16384:
+            raise ValueError("Unsafe or oversized replay plan")
+        document = read_plan(path.read_bytes(), experiment)
+    try:
+        summary = summarize(rows, folder, experiment.name, statements)
+    except UnrecognizedMeasure:
+        if propose is None and not document:
+            raise
+        summary = None
+    # Invalid or competing outcome flags and missing rotation keys are evidence
+    # problems. Asking a model to pick another statistic would hide them.
+    if summary is None or (
+        summary["metric"] is None
+        and rows[0].keys() != _EARLY_CHOICES
+        and not any(set(row).intersection((*FLAGS, "hits", "calls")) for row in rows)
+    ):
+        passages, context = inference_context(folder, experiment, statements)
+        if document and document["context_sha256"] != context:
+            if propose is None:
+                raise ValueError("Replay plan is stale. Sync with --infer-metrics.")
+            document = None
+        if document is None and propose is not None:
+            document = propose(passages, rows, context)
+        if document and document["proposal"] is not None:
+            summary = inferred_metrics(rows, passages, document["proposal"])
+        if summary is None:
+            raise ValueError(
+                "Cannot substantiate the declared metric. Specify a formula or supply replay.py."
+            )
+        summary["inference_context_sha256"] = context
+        if document:
+            summary["inference"] = {
+                "model": document["model"],
+                "source": (
+                    document["proposal"]["source"] if document["proposal"] else None
+                ),
+            }
     summary["description_sha256"] = fingerprint
     # The labels may arrive in a later push. Record that possibility even if
     # the original, frozen answer key was sufficient for this first replay.
@@ -153,7 +217,13 @@ def main():
         summary["case_file"] = (folder / f"{experiment.name}-cases.jsonl").is_file()
     text = finding(summary, rows)
     summary.pop("finding", None)
-    for suffix, result in (("counts", summary), ("finding", text)):
+    return {"counts": summary, "finding": text}
+
+
+def main():
+    experiment = Path(__file__).resolve().parent
+    folder = experiment.parent / LAB
+    for suffix, result in replay_result(folder, experiment).items():
         if result is not None:
             output = folder / f"{experiment.name}-{suffix}.json"
             output.write_text(

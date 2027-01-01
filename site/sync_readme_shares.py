@@ -10,6 +10,7 @@ from pathlib import Path
 from experiment_data import DATA, sync_data
 from experiment_index import index_summaries, render_index
 from lab_pages import END, HOME_URL, NUMBER, START, lab_pages, split_index
+from replay_inference import local_proposal
 from translate_ru import translate, validate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -361,9 +362,11 @@ def plan_changes(root, pages, translator, results=None):
     return changes
 
 
-def sync_readmes(root, translator=None):
+def sync_readmes(root, translator=None, *, proposer=None):
     # Validate all documents and translations before advancing the snapshot.
-    if (root / DATA).exists() and sync_data(root.resolve(), translator, plan_changes):
+    if (root / DATA).exists() and sync_data(
+        root.resolve(), translator, plan_changes, proposer
+    ):
         return
     changes = plan_changes(root, lab_pages(root / "docs"), translator)
     for path, result in changes.items():
@@ -374,6 +377,11 @@ def sync_readmes(root, translator=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--infer-metrics",
+        action="store_true",
+        help="Use the local model only for otherwise unresolved replay methods",
+    )
+    parser.add_argument(
         "--translate",
         action="store_true",
         help="Download the local translator only if Russian copy is missing",
@@ -383,4 +391,7 @@ if __name__ == "__main__":
         sync_readmes(
             ROOT,
             (lambda parts: translate(parts, Path(temp))) if args.translate else None,
+            proposer=(lambda passages, rows: local_proposal(Path(temp), passages, rows))
+            if args.infer_metrics
+            else None,
         )

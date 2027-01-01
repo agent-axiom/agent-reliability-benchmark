@@ -12,8 +12,9 @@ from pathlib import Path
 
 from lab_pages import lab_pages
 from replay_finding import finding as replay_finding
+from replay_inference import prepare_plan
 from replay_registry import digest, discover, generate, validate_method, verify
-from replay_sources import description_snapshot
+from replay_sources import description_snapshot, inference_context
 from translate_ru import validate
 
 
@@ -86,7 +87,7 @@ def inventory(root, methods=None):
     return saved
 
 
-def changed(root, saved):
+def changed(root, saved, *, infer_missing=False):
     pending = {
         n: [
             name
@@ -108,9 +109,17 @@ def changed(root, saved):
                 continue
             if "description_sha256" in summary:
                 folder = (root / name).parent
-                _, current = description_snapshot(folder, root / f"experiment{n}")
+                experiment = root / f"experiment{n}"
+                statements, current = description_snapshot(folder, experiment)
                 if current != summary["description_sha256"]:
                     pending[n].append(f"experiment{n} metric description")
+                elif "inference_context_sha256" in summary:
+                    _, context = inference_context(folder, experiment, statements)
+                    plan = experiment / "replay-plan.json"
+                    if context != summary["inference_context_sha256"] or (
+                        "inference" not in summary and (infer_missing or plan.exists())
+                    ):
+                        pending[n].append(f"experiment{n} inference context")
             cases = Path(name).with_name(f"experiment{n}-cases.jsonl")
             if (
                 summary.get("case_file") is False
@@ -273,14 +282,20 @@ def reconcile(root, stage, saved, pending):
     return files
 
 
-def register(root, stage, methods, saved, files, translator):
+def register(root, stage, methods, saved, files, translator, proposer, plans):
     pages = {p.number: p for p in lab_pages(stage / "docs").values()}
     results = {}
     for n in sorted(methods, key=int):
         previous = saved.get(n)
         # Compare against the staged tree so updated controls also trigger replay.
-        if previous and not changed(stage, {n: previous})[n]:
+        if (
+            previous
+            and not changed(stage, {n: previous}, infer_missing=proposer is not None)[n]
+        ):
             continue
+        plan = prepare_plan(stage, n, methods[n], previous, proposer)
+        if plan:
+            plans[plan] = previous["inputs"].get(str(plan)) if previous else None
         group, generated = verify(root, stage, n, methods[n], previous)
         saved[n] = group
         files.update(generated)
@@ -289,7 +304,14 @@ def register(root, stage, methods, saved, files, translator):
         result = replay_finding(n, page.folder, outputs, translator)
         if result is None:
             message = f"Generate experiment{n}-finding.json for this custom metric."
-            if previous:
+            if previous and not (
+                plan
+                and all(
+                    digest(stage / path) == old
+                    for path, old in previous["inputs"].items()
+                    if path != str(plan)
+                )
+            ):
                 raise ValueError(message)
             print(
                 f"Experiment {n} registered with authored copy. {message}",
@@ -303,7 +325,7 @@ def register(root, stage, methods, saved, files, translator):
     return results
 
 
-def sync_data(root, translator, plan_changes):
+def sync_data(root, translator, plan_changes, proposer=None):
     """Sync data, page copy and indexes as a unit. Return False for a text-only edit."""
     existing, missing = discover(root, BUILTINS)
     methods = {
@@ -312,7 +334,7 @@ def sync_data(root, translator, plan_changes):
         if (root / folder / f"experiment{n}.jsonl").is_file()
     }
     saved = inventory(root, methods)
-    pending = changed(root, saved)
+    pending = changed(root, saved, infer_missing=proposer is not None)
     if not missing and not any(pending.values()) and methods.keys() <= saved.keys():
         return False
     if any(pending.values()):
@@ -327,7 +349,10 @@ def sync_data(root, translator, plan_changes):
         if any(pending[n] for n in BUILTINS):
             replay(stage)
             files = reconcile(root, stage, {n: saved[n] for n in BUILTINS}, pending)
-        results = register(root, stage, methods, saved, files, translator)
+        plans = {}
+        results = register(
+            root, stage, methods, saved, files, translator, proposer, plans
+        )
         (stage / DATA).write_text(
             json.dumps(saved, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
@@ -338,6 +363,18 @@ def sync_data(root, translator, plan_changes):
         for path, text in updates.items():
             path.write_text(text, encoding="utf-8")
             files.add(path.relative_to(stage))
+        # A downloaded model may take minutes to run. Recheck plan ownership
+        # before copying any of the validated changes out of the disposable tree.
+        for name, prior in plans.items():
+            target = root / name
+            if target.resolve() != target.absolute() or (
+                (digest(target) if target.exists() else None) != prior
+            ):
+                raise ValueError(f"Replay plan changed during sync: {name}")
+            if prior is None:
+                scripts.append(name)
+            else:
+                files.add(name)
         # Never replace a file supplied by the author, even if it appeared during sync.
         for name in scripts:
             target = root / name
