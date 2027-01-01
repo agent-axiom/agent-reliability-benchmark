@@ -10,11 +10,40 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
-SHARE = Path(__file__).with_name("share_x.html").read_text(encoding="utf-8").strip()
+SITE = ROOT / "site"
+SHARE = (SITE / "share_x.html").read_text(encoding="utf-8").strip()
+LAB_LOCALE = (SITE / "lab_share_locale.html").read_text(encoding="utf-8").strip()
+HOME_URL = "https://reliability.kosarevsky.dev/"
+HOME_POST = (
+    "A refund goes through, but the confirmation never arrives. "
+    "Does the AI agent check the status or pay twice?\n\n"
+    "Explore tool calls and decisions across 150 simulated store scenarios "
+    "in the Agent Reliability Benchmark.\n\nvia @abenchmar"
+)
 LINK = '<a href="https://x.com/abenchmar" rel="me">@abenchmar on X ↗</a>'
 PROFILE = re.compile(
     r"(?:https?:)?//(?:www\.)?(?:x|twitter)\.com/abenchmar/?(?:[?#].*)?", re.I
 )
+
+
+def render_share(text, url):
+    params = urlencode({"text": text, "url": url}, quote_via=quote)
+    intent = escape("https://x.com/intent/tweet?" + params)
+    if url == HOME_URL:
+        # The homepage language switcher translates data-ru elements in place.
+        return SHARE.format(
+            page="home",
+            intent=intent,
+            lang="",
+            label='<span data-ru="Поделиться в X">Share on X</span>',
+        )
+    button = SHARE.format(
+        page="lab",
+        intent=intent,
+        lang=' lang="ru"',
+        label="<span>Поделиться в X</span>",
+    )
+    return button + "\n" + LAB_LOCALE
 
 
 class LabPage(HTMLParser):
@@ -98,9 +127,7 @@ class LabPage(HTMLParser):
 
     def share_button(self, path):
         # Only share the public directory, never a visitor's query, hash or local URL.
-        url = (
-            "https://reliability.kosarevsky.dev/" + quote(path.parent.as_posix()) + "/"
-        )
+        url = HOME_URL + quote(path.parent.as_posix()) + "/"
         headline = self.field("h1") or self.field("title")
         for key in ("finding", "description", "intro", None):
             detail = self.field(key) if key else ""
@@ -114,10 +141,7 @@ class LabPage(HTMLParser):
                 break
         else:
             text = "Explore this Agent Reliability Benchmark experiment via @abenchmar"
-        params = urlencode({"text": text, "url": url}, quote_via=quote)
-        return SHARE.replace(
-            "{{intent}}", escape("https://x.com/intent/tweet?" + params)
-        )
+        return render_share(text, url)
 
 
 def with_profile(source, path=None):
@@ -149,7 +173,13 @@ def build(docs, output):
             relative = path.relative_to(docs)
             dest = staged / relative
             dest.parent.mkdir(parents=True, exist_ok=True)
-            if relative.parts[0] == "lab" and path.name == "index.html":
+            if relative == Path("index.html"):
+                html = path.read_bytes().decode("utf-8")
+                html = html.replace(
+                    "<!-- share-benchmark -->", render_share(HOME_POST, HOME_URL)
+                )
+                dest.write_bytes(html.encode("utf-8"))
+            elif relative.parts[0] == "lab" and path.name == "index.html":
                 try:
                     html = with_profile(path.read_bytes().decode("utf-8"), relative)
                 except ValueError as exc:

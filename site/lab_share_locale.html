@@ -1,0 +1,10 @@
+<script>
+  // The link itself works without JavaScript.
+  (() => {
+    const language = new URLSearchParams(location.search).get("lang") || navigator.language;
+    if (/^ru\b/i.test(language)) return;
+    const link = document.currentScript.previousElementSibling;
+    link.lang = "en";
+    link.querySelector("span").textContent = "Share on X";
+  })();
+</script>

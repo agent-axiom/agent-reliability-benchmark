@@ -29,7 +29,13 @@ From an authenticated shell run the aggregate report with
 - Only the fixed campaign categories in `docs/recovery.js` are allowed. Use `?utm_source=linkedin&utm_campaign=arb021&utm_content=demo#demo` for example. Attribution is page-level. Blocked telemetry, different languages and multiple visits can make the steps non-monotonic. DNT and GPC suppress analytics and campaign attribution. Explicit requests still work.
 - The IP rate-limit key is used by Cloudflare and is not stored in the application tables. Daily cleanup removes records older than 90 days. Access and recovery of provider backups are controlled by the Cloudflare account.
 
-## Experiment pages
+## Sharing the benchmark and experiments on X
+
+The homepage uses the same button as the experiments. The build replaces
+`<!-- share-benchmark -->` in `docs/index.html` with a link that uses
+`HOME_POST` and the public homepage URL from `site/build_assets.py`.
+The RU/EN switch changes the label. The post stays in English and omits
+the visitor's leaderboard selections and campaign parameters.
 
 Edit the source pages under `docs/lab/` as usual. The Wrangler build runs
 `python3 site/build_assets.py` for local development and deployment. It copies

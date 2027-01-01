@@ -2,13 +2,17 @@
 
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
 from playwright.sync_api import sync_playwright
 
+from build_assets import build
+
 base = "https://reliability.kosarevsky.dev"
-docs = Path(__file__).resolve().parents[1] / "docs"
+source = Path(__file__).resolve().parents[1] / "docs"
 
 
-def check(browser, width):
+def check(browser, width, docs):
     page = browser.new_page(viewport={"width": width, "height": 940}, locale="ru-RU")
     errors, requests, events = [], [], []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -35,10 +39,17 @@ def check(browser, width):
     assert not errors, errors
     assert page.get_attribute("html", "lang") == "en"
     assert page.inner_text("#price") == "$290"
+    share = page.locator(".hero a[data-home-share]")
+    intent = share.get_attribute("href")
     for lang in ["en", "ru"]:
         if lang == "ru":
             page.click("#lang")
             assert page.inner_text("#price") == "24 900 ₽"
+        assert share.inner_text().strip() == (
+            "Поделиться в X" if lang == "ru" else "Share on X"
+        )
+        assert share.get_attribute("href") == intent
+        assert share.locator("svg").is_visible()
         for initial, amounts in (("yes", [100, 50, 50]), ("no", [50, 0, 50])):
             page.click(f"#before [data-val={initial}]")
             for strategy, n in zip(("retry", "assume", "check"), amounts):
@@ -102,8 +113,10 @@ def check(browser, width):
 
 
 if __name__ == "__main__":
-    with sync_playwright() as pw:
+    with TemporaryDirectory() as temp, sync_playwright() as pw:
+        docs = Path(temp) / "assets"
+        build(source, docs)
         browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
         for width in (1360, 860, 760, 375, 320):
-            check(browser, width)
+            check(browser, width, docs)
         browser.close()

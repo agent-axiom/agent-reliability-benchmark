@@ -18,15 +18,14 @@ class Shares(HTMLParser):
         self.close()
 
     def handle_starttag(self, tag, attrs):
-        if tag == "a" and "data-lab-share" in dict(attrs):
-            self.buttons.append(dict(attrs))
+        attrs = dict(attrs)
+        if tag == "a" and ("data-lab-share" in attrs or "data-home-share" in attrs):
+            self.buttons.append(attrs)
 
 
-class LabLinks(unittest.TestCase):
-    def share(self, page, path="lab/study/index.html"):
-        rendered = with_profile(page, Path(path))
-        self.assertEqual(with_profile(rendered, Path(path)), rendered)
-        (button,) = Shares(rendered).buttons
+class SiteLinks(unittest.TestCase):
+    def share_text(self, page, expected_url):
+        (button,) = Shares(page).buttons
         self.assertEqual(button["target"], "_blank")
         self.assertIn("noopener", button["rel"].split())
         intent = urlsplit(button["href"])
@@ -36,14 +35,32 @@ class LabLinks(unittest.TestCase):
         )
         params = parse_qs(intent.query, strict_parsing=True)
         self.assertEqual(set(params), {"text", "url"})
-        self.assertEqual(
-            params["url"],
-            ["https://reliability.kosarevsky.dev/" + str(Path(path).parent) + "/"],
-        )
+        self.assertEqual(params["url"], [expected_url])
         (text,) = params["text"]
         self.assertEqual(text.count("@abenchmar"), 1)
         self.assertLessEqual(len(text) + 24, 280)
         return text
+
+    def test_homepage_shares_the_benchmark_and_clean_root_url(self):
+        source = (Path(__file__).resolve().parents[1] / "docs/index.html").read_bytes()
+        with tempfile.TemporaryDirectory() as folder:
+            docs, output = Path(folder) / "docs", Path(folder) / "public"
+            docs.mkdir()
+            (docs / "index.html").write_bytes(source)
+            build(docs, output)
+            page = (output / "index.html").read_text()
+            self.assertEqual((docs / "index.html").read_bytes(), source)
+        text = self.share_text(page, "https://reliability.kosarevsky.dev/")
+        self.assertIn("Agent Reliability Benchmark", text)
+        self.assertIn('data-ru="Поделиться в X">Share on X</span>', page)
+
+    def share(self, page, path="lab/study/index.html"):
+        rendered = with_profile(page, Path(path))
+        self.assertEqual(with_profile(rendered, Path(path)), rendered)
+        return self.share_text(
+            rendered,
+            "https://reliability.kosarevsky.dev/" + str(Path(path).parent) + "/",
+        )
 
     def test_share_uses_the_finding_and_preserves_special_characters(self):
         page = f'<header>{LINK}</header><meta name="description" content="Summary">'
@@ -104,7 +121,7 @@ class LabLinks(unittest.TestCase):
             with_profile("<header>Lab</header>"), "<header>Lab" + LINK + "</header>"
         )
 
-    def test_build_only_transforms_lab_pages_and_drops_deleted_assets(self):
+    def test_build_preserves_unmarked_homepage_and_drops_deleted_assets(self):
         with tempfile.TemporaryDirectory() as folder:
             docs, output = Path(folder) / "docs", Path(folder) / "public"
             page = b"<header></header><h1>Future study</h1>"
