@@ -10,7 +10,6 @@ from pathlib import Path
 from experiment_data import (
     CHOICES,
     DATA,
-    NUMBERS,
     TESTS,
     changed,
     digest,
@@ -73,8 +72,11 @@ def main(mode):
             str(DATA),
             "site/experiment_sources.json",
         }
-        for group in saved.values():
-            allowed.update(group["outputs"])
+        outputs = {name for group in saved.values() for name in group["outputs"]}
+        allowed.update(outputs)
+        # First registration can generate tables that have never been tracked.
+        tracked = git("ls-files", "-z", "--").decode().split("\0")
+        paths.update(outputs.difference(tracked))
         if TESTS in paths and derived_hits():
             allowed.add(TESTS)
         for page in lab_pages(ROOT / "docs").values():
@@ -86,7 +88,7 @@ def main(mode):
             )
         for name in sorted(paths):
             sys.stdout.buffer.write(name.encode() + b"\0")
-    elif mode in NUMBERS and pending_replay(saved[mode], paths):
+    elif mode in saved and pending_replay(saved[mode], paths):
         print(
             f"Verified new inputs for {mode}. The main sync will commit the replayed outputs."
         )

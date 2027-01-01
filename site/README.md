@@ -144,12 +144,60 @@ changes with unedited prior outputs. The 006 transcript embeds a derived
 of corrected 005 responses. To prepare a PR locally, run the normal sync
 command above and include its generated files in the PR.
 
-For a new protocol, add its inputs and outputs to the inventory, register
-the offline commands and a bilingual calculation, and add a regression test.
-Page-based syncing for new numbers remains automatic without a calculation.
-Run `python3 -Es site/test_experiment_data.py` and
-`python3 -Es -m unittest discover -s site -p 'test_findings*.py'` to check
-the data path, including a changed response in a disposable copy.
+### Registering a new experiment automatically
+
+Push the following files together to `main`, using the same number throughout.
+There is no per-experiment workflow or manual registry entry to maintain.
+
+1. Add the [numbered lab page](#experiment-titles-and-descriptions-on-the-homepage-and-in-both-readmes) at
+   `docs/lab/<slug>/index.html` with an experiment badge, an `h1` and a short
+   introduction. Use lowercase letters, digits and hyphens in the slug.
+2. Put the recorded responses in `docs/lab/<slug>/experimentNNN.jsonl`.
+   Include any frozen cases and scoring code needed to interpret them.
+3. Provide `experimentNNN/replay.py`. It runs from the repo root without
+   arguments using the Python standard library. Read the recorded responses
+   and write deterministic results next to them. Use
+   `experimentNNN-<name>.jsonl`, `.json`, `.csv` or `summary.csv`. The script
+   may also write `experimentNNN/RESULTS.md`. Never collect new responses.
+
+For a study-specific finding, have the replay write
+`experimentNNN-finding.json` from **calculated** values. For example, with
+`folder` set to the page directory and `number` a zero-padded string, use
+
+```python
+text = {
+    "en": f"The agent recovered in {hits} of {total} trials.",
+    "ru": f"Агент восстановился в {hits} из {total} испытаний.",
+}
+(folder / f"experiment{number}-finding.json").write_text(
+    json.dumps(text, ensure_ascii=False) + "\n", encoding="utf-8"
+)
+```
+
+The recalculated finding takes precedence over the page description in
+both READMEs and on the homepage. Use plain text with matching numbers.
+With `--translate`, the sync can supply
+missing Russian copy. Without the file, it can summarize a generated
+`experimentNNN-scores.jsonl` with one row per model and equal `calls` per
+model, using `hits` and excluding pilots when `role` is present. For a single
+group of responses without that score table, it can count a boolean
+`correct` or `passed` field. For other metrics, initial registration keeps the
+authored page and warns. The next data change stops publication until the
+replay provides a supported finding.
+
+The sync runs trusted code in a temporary tree, records the files actually
+read and written, removes the generated outputs there and repeats the replay.
+It checks that the results match, including any tables supplied in the push.
+It records file hashes in `site/experiment_data.json`. Later changes to inputs,
+imported code or earlier controls trigger the affected replays in numeric order.
+A missing registered method, conflicting output or modified raw transcript
+during replay stops publication. Pages can arrive before their method. They
+sync normally and register when the script and data are present.
+
+Preview with `python3 -Es site/sync_readme_shares.py`. Run
+`python3 -Es -m unittest discover -s site -p 'test_replay*.py'` to exercise new
+registrations and `python3 -Es site/test_experiment_data.py` to check the
+original protocols. Both use temporary copies.
 
 ### Automatic deployment
 

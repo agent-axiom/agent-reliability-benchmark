@@ -38,7 +38,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Replay changed experiment data and sync bilingual findings
+      - name: Register new replays and sync bilingual findings
         env:
           TEST_TRANSLATION: ${{ inputs.test_translation }}
         run: |
@@ -47,6 +47,7 @@ jobs:
           python3 -Es site/sync_readme_shares.py --translate
           python3 -Es -m unittest discover -s site -p 'test_findings*.py'
           python3 -Es site/test_experiment_data.py
+          python3 -Es -m unittest discover -s site -p 'test_replay*.py'
           python3 -Es site/test_readme_entries.py
           python3 -Es site/test_build_assets.py
           python3 -Es site/test_deploy_experiments.py
@@ -61,6 +62,8 @@ jobs:
             echo "Data, findings and descriptions are up to date."
             exit 0
           fi
+          git add --pathspec-from-file="$RUNNER_TEMP/paths" --pathspec-file-nul
+          git diff --cached --check
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit -m "Sync replayed findings, pages and bilingual descriptions" \

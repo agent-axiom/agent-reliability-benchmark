@@ -54,13 +54,16 @@ def translated(parts, translator, url):
     return result
 
 
-def refresh(page, previous, current, translator):
+def refresh(page, previous, current, translator, result=None):
     """Refresh each changed field, keeping independent editorial copy elsewhere."""
     changes = {}
     missing = {}
     russian = {}
     selections = {}
     for field, keys in (("title", ("title",)), ("summary", SUMMARY_KEYS)):
+        if field == "summary" and result:
+            changes["summary"], changes["summary-ru"] = result
+            continue
         changed = [k for k in keys if previous.get(k) != current.get(k)]
         localized = [
             k for k in keys if previous.get(k + "-ru") != current.get(k + "-ru")
@@ -105,18 +108,18 @@ def sentences(text):
     return re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", text)
 
 
-def description(page, russian, translator, need_title):
+def description(page, russian, translator, need_title, result=None):
     title = page.title
     fields = source_copy(page)
     key = next((k for k in SUMMARY_KEYS if k in fields), None)
     if not key or (need_title and not title):
         raise ValueError(f"Missing title or description on {page.url}")
-    summary = fields[key]
+    summary = result[0] if result else fields[key]
     if not russian:
         return title, summary
 
     ru_title = page.field("h1-ru") or page.ru_label
-    ru_summary = fields.get(key + "-ru")
+    ru_summary = result[1] if result else fields.get(key + "-ru")
     parts = [title] if need_title and not ru_title else []
     if not ru_summary:
         parts += sentences(summary)
@@ -154,7 +157,7 @@ def has_summary(block):
     return not re.fullmatch(r"\[[^]]+\]\([^)]+\)(?:\s*·\s*\[[^]]+\]\([^)]+\))*", block)
 
 
-def fill_entries(source, pages, russian, translator, edits):
+def fill_entries(source, pages, russian, translator, edits, results):
     body = source.rstrip("\n")
     blocks = body.split("\n\n") if body else []
     entries = {}
@@ -215,7 +218,9 @@ def fill_entries(source, pages, russian, translator, edits):
             raise ValueError(f"Missing experiment number for {page.url}")
         if page.number in numbered:
             raise ValueError(f"Duplicate experiment {page.number}")
-        title, summary = description(page, russian, translator, True)
+        title, summary = description(
+            page, russian, translator, True, results.get(page.number)
+        )
         slot = next(
             (n for num, n in numbered.items() if int(num) < int(page.number)), end
         )
@@ -260,7 +265,8 @@ def plain_summary(block):
     return " ".join(unescape(text).split())
 
 
-def plan_changes(root, pages, translator):
+def plan_changes(root, pages, translator, results=None):
+    results = results or {}
     snapshot = root / SOURCES
     if snapshot.is_symlink() or snapshot.parent.is_symlink():
         raise ValueError(f"Unsafe experiment snapshot: {snapshot}")
@@ -272,8 +278,12 @@ def plan_changes(root, pages, translator):
         if not page.number:
             continue
         fields = current[page.number] = source_copy(page)
-        if page.number in previous and previous[page.number] != fields:
-            edit = refresh(page, previous[page.number], fields, translator)
+        result = results.get(page.number)
+        if result and (fields.get("finding"), fields.get("finding-ru")) != result:
+            raise ValueError(f"Finding was not preserved for {page.number}")
+        old = previous.get(page.number, fields)
+        if result or old != fields:
+            edit = refresh(page, old, fields, translator, result)
             edits[url] = edit
             page.en_label = edit.get("title", page.en_label)
             page.ru_label = edit.get("title-ru", page.ru_label)
@@ -301,7 +311,7 @@ def plan_changes(root, pages, translator):
             body = body.strip().removesuffix("</details>").strip()
             if "<details" in body or "</details>" in body:
                 raise ValueError(f"Unexpected archive structure in {path}")
-        filled = fill_entries(body, pages, russian, translator, edits)
+        filled = fill_entries(body, pages, russian, translator, edits, results)
         result = update(filled, links, label, image)
         blocks = result.split("\n\n")
         for i, block in enumerate(blocks):

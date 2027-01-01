@@ -101,12 +101,11 @@ class Publication(unittest.TestCase):
 
     def test_all_registered_findings_render_twice_and_keep_their_numbers(self):
         pages = {p.number: p for p in lab_pages(self.docs).values()}
-        saved = data.inventory(self.root)
         # Simulate a different prior result even if a real lab already has
         # its current generated finding plus an independently edited homepage.
         previous = json.loads((self.root / SOURCES).read_text())
         findings = {}
-        for number in saved:
+        for number in data.BUILTINS:
             workflow = (ROOT / f".github/workflows/experiment{number}.yml").read_text()
             commands = re.findall(
                 rf"run: python3 experiment{number}/(\w+)\.py", workflow
@@ -118,7 +117,7 @@ class Publication(unittest.TestCase):
         sync_readmes(self.root)
         current = index_summaries(self.home.read_text())
         for page in lab_pages(self.docs).values():
-            if page.number not in saved:
+            if page.number not in data.BUILTINS:
                 continue
             n = page.number
             self.assertEqual(current[n], findings[n])

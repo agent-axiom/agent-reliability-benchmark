@@ -1,6 +1,5 @@
 """Offline data reconciliation for the numbered labs. Never collect new responses."""
 
-import hashlib
 import json
 import os
 import re
@@ -12,13 +11,15 @@ from html import escape
 from pathlib import Path
 
 from lab_pages import lab_pages
+from replay_finding import finding as replay_finding
+from replay_registry import digest, discover, validate_method, verify
 from translate_ru import validate
 
 
 DATA = Path("site/experiment_data.json")
 CHOICES = "docs/lab/real-bugs/experiment005.jsonl"
 TESTS = "docs/lab/missing-test/experiment006.jsonl"
-NUMBERS = tuple(f"{n:03d}" for n in range(1, 29))
+BUILTINS = tuple(f"{n:03d}" for n in range(1, 29))
 # Same no-argument replay commands as the individual experiment workflows.
 # Do not derive executable names or arguments from a data file.
 SPECIAL = {
@@ -37,19 +38,20 @@ SPECIAL = {
     "021": "replay sensitivity",
 }
 FINDING = re.compile(r'<p\b(?=[^>]*\bid=["\x27]finding["\x27])[^>]*>.*?</p>', re.S)
-LEAD = re.compile(r"</h1>(?P<indent>\s*)(?P<intro><p>.*?</p>)", re.S)
+LEAD = re.compile(r"</h1>(?P<indent>\s*)(?P<intro><p\b[^>]*>.*?</p>)?", re.S)
 
 
-def digest(path):
-    with path.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
-
-
-def inventory(root):
+def inventory(root, methods=None):
     """Treat the snapshot as data, never as an arbitrary path or command list."""
     saved = json.loads((root / DATA).read_text(encoding="utf-8"))
-    if set(saved) != set(NUMBERS):
-        raise ValueError(f"Unexpected experiment set in {DATA}")
+    if methods is None:
+        methods = discover(root, BUILTINS)
+    missing = set(BUILTINS) - saved.keys()
+    orphaned = saved.keys() - set(BUILTINS) - methods.keys()
+    if missing or orphaned:
+        raise ValueError(
+            f"Missing page, method or inventory for {sorted(missing | orphaned)} in {DATA}"
+        )
     seen = set()
     for n, group in saved.items():
         if (
@@ -58,21 +60,28 @@ def inventory(root):
             or not group["outputs"]
         ):
             raise ValueError(f"Missing input or output inventory for {n}")
-        for entries in group.values():
+        if n in methods:
+            validate_method(n, methods[n], group)
+        for kind, entries in group.items():
             for name, version in entries.items():
                 path = root / name
+                dependency = n in methods and kind == "inputs"
                 if (
-                    name in seen
-                    or not re.fullmatch(
-                        rf"(?:docs/lab/(?:[a-z0-9-]+/)*[\w.-]+\.(?:csv|jsonl?|js)|experiment{n}/(?:[\w-]+\.json|RESULTS\.md|SENSITIVITY\.md|STABILITY\.md))",
-                        name,
+                    (name in seen and not dependency)
+                    or (
+                        n not in methods
+                        and not re.fullmatch(
+                            rf"(?:docs/lab/(?:[a-z0-9-]+/)*[\w.-]+\.(?:csv|jsonl?|js)|experiment{n}/(?:[\w-]+\.json|RESULTS\.md|SENSITIVITY\.md|STABILITY\.md))",
+                            name,
+                        )
                     )
                     or not re.fullmatch("[0-9a-f]{64}", version)
                     or not path.is_file()
                     or path.resolve() != path.absolute()
                 ):
                     raise ValueError(f"Missing or unsafe data file for {n}: {name}")
-                seen.add(name)
+                if not dependency:
+                    seen.add(name)
     return saved
 
 
@@ -88,14 +97,16 @@ def changed(root, saved):
     }
 
 
-def copy_inputs(root, stage):
+def copy_inputs(root, stage, methods=None):
     # Run the official scripts in a disposable tree. A failing late replay must
     # not leave half a batch of changed tables or findings in the checkout.
+    if methods is None:
+        methods = discover(root, BUILTINS)
     for name in (
         "bench02",
         "cloud",
         "docs/lab",
-        *("experiment" + n for n in NUMBERS),
+        *("experiment" + n for n in (*BUILTINS, *methods)),
     ):
         base = root / name
         if base.is_symlink() or any(p.is_symlink() for p in base.rglob("*")):
@@ -116,7 +127,7 @@ def copy_inputs(root, stage):
         shutil.copyfile(root / name, stage / name)
 
 
-def replay(stage, numbers=NUMBERS):
+def replay(stage, numbers=BUILTINS):
     # Several studies use earlier studies as frozen controls. Replaying in
     # order checks those pins against the newly produced tables as well.
     for n in numbers:
@@ -157,6 +168,8 @@ def render_finding(page, text):
         "004": "Ten model setups exposed every injected bug.",
         "017": "With or without a warning, agents got 54 of 160 critical tasks wrong.",
     }
+    if not lead["intro"]:
+        return html[: lead.end()] + tag + lead["indent"] + html[lead.end() :]
     replace = page.number in original and original[page.number] in " ".join(
         lead["intro"].split()
     )
@@ -165,6 +178,8 @@ def render_finding(page, text):
 
 
 def update_page(page):
+    if page.number not in BUILTINS:
+        raise ValueError(f"No built-in finding for {page.number}")
     if page.number <= "010":
         from findings_early import finding
         from findings_early_notes import notes
@@ -229,29 +244,72 @@ def reconcile(root, stage, saved, pending):
         page = refreshed[n]
         if (page.field("finding"), page.field("finding-ru")) != expected:
             raise ValueError(f"Finding was not preserved for {n}")
-    (stage / DATA).write_text(
-        json.dumps(saved, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
     return files
+
+
+def register(root, stage, methods, saved, files, translator):
+    pages = {p.number: p for p in lab_pages(stage / "docs").values()}
+    results = {}
+    for n in sorted(methods, key=int):
+        previous = saved.get(n)
+        # Compare against the staged tree so updated controls also trigger replay.
+        if previous and not changed(stage, {n: previous})[n]:
+            continue
+        group, generated = verify(root, stage, n, methods[n], previous)
+        saved[n] = group
+        files.update(generated)
+        page = pages[n]
+        outputs = {Path(path).name for path in group["outputs"]}
+        result = replay_finding(n, page.folder, outputs, translator)
+        if result is None:
+            message = f"Generate experiment{n}-finding.json for this custom metric."
+            if previous:
+                raise ValueError(message)
+            print(
+                f"Experiment {n} registered with authored copy. {message}",
+                file=sys.stderr,
+            )
+            continue
+        results[n] = result
+        path = methods[n] / "index.html"
+        (stage / path).write_text(render_finding(page, result), encoding="utf-8")
+        files.add(path)
+    return results
 
 
 def sync_data(root, translator, plan_changes):
     """Sync data, page copy and indexes as a unit. Return False for a text-only edit."""
-    saved = inventory(root)
+    methods = discover(root, BUILTINS)
+    saved = inventory(root, methods)
     pending = changed(root, saved)
-    if not any(pending.values()):
+    if not any(pending.values()) and methods.keys() <= saved.keys():
         return False
-    print("Data changes:", {n: names for n, names in pending.items() if names})
+    if new := methods.keys() - saved.keys():
+        print("Registering experiments:", sorted(new, key=int), flush=True)
+    if any(pending.values()):
+        print("Data changes:", {n: names for n, names in pending.items() if names})
     with tempfile.TemporaryDirectory() as temp:
-        stage = Path(temp) / "replay"
-        copy_inputs(root, stage)
-        replay(stage)
-        files = reconcile(root, stage, saved, pending)
-        updates = plan_changes(stage, lab_pages(stage / "docs"), translator)
+        stage = Path(temp).resolve() / "replay"
+        copy_inputs(root, stage, methods)
+        files = set()
+        if any(pending[n] for n in BUILTINS):
+            replay(stage)
+            files = reconcile(root, stage, {n: saved[n] for n in BUILTINS}, pending)
+        results = register(root, stage, methods, saved, files, translator)
+        (stage / DATA).write_text(
+            json.dumps(saved, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        if any(changed(stage, inventory(stage, methods)).values()):
+            raise ValueError("Replay changed another experiment's inputs")
+        pages = lab_pages(stage / "docs")
+        updates = plan_changes(stage, pages, translator, results)
         for path, text in updates.items():
             path.write_text(text, encoding="utf-8")
             files.add(path.relative_to(stage))
         for name in [*sorted(files), DATA]:
-            if (root / name).read_bytes() != (stage / name).read_bytes():
+            if (
+                not (root / name).exists()
+                or (root / name).read_bytes() != (stage / name).read_bytes()
+            ):
                 shutil.copyfile(stage / name, root / name)
     return True
