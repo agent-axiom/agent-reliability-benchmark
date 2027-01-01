@@ -48,14 +48,23 @@ def update(source, links, label, image):
     return "\n\n".join(blocks) + source[len(body) :]
 
 
-if __name__ == "__main__":
-    links = lab_intents(ROOT / "docs")
+def sync_readmes(root):
+    links = lab_intents(root / "docs")
+    changes = {}
     for name, label, image in (
         ("README.md", "Share on X", ".github/share-x.svg"),
         ("README.ru.md", "Поделиться в X", ".github/share-x.ru.svg"),
     ):
-        path = ROOT / name
+        path = root / name
         source = path.read_text(encoding="utf-8")
         result = update(source, links, label, image)
         if result != source:
-            path.write_text(result, encoding="utf-8")
+            changes[path] = result
+
+    # Parse both languages before changing either file.
+    for path, result in changes.items():
+        path.write_text(result, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    sync_readmes(ROOT)

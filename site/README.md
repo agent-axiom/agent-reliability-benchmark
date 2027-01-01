@@ -51,12 +51,18 @@ heading, a complete finding from `p#finding` or a shorter description,
 excluded. The reader chooses whether to post. No X credentials are required
 to build the site.
 
-After adding or editing a lab entry in the root READMEs, run
-`python3 site/sync_readme_shares.py` and review the Markdown diff. Each
-entry starts with a bold link to the public lab page, followed by a summary
-paragraph. The script places the localized button below that paragraph
-and uses the same English post and URL as the site's share button.
-Run it again after changing the text used for a lab post.
+Publish the lab page and its entries in `README.md` and `README.ru.md` as
+usual. Start each entry with a bold link to the public lab page, then a
+summary paragraph. On pushes to `main`, the **Sync README share buttons**
+workflow adds or refreshes the localized buttons below the summaries using
+the same English post and URL as the lab page.
+
+The workflow checks both languages before pushing a single README-only
+commit with the built-in GitHub token. If either entry is missing, the
+check fails and nothing is committed. A push completing the missing entry
+triggers a fresh check. Unchanged READMEs produce no commit. The workflow
+does not post to X or use Buffer. To preview locally, run
+`python3 site/sync_readme_shares.py` followed by `python3 site/test_build_assets.py`.
 
 Use the repository's `wrangler.jsonc` with `npx wrangler dev` or
 `npx wrangler deploy`. Serving `docs/` directly or overriding the assets

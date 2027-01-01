@@ -5,8 +5,16 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from build_assets import HOME_POST, HOME_URL, ROOT, build, render_share, with_profile
-from sync_readme_shares import update
+from build_assets import (
+    HOME_POST,
+    HOME_URL,
+    ROOT,
+    build,
+    render_share,
+    share_intent,
+    with_profile,
+)
+from sync_readme_shares import sync_readmes, update
 
 LINK = '<a href="https://x.com/abenchmar" rel="me">@abenchmar on X ↗</a>'
 READMES = (
@@ -110,6 +118,36 @@ class SiteLinks(unittest.TestCase):
         self.assertEqual(sync(result), result.replace("text=first", "text=second"))
         with self.assertRaisesRegex(ValueError, "No lab page"):
             sync(original.replace("/study/", "/unknown/"))
+
+    def test_new_lab_syncs_both_readmes_and_preserves_existing_content(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            page = root / "docs/lab/new/study/index.html"
+            page.parent.mkdir(parents=True)
+            page.write_text('<h1>Which test?</h1><p id="finding">A &amp; B tied.</p>')
+            url = HOME_URL + "lab/new/study/"
+            originals = {}
+            for name, image, label in READMES:
+                heading = "Новый тест" if name == "README.ru.md" else "New test"
+                intro = f"# {heading}\n\n[![{label}]({image})][share-on-x]\n\n"
+                entry = (
+                    f"**[029 · {heading}]({url}?utm_source=github#demo)**\n\n{heading}."
+                )
+                originals[name] = intro + entry
+                (root / name).write_text(originals[name] + "\n\n## Archive\n")
+
+            sync_readmes(root)
+            href = share_intent("Which test?\n\nA & B tied.\n\nvia @abenchmar", url)
+            for name, image, label in READMES:
+                button = f"[![{label} · 029]({image})]({href})"
+                expected = originals[name] + f"\n\n{button}\n\n## Archive\n"
+                self.assertEqual((root / name).read_text(), expected)
+
+            snapshot = {name: (root / name).read_bytes() for name in originals}
+            sync_readmes(root)
+            self.assertEqual(
+                snapshot, {name: (root / name).read_bytes() for name in originals}
+            )
 
     def share(self, page, path="lab/study/index.html"):
         rendered = with_profile(page, Path(path))

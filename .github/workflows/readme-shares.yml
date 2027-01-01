@@ -1,0 +1,42 @@
+name: Sync README share buttons
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: readme-shares-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      github.repository == 'agent-axiom/agent-reliability-benchmark' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # A queued run should include any experiments published while it waited.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+      - name: Generate and verify both READMEs
+        run: |
+          python3 -Es site/sync_readme_shares.py
+          python3 -Es site/test_build_assets.py
+          git diff --check -- README.md README.ru.md
+      - name: Publish changed buttons
+        run: |
+          if git diff --quiet -- README.md README.ru.md; then
+            echo "Both READMEs are up to date."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Sync experiment share buttons in both READMEs" -- README.md README.ru.md
+          git push origin HEAD:refs/heads/main
