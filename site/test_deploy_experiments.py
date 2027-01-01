@@ -11,7 +11,8 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 import deploy_experiments as deploy
-from build_assets import ASSET_MARKER, build, render_index
+from build_assets import ASSET_MARKER, build
+from experiment_index import render_index
 from lab_pages import END, HOME_URL, START, lab_pages
 
 
@@ -184,6 +185,28 @@ class Deployment(unittest.TestCase):
         self.home.write_text(self.old)
         with self.assertRaises(ValueError):
             deploy.numbered(self.docs)
+
+    def test_live_legacy_and_new_summaries_are_validated_independently(self):
+        legacy = self.home.read_text()
+        summaries = {
+            "001": ("First & last.", "Первый & последний."),
+            "003": ("Old.", "Было."),
+        }
+        published = render_index(legacy, self.pages, {}, summaries=summaries)
+        self.assertEqual(deploy.missing(self.pages, legacy), set())
+        self.assertEqual(deploy.missing(self.pages, published), set())
+        new = published.replace("Old.", "New.").replace("Было.", "Стало.")
+        self.home.write_text(new)
+        self.assertEqual(self.plan_against(published.encode()), "deploy=true\n")
+        self.assertEqual(self.plan_against(self.built_home()), "deploy=false\n")
+        for bad in (
+            published.replace('data-experiment="001"', 'data-experiment="003"'),
+            published.replace("Было.", "English only."),
+            published.replace("Old.", "<script>Old.</script>"),
+            published.replace('href="lab/first/"', 'href="lab/another/"'),
+        ):
+            with self.assertRaises(ValueError):
+                self.plan_against(bad.encode())
 
     def test_redirect_invalid_content_and_outage_give_no_decision(self):
         self.assertIsNone(deploy.NoRedirect().redirect_request(None))

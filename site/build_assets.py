@@ -14,9 +14,10 @@ from lab_pages import (
     LabPage,
     lab_pages,
     share_intent,
-    split_index,
 )
-from translate_ru import translate, validate
+from experiment_index import render_index
+from sync_readme_shares import SOURCES, plan_changes
+from translate_ru import translate
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -62,57 +63,6 @@ def with_profile(source, path=None):
     if pos is None:
         raise ValueError("Lab page needs a header, body, main or h1")
     return source[:pos] + link + source[pos:]
-
-
-def render_index(source, pages, ru_titles, translator=None):
-    """Render the same bilingual links in the checked-in page and in Wrangler."""
-    before, _, after = split_index(source)
-    ordered = sorted(
-        (p for p in pages.values() if p.number),
-        key=lambda p: int(p.number),
-        reverse=True,
-    )
-    if not ordered:
-        return before + "\n" + after
-
-    def link(page):
-        en = page.en_label or page.title
-        ru = page.ru_label or page.field("h1-ru") or ru_titles.get(page.url)
-        if not en:
-            raise ValueError(f"Missing title for {page.url}")
-        if not ru:
-            if not translator:
-                raise ValueError(f"Missing Russian title for {page.url}")
-            result = translator([en])
-            validate([en], result)
-            ru = result[0]
-        href = escape(page.url.removeprefix(HOME_URL))
-        return (
-            f'<a href="{href}" data-ru="{page.number} · {escape(ru)}">'
-            f"{page.number} · {escape(en, quote=False)}</a>"
-        )
-
-    rows = [
-        before,
-        '<section id="experiments">',
-        '  <div class="latest">',
-        '    <span class="label" data-ru="Последний эксперимент">Latest experiment</span>',
-        f"    {link(ordered[0])}",
-        "  </div>",
-    ]
-    count = len(ordered) - 1
-    if count:
-        rows.extend(
-            [
-                "  <details>",
-                f'    <summary data-ru="Предыдущие эксперименты ({count})">Previous experiments ({count})</summary>',
-                '    <div class="experiment-list">',
-                *(f"      {link(page)}" for page in ordered[1:]),
-                "    </div>",
-                "  </details>",
-            ]
-        )
-    return "\n".join([*rows, "</section>", after])
 
 
 def stamp_assets(staged, docs, pages):
@@ -164,7 +114,13 @@ def build(docs, output, translator=None):
                 html = path.read_bytes().decode("utf-8")
                 if START in html or END in html:
                     pages = lab_pages(docs)
-                    html = render_index(html, pages, {}, translator)
+                    if (docs.parent / SOURCES).is_file():
+                        # Preview the same pending edits as CI without writing to the checkout.
+                        html = plan_changes(docs.parent, pages, translator).get(
+                            path, html
+                        )
+                    else:
+                        html = render_index(html, pages, {}, translator)
                 html = html.replace(
                     "<!-- share-benchmark -->", render_share(HOME_POST, HOME_URL)
                 )

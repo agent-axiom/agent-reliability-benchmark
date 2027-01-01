@@ -14,8 +14,9 @@ from build_assets import (
     share_intent,
     with_profile,
 )
+from experiment_index import index_summaries
 from lab_pages import lab_pages, split_index
-from sync_readme_shares import ENTRY, sync_readmes, update
+from sync_readme_shares import ENTRY, plan_changes, sync_readmes, update
 
 LINK = '<a href="https://x.com/abenchmar" rel="me">@abenchmar on X ↗</a>'
 READMES = (
@@ -88,6 +89,9 @@ class SiteLinks(unittest.TestCase):
             reverse=True,
         )
         _, index, _ = split_index((docs / "index.html").read_text())
+        summaries = index_summaries((docs / "index.html").read_text())
+        self.assertEqual(set(summaries), {p.number for p in pages})
+        self.assertEqual(plan_changes(ROOT, lab_pages(docs), None), {})
         self.assertEqual(index.count("<a "), len(pages))
         visible, archive = index.split("<details>")
         for i, page in enumerate(pages):

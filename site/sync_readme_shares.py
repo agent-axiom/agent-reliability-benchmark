@@ -1,15 +1,20 @@
 """Sync the homepage index, both README archives and their share buttons."""
 
 import argparse
+import json
 import re
 import tempfile
 from html import escape, unescape
 from pathlib import Path
 
-from build_assets import ROOT, render_index
+from experiment_index import index_summaries, render_index
 from lab_pages import END, HOME_URL, NUMBER, START, lab_pages, split_index
 from translate_ru import translate, validate
 
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = Path("site/experiment_sources.json")
+SUMMARY_KEYS = ("description", "finding", "intro")
+INLINE_LINK = re.compile(r"\[([^\]\n]+)\]\([^)]+\)")
 ENTRY = re.compile(
     rf"^\*\*\[([^\]]+)\]\(({re.escape(HOME_URL)}lab/[^?#)]*)(?:[?#][^)]*)?\)\*\*"
 )
@@ -18,27 +23,97 @@ BUTTON = re.compile(
 )
 
 
+def source_copy(page):
+    """Only track public copy. Layout, data and scripts have their own deploy trigger."""
+    fields = {"title": page.title, "title-ru": page.field("h1-ru")}
+    for key in SUMMARY_KEYS:
+        # After an explicit finding, the next paragraph can be a loading status
+        # or a row of counters rather than an introduction.
+        if key == "intro" and "finding" in fields:
+            continue
+        value = page.field(key)
+        if value and value != page.title:
+            fields[key] = value
+            fields[key + "-ru"] = page.field(key + "-ru")
+    return {k: v for k, v in fields.items() if v}
+
+
+def translated(parts, translator, url):
+    if not translator:
+        raise ValueError(f"Use --translate or supply data-ru on {url}")
+    result = translator(parts)
+    validate(parts, result)
+    return result
+
+
+def refresh(page, previous, current, translator):
+    """Refresh each changed field, keeping independent editorial copy elsewhere."""
+    changes = {}
+    missing = {}
+    russian = {}
+    selections = {}
+    for field, keys in (("title", ("title",)), ("summary", SUMMARY_KEYS)):
+        changed = [k for k in keys if previous.get(k) != current.get(k)]
+        localized = [
+            k for k in keys if previous.get(k + "-ru") != current.get(k + "-ru")
+        ]
+        if not changed and not localized:
+            continue
+        # Prefer changed English fields over unrelated translation edits.
+        # When both the description and finding change, retain the result too.
+        selected = [k for k in (changed or localized) if k in current]
+        if not selected:
+            selected = [k for k in keys if k in current][:1]
+        if not selected:
+            raise ValueError(f"Missing {field} on {page.url}")
+        if len(selected) > 1 and (
+            "intro" in selected or current[selected[0]] == current[selected[1]]
+        ):
+            selected = selected[:1]
+        if changed:
+            changes[field] = " ".join(current[key] for key in selected)
+        selections[field + "-ru"] = selected
+        for key in selected:
+            ru = current.get(key + "-ru")
+            if ru and (key not in changed or key in localized):
+                russian[key] = ru
+            else:
+                # Never reuse an earlier translation after its source changed.
+                english = current[key]
+                missing[key] = [english] if field == "title" else sentences(english)
+    if missing:
+        result = translated(
+            [s for group in missing.values() for s in group], translator, page.url
+        )
+        for key, group in missing.items():
+            russian[key] = " ".join(result[: len(group)])
+            result = result[len(group) :]
+    for field, selected in selections.items():
+        changes[field] = " ".join(russian[key] for key in selected)
+    return changes
+
+
+def sentences(text):
+    return re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", text)
+
+
 def description(page, russian, translator, need_title):
     title = page.title
-    keys = ("description", "finding", "intro")
-    summary = next(
-        (value for value in map(page.field, keys) if value and value != title), ""
-    )
-    if not summary or (need_title and not title):
+    fields = source_copy(page)
+    key = next((k for k in SUMMARY_KEYS if k in fields), None)
+    if not key or (need_title and not title):
         raise ValueError(f"Missing title or description on {page.url}")
+    summary = fields[key]
     if not russian:
         return title, summary
 
     ru_title = page.field("h1-ru") or page.ru_label
-    ru_summary = next(filter(None, (page.field(k + "-ru") for k in keys)), "")
+    ru_summary = fields.get(key + "-ru")
     parts = [title] if need_title and not ru_title else []
     if not ru_summary:
-        parts += re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", summary)
+        parts += sentences(summary)
     if parts:
-        if not translator:
-            raise ValueError(f"Use --translate or supply data-ru on {page.url}")
-        result = translator(parts)
-        validate(parts, result)
+        result = translated(parts, translator, page.url)
         if need_title and not ru_title:
             ru_title, *result = result
         ru_summary = ru_summary or " ".join(result)
@@ -71,7 +146,7 @@ def has_summary(block):
     return not re.fullmatch(r"\[[^]]+\]\([^)]+\)(?:\s*·\s*\[[^]]+\]\([^)]+\))*", block)
 
 
-def fill_entries(source, pages, russian, translator):
+def fill_entries(source, pages, russian, translator, edits):
     body = source.rstrip("\n")
     blocks = body.split("\n\n") if body else []
     entries = {}
@@ -92,19 +167,36 @@ def fill_entries(source, pages, russian, translator):
                 raise ValueError(f"Conflicting README experiment {number[1]}")
             numbered[number[1]] = i
 
-    # Collect insertions against the original offsets, never rewrite authored copy.
+    # Replace changed fields in place and collect insertions at the original offsets.
     additions = {}
+    suffix = "-ru" if russian else ""
     end = next(
         (i + 1 for i, b in enumerate(blocks) if b.startswith("[share-on-x]:")), 1
     )
     for url, start in entries.items():
         if url not in pages:
             raise ValueError(f"No lab page for {url}")
+        edit = edits.get(url, {})
+        if title := edit.get("title" + suffix):
+            entry = ENTRY.match(blocks[start])
+            number = NUMBER.match(entry[1])
+            if not number:
+                raise ValueError(f"Missing experiment number in README for {url}")
+            # Keep the existing prefix, campaign URL, data links and their labels.
+            offset = entry.start(1) + number.start(2)
+            blocks[start] = (
+                blocks[start][:offset] + markdown(title) + blocks[start][entry.end(1) :]
+            )
         end = start + 1
+        summary = edit.get("summary" + suffix)
         if end < len(blocks) and has_summary(blocks[end]):
+            if summary:
+                links = [m[0] for m in INLINE_LINK.finditer(blocks[end])]
+                blocks[end] = " · ".join([markdown(summary), *links])
             end += 1
         else:
-            _, summary = description(pages[url], russian, translator, False)
+            if not summary:
+                _, summary = description(pages[url], russian, translator, False)
             additions.setdefault(end, []).append(markdown(summary))
         if end < len(blocks) and BUTTON.fullmatch(blocks[end]):
             end += 1
@@ -154,12 +246,35 @@ def update(source, links, label, image):
     return "\n\n".join(blocks) + source[len(body) :]
 
 
-def sync_readmes(root, translator=None):
-    docs = root / "docs"
-    pages = lab_pages(docs)
+def plain_summary(block):
+    # Reuse reviewed README copy when first adding summaries to the homepage.
+    text = INLINE_LINK.sub(r"\1", block).replace("**", "").replace(chr(96), "")
+    return " ".join(unescape(text).split())
+
+
+def plan_changes(root, pages, translator):
+    snapshot = root / SOURCES
+    if snapshot.is_symlink() or snapshot.parent.is_symlink():
+        raise ValueError(f"Unsafe experiment snapshot: {snapshot}")
+    original = snapshot.read_text(encoding="utf-8") if snapshot.exists() else "{}"
+    previous = json.loads(original)
+    current = {}
+    edits = {}
+    for url, page in pages.items():
+        if not page.number:
+            continue
+        fields = current[page.number] = source_copy(page)
+        if page.number in previous and previous[page.number] != fields:
+            edit = refresh(page, previous[page.number], fields, translator)
+            edits[url] = edit
+            page.en_label = edit.get("title", page.en_label)
+            page.ru_label = edit.get("title-ru", page.ru_label)
+
     links = {url: page.intent for url, page in pages.items()}
     changes = {}
+    encoded = json.dumps(current, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     ru_titles = {}
+    summaries = {}
     for name, label, image in (
         ("README.md", "Share on X", ".github/share-x.svg"),
         ("README.ru.md", "Поделиться в X", ".github/share-x.ru.svg"),
@@ -178,19 +293,21 @@ def sync_readmes(root, translator=None):
             body = body.strip().removesuffix("</details>").strip()
             if "<details" in body or "</details>" in body:
                 raise ValueError(f"Unexpected archive structure in {path}")
-        filled = fill_entries(body, pages, russian, translator)
+        filled = fill_entries(body, pages, russian, translator, edits)
         result = update(filled, links, label, image)
-        if russian:
-            for block in result.split("\n\n"):
-                entry = ENTRY.match(block)
-                if (
-                    entry
-                    and (title := NUMBER.match(entry[1]))
-                    and re.search("[А-Яа-яЁё]", title[2])
-                ):
-                    ru_titles[entry[2]] = unescape(title[2])
+        blocks = result.split("\n\n")
+        for i, block in enumerate(blocks):
+            entry = ENTRY.match(block)
+            if not entry or not (number := pages[entry[2]].number):
+                continue
+            summaries.setdefault(number, []).append(plain_summary(blocks[i + 1]))
+            if (
+                russian
+                and (title := NUMBER.match(entry[1]))
+                and re.search("[А-Яа-яЁё]", title[2])
+            ):
+                ru_titles[entry[2]] = unescape(title[2])
         if marked:
-            blocks = result.split("\n\n")
             starts = [i for i, block in enumerate(blocks) if ENTRY.match(block)]
             if len(starts) > 1:
                 summary = (
@@ -204,16 +321,33 @@ def sync_readmes(root, translator=None):
         if result != source:
             changes[path] = result
 
-    homepage = docs / "index.html"
+    homepage = root / "docs/index.html"
     if homepage.is_file():
         source = homepage.read_text(encoding="utf-8")
         if START in source or END in source:
-            result = render_index(source, pages, ru_titles, translator)
+            published = index_summaries(source)
+            for url, page in pages.items():
+                if not page.number:
+                    continue
+                edit = edits.get(url, {})
+                en, ru = published.get(page.number, summaries[page.number])
+                summaries[page.number] = (
+                    edit.get("summary", en),
+                    edit.get("summary-ru", ru),
+                )
+            result = render_index(source, pages, ru_titles, translator, summaries)
             if source != result:
                 changes[homepage] = result
+    if original != encoded:
+        changes[snapshot] = encoded
+    return changes
 
-    # Validate all three documents before changing any of them.
+
+def sync_readmes(root, translator=None):
+    # Validate all documents and translations before advancing the snapshot.
+    changes = plan_changes(root, lab_pages(root / "docs"), translator)
     for path, result in changes.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(result, encoding="utf-8")
 
 

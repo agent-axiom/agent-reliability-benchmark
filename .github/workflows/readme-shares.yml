@@ -42,23 +42,25 @@ jobs:
         env:
           TEST_TRANSLATION: ${{ inputs.test_translation }}
         run: |
+          test -s site/experiment_sources.json
           python3 -Es site/sync_readme_shares.py --translate
           python3 -Es site/test_readme_entries.py
           python3 -Es site/test_build_assets.py
           python3 -Es site/test_deploy_experiments.py
-          git diff --check -- docs/index.html README.md README.ru.md
+          git diff --check -- docs/index.html README.md README.ru.md site/experiment_sources.json
       - name: Publish experiment links, descriptions and buttons
         if: ${{ !inputs.test_translation }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- docs/index.html README.md README.ru.md; then
-            echo "Homepage and both READMEs are up to date."
+          files=(docs/index.html README.md README.ru.md site/experiment_sources.json)
+          if git diff --quiet -- "${files[@]}"; then
+            echo "Homepage, both READMEs and experiment descriptions are up to date."
             exit 0
           fi
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m "Sync experiment links on the homepage and in both READMEs" -- docs/index.html README.md README.ru.md
+              commit -m "Sync experiment descriptions and links on the homepage and in both READMEs" -- "${files[@]}"
           git -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
       - name: Compare the built homepage and experiments with production
         id: plan

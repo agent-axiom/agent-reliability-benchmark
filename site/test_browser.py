@@ -45,6 +45,14 @@ def check(browser, width, docs):
     labs = page.locator("#experiments a")
     assert labs.count() > 1
     assert page.locator("#experiments a:visible").count() == 1
+    descriptions = page.locator("#experiments [data-experiment]")
+    visible = page.locator("#experiments [data-experiment]:visible")
+    toggle = page.get_by_role("checkbox", name="Show descriptions")
+    assert descriptions.count() == labs.count() and visible.count() == 0
+    english = descriptions.all_text_contents()
+    assert all(english)
+    toggle.press("Space")
+    assert visible.count() == 1
     links = labs.evaluate_all("els => els.map(el => new URL(el.href).pathname)")
     assert len(links) == len(set(links))
     assert all((docs / path.lstrip("/") / "index.html").is_file() for path in links)
@@ -55,6 +63,11 @@ def check(browser, width, docs):
             page.click("#lang")
             assert page.inner_text("#price") == "24 900 ₽"
             assert all(ru != en for ru, en in zip(labs.all_text_contents(), original))
+            assert page.get_by_role("checkbox", name="Показать описания").is_checked()
+            assert descriptions.evaluate_all(
+                "els => els.every(el => el.textContent === el.dataset.ru && el.dataset.ru !== el.dataset.en)"
+            )
+        assert visible.count() == len(links)
         assert archive.get_attribute("open") is not None
         assert page.locator("#experiments a:visible").count() == len(links)
         assert (
@@ -79,6 +92,9 @@ def check(browser, width, docs):
     page.fill("[name=email]", "test@example.org")
     page.click("#lang")
     assert labs.all_text_contents() == original
+    assert descriptions.all_text_contents() == english
+    toggle.uncheck()
+    assert visible.count() == 0
     archive.locator("summary").press("Space")
     assert page.locator("#experiments a:visible").count() == 1
     page.click("#resources summary")

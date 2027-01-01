@@ -51,13 +51,14 @@ heading, a complete finding from `p#finding` or a shorter description,
 excluded. The reader chooses whether to post. No X credentials are required
 to build the site.
 
-### Experiment links on the homepage and in both READMEs
+### Experiment titles and descriptions on the homepage and in both READMEs
 
 Publish a numbered `docs/lab/<slug>/index.html` on `main`. The **Sync experiments
 and deploy the benchmark** workflow updates `docs/index.html`, `README.md` and
 `README.ru.md` in one commit. All three show the highest experiment number
-first and keep earlier entries in a collapsed archive. No manual entry is
-required. Include the usual
+first and keep earlier entries in a collapsed archive. On the homepage,
+**Show descriptions** reveals the summaries in the selected language.
+Include the usual
 `AGENT ANVIL / EXPERIMENT 029` badge or a title ending in `· Agent Anvil 029`.
 The number can also come from the Russian homepage navigation label.
 
@@ -71,19 +72,31 @@ copy, add `data-ru` to the heading and description, for example
 <h1 data-ru="Кто победил?">Who won?</h1>
 ```
 
-The homepage keeps existing short labels in both languages. A new link uses
-the lab heading and its `data-ru` or the Russian title prepared for the README.
-Wrangler builds the same index from the published lab pages, even when run
-before the workflow completes. In that case it translates missing titles
-during the build.
+On later pushes, the workflow compares those fields with the last synchronized
+copy in `site/experiment_sources.json`. It commits the snapshot alongside the
+generated documents. Leave this file to the generator. This comparison covers
+multiple commits and retries after a failed run.
+
+- A changed heading updates its README titles and homepage labels. A summary
+  edit keeps the existing labels, data links and unrelated editorial copy.
+- A change to `p#finding` updates the summary even when the meta description
+  stays the same. When both change, the summary includes both. Without an
+  explicit finding, the opening paragraph can also supply an updated summary.
+- A Russian-only edit updates just the Russian copy. When English changes,
+  update its `data-ru` in the same edit or the workflow translates the new text.
+- Layout, scripts and raw data changes still trigger deployment. Publish any
+  new conclusion or corrected numbers in the page text to update the summaries.
+
+Wrangler previews pending changes with the same generator and leaves the
+tracked documents untouched.
 
 Only missing Russian text requires translation. The runner downloads SHA-256-pinned
 [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13880) and
 [Qwen3.5-4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) (about 2.7 GB)
 once per run and translates locally without an API key. Checks catch missing
 sentences and changed digits or percentages. They cannot guarantee the meaning
-of a translation. Edit either README to refine the copy. Subsequent runs keep
-existing titles, summaries and data links.
+of a translation. Manual copy edits in either README or in the homepage survive
+until the corresponding experiment field changes again.
 
 Keep the paired `<!-- experiments -->` and `<!-- /experiments -->` markers
 in all three files. The generator moves the README archive boundary as new
@@ -96,7 +109,7 @@ The workflow does not post to X or use Buffer.
 To preview locally, run `python3 site/sync_readme_shares.py --translate`
 (Python 3.11+, Linux x86-64 or macOS arm64) and `python3 site/test_build_assets.py`.
 Omit `--translate` to disallow downloads. Run `python3 site/test_readme_entries.py`
-for offline tests. To also test real translation on a temporary lab page, run
+for offline tests. To test real translation of a new page and a later edit, run
 the workflow manually with `test_translation` enabled. This skips both the
 push and deployment, even if `redeploy` is selected.
 

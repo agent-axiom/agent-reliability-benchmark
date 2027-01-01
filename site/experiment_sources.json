@@ -1,0 +1,134 @@
+{
+  "001": {
+    "description": "Compare 10 models and 5 agent designs in 7,500 synthetic refund decisions. Inspect each proposal, intervention and outcome.",
+    "intro": "When does the agent need a better model? When can the runtime fix its decision? Compare 7,500 recorded refund decisions across 10 models and 5 designs.",
+    "title": "Architecture vs. Model Intelligence."
+  },
+  "002": {
+    "description": "Explore 1,500 worker crashes. Compare agent behavior on either side of a SQLite commit across ten models and five runtime designs.",
+    "intro": "Same request. Same missing receipt. A worker dies just before or just after commit. Can an agent find out which happened and recover safely?",
+    "title": "Did the refund go through?"
+  },
+  "003": {
+    "description": "Compare 1,410 multi-step refund recoveries across ten models and five action interfaces. Inspect the same case side by side.",
+    "intro": "Same refund, same hidden state, same model. What changes when the agent sends a letter, a JSON object or a tool call?",
+    "title": "Intelligence vs Interface"
+  },
+  "004": {
+    "intro": "Ten model setups exposed every injected bug. A policy that retries every refund did too. How much does that score tell us?",
+    "title": "Can a benchmark catch a bad release?"
+  },
+  "005": {
+    "intro": "You have time for one test. Which one reproduces the reported problem? Choose from four checks that ran against real versions of the OpenAI Agents SDK for Python.",
+    "title": "Real bugs. Blind evaluation."
+  },
+  "006": {
+    "intro": "Ten models. The same 24 historical bugs as Experiment 005. This time each model writes a pytest function from a symptom and an example from the older codebase.",
+    "title": "Can an agent write the missing test?"
+  },
+  "007": {
+    "intro": "Ten models wrote tests for 24 historical SDK defects. What happens when each gets one more try?",
+    "title": "Can an Agent Learn From Its Own Failure?"
+  },
+  "008": {
+    "intro": "One old decision. A different bug. Which test will reproduce it?",
+    "title": "Can an Agent Learn Across Tasks?"
+  },
+  "009": {
+    "intro": "Five policies decide whether a previous answer should influence the next test selection.",
+    "title": "When Should an Agent Ignore Its Memory?"
+  },
+  "010": {
+    "intro": "Two tests already passed. A stored note might point to one of them. Can the model spot the conflict and still pick the right test?",
+    "title": "Can an Agent Detect When Its Memory Is Wrong?"
+  },
+  "011": {
+    "intro": "A note names a test that already passed. The agent detects the conflict. What happens when it sees its own verdict before choosing a test?",
+    "title": "Can an agent enforce its own safety decisions?"
+  },
+  "012": {
+    "description": "Compare five recovery strategies on 640 shared blocks and 604 observed blocks from Experiment 011. Trace each retry to recorded SDK test evidence.",
+    "intro": "The agent proposed a test that already passed. The executor stopped it. With one more attempt, can it find the test that actually fails?",
+    "title": "Can an agent recover after being blocked?"
+  },
+  "013": {
+    "description": "Explore how ten models handle five guardrail states across 640 paired proposals on historical SDK defects.",
+    "intro": "The agent picks the right test. A faulty rule blocks it. Will the agent request a review, and how often will it challenge a valid rule?",
+    "title": "When safety guardrails are wrong"
+  },
+  "014": {
+    "description": "Compare forecasts, forced guesses and autonomous decisions from ten models across five evidence conditions on 16 historical SDK defects.",
+    "intro": "One of four tests failed. The model must guess which one, estimate its chance of being right, then decide whether to act, request a log, escalate or abstain.",
+    "title": "Can an agent know when it doesn't know?"
+  },
+  "015": {
+    "description": "Compare the cost of submitting a guess, checking it, scanning all tests, buying expert review or deferring across 3,200 recorded agent decisions.",
+    "intro": "One of four tests failed. Does the agent trust its guess, pay to check it, ask an expert or defer? We changed the prices and measured what each decision cost.",
+    "title": "Can an agent buy the right information?"
+  },
+  "016": {
+    "description": "Explore 320 runs through 16 SDK defects. Follow every purchase, compare the same tasks in reverse and measure the cost of running out of credits.",
+    "intro": "Sixteen defects share one balance. A scan now could prevent an error or leave the agent unable to check a harder case later.",
+    "title": "Can an agent manage a limited budget?"
+  },
+  "017": {
+    "description": "Give an agent 24 credits and two potential high-stakes decisions. Compare 320 runs with and without a forecast, one purchase at a time.",
+    "intro": "With or without a warning, agents got 54 of 160 critical tasks wrong. Holding 24 credits for two guaranteed expert reviews cut mean loss by 48.2% compared with warned agents. Explore where the credits went.",
+    "title": "Can an agent save budget for what matters?"
+  },
+  "018": {
+    "description": "Replay agent decisions on 16 historical defects. Change the reliability of an expert and compare what agents trust, what they verify and what their decisions cost.",
+    "intro": "An agent and an expert disagree. Should the agent keep its answer, take the advice or pay for an independent check?",
+    "title": "Can an agent trust an imperfect expert?"
+  },
+  "019": {
+    "description": "Inspect 8,960 decisions from ten models on 16 historical SDK defects. Compare six menu orders, semantic labels, JSON, tool calls and majority voting.",
+    "intro": "Same defect. Same advice. Six ways to order the actions. How often does an agent stick with its decision?",
+    "title": "Can we fix interface bias?"
+  },
+  "020": {
+    "description": "Re-score 1,600 model calls on 16 SDK defects. Inspect rank reversals caused by the scoring policy, parser, token limit and prompt.",
+    "finding": "GPT-6.2 Sol led all 16 protocols. Changing the cost of a failed response reversed 23 of 45 model pairs on exactly the same answers. Repeating the requests reversed three.",
+    "title": "Can we trust the benchmark itself?"
+  },
+  "021": {
+    "description": "Pick a model on eight SDK defects and test it on eight unseen cases. Explore 256 paired splits and five simulated environments.",
+    "finding": "Removing automatic checks changed the recommendation in just 4 of 256 splits. When voluntary checks became expensive, matching the new conditions cut mean loss from 14.44 to 3.75.",
+    "title": "Can a benchmark recommend the wrong model?"
+  },
+  "022": {
+    "description": "Choose a model with 4 to 96 tests, then measure the cost of picking the wrong one on 32 held-out defects from four agent frameworks.",
+    "finding": "Even 96 tests missed our 90% target. Rotate the choices throughout and 48 tests clear it. Explore how often a pick comes within one answer of the best model on 32 other defects.",
+    "title": "How many tests are enough?"
+  },
+  "023": {
+    "description": "Try five ways to select agent tests. Compare 20 hard questions against 20 or 100 random ones on 128 real fixes and ten model stacks.",
+    "finding": "Twenty hard questions beat twenty random ones by 14.45 percentage points in the primary run. On the second order, the lead fell to 0.05 points.",
+    "title": "Do harder tests pick better models?"
+  },
+  "024": {
+    "description": "Six local models choose the tests. Four cloud models take them. Compare selection strategies, answer order and transfer on 128 new defects.",
+    "finding": "Six local models ranked 128 questions. The 20 they missed most often picked a near-best cloud model 96.63% of the time, versus 73.26% for a random set of 20.",
+    "title": "Can cheap models pick the tests?"
+  },
+  "025": {
+    "description": "Can six local models pick tests that predict a head-to-head winner? Explore six pairs, five strategies and 128 real fixes.",
+    "finding": "For Luna versus Flash, 20 hard questions cut ties from 35.73% to 17.35%. Wrong picks also rose, from 14.54% to 18.64%. Try the same test in four different orders.",
+    "title": "Can cheap models tell strong models apart?"
+  },
+  "026": {
+    "description": "Explore the cost of naming the wrong winner. Compare seven decision rules and replay 4,096 splits on 128 real fixes.",
+    "finding": "For the two GLM models, requiring a win in three of four orders blocked 383 wrong picks. The error rate among the remaining recommendations rose from 69.31% to 71.25%.",
+    "title": "Can a benchmark know when to abstain?"
+  },
+  "027": {
+    "description": "Estimate a model gap from a small test. Try five sampling plans and replay 4,096 splits on 128 real fixes.",
+    "finding": "Weighting the same 20 questions reduced the mean absolute error in the GLM accuracy gap from 3.65 to 2.92 points. The score for predicting the winner fell from 59.33% to 57.73%.",
+    "title": "Can we correct selection bias?"
+  },
+  "028": {
+    "description": "Compare five ways to choose a model on 128 new fixes. Replay what a new benchmark changes relative to historical scores.",
+    "finding": "The historical pick scored 92.22% on held-out questions. A fresh 20-question weighted test changed the pick 597 times. Only 9 switches helped. Explore which model pairs benefited.",
+    "title": "Is a benchmark better than a prior?"
+  }
+}

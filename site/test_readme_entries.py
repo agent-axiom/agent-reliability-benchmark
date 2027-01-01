@@ -1,4 +1,4 @@
-"""Regression tests for publishing a lab page without editing either README."""
+"""Regression tests for publishing and updating bilingual lab descriptions."""
 
 import os
 import tempfile
@@ -6,8 +6,9 @@ import unittest
 from pathlib import Path
 
 from build_assets import HOME_URL, build
+from experiment_index import index_summaries
 from lab_pages import START, END
-from sync_readme_shares import sync_readmes
+from sync_readme_shares import SOURCES, sync_readmes
 from translate_ru import translate, validate
 
 
@@ -74,6 +75,144 @@ class NewEntries(unittest.TestCase):
         output = self.root / "public"
         build(self.docs, output)
         self.assertEqual(home.read_bytes(), (output / "index.html").read_bytes())
+
+    def published_archive(self):
+        self.home = self.docs / "index.html"
+        self.home.write_text(f"{START}\n{END}")
+        for path in self.en, self.ru:
+            path.write_text(f"{self.header}{START}\n\n{END}\n\n## Archive\n")
+        self.lab(
+            "new",
+            "030",
+            '<h1 data-ru="Новый">Latest</h1><p data-ru="Итог.">Result.</p>',
+        )
+        lab = self.lab(
+            "archive/old",
+            "001",
+            '<meta name="description" content="Old copy." data-ru="Старый текст.">'
+            '<h1 data-ru="Было">Old</h1><p id="finding">Won 2 times.</p>',
+        )
+        sync_readmes(self.root)
+        self.outputs = [self.en, self.ru, self.home, self.root / SOURCES]
+        return lab / "index.html"
+
+    def test_edit_old_title_and_summary_preserves_data_links_and_translations(self):
+        path = self.published_archive()
+        for text, prefix, summary in (
+            (self.en, "Experiment", "Old copy."),
+            (self.ru, "Эксперимент", "Старый текст."),
+        ):
+            source = text.read_text().replace("**[001 ·", f"**[{prefix} 001 ·")
+            source = source.replace(
+                "archive/old/)**", "archive/old/?ref=docs#lab)** · [CSV](data)"
+            )
+            text.write_text(source.replace(summary, summary + " [Case](case)"))
+        self.ru.write_text(self.ru.read_text().replace("Итог.", "Ручная правка."))
+        path.write_text(
+            path.read_text()
+            .replace(">Old</h1>", ">A &amp; B?</h1>")
+            .replace("Было", "А и Б?")
+            .replace("Old copy.", "Won [3] &amp; tied.")
+            .replace("Старый текст.", "Выиграли [3] раза.")
+        )
+        before = [p.read_bytes() for p in self.outputs]
+        build(self.docs, self.root / "preview")
+        self.assertEqual(before, [p.read_bytes() for p in self.outputs])
+        sync_readmes(self.root)
+        self.assertEqual(
+            self.home.read_bytes(), (self.root / "preview/index.html").read_bytes()
+        )
+        for text, heading, result in (
+            (self.en, "Experiment 001 · A &amp; B?", "Won &#91;3&#93; &amp; tied."),
+            (self.ru, "Эксперимент 001 · А и Б?", "Выиграли &#91;3&#93; раза."),
+        ):
+            self.assertIn(heading, text.read_text())
+            self.assertIn(result + " · [Case](case)", text.read_text())
+            self.assertIn("?ref=docs#lab)** · [CSV](data)", text.read_text())
+            self.assertEqual(text.read_text().count("%40abenchmar"), 2)
+        self.assertIn("Ручная правка.", self.ru.read_text())
+        self.assertIn(
+            'data-ru="001 · А и Б?">001 · A &amp; B?</a>', self.home.read_text()
+        )
+        self.assertEqual(
+            index_summaries(self.home.read_text())["001"],
+            ("Won [3] & tied.", "Выиграли [3] раза."),
+        )
+        after = [p.read_bytes() for p in self.outputs]
+        sync_readmes(self.root)
+        self.assertEqual(after, [p.read_bytes() for p in self.outputs])
+
+    def test_changed_finding_with_old_metadata_and_failed_translation(self):
+        path = self.published_archive()
+        path.write_text(path.read_text().replace("Won 2 times.", "Won 7 times."))
+        before = [p.read_bytes() for p in self.outputs]
+        with self.assertRaisesRegex(ValueError, "changed numbers"):
+            sync_readmes(self.root, lambda parts: ["Победили 8 раз."])
+        self.assertEqual(before, [p.read_bytes() for p in self.outputs])
+
+        def translate(parts):
+            self.assertEqual(parts, ["Won 7 times."])
+            return ["Победили 7 раз."]
+
+        sync_readmes(self.root, translate)
+        self.assertIn("Won 7 times.", self.en.read_text())
+        self.assertIn("Победили 7 раз.", self.ru.read_text())
+        self.assertEqual(
+            index_summaries(self.home.read_text())["001"],
+            ("Won 7 times.", "Победили 7 раз."),
+        )
+        sync_readmes(self.root)  # No second translation.
+
+    def test_only_translate_changed_fields_and_do_not_reuse_stale_russian(self):
+        path = self.published_archive()
+        path.write_text(path.read_text().replace(">Old</h1>", ">Revised</h1>"))
+
+        def translate(parts):
+            self.assertEqual(parts, ["Revised"])
+            return ["Исправлено"]
+
+        sync_readmes(self.root, translate)
+        self.assertIn("001 · Исправлено", self.home.read_text())
+        self.assertIn("001 · Исправлено", self.ru.read_text())
+        self.assertIn("Старый текст.", self.ru.read_text())
+        en = self.en.read_bytes()
+        path.write_text(path.read_text().replace("Старый текст.", "Авторский перевод."))
+        sync_readmes(self.root)
+        self.assertEqual(en, self.en.read_bytes())
+        self.assertIn("Авторский перевод.", self.ru.read_text())
+        self.assertIn("Авторский перевод.", self.home.read_text())
+        after = [p.read_bytes() for p in self.outputs]
+        path.write_text(path.read_text() + "<style>p{color:red}</style>")
+        sync_readmes(self.root)
+        self.assertEqual(after, [p.read_bytes() for p in self.outputs])
+
+    def test_status_text_is_not_a_description_and_a_new_finding_is_kept(self):
+        path = self.published_archive()
+        before = [p.read_bytes() for p in self.outputs]
+        path.write_text(path.read_text() + '<p id="loading" role="status">Loading…</p>')
+        sync_readmes(self.root)
+        self.assertEqual(before, [p.read_bytes() for p in self.outputs])
+        path.write_text(
+            path.read_text()
+            .replace("Won 2 times.", "Won 5 times.")
+            .replace("Старый текст.", "Описание.")
+        )
+        sync_readmes(self.root, lambda parts: ["Победили 5 раз."])
+        self.assertIn("Won 5 times.", self.en.read_text())
+        self.assertIn("Победили 5 раз.", self.ru.read_text())
+        path.write_text(
+            path.read_text()
+            .replace("Old copy.", "New sample.")
+            .replace("Описание.", "Новая выборка.")
+            .replace("Won 5 times.", "Won 8 times.")
+        )
+        sync_readmes(self.root, lambda parts: ["Победили 8 раз."])
+        self.assertEqual(
+            index_summaries(self.home.read_text())["001"],
+            ("New sample. Won 8 times.", "Новая выборка. Победили 8 раз."),
+        )
+        self.assertIn("New sample. Won 8 times.", self.en.read_text())
+        self.assertIn("Новая выборка. Победили 8 раз.", self.ru.read_text())
 
     def test_build_before_sync_adds_bilingual_link_without_touching_source(self):
         home = self.docs / "index.html"
@@ -257,14 +396,14 @@ class NewEntries(unittest.TestCase):
     def test_runner_translation(self):
         home = self.docs / "index.html"
         home.write_text(f"{START}\n{END}")
-        self.lab(
+        lab = self.lab(
             "temporary",
             "029",
             "<h1>Can an agent recover after a timeout?</h1>"
             '<p id="finding">The agent passed 17 of 24 tests.</p>',
         )
-        with tempfile.TemporaryDirectory() as folder:
-            sync_readmes(self.root, lambda parts: translate(parts, Path(folder)))
+        folder = self.enterContext(tempfile.TemporaryDirectory())
+        sync_readmes(self.root, lambda parts: translate(parts, Path(folder)))
         result = self.ru.read_text()
         self.assertRegex(result, r"\*\*\[029 · [^\]]*[А-Яа-я]")
         self.assertRegex(result, r"17.*24")
@@ -272,6 +411,13 @@ class NewEntries(unittest.TestCase):
         self.assertIn("The agent passed 17 of 24 tests.", self.en.read_text())
         self.assertRegex(home.read_text(), r'data-ru="029 · [^"]*[А-Яа-я]')
         self.assertIn("029 · Can an agent recover after a timeout?", home.read_text())
+        page = lab / "index.html"
+        page.write_text(page.read_text().replace("17 of 24", "21 of 24"))
+        sync_readmes(self.root, lambda parts: translate(parts, Path(folder)))
+        self.assertIn("21 of 24", self.en.read_text())
+        self.assertRegex(self.ru.read_text(), r"21.*24")
+        self.assertIn("21 of 24", home.read_text())
+        self.assertRegex(index_summaries(home.read_text())["029"][1], r"21.*24")
 
 
 if __name__ == "__main__":
