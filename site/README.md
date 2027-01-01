@@ -29,6 +29,20 @@ From an authenticated shell run the aggregate report with
 - Only the fixed campaign categories in `docs/recovery.js` are allowed. Use `?utm_source=linkedin&utm_campaign=arb021&utm_content=demo#demo` for example. Attribution is page-level. Blocked telemetry, different languages and multiple visits can make the steps non-monotonic. DNT and GPC suppress analytics and campaign attribution. Explicit requests still work.
 - The IP rate-limit key is used by Cloudflare and is not stored in the application tables. Daily cleanup removes records older than 90 days. Access and recovery of provider backups are controlled by the Cloudflare account.
 
+## Experiment pages
+
+Edit the source pages under `docs/lab/` as usual. The Wrangler build runs
+`python3 site/build_assets.py` for local development and deployment. It copies
+`docs/` to `.wrangler/lab-assets/` and adds [@abenchmar on X](https://x.com/abenchmar)
+to each lab `index.html` that lacks a profile link, including nested pages.
+The link follows the first header link. Pages without a header get one.
+Existing links, source files and Buffer drafts stay unchanged.
+
+Use the repository's `wrangler.jsonc` with `npx wrangler dev` or
+`npx wrangler deploy`. Serving `docs/` directly or overriding the assets
+directory with `--assets docs` bypasses the generated pages.
+Run `python3 site/test_build_assets.py` to test the build without uploading.
+
 ## Validation
 
 Run `node --test site/worker.test.mjs` with Node 24+ and `python site/test_browser.py` with Playwright and Chromium. The latter serves local assets with mocked network responses. Optionally set CHROMIUM_PATH. Deploy only to your own database and domain. Initialize a new D1 binding from `site/schema.sql` before first use.

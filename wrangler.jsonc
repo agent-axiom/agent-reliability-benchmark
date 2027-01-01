@@ -1,8 +1,12 @@
 {
   "name": "agent-reliability-benchmark",
   "compatibility_date": "2026-10-01",
+  "build": {
+    "command": "python3 site/build_assets.py",
+    "watch_dir": ["docs", "site"]
+  },
   "assets": {
-    "directory": "./docs",
+    "directory": "./.wrangler/lab-assets",
     "run_worker_first": [
       "/api/*"
     ],
