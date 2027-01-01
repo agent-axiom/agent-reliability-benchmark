@@ -1,5 +1,6 @@
 """Prepare the static Worker assets without changing the experiment sources."""
 
+import hashlib
 import shutil
 import tempfile
 from html import escape
@@ -19,6 +20,7 @@ from translate_ru import translate, validate
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
+ASSET_MARKER = "<!-- benchmark-assets -->"
 SHARE = (SITE / "share_x.html").read_text(encoding="utf-8").strip()
 LAB_LOCALE = (SITE / "lab_share_locale.html").read_text(encoding="utf-8").strip()
 HOME_POST = (
@@ -113,6 +115,35 @@ def render_index(source, pages, ru_titles, translator=None):
     return "\n".join([*rows, "</section>", after])
 
 
+def stamp_assets(staged, docs, pages):
+    """Version the rendered homepage and numbered labs, including their data."""
+    home = staged / "index.html"
+    html = home.read_bytes()
+    if ASSET_MARKER.encode() not in html:
+        return
+
+    # The closest lab index owns its files. A standalone tool can be nested
+    # below a numbered experiment, or contain another experiment itself.
+    owners = {p.folder.relative_to(docs): bool(p.number) for p in pages.values()}
+
+    def tracked(relative):
+        if relative.parts[0] == "lab":
+            return next((owners[p] for p in relative.parents if p in owners), True)
+        if len(relative.parts) == 1:
+            return relative.name == "index.html" or relative.suffix != ".html"
+        return relative.parts[0] == "assets"
+
+    digest = hashlib.sha256()
+    for path in sorted(staged.rglob("*")):
+        relative = path.relative_to(staged)
+        if path.is_file() and tracked(relative):
+            digest.update(relative.as_posix().encode("utf-8") + b"\0")
+            with path.open("rb") as file:
+                digest.update(hashlib.file_digest(file, "sha256").digest())
+    tag = f'<meta name="benchmark-assets" content="sha256:{digest.hexdigest()}">'
+    home.write_bytes(html.replace(ASSET_MARKER.encode(), tag.encode()))
+
+
 def build(docs, output, translator=None):
     # Always stage a fresh tree so a removed file cannot survive a later deploy.
     if not (docs / "index.html").is_file():
@@ -120,6 +151,7 @@ def build(docs, output, translator=None):
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         staged = Path(temp) / "assets"
+        pages = {}
         for path in docs.rglob("*"):
             if path.is_symlink():
                 raise ValueError(f"Refusing to publish a symlink: {path}")
@@ -131,7 +163,8 @@ def build(docs, output, translator=None):
             if relative == Path("index.html"):
                 html = path.read_bytes().decode("utf-8")
                 if START in html or END in html:
-                    html = render_index(html, lab_pages(docs), {}, translator)
+                    pages = lab_pages(docs)
+                    html = render_index(html, pages, {}, translator)
                 html = html.replace(
                     "<!-- share-benchmark -->", render_share(HOME_POST, HOME_URL)
                 )
@@ -144,6 +177,7 @@ def build(docs, output, translator=None):
                 dest.write_bytes(html.encode("utf-8"))
             else:
                 shutil.copyfile(path, dest)
+        stamp_assets(staged, docs, pages)
         if output.exists():
             output.rename(Path(temp) / "previous")
         staged.rename(output)

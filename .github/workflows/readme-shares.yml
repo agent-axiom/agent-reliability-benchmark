@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
       redeploy:
-        description: Redeploy the current main even when all experiments are live
+        description: Republish the current main even when the site is unchanged
         type: boolean
         default: false
 
@@ -60,7 +60,7 @@ jobs:
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit -m "Sync experiment links on the homepage and in both READMEs" -- docs/index.html README.md README.ru.md
           git -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
-      - name: Compare synchronized main with published experiments
+      - name: Compare the built homepage and experiments with production
         id: plan
         if: ${{ !inputs.test_translation }}
         run: |

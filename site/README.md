@@ -102,12 +102,21 @@ push and deployment, even if `redeploy` is selected.
 
 ### Automatic deployment
 
-After synchronizing `main`, the workflow compares the numbered experiments
-with the [live homepage](https://reliability.kosarevsky.dev/). It publishes
-the entire tested site once if any number is missing. This also catches a
-batch of additions, a manually updated index or a previous failed upload.
-Edits to existing experiments, README changes and unnumbered tools alone do
-not trigger a deployment.
+On each push to `main`, the workflow synchronizes the experiment links and
+compares the built homepage with the [live site](https://reliability.kosarevsky.dev/).
+It publishes the tested site when the homepage or a numbered experiment
+changes, including additions and edits to previously published results.
+Comparing with production covers several commits at once and catches changes
+left unpublished by a failed upload.
+
+Keep one `<!-- benchmark-assets -->` in the homepage. The build replaces it
+with a SHA-256 digest of the rendered files and their relative paths. This
+covers the homepage, non-HTML files at the site root, `docs/assets/`, and
+files in `docs/lab/` except those owned by an unnumbered tool. The nearest
+lab index determines ownership. A change to a generated share button, a
+stylesheet or a data file can therefore trigger deployment on its own.
+Edits confined to the repository READMEs, standalone tools or Worker code
+leave the deployment unchanged.
 
 The deploy job checks out the exact revision after the sync, tests the Worker,
 builds the assets and checks that `main` still points to the tested commit.

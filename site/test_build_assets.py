@@ -64,6 +64,9 @@ class SiteLinks(unittest.TestCase):
             build(docs, output)
             page = (output / "index.html").read_text()
             self.assertEqual((docs / "index.html").read_bytes(), source)
+        self.assertRegex(
+            page, r'<meta name="benchmark-assets" content="sha256:[0-9a-f]{64}">'
+        )
         text = self.share_text(page, "https://reliability.kosarevsky.dev/")
         self.assertIn("Agent Reliability Benchmark", text)
         self.assertIn('data-ru="Поделиться в X">Share on X</span>', page)

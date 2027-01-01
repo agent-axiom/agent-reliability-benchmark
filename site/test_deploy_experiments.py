@@ -11,7 +11,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 import deploy_experiments as deploy
-from build_assets import build, render_index
+from build_assets import ASSET_MARKER, build, render_index
 from lab_pages import END, HOME_URL, START, lab_pages
 
 
@@ -23,7 +23,9 @@ class Deployment(unittest.TestCase):
         self.docs = self.root / "docs"
         self.home = self.docs / "index.html"
         self.docs.mkdir()
-        self.home.write_text(f"<!doctype html><html>{START}\n{END}</html>")
+        self.home.write_text(
+            f"<!doctype html><html><head>{ASSET_MARKER}</head>{START}\n{END}</html>"
+        )
         self.lab("lab/first", "001")
         self.lab("lab/archive/nested", "003")
         self.lab("lab/tools", None)
@@ -63,11 +65,20 @@ class Deployment(unittest.TestCase):
         result.headers["Content-Type"] = content_type
         return result
 
+    def built_home(self):
+        output = self.root / "output"
+        build(self.docs, output)
+        return (output / "index.html").read_bytes()
+
+    def plan_against(self, published):
+        self.open.side_effect = [self.response(published)]
+        return self.command("plan")
+
     def test_plan_additions_and_repeat_after_deployment(self):
         self.open.side_effect = [
             TimeoutError(),
             self.response(self.old.encode()),
-            self.response(self.home.read_bytes()),
+            self.response(self.built_home()),
         ]
         self.assertEqual(self.command("plan"), "deploy=true\n")
         self.sleep.assert_called_once()
@@ -76,6 +87,74 @@ class Deployment(unittest.TestCase):
         self.assertEqual(deploy.missing(self.pages, changed), set())
         self.assertEqual(deploy.missing(self.pages, self.old), {"003"})
         self.assertEqual(set(self.pages), {"001", "003"})
+
+    def test_bootstrap_and_homepage_edits_with_the_same_experiments(self):
+        published = self.built_home()
+        old = self.home.read_bytes().replace(ASSET_MARKER.encode(), b"")
+        self.assertEqual(self.plan_against(old), "deploy=true\n")
+        self.home.write_text(
+            self.home.read_text().replace("</head>", "<title>New</title></head>")
+        )
+        self.assertEqual(self.plan_against(published), "deploy=true\n")
+        published = self.built_home()
+        self.home.write_text(self.home.read_text().replace("Кто", "Когда"))
+        self.assertEqual(self.plan_against(published), "deploy=true\n")
+        self.assertEqual(self.plan_against(self.built_home()), "deploy=false\n")
+
+    def test_existing_lab_pages_generated_buttons_and_static_assets(self):
+        for name in (
+            "lab/first/index.html",
+            "lab/archive/nested/index.html",
+            "lab/archive/nested/data/rows.jsonl",
+            "lab/first/metrics.csv",
+            "lab/shared.js",
+            "style.css",
+            "app.js",
+            "assets/figure.svg",
+        ):
+            with self.subTest(name=name):
+                path = self.docs / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                if not path.exists():
+                    path.write_bytes(b"first")
+                published = self.built_home()
+                path.write_bytes(path.read_bytes() + b"\n")
+                self.assertEqual(self.plan_against(published), "deploy=true\n")
+        published = self.built_home()
+        with patch("build_assets.LAB_LOCALE", "<!-- new locale script -->"):
+            self.assertEqual(self.plan_against(published), "deploy=true\n")
+
+    def test_asset_add_move_and_delete(self):
+        original = self.built_home()
+        data = self.docs / "lab/first/results.csv"
+        data.write_text("results")
+        self.assertEqual(self.plan_against(original), "deploy=true\n")
+        published = self.built_home()
+        data = data.rename(data.with_name("renamed.csv"))
+        self.assertEqual(self.plan_against(published), "deploy=true\n")
+        published = self.built_home()
+        data.unlink()
+        self.assertEqual(self.plan_against(published), "deploy=true\n")
+        self.assertEqual(self.plan_against(original), "deploy=false\n")
+
+    def test_unrelated_files_and_cloudflare_beacon_do_not_redeploy(self):
+        published = self.built_home()
+        (self.root / "README.md").write_text("New docs")
+        (self.docs / "lab/tools/index.html").write_text("<main>Updated tool</main>")
+        (self.docs / "lab/tools/data.csv").write_text("New data")
+        (self.docs / "lab/first/index.html").touch()
+        self.assertEqual(self.plan_against(published), "deploy=false\n")
+        beacon = b'<script src="https://static.cloudflareinsights.com/beacon.min.js"></script>'
+        injected = published.replace(b"</html>", beacon + b"</html>")
+        self.assertEqual(self.plan_against(injected), "deploy=false\n")
+
+    def test_missing_or_duplicated_marker_stops_planning(self):
+        source = self.home.read_text()
+        for replacement in ("", ASSET_MARKER * 2):
+            self.home.write_text(source.replace(ASSET_MARKER, replacement))
+            with self.assertRaisesRegex(ValueError, "benchmark-assets"):
+                self.command("plan")
+        self.open.assert_not_called()
 
     def test_only_cloudflare_analytics_can_differ_from_the_built_page(self):
         body = b"<body>028\n  </body>"
@@ -149,7 +228,7 @@ class Deployment(unittest.TestCase):
             ],
         )
         self.open.side_effect = lambda req, timeout: self.response(
-            self.home.read_bytes(), req.full_url
+            (public / "index.html").read_bytes(), req.full_url
         )
         with self.assertRaisesRegex(RuntimeError, "archive/nested/"):
             self.command("verify")
