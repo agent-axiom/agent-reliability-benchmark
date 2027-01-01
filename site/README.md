@@ -51,18 +51,44 @@ heading, a complete finding from `p#finding` or a shorter description,
 excluded. The reader chooses whether to post. No X credentials are required
 to build the site.
 
-Publish the lab page and its entries in `README.md` and `README.ru.md` as
-usual. Start each entry with a bold link to the public lab page, then a
-summary paragraph. On pushes to `main`, the **Sync README share buttons**
-workflow adds or refreshes the localized buttons below the summaries using
-the same English post and URL as the lab page.
+### Experiment entries in both READMEs
 
-The workflow checks both languages before pushing a single README-only
-commit with the built-in GitHub token. If either entry is missing, the
-check fails and nothing is committed. A push completing the missing entry
-triggers a fresh check. Unchanged READMEs produce no commit. The workflow
-does not post to X or use Buffer. To preview locally, run
-`python3 site/sync_readme_shares.py` followed by `python3 site/test_build_assets.py`.
+Publish a numbered `docs/lab/<slug>/index.html` on `main`. The **Sync README
+experiments** workflow fills missing entries in `README.md` and `README.ru.md`,
+newest first. No README edit is required. Include the usual
+`AGENT ANVIL / EXPERIMENT 029` badge or a title ending in `· Agent Anvil 029`.
+The number can also come from the Russian homepage navigation label.
+
+The generator uses the heading and the page's meta description, falling back
+to `p#finding` and then the first paragraph after the heading. It links the
+published cases, responses and results files when present. To supply Russian
+copy, add `data-ru` to the heading and description, for example
+
+```html
+<meta name="description" content="Compare three models." data-ru="Сравните три модели.">
+<h1 data-ru="Кто победил?">Who won?</h1>
+```
+
+The Russian homepage label can supply the title. Only missing Russian text
+requires translation. The runner downloads SHA-256-pinned
+[llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13880) and
+[Qwen3.5-4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) (about 2.7 GB)
+once per run and translates locally without an API key. Checks catch missing
+sentences and changed digits or percentages. They cannot guarantee the meaning
+of a translation. Edit either README to refine the copy. Subsequent runs keep
+existing titles, summaries and data links.
+
+The workflow refreshes both localized X buttons using the same English post
+and URL as the lab page. It checks both languages before pushing a single
+README-only commit. Invalid input or a failed translation stops publication.
+Correct the page or supply the missing copy and push again. Unchanged READMEs
+produce no commit. The workflow does not post to X or use Buffer.
+
+To preview locally, run `python3 site/sync_readme_shares.py --translate`
+(Python 3.11+, Linux x86-64 or macOS arm64) and `python3 site/test_build_assets.py`.
+Omit `--translate` to disallow downloads. Run `python3 site/test_readme_entries.py`
+for offline tests. To also test real translation on a temporary lab page, run
+the workflow manually with `test_translation` enabled. This skips the push.
 
 Use the repository's `wrangler.jsonc` with `npx wrangler dev` or
 `npx wrangler deploy`. Serving `docs/` directly or overriding the assets
