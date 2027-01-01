@@ -9,11 +9,30 @@ a{text-decoration:none}a:hover{text-decoration:underline}button:hover{color:var(
 .paid,.cta{background:var(--ink);border-radius:8px;color:white;padding:10px 16px}
 #lang{font:13px var(--mono);border:1px solid #bdcbc4;border-radius:6px;padding:8px}
 .hero,#pack{display:grid;grid-template-columns:1.55fr 1fr;gap:7%;align-items:center}
-.hero{padding:60px 0 52px}.label{display:flex;align-items:center;font:600 11px/1.6 var(--mono);letter-spacing:1px;color:var(--green)}
+.hero{padding:46px 0 40px}.label{display:flex;align-items:center;font:600 11px/1.6 var(--mono);letter-spacing:1px;color:var(--green)}
 i{display:inline-block;background:#13834e;height:8px;width:8px;border-radius:50%;margin-right:10px}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,6.1vw,79px);letter-spacing:-.065em;line-height:.98;margin:20px 0}
 h1 span{color:#1b995c}p{color:var(--faint)}.hero p{font-size:clamp(16px,1.3vw,19px);max-width:570px}
 .links,.audit a,.columns a{font-size:14px;font-weight:600;color:var(--green)}.links{margin-top:22px}
+#experiments{position:relative;border-block:1px solid var(--line);padding:19px 0;margin-bottom:36px;overflow-wrap:anywhere}
+.latest{margin-right:280px}
+.latest .label{text-transform:uppercase;margin-bottom:4px}
+.latest a{font-weight:650;font-size:20px;letter-spacing:-.4px;line-height:1.35}
+.latest a::after{content:" →";color:var(--green)}
+#experiments summary,#resources summary{width:fit-content;cursor:pointer;color:var(--green);font-size:14px;font-weight:600;padding:10px 0}
+#experiments summary{position:absolute;right:0;top:23px}
+summary:hover{text-decoration:underline}
+.experiment-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;margin-top:18px}
+.experiment-list a{display:flex;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:14px;font-weight:550;color:var(--green);font-variant-numeric:tabular-nums}
+#resources .links{margin:4px 0 20px;gap:12px 22px}
+@media(max-width:940px){.experiment-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .latest{margin-right:0}.latest a{font-size:18px}
+  #experiments{padding:16px 0 6px;margin-bottom:26px}
+  #experiments summary{position:static;margin-top:3px}
+  .experiment-list{margin-top:6px}
+}
+@media(max-width:580px){.experiment-list{grid-template-columns:minmax(0,1fr)}}
 aside,#pack{background-color:#102d29;color:#fff;border-radius:20px;padding:32px}
 aside{background-image:radial-gradient(#294740 1px,transparent 1px);background-size:16px 16px}
 aside .label,#pack .label{color:#a7f2c0;justify-content:space-between}

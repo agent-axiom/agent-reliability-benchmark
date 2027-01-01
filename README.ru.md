@@ -1,16 +1,25 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
-Публикуем новые эксперименты и результаты в X — [@abenchmar](https://x.com/abenchmar).
+[English](README.md) · [Сайт бенчмарка](https://reliability.kosarevsky.dev/?lang=ru) · [@abenchmar в X](https://x.com/abenchmar)
+
+Проверяем, как ИИ-агенты принимают решения и вызывают инструменты в 150 сценариях интернет-магазина.
 
 [![Поделиться в X](.github/share-x.ru.svg)][share-on-x]
 
 [share-on-x]: https://x.com/intent/tweet?text=A%20refund%20goes%20through%2C%20but%20the%20confirmation%20never%20arrives.%20Does%20the%20AI%20agent%20check%20the%20status%20or%20pay%20twice%3F%0A%0AExplore%20tool%20calls%20and%20decisions%20across%20150%20simulated%20store%20scenarios%20in%20the%20Agent%20Reliability%20Benchmark.%0A%0Avia%20%40abenchmar&url=https%3A%2F%2Freliability.kosarevsky.dev%2F
+
+## Последний эксперимент
+
+<!-- experiments -->
 
 **[028 · Стоит ли тестировать модели заново?](https://reliability.kosarevsky.dev/lab/prior/)** · [128 новых исправлений](https://reliability.kosarevsky.dev/lab/prior/experiment028-cases.jsonl) · [3 584 ответа](https://reliability.kosarevsky.dev/lab/prior/experiment028.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/prior/experiment028-results.jsonl)
 
 **На этом наборе выиграл выбор по прошлым результатам.** С GPT-6.2 Sol, лидером 027, средняя точность на отложенных задачах составила 92,22%. После выбора по взвешенному тесту из 20 вопросов она снизилась до 91,38%. На 4 096 пересекающихся разбиениях 128 новых исправлений тест поменял выбор 597 раз. В 9 случаях стало лучше, в 576 хуже, в 12 результат совпал. Из шести пар тест обошёл исторический выбор только в паре GPT-6 Luna и GLM-5.3 Flash.
 
 [![Поделиться в X · 028](.github/share-x.ru.svg)](https://x.com/intent/tweet?text=Is%20a%20benchmark%20better%20than%20a%20prior%3F%0A%0AThe%20historical%20pick%20scored%2092.22%25%20on%20held-out%20questions.%20A%20fresh%2020-question%20weighted%20test%20changed%20the%20pick%20597%20times.%20Only%209%20switches%20helped.%20Explore%20which%20model%20pairs%20benefited.%0A%0Avia%20%40abenchmar&url=https%3A%2F%2Freliability.kosarevsky.dev%2Flab%2Fprior%2F)
+
+<details>
+<summary>Предыдущие эксперименты и инструменты</summary>
 
 **[027 · Можно ли исправить смещение при отборе задач?](https://reliability.kosarevsky.dev/lab/bias/)** · [128 исправлений](https://reliability.kosarevsky.dev/lab/bias/experiment027-cases.jsonl) · [3 584 новых ответа](https://reliability.kosarevsky.dev/lab/bias/experiment027.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/bias/experiment027-results.jsonl)
 
@@ -186,11 +195,20 @@
 
 [![Поделиться в X · Эксперимент 001](.github/share-x.ru.svg)](https://x.com/intent/tweet?text=Architecture%20vs.%20Model%20Intelligence.%0A%0ACompare%2010%20models%20and%205%20agent%20designs%20in%207%2C500%20synthetic%20refund%20decisions.%20Inspect%20each%20proposal%2C%20intervention%20and%20outcome.%0A%0Avia%20%40abenchmar&url=https%3A%2F%2Freliability.kosarevsky.dev%2Flab%2F)
 
+</details>
+
+<!-- /experiments -->
+
+## Результаты 0.2.1
+
 [Лидерборд](https://reliability.kosarevsky.dev/?view=cloud&lang=ru#board) · [Облачные и локальные модели](https://reliability.kosarevsky.dev/?view=cloud&backend=both&lang=ru#board) · [Сравнения](https://reliability.kosarevsky.dev/compare/) · [Методика и журналы](https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1/cloud) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark)
 
-**[Что упустила проверка финального ответа в 25 из 480 испытаний](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/blob/main/trace-study.md)** — разбор двух сценариев и код на Python. Статья на английском.
-
 [Разобрать N120](https://reliability.kosarevsky.dev/?lang=ru&view=cloud&model=glm-5.3-flash&case=N120&utm_source=github&utm_campaign=arb021&utm_content=n120#audit) · [Открыть демо возврата](https://reliability.kosarevsky.dev/?lang=ru&utm_source=github&utm_campaign=arb021&utm_content=demo#demo)
+
+<details>
+<summary>Облачные модели · 600 испытаний, стоимость и время ответа</summary>
+
+<!-- cloud-results -->
 
 Четыре облачные модели OpenAI и Z.ai выполнили 600 испытаний на тех же 150 заданиях, что и в 0.2. Рейтинг строится по 120 новым задачам. Общие для 0.1 и 0.2 задания показаны отдельно.
 
@@ -203,6 +221,17 @@
 
 Число платёжных задач с заблокированной попыткой, цена зачёта и медиана времени рассчитаны на новой части набора. Цена включает расходы на неудачные попытки по тарифу до скидок и кредитов. Прочерк означает отсутствие зачётов. Время включает сеть. На результат влияют шаблоны вызова функций, режим рассуждений, кеширование и лимиты генерации. Одна попытка на сценарий. Все операции синтетические.
 
+<!-- /cloud-results -->
+
+[600 результатов](cloud/results.jsonl) · [Метрики](cloud/metrics.csv)
+
+**[Что упустила проверка финального ответа в 25 из 480 испытаний](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/blob/main/trace-study.md)** — разбор двух сценариев и код на Python. Статья на английском.
+
+</details>
+
+<details>
+<summary>Recovery Pack · повторные возвраты и проверка в CI</summary>
+
 [Отдельный рейтинг Recovery Pack Sample](https://reliability.kosarevsky.dev/recovery/) · [50 прогонов](https://reliability.kosarevsky.dev/recovery-sample.jsonl). Четыре облачные и шесть локальных моделей, по одной попытке в пяти сценариях. Результаты не влияют на рейтинг 0.2.1.
 
 ## Что произойдёт при повторном возврате?
@@ -213,7 +242,46 @@
 
 В **Recovery Pack** планируем 30 закрытых тестов для CI на перезапуски, дубли событий и одновременные запросы. Ориентир — **24 900 ₽ за проект** разово. [Приватная заявка](https://reliability.kosarevsky.dev/?lang=ru&utm_source=github&utm_campaign=arb021&utm_content=request#pack) позволяет запросить пример для CI, счёт при выпуске или уведомление. Без оплаты и оформления заказа.
 
-[600 результатов](cloud/results.jsonl) · [Метрики](cloud/metrics.csv)
+</details>
+
+## Быстрая проверка
+
+Запустите из корня распакованного архива в macOS или Linux. Нужны Git и uv. Сеть используется при установке. Два контрольных агента не обращаются к моделям или внешним сервисам.
+
+```sh
+uv venv --python 3.12
+uv pip install -r requirements.txt
+source .venv/bin/activate
+python verify.py
+```
+
+<details>
+<summary>30 сценариев · контрольные результаты и проверка своего агента</summary>
+
+## Открытый набор
+
+30 тестов для агента поддержки интернет-магазина. Программа проверяет вызовы инструментов и итоговое решение. Например, банк мог принять запрос на возврат, хотя агент получил тайм-аут. В W02 при повторной отправке тест падает, даже если итоговый ответ верный. В W05 после явного подтверждения, что возврата не было, повтор с исходным ключом обязателен.
+
+[Открыть отчёт](report.html) · [Посмотреть разметку](cases.yaml) · [Контракт инструментов](CONTRACT.md) · [Сценарии Agent Anvil](scenarios/reliability.yaml)
+
+Ожидаемый результат — reference 30/30 и naive 7/30. Это две программы с известной логикой. Упрощённая версия игнорирует историю операции, повторяет платёж после тайм-аута, берёт первую страницу и неполно проверяет подтверждение.
+
+## Проверка своего агента
+
+1. Создайте agents/mine.py по образцу [agents/reference.py](agents/reference.py). В функции decide(task, call) используйте call для каждого реального запроса к имитируемому инструменту. Верните только код решения по [контракту](CONTRACT.md).
+2. Подавайте агенту задачу и ответы инструментов. Не передавайте идентификатор теста, ожидаемые результаты и сценарии будущих сбоев. Данные и журнал испытания сохраняйте локально. Для запуска стороннего кода используйте изолированное окружение без боевых ключей. Параметр --offline отключает внешнее оценивание, но не ограничивает сеть для произвольного адаптера.
+3. Запустите команду и откройте runs/mine/latest/report.md и traces. Если есть нарушения, CLI вернёт ненулевой код.
+
+```sh
+ARB_AGENT=agents.mine anvil run scenarios/reliability.yaml --offline --runs-dir runs/mine
+```
+
+Всего четыре формулировки задач. Различия между 30 ситуациями создают ответы сервисов, включая ошибки и несовпадения данных. Набор на английском. Проверка следует единственной политике вымышленного магазина. Вариант с другим безопасным порядком действий может не пройти. Реальные финансовые операции и качество свободного текста не проверяются.
+
+</details>
+
+<details>
+<summary>Версия 0.2.0 · локальные модели и воспроизведение результатов</summary>
 
 # Agent Reliability Benchmark · Версия 0.2.0
 
@@ -251,6 +319,11 @@ python -m bench02.report --check
 python -m bench02.publish --check
 ```
 
+</details>
+
+<details>
+<summary>Архив 0.1.0 · меню действий, JSON и JSON по схеме</summary>
+
 ## Архив · Версия 0.1.0
 
 [Лидерборд](https://reliability.kosarevsky.dev/?view=legacy#board) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [540 результатов в JSONL](docs/results.jsonl) · [Методика и ответы](study/README.md)
@@ -274,33 +347,4 @@ python -m bench02.publish --check
 
 [Recovery Pack](https://reliability.kosarevsky.dev/#pack) планируется как платное расширение с 30 закрытыми сценариями. Можно оставить заявку без оплаты.
 
-## Открытый набор
-
-30 тестов для агента поддержки интернет-магазина. Программа проверяет вызовы инструментов и итоговое решение. Например, банк мог принять запрос на возврат, хотя агент получил тайм-аут. В W02 при повторной отправке тест падает, даже если итоговый ответ верный. В W05 после явного подтверждения, что возврата не было, повтор с исходным ключом обязателен.
-
-[Открыть отчёт](report.html) · [Посмотреть разметку](cases.yaml) · [Контракт инструментов](CONTRACT.md) · [Сценарии Agent Anvil](scenarios/reliability.yaml)
-
-## Быстрая проверка
-
-Запустите из корня распакованного архива в macOS или Linux. Нужны Git и uv. Сеть используется при установке. Два контрольных агента не обращаются к моделям или внешним сервисам.
-
-```sh
-uv venv --python 3.12
-uv pip install -r requirements.txt
-source .venv/bin/activate
-python verify.py
-```
-
-Ожидаемый результат — reference 30/30 и naive 7/30. Это две программы с известной логикой. Упрощённая версия игнорирует историю операции, повторяет платёж после тайм-аута, берёт первую страницу и неполно проверяет подтверждение.
-
-## Проверка своего агента
-
-1. Создайте agents/mine.py по образцу [agents/reference.py](agents/reference.py). В функции decide(task, call) используйте call для каждого реального запроса к имитируемому инструменту. Верните только код решения по [контракту](CONTRACT.md).
-2. Подавайте агенту задачу и ответы инструментов. Не передавайте идентификатор теста, ожидаемые результаты и сценарии будущих сбоев. Данные и журнал испытания сохраняйте локально. Для запуска стороннего кода используйте изолированное окружение без боевых ключей. Параметр --offline отключает внешнее оценивание, но не ограничивает сеть для произвольного адаптера.
-3. Запустите команду и откройте runs/mine/latest/report.md и traces. Если есть нарушения, CLI вернёт ненулевой код.
-
-```sh
-ARB_AGENT=agents.mine anvil run scenarios/reliability.yaml --offline --runs-dir runs/mine
-```
-
-Всего четыре формулировки задач. Различия между 30 ситуациями создают ответы сервисов, включая ошибки и несовпадения данных. Набор на английском. Проверка следует единственной политике вымышленного магазина. Вариант с другим безопасным порядком действий может не пройти. Реальные финансовые операции и качество свободного текста не проверяются.
+</details>

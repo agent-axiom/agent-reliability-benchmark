@@ -51,11 +51,13 @@ heading, a complete finding from `p#finding` or a shorter description,
 excluded. The reader chooses whether to post. No X credentials are required
 to build the site.
 
-### Experiment entries in both READMEs
+### Experiment links on the homepage and in both READMEs
 
-Publish a numbered `docs/lab/<slug>/index.html` on `main`. The **Sync README
-experiments** workflow fills missing entries in `README.md` and `README.ru.md`,
-newest first. No README edit is required. Include the usual
+Publish a numbered `docs/lab/<slug>/index.html` on `main`. The **Sync homepage
+and README experiments** workflow updates `docs/index.html`, `README.md` and
+`README.ru.md` in one commit. All three show the highest experiment number
+first and keep earlier entries in a collapsed archive. No manual entry is
+required. Include the usual
 `AGENT ANVIL / EXPERIMENT 029` badge or a title ending in `· Agent Anvil 029`.
 The number can also come from the Russian homepage navigation label.
 
@@ -69,8 +71,13 @@ copy, add `data-ru` to the heading and description, for example
 <h1 data-ru="Кто победил?">Who won?</h1>
 ```
 
-The Russian homepage label can supply the title. Only missing Russian text
-requires translation. The runner downloads SHA-256-pinned
+The homepage keeps existing short labels in both languages. A new link uses
+the lab heading and its `data-ru` or the Russian title prepared for the README.
+Wrangler builds the same index from the published lab pages, even when run
+before the workflow completes. In that case it translates missing titles
+during the build. The workflow itself does not deploy the Worker.
+
+Only missing Russian text requires translation. The runner downloads SHA-256-pinned
 [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13880) and
 [Qwen3.5-4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) (about 2.7 GB)
 once per run and translates locally without an API key. Checks catch missing
@@ -78,11 +85,13 @@ sentences and changed digits or percentages. They cannot guarantee the meaning
 of a translation. Edit either README to refine the copy. Subsequent runs keep
 existing titles, summaries and data links.
 
-The workflow refreshes both localized X buttons using the same English post
-and URL as the lab page. It checks both languages before pushing a single
-README-only commit. Invalid input or a failed translation stops publication.
-Correct the page or supply the missing copy and push again. Unchanged READMEs
-produce no commit. The workflow does not post to X or use Buffer.
+Keep the paired `<!-- experiments -->` and `<!-- /experiments -->` markers
+in all three files. The generator moves the README archive boundary as new
+entries arrive and refreshes the localized X buttons using the lab page's
+English post and URL. The cloud release generator updates only the separate
+`cloud-results` blocks in both READMEs. Invalid input or a failed translation
+stops the sync before it can commit. Unchanged files produce no commit.
+The workflow does not post to X or use Buffer.
 
 To preview locally, run `python3 site/sync_readme_shares.py --translate`
 (Python 3.11+, Linux x86-64 or macOS arm64) and `python3 site/test_build_assets.py`.

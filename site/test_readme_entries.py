@@ -5,7 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_assets import HOME_URL
+from build_assets import HOME_URL, build
+from lab_pages import START, END
 from sync_readme_shares import sync_readmes
 from translate_ru import translate, validate
 
@@ -31,6 +32,65 @@ class NewEntries(unittest.TestCase):
             f"<div>AGENT ANVIL / EXPERIMENT {number}</div>{body}"
         )
         return folder
+
+    def test_homepage_and_readme_archives_rotate_together(self):
+        home = self.docs / "index.html"
+        home.write_text(f"<header>Brand</header>{START}\n{END}<footer>Links</footer>")
+        for path in self.en, self.ru:
+            path.write_text(f"{self.header}{START}\n\n{END}\n\n## Archive\n")
+        self.lab(
+            "old", "029", '<h1 data-ru="Что?">What?</h1><p data-ru="Ответ.">Answer.</p>'
+        )
+        sync_readmes(self.root)
+        self.assertNotIn("<details>", home.read_text())
+        self.ru.write_text(self.ru.read_text().replace("Ответ.", "Ручная правка."))
+        self.lab("new/demo", "031", "<h1>Can A &amp; B tie?</h1><p>They tied.</p>")
+        self.lab(
+            "mid", "030", '<h1 data-ru="Зачем?">Why?</h1><p data-ru="Цель.">Goal.</p>'
+        )
+
+        def translate(parts):
+            self.assertEqual(parts, ["Can A & B tie?", "They tied."])
+            return ['Возможна ли "ничья" между A и B?', "Ничья."]
+
+        sync_readmes(self.root, translate)
+        for path in home, self.en, self.ru:
+            current, rest = path.read_text().split("<details>")
+            self.assertIn("031 · ", current)
+            self.assertNotIn("030 · ", current)
+            self.assertNotIn("031 · ", rest)
+            self.assertLess(rest.index("030 · "), rest.index("029 · "))
+            self.assertLess(rest.index("029 · "), rest.index("</details>"))
+            self.assertLess(rest.index("</details>"), rest.index(END))
+        self.assertIn("Ручная правка.", self.ru.read_text())
+        self.assertIn("031 · Возможна ли &quot;ничья&quot;", home.read_text())
+        self.assertIn("031 · Can A &amp; B tie?", home.read_text())
+        self.assertIn("Предыдущие эксперименты (2)", home.read_text())
+        self.assertEqual(home.read_text().count('href="lab/new/demo/"'), 1)
+        paths = (home, self.en, self.ru)
+        before = [p.read_bytes() for p in paths]
+        sync_readmes(self.root)
+        self.assertEqual(before, [p.read_bytes() for p in paths])
+        output = self.root / "public"
+        build(self.docs, output)
+        self.assertEqual(home.read_bytes(), (output / "index.html").read_bytes())
+
+    def test_build_before_sync_adds_bilingual_link_without_touching_source(self):
+        home = self.docs / "index.html"
+        source = START + "\n" + END
+        home.write_text(source)
+        self.lab("demo", "029", "<h1>Who won?</h1><p>Result.</p>")
+        output = self.root / "public"
+        build(self.docs, output, lambda parts: ["Кто победил?"])
+        self.assertIn(
+            'data-ru="029 · Кто победил?">029 · Who won?</a>',
+            (output / "index.html").read_text(),
+        )
+        self.assertEqual(home.read_text(), source)
+        home.write_text(START)
+        with self.assertRaisesRegex(ValueError, "experiment markers"):
+            sync_readmes(self.root, lambda parts: ["Кто победил?", "Результат."])
+        self.assertEqual(self.en.read_text(), self.header + "## Archive\n")
 
     def test_pages_alone_insert_both_languages_in_order_and_keep_manual_edits(self):
         old = self.lab(
@@ -195,6 +255,8 @@ class NewEntries(unittest.TestCase):
         os.getenv("TEST_TRANSLATION") == "true", "manual translation check"
     )
     def test_runner_translation(self):
+        home = self.docs / "index.html"
+        home.write_text(f"{START}\n{END}")
         self.lab(
             "temporary",
             "029",
@@ -208,6 +270,8 @@ class NewEntries(unittest.TestCase):
         self.assertRegex(result, r"17.*24")
         self.assertIn("Поделиться в X · 029", result)
         self.assertIn("The agent passed 17 of 24 tests.", self.en.read_text())
+        self.assertRegex(home.read_text(), r'data-ru="029 · [^"]*[А-Яа-я]')
+        self.assertIn("029 · Can an agent recover after a timeout?", home.read_text())
 
 
 if __name__ == "__main__":

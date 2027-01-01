@@ -1,14 +1,13 @@
-"""Fill missing lab entries and refresh their X buttons in both root READMEs."""
+"""Sync the homepage index, both README archives and their share buttons."""
 
 import argparse
 import re
 import tempfile
-from html import escape
-from html.parser import HTMLParser
+from html import escape, unescape
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
 
-from build_assets import HOME_URL, ROOT, LabPage, share_intent
+from build_assets import ROOT, render_index
+from lab_pages import END, HOME_URL, NUMBER, START, lab_pages, split_index
 from translate_ru import translate, validate
 
 ENTRY = re.compile(
@@ -19,111 +18,44 @@ BUTTON = re.compile(
 )
 
 
-NUMBER = re.compile(r"^(?:(?:Experiment|Эксперимент)\s+)?(\d{3,})\s*·\s*(.+)$", re.I)
-TITLE_ID = re.compile(r"\s*[·|—-]\s*(?:Agent Anvil|Experiment)\s+(\d{3,})$", re.I)
+def description(page, russian, translator, need_title):
+    title = page.title
+    keys = ("description", "finding", "intro")
+    summary = next(
+        (value for value in map(page.field, keys) if value and value != title), ""
+    )
+    if not summary or (need_title and not title):
+        raise ValueError(f"Missing title or description on {page.url}")
+    if not russian:
+        return title, summary
+
+    ru_title = page.field("h1-ru") or page.ru_label
+    ru_summary = next(filter(None, (page.field(k + "-ru") for k in keys)), "")
+    parts = [title] if need_title and not ru_title else []
+    if not ru_summary:
+        parts += re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", summary)
+    if parts:
+        if not translator:
+            raise ValueError(f"Use --translate or supply data-ru on {page.url}")
+        result = translator(parts)
+        validate(parts, result)
+        if need_title and not ru_title:
+            ru_title, *result = result
+        ru_summary = ru_summary or " ".join(result)
+    return ru_title, ru_summary
 
 
-class HomeLabels(HTMLParser):
-    def __init__(self, path):
-        super().__init__()
-        self.labels = {}
-        if path.is_file():
-            self.feed(path.read_text(encoding="utf-8"))
-            self.close()
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == "a" and attrs.get("href") and attrs.get("data-ru"):
-            url = urlsplit(urljoin(HOME_URL, attrs["href"]))
-            label = attrs["data-ru"].rstrip(" →↗")
-            if (
-                url.netloc == urlsplit(HOME_URL).netloc
-                and url.path.startswith("/lab/")
-                and re.search("[А-Яа-яЁё]", label)
-                and not re.search(r"@|://|www\.", label, re.I)
-            ):
-                self.labels[HOME_URL + url.path.lstrip("/")] = label
-
-
-class Experiment(LabPage):
-    """Only use identifiers from the experiment header, title or home navigation."""
-
-    def __init__(self, path, docs, labels):
-        self.ids = set()
-        super().__init__(path.read_text(encoding="utf-8"))
-        self.folder = path.parent
-        text, self.url = self.share_post(path.relative_to(docs))
-        self.intent = share_intent(text, self.url)
-        self.ru_label = labels.get(self.url, "")
-        title = TITLE_ID.search(self.field("title"))
-        if title:
-            self.ids.add(title[1])
-        label = NUMBER.match(self.ru_label)
-        if label:
-            self.ids.add(label[1])
-            self.ru_label = label[2]
-        if len(self.ids) > 1:
-            raise ValueError(
-                f"Conflicting experiment numbers in {path}: {sorted(self.ids)}"
-            )
-        self.number = next(iter(self.ids), None)
-
-    def handle_data(self, data):
-        super().handle_data(data)
-        if not self.inert_depth:
-            badge = re.fullmatch(
-                r"\s*Agent Anvil(?:\s+Lab)?\s*/\s*Experiment\s+(\d{3,})\s*", data, re.I
-            )
-            if badge:
-                self.ids.add(badge[1])
-
-    def handle_starttag(self, tag, attrs):
-        super().handle_starttag(tag, attrs)
-        attrs = dict(attrs)
-        if self.inert_depth or not re.search("[А-Яа-яЁё]", attrs.get("data-ru") or ""):
-            return
-        if tag == "meta" and (attrs.get("name") or "").lower() == "description":
-            self.copy["description-ru"] = [attrs["data-ru"]]
-        elif tag in ("h1", "p") and self.capture:
-            self.copy[self.capture + "-ru"] = [attrs["data-ru"]]
-
-    def description(self, russian, translator, need_title):
-        title = self.field("h1") or TITLE_ID.sub("", self.field("title"))
-        keys = ("description", "finding", "intro")
-        summary = next(
-            (value for value in map(self.field, keys) if value and value != title), ""
-        )
-        if not summary or (need_title and not title):
-            raise ValueError(f"Missing title or description on {self.url}")
-        if not russian:
-            return title, summary
-
-        ru_title = self.field("h1-ru") or self.ru_label
-        ru_summary = next(filter(None, (self.field(k + "-ru") for k in keys)), "")
-        parts = [title] if need_title and not ru_title else []
-        if not ru_summary:
-            parts += re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", summary)
-        if parts:
-            if not translator:
-                raise ValueError(f"Use --translate or supply data-ru on {self.url}")
-            result = translator(parts)
-            validate(parts, result)
-            if need_title and not ru_title:
-                ru_title, *result = result
-            ru_summary = ru_summary or " ".join(result)
-        return ru_title, ru_summary
-
-    def heading(self, title, russian):
-        heading = f"**[{self.number} · {markdown(title)}]({self.url})**"
-        for suffix, en, ru in (
-            ("-cases.jsonl", "Cases", "Задачи"),
-            (".jsonl", "Responses", "Ответы"),
-            ("-results.jsonl", "Results", "Результаты"),
-        ):
-            filename = f"experiment{self.number}{suffix}"
-            if (self.folder / filename).is_file():
-                heading += f" · [{ru if russian else en}]({self.url}{filename})"
-        return heading
+def heading(page, title, russian):
+    heading = f"**[{page.number} · {markdown(title)}]({page.url})**"
+    for suffix, en, ru in (
+        ("-cases.jsonl", "Cases", "Задачи"),
+        (".jsonl", "Responses", "Ответы"),
+        ("-results.jsonl", "Results", "Результаты"),
+    ):
+        filename = f"experiment{page.number}{suffix}"
+        if (page.folder / filename).is_file():
+            heading += f" · [{ru if russian else en}]({page.url}{filename})"
+    return heading
 
 
 def markdown(text):
@@ -141,7 +73,7 @@ def has_summary(block):
 
 def fill_entries(source, pages, russian, translator):
     body = source.rstrip("\n")
-    blocks = body.split("\n\n")
+    blocks = body.split("\n\n") if body else []
     entries = {}
     numbered = {}
     for i, block in enumerate(blocks):
@@ -172,7 +104,7 @@ def fill_entries(source, pages, russian, translator):
         if end < len(blocks) and has_summary(blocks[end]):
             end += 1
         else:
-            _, summary = pages[url].description(russian, translator, False)
+            _, summary = description(pages[url], russian, translator, False)
             additions.setdefault(end, []).append(markdown(summary))
         if end < len(blocks) and BUTTON.fullmatch(blocks[end]):
             end += 1
@@ -183,12 +115,12 @@ def fill_entries(source, pages, russian, translator):
             raise ValueError(f"Missing experiment number for {page.url}")
         if page.number in numbered:
             raise ValueError(f"Duplicate experiment {page.number}")
-        title, summary = page.description(russian, translator, True)
+        title, summary = description(page, russian, translator, True)
         slot = next(
             (n for num, n in numbered.items() if int(num) < int(page.number)), end
         )
         additions.setdefault(slot, []).extend(
-            [page.heading(title, russian), markdown(summary)]
+            [heading(page, title, russian), markdown(summary)]
         )
     for i in sorted(additions, reverse=True):
         blocks[i:i] = additions[i]
@@ -224,20 +156,10 @@ def update(source, links, label, image):
 
 def sync_readmes(root, translator=None):
     docs = root / "docs"
-    labels = HomeLabels(docs / "index.html").labels
-    pages = {}
-    numbers = set()
-    for path in sorted((docs / "lab").rglob("index.html")):
-        if path.is_symlink() or not path.resolve().is_relative_to(docs.resolve()):
-            raise ValueError(f"Unsafe lab path: {path}")
-        page = Experiment(path, docs, labels)
-        if page.number in numbers:
-            raise ValueError(f"Duplicate experiment {page.number}")
-        if page.number:
-            numbers.add(page.number)
-        pages[page.url] = page
+    pages = lab_pages(docs)
     links = {url: page.intent for url, page in pages.items()}
     changes = {}
+    ru_titles = {}
     for name, label, image in (
         ("README.md", "Share on X", ".github/share-x.svg"),
         ("README.ru.md", "Поделиться в X", ".github/share-x.ru.svg"),
@@ -246,12 +168,51 @@ def sync_readmes(root, translator=None):
         if path.is_symlink():
             raise ValueError(f"Unsafe README path: {path}")
         source = path.read_text(encoding="utf-8")
-        filled = fill_entries(source, pages, name == "README.ru.md", translator)
+        russian = name == "README.ru.md"
+        marked = START in source or END in source
+        body = source
+        if marked:
+            before, body, after = split_index(source)
+            # Reposition the archive boundary each time a newer page is published.
+            body = re.sub(r"(?m)^<details>\n<summary>[^<]+</summary>\n\n", "", body)
+            body = body.strip().removesuffix("</details>").strip()
+            if "<details" in body or "</details>" in body:
+                raise ValueError(f"Unexpected archive structure in {path}")
+        filled = fill_entries(body, pages, russian, translator)
         result = update(filled, links, label, image)
+        if russian:
+            for block in result.split("\n\n"):
+                entry = ENTRY.match(block)
+                if (
+                    entry
+                    and (title := NUMBER.match(entry[1]))
+                    and re.search("[А-Яа-яЁё]", title[2])
+                ):
+                    ru_titles[entry[2]] = unescape(title[2])
+        if marked:
+            blocks = result.split("\n\n")
+            starts = [i for i, block in enumerate(blocks) if ENTRY.match(block)]
+            if len(starts) > 1:
+                summary = (
+                    "Предыдущие эксперименты и инструменты"
+                    if russian
+                    else "Previous experiments and tools"
+                )
+                blocks.insert(starts[1], f"<details>\n<summary>{summary}</summary>")
+                blocks.append("</details>")
+            result = "\n\n".join([before, *blocks, after])
         if result != source:
             changes[path] = result
 
-    # Parse both languages before changing either file.
+    homepage = docs / "index.html"
+    if homepage.is_file():
+        source = homepage.read_text(encoding="utf-8")
+        if START in source or END in source:
+            result = render_index(source, pages, ru_titles, translator)
+            if source != result:
+                changes[homepage] = result
+
+    # Validate all three documents before changing any of them.
     for path, result in changes.items():
         path.write_text(result, encoding="utf-8")
 

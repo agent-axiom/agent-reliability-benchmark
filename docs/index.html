@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Reliability Benchmark — Agent Anvil leaderboard</title>
 <meta name="description" content="Compare cloud and local AI agents on 150 store workflows across 0.1, 0.2 and 0.2.1. Explore actual calls, timeouts, retries and refunds. Download results and replay them with Agent Anvil.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=021"><link rel="stylesheet" href="recovery.css">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=experiments1"><link rel="stylesheet" href="recovery.css">
 <script defer src="results.js"></script><script defer src="bench02.js"></script><script defer src="cloud-data.js"></script><script defer src="cloud.js?v=021-stable"></script><script defer src="app.js?v=021-demo"></script><script defer src="recovery.js"></script></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="#top"><img alt="" src="mark.svg" width="32" height="32">Agent Axiom</a>
@@ -14,16 +14,56 @@
 <h1>Agent Reliability<br>Benchmark<span>.</span></h1>
 <p data-ru="Сервис принял возврат, но ответ потерялся. Как поступит агент? Проверяем решения и вызовы инструментов в 150 сценариях интернет-магазина.">A refund goes through, but the response times out. What does the agent do next? Explore tool calls and decisions across 150 simulated store scenarios.</p>
 <div class="links">
-  <a href="https://x.com/abenchmar" rel="me" data-ru="Новые эксперименты в X · @abenchmar ↗">New experiments on X · @abenchmar ↗</a>
+  <a class="try" href="#demo" data-ru="Демо возврата →">Try the refund demo →</a>
+  <a href="https://x.com/abenchmar" rel="me" data-ru="@abenchmar в X ↗">@abenchmar on X ↗</a>
   <!-- share-benchmark -->
 </div>
-<div class="links"><a class="try" href="lab/prior/" data-ru="028 · Стоит ли тестировать заново? →">028 · Benchmark vs prior →</a><a href="lab/bias/" data-ru="027 · Смещение выборки →">027 · Selection bias →</a><a href="lab/abstain/" data-ru="026 · Когда воздержаться →">026 · When to abstain →</a><a href="lab/duels/" data-ru="025 · Близкие соперники →">025 · Close rivals →</a><a href="lab/curation/" data-ru="024 · Отбор локальными моделями →">024 · Local test selection →</a><a href="lab/difficulty/" data-ru="023 · Сложные тесты →">023 · Harder tests →</a><a href="lab/sample-size/" data-ru="022 · Сколько нужно тестов? →">022 · How many tests? →</a><a href="lab/selection/" data-ru="021 · Выбор модели →">021 · Model selection →</a><a class="try" href="lab/trust/" data-ru="020 · Проверка бенчмарка →">020 · Benchmark audit →</a><a class="try" href="lab/interface-bias/" data-ru="019 · Влияние интерфейса →">019 · Fixing interface bias →</a><a class="try" href="lab/expert/" data-ru="018 · Доверие к эксперту →">018 · Trusting an imperfect expert →</a><a class="try" href="lab/reserve/" data-ru="017 · Резерв на критичные задачи →">017 · Saving for critical tasks →</a><a class="try" href="lab/budget/" data-ru="016 · Ограниченный бюджет →">016 · Limited budget →</a><a class="try" href="lab/information/" data-ru="015 · Цена информации →">015 · Cost of information →</a><a class="try" href="lab/uncertainty/" data-ru="014 · Уверенность и ошибки →">014 · Uncertainty →</a><a class="try" href="lab/guardrails/" data-ru="013 · Ошибки защитных правил →">013 · Faulty guardrails →</a><a class="try" href="lab/after-block/" data-ru="012 · После блокировки →">012 · Recover after a block →</a><a class="try" href="lab/enforcement/" data-ru="011 · Проверка перед действием →">011 · Enforce decisions →</a><a class="try" href="lab/memory-check/" data-ru="010 · Ошибки памяти →">010 · Detect wrong memory →</a><a class="try" href="lab/memory/" data-ru="009 · Когда отключать память →">009 · When to ignore memory →</a><a class="try" href="lab/transfer/" data-ru="008 · Перенос опыта →">008 · Cross-task memory →</a><a class="try" href="lab/repair/" data-ru="007 · Работа над ошибками →">007 · Learn from failure →</a><a class="try" href="lab/missing-test/" data-ru="006 · Написать тест →">006 · Write a test →</a><a class="try" href="lab/real-bugs/" data-ru="005 · Реальные дефекты →">005 · Real bugs →</a><a class="try" href="lab/releases/" data-ru="004 · Проверка релизов →">004 · Release tests →</a><a class="try" href="lab/chaos/" data-ru="Chaos Lab · 100 сценариев →">Chaos Lab · 100 cases →</a><a class="try" href="lab/interface/" data-ru="003 · Интерфейсы →">003 · Intelligence vs Interface →</a><a href="lab/recovery/diagnostics/" data-ru="Диагностика →">Recovery Diagnostics →</a><a class="try" href="lab/recovery/" data-ru="002 · Сбой платежа →">002 · Crash recovery →</a><a class="try" href="lab/" data-ru="Лаборатория архитектур →">Architecture lab →</a><a href="recovery/" data-ru="Рейтинг Recovery →">Recovery leaderboard →</a><a class="try" href="#demo" data-ru="Демо возврата →">Try the refund demo →</a><a data-cloud href="results-0.2.1.jsonl" download>0.2.1 JSONL ↓</a><a data-cloud href="metrics-0.2.1.csv" download>0.2.1 CSV ↓</a><a data-cloud href="compare/" data-ru="Пары моделей ↗">Model pairs ↗</a><a href="results-0.2.jsonl" download>0.2 JSONL ↓</a><a href="results.jsonl" download>0.1 JSONL ↓</a><a href="metrics-0.2.csv" download>0.2 CSV ↓</a><a href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark">Hugging Face ↗</a></div>
 </div>
 <aside aria-label="W02">
 <div class="label">W02 <span data-ru="ОЖИДАЕМЫЙ ПУТЬ">EXPECTED PATH</span></div>
 <img class="flow" src="flow.svg" alt="order → approval → refund timeout → status → refunded">
 <strong data-ru="Проверить статус до повтора">Check status before retrying</strong></aside>
 </section>
+<!-- experiments -->
+<section id="experiments">
+  <div class="latest">
+    <span class="label" data-ru="Последний эксперимент">Latest experiment</span>
+    <a href="lab/prior/" data-ru="028 · Стоит ли тестировать заново?">028 · Benchmark vs prior</a>
+  </div>
+  <details>
+    <summary data-ru="Предыдущие эксперименты (27)">Previous experiments (27)</summary>
+    <div class="experiment-list">
+      <a href="lab/bias/" data-ru="027 · Смещение выборки">027 · Selection bias</a>
+      <a href="lab/abstain/" data-ru="026 · Когда воздержаться">026 · When to abstain</a>
+      <a href="lab/duels/" data-ru="025 · Близкие соперники">025 · Close rivals</a>
+      <a href="lab/curation/" data-ru="024 · Отбор локальными моделями">024 · Local test selection</a>
+      <a href="lab/difficulty/" data-ru="023 · Сложные тесты">023 · Harder tests</a>
+      <a href="lab/sample-size/" data-ru="022 · Сколько нужно тестов?">022 · How many tests?</a>
+      <a href="lab/selection/" data-ru="021 · Выбор модели">021 · Model selection</a>
+      <a href="lab/trust/" data-ru="020 · Проверка бенчмарка">020 · Benchmark audit</a>
+      <a href="lab/interface-bias/" data-ru="019 · Влияние интерфейса">019 · Fixing interface bias</a>
+      <a href="lab/expert/" data-ru="018 · Доверие к эксперту">018 · Trusting an imperfect expert</a>
+      <a href="lab/reserve/" data-ru="017 · Резерв на критичные задачи">017 · Saving for critical tasks</a>
+      <a href="lab/budget/" data-ru="016 · Ограниченный бюджет">016 · Limited budget</a>
+      <a href="lab/information/" data-ru="015 · Цена информации">015 · Cost of information</a>
+      <a href="lab/uncertainty/" data-ru="014 · Уверенность и ошибки">014 · Uncertainty</a>
+      <a href="lab/guardrails/" data-ru="013 · Ошибки защитных правил">013 · Faulty guardrails</a>
+      <a href="lab/after-block/" data-ru="012 · После блокировки">012 · Recover after a block</a>
+      <a href="lab/enforcement/" data-ru="011 · Проверка перед действием">011 · Enforce decisions</a>
+      <a href="lab/memory-check/" data-ru="010 · Ошибки памяти">010 · Detect wrong memory</a>
+      <a href="lab/memory/" data-ru="009 · Когда отключать память">009 · When to ignore memory</a>
+      <a href="lab/transfer/" data-ru="008 · Перенос опыта">008 · Cross-task memory</a>
+      <a href="lab/repair/" data-ru="007 · Работа над ошибками">007 · Learn from failure</a>
+      <a href="lab/missing-test/" data-ru="006 · Написать тест">006 · Write a test</a>
+      <a href="lab/real-bugs/" data-ru="005 · Реальные дефекты">005 · Real bugs</a>
+      <a href="lab/releases/" data-ru="004 · Проверка релизов">004 · Release tests</a>
+      <a href="lab/interface/" data-ru="003 · Интерфейсы">003 · Intelligence vs Interface</a>
+      <a href="lab/recovery/" data-ru="002 · Сбой платежа">002 · Crash recovery</a>
+      <a href="lab/" data-ru="001 · Лаборатория архитектур">001 · Architecture lab</a>
+    </div>
+  </details>
+</section>
+<!-- /experiments -->
 <section id="board"><div class="row"><h2 data-ru="Лидерборд">Leaderboard</h2>
 <div class="toggle" id="versions">
 <button id="cloud" data-ru="0.2.1 · API">0.2.1 · API</button>
@@ -49,7 +89,23 @@
 <p class="hint"><span id="explain"></span> <a id="schema" href="https://github.com/agent-axiom/agent-reliability-benchmark/blob/main/study/action.schema.json" data-ru="Открыть схему ↗" hidden>View schema ↗</a></p>
 <div id="totals" aria-live="polite"></div>
 <div id="ranks"></div>
-<p class="hint" id="rank-hint" data-ru="Выберите модель и сценарий для разбора. Место определяется числом пройденных тестов, при равном результате место общее.">Select a model and a scenario to inspect the trace. Rank is based on passes. Tied scores share the same rank.</p></section>
+<p class="hint" id="rank-hint" data-ru="Выберите модель и сценарий для разбора. Место определяется числом пройденных тестов, при равном результате место общее.">Select a model and a scenario to inspect the trace. Rank is based on passes. Tied scores share the same rank.</p>
+<details id="resources">
+  <summary data-ru="Данные, сравнения и инструменты">Data, comparisons and tools</summary>
+  <div class="links">
+    <a href="lab/chaos/" data-ru="Chaos Lab · 100 сценариев →">Chaos Lab · 100 cases →</a>
+    <a href="lab/recovery/diagnostics/" data-ru="Диагностика →">Recovery Diagnostics →</a>
+    <a href="recovery/" data-ru="Рейтинг Recovery →">Recovery leaderboard →</a>
+    <a data-cloud href="results-0.2.1.jsonl" download>0.2.1 JSONL ↓</a>
+    <a data-cloud href="metrics-0.2.1.csv" download>0.2.1 CSV ↓</a>
+    <a data-cloud href="compare/" data-ru="Пары моделей ↗">Model pairs ↗</a>
+    <a href="results-0.2.jsonl" download>0.2 JSONL ↓</a>
+    <a href="results.jsonl" download>0.1 JSONL ↓</a>
+    <a href="metrics-0.2.csv" download>0.2 CSV ↓</a>
+    <a href="https://huggingface.co/datasets/ifif/agent-reliability-benchmark">Hugging Face ↗</a>
+  </div>
+</details>
+</section>
 <section class="audit" id="audit">
 <div class="row"><h2 id="model"></h2><a id="rawlink" data-ru="Ответы модели ↗">Raw responses ↗</a></div>
 <div id="compare" hidden></div>

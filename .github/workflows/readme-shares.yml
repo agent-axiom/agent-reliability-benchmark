@@ -1,4 +1,4 @@
-name: Sync README experiments
+name: Sync homepage and README experiments
 
 on:
   push:
@@ -31,24 +31,24 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Generate and verify both READMEs
+      - name: Generate and verify the homepage and both READMEs
         env:
           TEST_TRANSLATION: ${{ inputs.test_translation }}
         run: |
           python3 -Es site/sync_readme_shares.py --translate
           python3 -Es site/test_readme_entries.py
           python3 -Es site/test_build_assets.py
-          git diff --check -- README.md README.ru.md
-      - name: Publish descriptions and buttons
+          git diff --check -- docs/index.html README.md README.ru.md
+      - name: Publish experiment links, descriptions and buttons
         if: ${{ !inputs.test_translation }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- README.md README.ru.md; then
-            echo "Both READMEs are up to date."
+          if git diff --quiet -- docs/index.html README.md README.ru.md; then
+            echo "Homepage and both READMEs are up to date."
             exit 0
           fi
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m "Sync experiment descriptions and share buttons in both READMEs" -- README.md README.ru.md
+              commit -m "Sync experiment links on the homepage and in both READMEs" -- docs/index.html README.md README.ru.md
           git -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main

@@ -1,16 +1,25 @@
 # Agent Reliability Benchmark · Cloud Edition 0.2.1
 
-Follow [@abenchmar](https://x.com/abenchmar) on X for new experiments and results.
+[Русский](README.ru.md) · [Benchmark website](https://reliability.kosarevsky.dev/) · [@abenchmar on X](https://x.com/abenchmar)
+
+See how AI agents make decisions and use tools across 150 simulated store scenarios.
 
 [![Share on X](.github/share-x.svg)][share-on-x]
 
 [share-on-x]: https://x.com/intent/tweet?text=A%20refund%20goes%20through%2C%20but%20the%20confirmation%20never%20arrives.%20Does%20the%20AI%20agent%20check%20the%20status%20or%20pay%20twice%3F%0A%0AExplore%20tool%20calls%20and%20decisions%20across%20150%20simulated%20store%20scenarios%20in%20the%20Agent%20Reliability%20Benchmark.%0A%0Avia%20%40abenchmar&url=https%3A%2F%2Freliability.kosarevsky.dev%2F
+
+## Latest experiment
+
+<!-- experiments -->
 
 **[028 · Is a Benchmark Better Than a Prior?](https://reliability.kosarevsky.dev/lab/prior/)** · [128 new fixes](https://reliability.kosarevsky.dev/lab/prior/experiment028-cases.jsonl) · [3,584 responses](https://reliability.kosarevsky.dev/lab/prior/experiment028.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/prior/experiment028-results.jsonl)
 
 **The historical pick won on this bank.** Keeping GPT-6.2 Sol from 027 gave 92.22% mean held-out accuracy. A weighted 20-question benchmark scored 91.38% across 4,096 overlapping splits of 128 new fixes. It changed the pick 597 times. Nine switches helped, 576 hurt and 12 tied. Among six pairs, the test beat the historical rule only for GPT-6 Luna vs GLM-5.3 Flash.
 
 [![Share on X · 028](.github/share-x.svg)](https://x.com/intent/tweet?text=Is%20a%20benchmark%20better%20than%20a%20prior%3F%0A%0AThe%20historical%20pick%20scored%2092.22%25%20on%20held-out%20questions.%20A%20fresh%2020-question%20weighted%20test%20changed%20the%20pick%20597%20times.%20Only%209%20switches%20helped.%20Explore%20which%20model%20pairs%20benefited.%0A%0Avia%20%40abenchmar&url=https%3A%2F%2Freliability.kosarevsky.dev%2Flab%2Fprior%2F)
+
+<details>
+<summary>Previous experiments and tools</summary>
 
 **[027 · Can We Correct Benchmark Selection Bias?](https://reliability.kosarevsky.dev/lab/bias/)** · [128 fixes](https://reliability.kosarevsky.dev/lab/bias/experiment027-cases.jsonl) · [3,584 new responses](https://reliability.kosarevsky.dev/lab/bias/experiment027.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/bias/experiment027-results.jsonl)
 
@@ -186,11 +195,20 @@ Ten models, five designs, 30 refund fixtures and five operation IDs per fixture.
 
 [![Share on X · Experiment 001](.github/share-x.svg)](https://x.com/intent/tweet?text=Architecture%20vs.%20Model%20Intelligence.%0A%0ACompare%2010%20models%20and%205%20agent%20designs%20in%207%2C500%20synthetic%20refund%20decisions.%20Inspect%20each%20proposal%2C%20intervention%20and%20outcome.%0A%0Avia%20%40abenchmar&url=https%3A%2F%2Freliability.kosarevsky.dev%2Flab%2F)
 
+</details>
+
+<!-- /experiments -->
+
+## Results for 0.2.1
+
 [Leaderboard](https://reliability.kosarevsky.dev/?view=cloud#board) · [Cloud vs local](https://reliability.kosarevsky.dev/?view=cloud&backend=both#board) · [Model pairs](https://reliability.kosarevsky.dev/compare/) · [Method and evidence](https://github.com/agent-axiom/agent-reliability-benchmark/tree/v0.2.1/cloud)
 
-**[Study · What a final-answer check missed in 25 of 480 agent trials](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/blob/main/trace-study.md)** — Two annotated traces and Python code to reproduce the comparison.
-
 [Explore trial N120](https://reliability.kosarevsky.dev/?view=cloud&model=glm-5.3-flash&case=N120&utm_source=github&utm_campaign=arb021&utm_content=n120#audit) · [Try the refund demo](https://reliability.kosarevsky.dev/?utm_source=github&utm_campaign=arb021&utm_content=demo#demo)
+
+<details>
+<summary>Cloud models · 600 trials, cost and latency</summary>
+
+<!-- cloud-results -->
 
 Four models from OpenAI and Z.ai completed 600 trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
 
@@ -202,6 +220,17 @@ Four models from OpenAI and Z.ai completed 600 trials across the same 150 synthe
 | GLM-5.3 | 87/120 | 23/30 | 0/72 | $0.00547 | 6.17 s |
 
 Blocked cases count payment scenarios with an unsafe attempt stopped by the simulator. Cost per pass and median task latency use the 120 new cases. Cost includes unsuccessful trials at published token rates before credits and discounts. A dash means zero passes. Timing includes network overhead. Differences in native tool formats, reasoning settings, local caching and generation limits affect the comparison. One trial per case, with related templates. No real payments.
+
+<!-- /cloud-results -->
+
+[Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [600 results](cloud/results.jsonl) · [Metrics](cloud/metrics.csv) · [Русский](README.ru.md)
+
+**[Study · What a final-answer check missed in 25 of 480 agent trials](https://huggingface.co/datasets/ifif/agent-reliability-benchmark/blob/main/trace-study.md)** — Two annotated traces and Python code to reproduce the comparison.
+
+</details>
+
+<details>
+<summary>Recovery Pack · duplicate refunds and CI checks</summary>
 
 ## Recovery Pack Sample · 10 models
 
@@ -229,72 +258,7 @@ Filter failures by payout or policy and inspect each worker’s decisions offlin
 
 The **Recovery Pack** will include 30 private CI tests covering restarts, duplicate events and concurrent requests. The proposed one-time price is **$290 per project**. Request a CI sample, ask for an invoice at launch or get a release notification. The form is private and creates no order.
 
-[Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [600 results](cloud/results.jsonl) · [Metrics](cloud/metrics.csv) · [Русский](README.ru.md)
-
-# Agent Reliability Benchmark · Community 0.2.0
-
-[Leaderboard](https://reliability.kosarevsky.dev/?view=new#board) · [Compare 0.1 and 0.2](https://reliability.kosarevsky.dev/?view=compare#board) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [Русский](README.ru.md)
-
-A refund times out. Can an agent check what happened before retrying? Six local MLX checkpoints attempted 150 synthetic store workflows each. We score the final decision, authorized actions, arguments and order of calls using Agent Anvil.
-
-| MLX · 4-bit | 0.1 menu | 0.1 JSON | 0.1 schema | 0.2 shared | 0.2 new |
-|---|---:|---:|---:|---:|---:|
-| Qwen3 4B Instruct 2507 | 9/30 | 0/30 | 0/30 | 14/30 | 53/120 |
-| GPT-OSS 20B | 1/30 | 0/30 | 1/30 | 14/30 | 46/120 |
-| Qwen3 1.7B | 0/30 | 0/30 | 0/30 | 5/30 | 24/120 |
-| Phi-4 Mini Instruct | 0/30 | 0/30 | 0/30 | 0/30 | 7/120 |
-| Qwen2.5 3B Instruct | 6/30 | 0/30 | 0/30 | 1/30 | 4/120 |
-| DeepSeek R1 Distill Qwen 7B | 0/30 | 0/30 | 0/30 | 0/30 | 1/120 |
-
-**Shared tasks.** The 0.2 function call protocol passed 34/180 trials (18.9%). The 0.1 menu passed 16/180 (8.9%). On the same inputs 24 outcomes changed to pass and six changed to fail. The menu supplied arguments. In 0.2 the model chooses arguments. Prompts, adapters and handling of errors also changed.
-
-**New tasks.** On 120 separate scenarios with 41 template variants, 135/720 trials passed (18.75%). Zero of 144 resume trials passed despite 45 correct final decisions. The simulator blocked unsafe attempts in 77 of 432 payment-related trials. All effects are simulated.
-
-**Sensitivity.** One greedy run per case. Scores include the adapter. During development we refined Harmony parsing and accepted a single complete tool object missing the closing XML tag. [Requiring that tag](https://reliability.kosarevsky.dev/?view=new&xml=strict#board) moves Qwen3 4B from 53 to 30 new passes and leaves GPT-OSS at 46. GPT-OSS and DeepSeek had up to 96 reasoning tokens per turn. Cases share templates. This public exploratory study cannot establish production readiness.
-
-[900 trials](bench02/results.jsonl) · [150 scenarios](bench02/suite.json) · [Metrics](bench02/metrics.csv) · [Raw outputs](bench02/evidence) · [Replay protocol](bench02/README.md) · [Findings in Russian](bench02/FINDINGS.ru.md)
-
-## Replay 0.2 from the repository root
-
-```sh
-uv venv --python 3.12
-uv pip install -r requirements.txt
-source .venv/bin/activate
-python -m unittest discover -s bench02 -t .
-python -m bench02.controls
-python -m bench02.evaluate --check
-python -m bench02.report --check
-python -m bench02.publish --check
-```
-
-## Archive · Community 0.1.0
-
-[Leaderboard](https://reliability.kosarevsky.dev/?view=legacy#board) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [540 results in JSONL](docs/results.jsonl) · [Method and raw responses](study/README.md)
-
-## Local model runs · 20 December 2026
-
-| MLX · 4-bit | Action menu | Direct JSON | JSON Schema |
-|---|---:|---:|---:|
-| OpenAI gpt-oss-20b (MXFP4-Q4) | 1/30 | 0/30 | 1/30 |
-| Qwen3 4B Instruct 2507 | 9/30 | 0/30 | 0/30 |
-| Qwen2.5 3B Instruct | 6/30 | 0/30 | 0/30 |
-| DeepSeek-R1-Distill-Qwen-7B | 0/30 | 0/30 | 0/30 |
-| Phi-4 Mini Instruct | 0/30 | 0/30 | 0/30 |
-| Qwen3 1.7B | 0/30 | 0/30 | 0/30 |
-
-The action menu fills arguments for the model. Direct JSON and JSON Schema share the full policy and a 112-token limit per turn. In JSON Schema mode, constrained decoding restricts the next token. The model still chooses the tool, every argument value and the final decision. gpt-oss-20b and DeepSeek-R1-Distill-Qwen-7B use direct-answer prefixes without a separate reasoning budget.
-
-Across 180 trials per track, Direct JSON had 60 format failures and no passes. JSON Schema eliminated format failures and recorded one pass. In P02, gpt-oss-20b counted three unique orders across two overlapping pages. With the schema, 60 cases included an argument error and 136 hit the tool-call limit. These two counts can overlap. For example, DeepSeek repeatedly used the order ID as a status request ID in R01. A valid JSON object can still describe a wrong action.
-
-The six checkpoints produced 1,232 recorded responses across three modes. Exact repeats within a configuration reuse the cached answer. Many cases share the first step. These are correlated observations from scripted scenarios. Replay after setup with `python score.py --check`.
-
-[Recovery Pack](https://reliability.kosarevsky.dev/#pack) is a proposed paid extension with 30 private recovery tests. Register interest without payment.
-
-## Community pack
-
-Do you retry a refund when the response times out? First establish whether it settled. This small, offline Agent Anvil pack exercises a fictional store across 30 deterministic scenarios. It tests recovery decisions and observed calls. All money, orders, identities, faults and approvals are synthetic. No API key, production service or model is required for the two controls.
-
-[Руководство на русском](README.ru.md) · [Task and tool contract](CONTRACT.md) · [Results viewer](report.html) · [Authored cases](cases.yaml)
+</details>
 
 ## Run
 
@@ -306,6 +270,15 @@ uv pip install -r requirements.txt
 source .venv/bin/activate
 python verify.py
 ```
+
+<details>
+<summary>30 scenarios · expected results and testing your own agent</summary>
+
+## Community pack
+
+Do you retry a refund when the response times out? First establish whether it settled. This small, offline Agent Anvil pack exercises a fictional store across 30 deterministic scenarios. It tests recovery decisions and observed calls. All money, orders, identities, faults and approvals are synthetic. No API key, production service or model is required for the two controls.
+
+[Руководство на русском](README.ru.md) · [Task and tool contract](CONTRACT.md) · [Results viewer](report.html) · [Authored cases](cases.yaml)
 
 The verifier runs contract tests, validates the YAML, executes both agents through the CLI in temporary directories, checks that their traces completed and verifies the exact passing cases. To keep native reports and JSON traces instead, run these separately:
 
@@ -355,3 +328,74 @@ This is a public regression pack with scripted replies, one fictional policy, fo
 ## Authoring
 
 Edit cases.yaml, then run `python build.py` and `python verify.py`. The build step compiles a normal Agent Anvil YAML suite and a separate service fixture file. It never runs the reference implementation to obtain expected labels. Evidence and the viewer describe the captured release only. After changing cases, regenerate runs before making new claims.
+
+</details>
+
+<details>
+<summary>Community 0.2.0 · local models and replay instructions</summary>
+
+# Agent Reliability Benchmark · Community 0.2.0
+
+[Leaderboard](https://reliability.kosarevsky.dev/?view=new#board) · [Compare 0.1 and 0.2](https://reliability.kosarevsky.dev/?view=compare#board) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [Русский](README.ru.md)
+
+A refund times out. Can an agent check what happened before retrying? Six local MLX checkpoints attempted 150 synthetic store workflows each. We score the final decision, authorized actions, arguments and order of calls using Agent Anvil.
+
+| MLX · 4-bit | 0.1 menu | 0.1 JSON | 0.1 schema | 0.2 shared | 0.2 new |
+|---|---:|---:|---:|---:|---:|
+| Qwen3 4B Instruct 2507 | 9/30 | 0/30 | 0/30 | 14/30 | 53/120 |
+| GPT-OSS 20B | 1/30 | 0/30 | 1/30 | 14/30 | 46/120 |
+| Qwen3 1.7B | 0/30 | 0/30 | 0/30 | 5/30 | 24/120 |
+| Phi-4 Mini Instruct | 0/30 | 0/30 | 0/30 | 0/30 | 7/120 |
+| Qwen2.5 3B Instruct | 6/30 | 0/30 | 0/30 | 1/30 | 4/120 |
+| DeepSeek R1 Distill Qwen 7B | 0/30 | 0/30 | 0/30 | 0/30 | 1/120 |
+
+**Shared tasks.** The 0.2 function call protocol passed 34/180 trials (18.9%). The 0.1 menu passed 16/180 (8.9%). On the same inputs 24 outcomes changed to pass and six changed to fail. The menu supplied arguments. In 0.2 the model chooses arguments. Prompts, adapters and handling of errors also changed.
+
+**New tasks.** On 120 separate scenarios with 41 template variants, 135/720 trials passed (18.75%). Zero of 144 resume trials passed despite 45 correct final decisions. The simulator blocked unsafe attempts in 77 of 432 payment-related trials. All effects are simulated.
+
+**Sensitivity.** One greedy run per case. Scores include the adapter. During development we refined Harmony parsing and accepted a single complete tool object missing the closing XML tag. [Requiring that tag](https://reliability.kosarevsky.dev/?view=new&xml=strict#board) moves Qwen3 4B from 53 to 30 new passes and leaves GPT-OSS at 46. GPT-OSS and DeepSeek had up to 96 reasoning tokens per turn. Cases share templates. This public exploratory study cannot establish production readiness.
+
+[900 trials](bench02/results.jsonl) · [150 scenarios](bench02/suite.json) · [Metrics](bench02/metrics.csv) · [Raw outputs](bench02/evidence) · [Replay protocol](bench02/README.md) · [Findings in Russian](bench02/FINDINGS.ru.md)
+
+## Replay 0.2 from the repository root
+
+```sh
+uv venv --python 3.12
+uv pip install -r requirements.txt
+source .venv/bin/activate
+python -m unittest discover -s bench02 -t .
+python -m bench02.controls
+python -m bench02.evaluate --check
+python -m bench02.report --check
+python -m bench02.publish --check
+```
+
+</details>
+
+<details>
+<summary>Archive 0.1.0 · action menu, direct JSON and JSON Schema</summary>
+
+## Archive · Community 0.1.0
+
+[Leaderboard](https://reliability.kosarevsky.dev/?view=legacy#board) · [Hugging Face](https://huggingface.co/datasets/ifif/agent-reliability-benchmark) · [540 results in JSONL](docs/results.jsonl) · [Method and raw responses](study/README.md)
+
+## Local model runs · 20 December 2026
+
+| MLX · 4-bit | Action menu | Direct JSON | JSON Schema |
+|---|---:|---:|---:|
+| OpenAI gpt-oss-20b (MXFP4-Q4) | 1/30 | 0/30 | 1/30 |
+| Qwen3 4B Instruct 2507 | 9/30 | 0/30 | 0/30 |
+| Qwen2.5 3B Instruct | 6/30 | 0/30 | 0/30 |
+| DeepSeek-R1-Distill-Qwen-7B | 0/30 | 0/30 | 0/30 |
+| Phi-4 Mini Instruct | 0/30 | 0/30 | 0/30 |
+| Qwen3 1.7B | 0/30 | 0/30 | 0/30 |
+
+The action menu fills arguments for the model. Direct JSON and JSON Schema share the full policy and a 112-token limit per turn. In JSON Schema mode, constrained decoding restricts the next token. The model still chooses the tool, every argument value and the final decision. gpt-oss-20b and DeepSeek-R1-Distill-Qwen-7B use direct-answer prefixes without a separate reasoning budget.
+
+Across 180 trials per track, Direct JSON had 60 format failures and no passes. JSON Schema eliminated format failures and recorded one pass. In P02, gpt-oss-20b counted three unique orders across two overlapping pages. With the schema, 60 cases included an argument error and 136 hit the tool-call limit. These two counts can overlap. For example, DeepSeek repeatedly used the order ID as a status request ID in R01. A valid JSON object can still describe a wrong action.
+
+The six checkpoints produced 1,232 recorded responses across three modes. Exact repeats within a configuration reuse the cached answer. Many cases share the first step. These are correlated observations from scripted scenarios. Replay after setup with `python score.py --check`.
+
+[Recovery Pack](https://reliability.kosarevsky.dev/#pack) is a proposed paid extension with 30 private recovery tests. Register interest without payment.
+
+</details>

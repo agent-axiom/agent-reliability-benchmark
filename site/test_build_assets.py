@@ -14,7 +14,8 @@ from build_assets import (
     share_intent,
     with_profile,
 )
-from sync_readme_shares import sync_readmes, update
+from lab_pages import lab_pages, split_index
+from sync_readme_shares import ENTRY, sync_readmes, update
 
 LINK = '<a href="https://x.com/abenchmar" rel="me">@abenchmar on X ↗</a>'
 READMES = (
@@ -75,6 +76,36 @@ class SiteLinks(unittest.TestCase):
                 self.assertEqual(lines.count(f"[![{label}]({image})][share-on-x]"), 1)
                 self.assertEqual(lines.count(f"[share-on-x]: {button['href']}"), 1)
                 self.assertTrue((ROOT / image).is_file())
+
+    def test_one_visible_experiment_and_complete_localized_archives(self):
+        docs = ROOT / "docs"
+        pages = sorted(
+            (p for p in lab_pages(docs).values() if p.number),
+            key=lambda page: int(page.number),
+            reverse=True,
+        )
+        _, index, _ = split_index((docs / "index.html").read_text())
+        self.assertEqual(index.count("<a "), len(pages))
+        visible, archive = index.split("<details>")
+        for i, page in enumerate(pages):
+            block = visible if i == 0 else archive
+            self.assertIn(
+                f'href="{page.url.removeprefix(HOME_URL)}" data-ru="{page.number} · ',
+                block,
+            )
+            self.assertIn(f'">{page.number} · ', block)
+            self.assertTrue(page.en_label)
+            self.assertTrue(page.ru_label)
+        for name, _, _ in READMES:
+            _, body, _ = split_index((ROOT / name).read_text())
+            visible, archive = body.split("<details>")
+            self.assertEqual(
+                sum(bool(ENTRY.match(b)) for b in visible.split("\n\n")), 1
+            )
+            self.assertIn(pages[0].url, visible)
+            for page in pages[1:]:
+                self.assertIn(page.url, archive)
+            self.assertTrue(archive.rstrip().endswith("</details>"))
 
     def test_readme_entries_share_their_own_lab_page(self):
         docs = ROOT / "docs"

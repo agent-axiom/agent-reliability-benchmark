@@ -41,10 +41,28 @@ def check(browser, width, docs):
     assert page.inner_text("#price") == "$290"
     share = page.locator(".hero a[data-home-share]")
     intent = share.get_attribute("href")
+    archive = page.locator("#experiments details")
+    labs = page.locator("#experiments a")
+    assert labs.count() > 1
+    assert page.locator("#experiments a:visible").count() == 1
+    links = labs.evaluate_all("els => els.map(el => new URL(el.href).pathname)")
+    assert len(links) == len(set(links))
+    assert all((docs / path.lstrip("/") / "index.html").is_file() for path in links)
+    archive.locator("summary").press("Enter")
+    original = labs.all_text_contents()
     for lang in ["en", "ru"]:
         if lang == "ru":
             page.click("#lang")
             assert page.inner_text("#price") == "24 900 ₽"
+            assert all(ru != en for ru, en in zip(labs.all_text_contents(), original))
+        assert archive.get_attribute("open") is not None
+        assert page.locator("#experiments a:visible").count() == len(links)
+        assert (
+            labs.evaluate_all("els => els.map(el => new URL(el.href).pathname)")
+            == links
+        )
+        assert str(len(links) - 1) in archive.locator("summary").inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert share.inner_text().strip() == (
             "Поделиться в X" if lang == "ru" else "Share on X"
         )
@@ -60,6 +78,12 @@ def check(browser, width, docs):
                 ), (width, lang)
     page.fill("[name=email]", "test@example.org")
     page.click("#lang")
+    assert labs.all_text_contents() == original
+    archive.locator("summary").press("Space")
+    assert page.locator("#experiments a:visible").count() == 1
+    page.click("#resources summary")
+    assert page.locator("#resources a[download]:visible").count() == 5
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     for key, value in dict(
         intent="sample", timeline="month", workflow="order", failure="restart"
     ).items():

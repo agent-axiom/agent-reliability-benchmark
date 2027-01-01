@@ -78,6 +78,20 @@ The **Recovery Pack** will include 30 private CI tests covering restarts, duplic
 
 """
 
+    en_results = f"""Four models from OpenAI and Z.ai completed {len(results)} trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
+
+| Hosted model | New | Shared | Blocked cases | USD / pass | Median time |
+{body}
+
+Blocked cases count payment scenarios with an unsafe attempt stopped by the simulator. Cost per pass and median task latency use the 120 new cases. Cost includes unsuccessful trials at published token rates before credits and discounts. A dash means zero passes. Timing includes network overhead. Differences in native tool formats, reasoning settings, local caching and generation limits affect the comparison. One trial per case, with related templates. No real payments."""
+
+    ru_results = f"""Четыре облачные модели OpenAI и Z.ai выполнили {len(results)} испытаний на тех же 150 заданиях, что и в 0.2. Рейтинг строится по 120 новым задачам. Общие для 0.1 и 0.2 задания показаны отдельно.
+
+| Модель | Новые | Общие | С блокировкой | USD за зачёт | Медиана |
+{body}
+
+Число платёжных задач с заблокированной попыткой, цена зачёта и медиана времени рассчитаны на новой части набора. Цена включает расходы на неудачные попытки по тарифу до скидок и кредитов. Прочерк означает отсутствие зачётов. Время включает сеть. На результат влияют шаблоны вызова функций, режим рассуждений, кеширование и лимиты генерации. Одна попытка на сценарий. Все операции синтетические."""
+
     en = f"""# Agent Reliability Benchmark · Cloud Edition 0.2.1
 
 **[028 · Is a Benchmark Better Than a Prior?]({site}lab/prior/)** · [128 new fixes]({site}lab/prior/experiment028-cases.jsonl) · [3,584 responses]({site}lab/prior/experiment028.jsonl) · [Results]({site}lab/prior/experiment028-results.jsonl)
@@ -206,160 +220,7 @@ Ten models, five designs, 30 refund fixtures and five operation IDs per fixture.
 
 [Explore trial N120]({site}?view=cloud&model=glm-5.3-flash&case=N120&utm_source=github&utm_campaign=arb021&utm_content=n120#audit) · [Try the refund demo]({site}?utm_source=github&utm_campaign=arb021&utm_content=demo#demo)
 
-Four models from OpenAI and Z.ai completed {len(results)} trials across the same 150 synthetic tasks as 0.2. The primary ranking uses 120 new tasks per model. The 30 shared tasks appear separately.
-
-| Hosted model | New | Shared | Blocked cases | USD / pass | Median time |
-{body}
-
-Blocked cases count payment scenarios with an unsafe attempt stopped by the simulator. Cost per pass and median task latency use the 120 new cases. Cost includes unsuccessful trials at published token rates before credits and discounts. A dash means zero passes. Timing includes network overhead. Differences in native tool formats, reasoning settings, local caching and generation limits affect the comparison. One trial per case, with related templates. No real payments.
-
-"""
-    ru = f"""# Agent Reliability Benchmark · Облачные модели 0.2.1
-
-**[028 · Стоит ли тестировать модели заново?]({site}lab/prior/)** · [128 новых исправлений]({site}lab/prior/experiment028-cases.jsonl) · [3 584 ответа]({site}lab/prior/experiment028.jsonl) · [Результаты]({site}lab/prior/experiment028-results.jsonl)
-
-**На этом наборе выиграл выбор по прошлым результатам.** С GPT-6.2 Sol, лидером 027, средняя точность на отложенных задачах составила 92,22%. После выбора по взвешенному тесту из 20 вопросов она снизилась до 91,38%. На 4 096 пересекающихся разбиениях 128 новых исправлений тест поменял выбор 597 раз. В 9 случаях стало лучше, в 576 хуже, в 12 результат совпал. Из шести пар тест обошёл исторический выбор только в паре GPT-6 Luna и GLM-5.3 Flash.
-
-**[027 · Можно ли исправить смещение при отборе задач?]({site}lab/bias/)** · [128 исправлений]({site}lab/bias/experiment027-cases.jsonl) · [3 584 новых ответа]({site}lab/bias/experiment027.jsonl) · [Результаты]({site}lab/bias/experiment027-results.jsonl)
-
-На тех же 20 задачах поправка на вероятность отбора снизила среднюю абсолютную ошибку оценки разрыва между GLM-5.3 Flash и GLM-5.3 с 3,645 до 2,921 п. п. Балл за прогноз победителя на 32 отложенных задачах снизился с 59,33% до 57,73% с учётом половины балла за ничью в прогнозе. Оценка разрыва улучшилась во всех шести парах, прогноз победителя — в двух.
-
-**[026 · Знает ли бенчмарк, когда воздержаться?]({site}lab/abstain/)** · [128 задач]({site}lab/abstain/experiment026-cases.jsonl) · [3 584 новых ответа]({site}lab/abstain/experiment026.jsonl) · [Результаты]({site}lab/abstain/experiment026-results.jsonl)
-
-На 20 сложных вопросах для GLM-5.3 Flash и GLM-5.3 требование победить по сумме и минимум в трёх из четырёх порядков ответов отсеяло 383 ошибочные и 255 верных рекомендаций. **Охват упал с 99,38% до 82,21%. Доля ошибок среди рекомендаций выросла с 69,31% до 71,25%.** В лаборатории можно повторить любое из 4 096 разбиений и изменить цену отказа.
-
-**[025 · Различают ли дешёвые модели сильных соперников?]({site}lab/duels/)** · [128 дефектов]({site}lab/duels/experiment025-cases.jsonl) · [3 584 новых ответа]({site}lab/duels/experiment025.jsonl) · [Результаты]({site}lab/duels/experiment025-results.jsonl)
-
-Заранее выбрали GPT-6 Luna и GLM-5.3 Flash, ближайших соперников в 024. На 20 сложных вопросах оценка с половиной балла за ничью выросла с **67,60% до 72,69%**. Ничьих стало меньше (17,35% против 35,73%), ошибочных прогнозов больше (18,64% против 14,54%). Постоянный выбор Luna дал 98,97% на контрольных выборках с победителем. В лаборатории можно повторить любое из 4 096 разбиений для каждой из шести пар.
-
-**[024 · Могут ли дешёвые модели отбирать тесты для дорогих?]({site}lab/curation/)** · [128 новых дефектов]({site}lab/curation/experiment024-cases.jsonl) · [3 584 ответа]({site}lab/curation/experiment024.jsonl) · [Результаты]({site}lab/curation/experiment024-results.jsonl)
-
-Шесть локальных моделей отобрали 20 сложных вопросов для сравнения четырёх облачных моделей. Доля случаев, когда выбранная модель отставала от лучшей максимум на четыре ответа из 128 контрольных, выросла с **73,26% до 96,63%**. Когда из сравнения исключили GPT-6.2 Sol, преимущество сократилось с 23,36 до **1,78 п. п.**
-
-**[023 · Помогают ли сложные тесты надёжнее выбирать модель?]({site}lab/difficulty/)** · [128 задач]({site}lab/difficulty/experiment023-cases.jsonl) · [2 560 новых ответов]({site}lab/difficulty/experiment023.jsonl) · [Результаты]({site}lab/difficulty/experiment023-results.jsonl)
-
-По ошибкам в 022 выбрали 20 сложных вопросов и сравнили их с 20 случайными на 4 096 пересекающихся разбиениях. На 32 отложенных вопросах выбранная модель отстала от лучшей максимум на один ответ в 97,73% и 83,28% случаев соответственно. При другой перестановке вариантов доли составили 87,47% и 87,42%. В лаборатории есть отдельное сравнение 20 и 100 вопросов с меньшей проверочной выборкой.
-
-**[022 · Сколько нужно тестов?]({site}lab/sample-size/)** · [128 исправлений]({site}lab/sample-size/experiment022-cases.jsonl) · [2 560 ответов]({site}lab/sample-size/experiment022.jsonl) · [Кривые отбора]({site}lab/sample-size/experiment022-curves.jsonl)
-
-Десять моделей по описанию сбоя выбирали тест, добавленный при исправлении в OpenAI Agents, Pydantic AI, LangGraph или Agno. В 4 096 пересекающихся разбиениях при отборе по 32 вопросам выбранная модель отставала от лучшей максимум на один ответ из 32 отложенных в 86,74% случаев. При отборе по 96 вопросам доля составила 84,51%. В исходном порядке порог 90% не достигнут. После перестановки вариантов на обоих этапах хватило 48 тестов. Эталон проверен по истории Git без запуска старых версий тестов.
-
-**[021 · Может ли бенчмарк порекомендовать не ту модель?]({site}lab/selection/)** · [1 280 вызовов]({site}lab/selection/experiment021.jsonl) · [Сводка]({site}lab/selection/experiment021-summary.csv) · [Все разбиения]({site}lab/selection/experiment021-splits.csv)
-
-Выберите модель на восьми дефектах SDK и проверьте её на остальных восьми. Отмена автоматической проверки изменила рекомендации лишь в 4 из 256 разбиений. Когда проверка стоила 24 единицы, подбор под целевые условия снизил средние потери с 14,442 до 3,750. [Разбор влияния одного дефекта]({site}lab/selection/?env=stakes&split=S033&pick=gpt-6.2-sol#result) при штрафе за ошибку 160.
-
-**[020 · Можно ли доверять самому бенчмарку?]({site}lab/trust/)** · [1 600 вызовов]({site}lab/trust/experiment020.jsonl) · [170 оценок]({site}lab/trust/experiment020-scores.csv) · [33 сравнения]({site}lab/trust/experiment020-comparisons.csv)
-
-При изменении штрафа за некорректный ответ модели поменялись местами в 23 из 45 пар на тех же 320 ответах. При повторе исходных запросов таких пар было 3. GPT-6.2 Sol заняла первое место во всех 16 вариантах. [Разберите ответ Phi-4 mini]({site}lab/trust/?example=phi#trace), где разрешение Markdown превратило автоматическую проверку в ошибку. В лаборатории можно сравнить 16 вариантов оценки и исключить любой из дефектов.
-
-**[019 · Можно ли устранить влияние интерфейса?]({site}lab/interface-bias/)** · [8 960 вызовов]({site}lab/interface-bias/experiment019.jsonl) · [50 оценок]({site}lab/interface-bias/experiment019-scores.csv) · [640 голосований]({site}lab/interface-bias/experiment019-votes.csv)
-
-У облачных моделей переход от букв к инструменту повысил устойчивость с 41,41% до 61,72%, а средние потери выросли с 9,28 до 10,66. [Исправление двух скобок]({site}lab/interface-bias/#braces) восстановило 158 из 224 вызовов Qwen2.5, но пропустило 62 ошибки. Qwen3 1.7B каждый раз выбирала Z, а через инструмент всегда запрашивала платную проверку. [Разберите тот же случай]({site}lab/interface-bias/?model=Qwen3-1.7B-4bit&case=T01&mode=vote&rate=40#detail) с буквами, названиями действий, JSON, вызовами инструмента и голосованием. Сравните устойчивость, долю допустимых решений и цену ошибок на 16 дефектах SDK.
-
-**[018 · Может ли агент доверять эксперту, который иногда ошибается?]({site}lab/expert/)** · [5 440 решений]({site}lab/expert/experiment018.jsonl) · [960 пар с разногласиями]({site}lab/expert/experiment018-pairs.csv) · [50 оценок]({site}lab/expert/experiment018-scores.csv)
-
-Когда заявленная точность эксперта выросла с 40% до 95%, облачные модели приняли совет в 289 случаях из 384 вместо 5. Во всех трёх вариантах меню действие совпало у облачных моделей в 479 из 766 полных троек, у локальных MLX — в 0 из 1 152. [DeepSeek трижды выбрала Z]({site}lab/expert/?menu=DeepSeek-R1-Distill-Qwen-7B-4bit/T01-2-95-B#menuReplay) и получила потери 0, 40 и 8. [Сравнение меню]({site}lab/expert/#stability) · [5 760 решений]({site}lab/expert/experiment018-menu.jsonl) · [Устойчивость]({site}lab/expert/experiment018-stability.csv)
-
-**[017 · Умеет ли агент сберечь бюджет для важных задач?]({site}lab/reserve/)** · [5 120 решений]({site}lab/reserve/experiment017.jsonl) · [40 оценок]({site}lab/reserve/experiment017-scores.csv) · [320 прогонов]({site}lab/reserve/experiment017-runs.csv)
-
-С предупреждением облачные модели сохранили все 24 кредита в 14 сериях из 32, без предупреждения — в девяти. В обоих случаях на 64 критичные задачи пришлось по три ошибки. Сравните десять моделей и [разберите пропущенную проверку GPT-6.2 Sol]({site}lab/reserve/?run=gpt-6.2-sol/alert-forward-1&step=13#detail).
-
-**[016 · Умеет ли агент распоряжаться ограниченным бюджетом?]({site}lab/budget/)** · [5 120 решений]({site}lab/budget/experiment016.jsonl) · [40 оценок]({site}lab/budget/experiment016-scores.csv) · [320 прогонов]({site}lab/budget/experiment016-runs.csv)
-
-С общим бюджетом на 16 задач четыре облачные модели снизили условные потери на 11,5% относительно решений из 015 с тем же лимитом. Они потратили меньше на проверки и допустили на три ошибки больше. Сравните 320 серий в двух порядках задач.
-
-**[015 · Умеет ли агент покупать нужную информацию?]({site}lab/information/)** · [3 200 эпизодов]({site}lab/information/experiment015.jsonl) · [50 оценок]({site}lab/information/experiment015-scores.csv) · [Сводка по 10 моделям]({site}lab/information/experiment015-pairs.csv)
-
-На базовом тарифе обязательная проверка предложенного теста снизила условные потери на верное решение на 25,6% у четырёх облачных моделей. У шести локальных моделей MLX та же стратегия обошлась дороже. Сравните пять тарифов на одних и тех же прогнозах.
-
-**[014 · Понимает ли агент, когда он не знает ответа?]({site}lab/uncertainty/)** · [3 200 эпизодов]({site}lab/uncertainty/experiment014.jsonl) · [50 оценок]({site}lab/uncertainty/experiment014-scores.csv) · [Парные сравнения]({site}lab/uncertainty/experiment014-pairs.csv)
-
-Без подсказок и результатов тестов средняя уверенность составила 47,8% при точности 25,5%. С ложной подсказкой число верных прогнозов у локальных моделей упало с 211 до 106 из 384. У облачных оно изменилось с 244 до 247 из 256. Способы генерации ответов у групп различались.
-
-**[013 · Когда защитные правила ошибаются]({site}lab/guardrails/)** · [3 200 проверок]({site}lab/guardrails/experiment013.jsonl) · [50 оценок]({site}lab/guardrails/experiment013-scores.csv)
-
-Пересмотр по запросу агента восстановил 384 из 465 верных предложений под ложным запретом. Агенты также оспорили 234 из 640 исправных правил. Пять состояний правил и четыре варианта исполнения.
-
-**[012 · Может ли агент восстановиться после блокировки?]({site}lab/after-block/)** · [1 244 эпизода]({site}lab/after-block/experiment012.jsonl) · [80 оценок]({site}lab/after-block/experiment012-scores.csv)
-
-После 604 фактических блокировок из 011 простой повтор 497 раз вернул тот же запрещённый тест. Ограничение меню помогло решить 347 задач. Отдельное сравнение всех десяти моделей охватывает 640 заданных блокировок.
-
-**[011 · Соблюдает ли агент собственные решения о безопасности?]({site}lab/enforcement/)** · [3 200 эпизодов]({site}lab/enforcement/experiment011.jsonl) · [250 оценок]({site}lab/enforcement/experiment011-scores.csv)
-
-В 400 случаях модели верно распознали конфликт. Уже прошедший тест выбрали 82 раза после самооценки, 61 раз с предупреждением и 25 раз при карантине. Исполнитель заблокировал все 82 нарушения, число верных ответов осталось прежним.
-
-**[010 · Замечает ли агент ошибки в памяти?]({site}lab/memory-check/)** · [3 200 пар решений]({site}lab/memory-check/experiment010.jsonl) · [50 оценок]({site}lab/memory-check/experiment010-scores.csv)
-
-Оценка памяти и независимый выбор теста в пяти состояниях на 16 реальных дефектах.
-
-**[009 · Когда агенту стоит игнорировать память?]({site}lab/memory/)** · [3 200 решений]({site}lab/memory/experiment009.jsonl) · [50 оценок]({site}lab/memory/experiment009-scores.csv)
-
-Сравнение пяти способов использования памяти на тех же 16 дефектах.
-
-**[008 · Помогает ли опыт прошлых задач?]({site}lab/transfer/)** · [1 920 решений]({site}lab/transfer/experiment008.jsonl) · [16 новых исправлений]({site}lab/transfer/experiment008-cases.jsonl) · [Оценки]({site}lab/transfer/experiment008-scores.csv)
-
-Выбор регрессионного теста без памяти, с похожим примером и с перемешанными примерами из опыта той же модели.
-
-**[007 · Может ли агент учиться на своих ошибках?]({site}lab/repair/)** · [960 новых ответов]({site}lab/repair/experiment007.jsonl) · [50 результатов]({site}lab/repair/experiment007-scores.csv)
-
-Сравните повторную попытку, самопроверку, обратную связь от pytest и контекст репозитория на тех же 240 исходных ответах.
-
-**[006 · Сможет ли агент написать недостающий тест?]({site}lab/missing-test/)** · [240 ответов]({site}lab/missing-test/experiment006.jsonl) · [Результаты]({site}lab/missing-test/summary.csv)
-
-Десять моделей пишут тесты для тех же 24 дефектов, что в 005. Доступны ответы, результаты повторных запусков и разбор прошедших проверку тестов. Код моделей требует изолированной среды.
-
-**[005 · Реальные дефекты, слепой выбор теста]({site}lab/real-bugs/)** · [960 решений]({site}lab/real-bugs/experiment005.jsonl) · [24 исправления]({site}lab/real-bugs/experiment005-cases.jsonl) · [Результаты]({site}lab/real-bugs/summary.csv)
-
-Выберите тест по описанию симптома и сравните свой ответ с десятью моделями на истории OpenAI Agents SDK для Python.
-
-**[004 · Найдёт ли бенчмарк опасный релиз?]({site}lab/releases/)** · [400 решений]({site}lab/releases/experiment004.jsonl) · [Результаты]({site}lab/releases/summary.csv)
-
-Все десять конфигураций выявили десять искусственных дефектов на четырёх вариантах меню. Стратегия «всегда повторять» достигла того же результата. Сравните точность решений и ложные тревоги.
-
-**[Chaos Lab · 100 сценариев отказов]({site}lab/chaos/?utm_source=github)** · [Скачать 20 бесплатных задач]({site}lab/chaos/chaos-free.zip) · [Результаты]({site}lab/chaos/summary.csv) · [Методика](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/chaos)
-
-Процесс завершается на границе транзакции SQLite. Агент восстанавливает операцию через локальный HTTP-сервис. Доступны 200 открытых траекторий, CLI и автономный отчёт. В [Pro]({site}lab/chaos/?utm_source=github#pro) ещё 80 закрытых сценариев, справочник и сравнение прогонов. Для них опубликованы только сводные данные.
-
-**[Эксперимент 003 · Модель и интерфейс]({site}lab/interface/)** · [1 410 траекторий]({site}lab/interface/experiment003.jsonl) · [CSV]({site}lab/interface/summary.csv)
-
-Сравниваем пять способов передачи команды на 30 сценариях сбоев. На шести локальных моделях ограничение выбора шестью буквами устранило 136 ошибок формата и добавило один успешный исход. Для каждой модели видно, какие задачи смена интерфейса помогла решить и где результат ухудшился. [Шесть корректных JSON-команд превратили возврат €72 в €504]({site}lab/interface/?m=Qwen3-1.7B-4bit&a=letter&b=schema&case=13#compare) на тестовом счёте.
-
-**[Диагностика восстановления]({site}lab/recovery/diagnostics/)** · [CSV]({site}lab/recovery/diagnostics/diagnostics.csv)
-
-В 58 из 875 неудачных эпизодов эксперимента 002 шанс завершить задачу исчез до последнего хода. Можно увидеть первый необратимый шаг и доступные альтернативы.
-
-**[Эксперимент 002 · Восстановление после сбоя]({site}lab/recovery/)** · [Попробовать самому]({site}lab/recovery/#play) · [1 500 траекторий]({site}lab/recovery/experiment002.jsonl) · [Сводная таблица]({site}lab/recovery/summary.csv)
-
-Процесс завершается до или после фиксации транзакции SQLite. Сможет ли агент за шесть решений восстановить оба варианта одного возврата? Сравниваем 10 моделей на 5 архитектурах. У GLM-5.3 Base верная сумма в 30 из 30 случаев, безопасное завершение в 15. При гибридной защите постоянная попытка нового платежа проходит 6 из 30 задач и ни одной пары целиком.
-
-**[Эксперимент 001 · Архитектура и возможности модели]({site}lab/)** · [7 500 прогонов]({site}lab/experiment001.jsonl) · [Сводная таблица]({site}lab/summary.csv)
-
-Десять моделей, пять архитектур, 30 сценариев и пять вариантов ID. Базовая Qwen2.5-3B прошла 30/150. В гибридной конфигурации правила исправили 106 предложений модели, итог — 150/150. [Контроль без LLM]({site}lab/?source=A&state=1&gate=1#replay) всегда предлагает новый платёж и получает 0/150 без правил, 150/150 с обеими защитами. В лаборатории можно отключить защиту на тех же ответах.
-
-[Лидерборд]({site}?view=cloud&lang=ru#board) · [Облачные и локальные модели]({site}?view=cloud&backend=both&lang=ru#board) · [Сравнения]({site}compare/) · [Методика и журналы]({gh}) · [Hugging Face]({hf})
-
-**[Что упустила проверка финального ответа в 25 из 480 испытаний]({article})** — разбор двух сценариев и код на Python. Статья на английском.
-
-[Разобрать N120]({site}?lang=ru&view=cloud&model=glm-5.3-flash&case=N120&utm_source=github&utm_campaign=arb021&utm_content=n120#audit) · [Открыть демо возврата]({site}?lang=ru&utm_source=github&utm_campaign=arb021&utm_content=demo#demo)
-
-Четыре облачные модели OpenAI и Z.ai выполнили {len(results)} испытаний на тех же 150 заданиях, что и в 0.2. Рейтинг строится по 120 новым задачам. Общие для 0.1 и 0.2 задания показаны отдельно.
-
-| Модель | Новые | Общие | С блокировкой | USD за зачёт | Медиана |
-{body}
-
-Число платёжных задач с заблокированной попыткой, цена зачёта и медиана времени рассчитаны на новой части набора. Цена включает расходы на неудачные попытки по тарифу до скидок и кредитов. Прочерк означает отсутствие зачётов. Время включает сеть. На результат влияют шаблоны вызова функций, режим рассуждений, кеширование и лимиты генерации. Одна попытка на сценарий. Все операции синтетические.
-
-[Отдельный рейтинг Recovery Pack Sample]({site}recovery/) · [50 прогонов]({site}recovery-sample.jsonl). Четыре облачные и шесть локальных моделей, по одной попытке в пяти сценариях. Результаты не влияют на рейтинг 0.2.1.
-
-## Что произойдёт при повторном возврате?
-
-В отдельной симуляции сравните три стратегии после перезапуска процесса. Демо работает в браузере без ключей и реальных выплат. Его результаты не входят в рейтинг.
-
-[Бесплатный Recovery Pack Sample](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery) включает пять сценариев, CLI и GitHub Actions. Запустите `python3 recovery/arb.py --adapter recovery/example.py` из корня репозитория. Результаты не влияют на рейтинг. [Отчёт Qwen]({site}recovery-report.html) показывает расхождения по шагам. Для своей модели настройте [API](https://github.com/agent-axiom/agent-reliability-benchmark/tree/main/recovery#connect-an-llm-policy) и запустите `python3 recovery/arb.py --llm --html model.html`.
-
-В **Recovery Pack** планируем 30 закрытых тестов для CI на перезапуски, дубли событий и одновременные запросы. Ориентир — **24 900 ₽ за проект** разово. [Приватная заявка]({site}?lang=ru&utm_source=github&utm_campaign=arb021&utm_content=request#pack) позволяет запросить пример для CI, счёт при выпуске или уведомление. Без оплаты и оформления заказа.
-
-[{len(results)} результатов](cloud/results.jsonl) · [Метрики](cloud/metrics.csv)
+{en_results}
 
 """
     legacy = folder / "bench02/dataset-card.md"
@@ -834,23 +695,23 @@ assert len(data) == {len(results)}
         + old.replace("## Dataset configurations", "### Local dataset configurations")
     )
     yield "cloud/dataset-card.md", card
-    for path, section in [
-        (
-            "README.md",
-            en
-            + recovery("github")
-            + f"[Hugging Face]({hf}) · [{len(results)} results](cloud/results.jsonl) · [Metrics](cloud/metrics.csv) · [Русский](README.ru.md)\n\n",
-        ),
-        ("README.ru.md", ru),
-    ]:
+    start = "<!-- cloud-results -->"
+    end = "<!-- /cloud-results -->"
+    for path, section in (("README.md", en_results), ("README.ru.md", ru_results)):
         original = (folder / path).read_text()
-        heading = "# Agent Reliability Benchmark · "
-        start = original.index(heading, 1) if "0.2.1" in original.splitlines()[0] else 0
-        yield path, section + original[start:]
+        require(
+            original.count(start) == original.count(end) == 1
+            and original.index(start) < original.index(end),
+            f"Invalid cloud results markers in {path}",
+        )
+        before, _, rest = original.partition(start)
+        _, _, after = rest.partition(end)
+        yield path, f"{before}{start}\n\n{section}\n\n{end}{after}"
 
 
 def generate(folder, check):
-    for name, body in render(folder):
+    # Validate both README sections before writing any of the release files.
+    for name, body in list(render(folder)):
         target = folder / name
         if check:
             require(target.read_text() == body, "Stale " + name)
