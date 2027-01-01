@@ -1,5 +1,7 @@
 # Agent Reliability Benchmark · Облачные модели 0.2.1
 
+Публикуем новые эксперименты и результаты в X — [@abenchmar](https://x.com/abenchmar).
+
 **[028 · Стоит ли тестировать модели заново?](https://reliability.kosarevsky.dev/lab/prior/)** · [128 новых исправлений](https://reliability.kosarevsky.dev/lab/prior/experiment028-cases.jsonl) · [3 584 ответа](https://reliability.kosarevsky.dev/lab/prior/experiment028.jsonl) · [Результаты](https://reliability.kosarevsky.dev/lab/prior/experiment028-results.jsonl)
 
 **На этом наборе выиграл выбор по прошлым результатам.** С GPT-6.2 Sol, лидером 027, средняя точность на отложенных задачах составила 92,22%. После выбора по взвешенному тесту из 20 вопросов она снизилась до 91,38%. На 4 096 пересекающихся разбиениях 128 новых исправлений тест поменял выбор 597 раз. В 9 случаях стало лучше, в 576 хуже, в 12 результат совпал. Из шести пар тест обошёл исторический выбор только в паре GPT-6 Luna и GLM-5.3 Flash.
