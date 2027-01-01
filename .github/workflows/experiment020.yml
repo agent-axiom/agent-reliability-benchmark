@@ -19,4 +19,4 @@ jobs:
           fi
       - run: python3 -m unittest discover -s experiment020
       - run: python3 experiment020/replay.py
-      - run: git diff --exit-code -- docs/lab/trust experiment020/RESULTS.md
+      - run: git diff --quiet -- docs/lab/trust experiment020/RESULTS.md || python3 -Es site/check_replay.py 020

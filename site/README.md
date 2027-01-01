@@ -84,8 +84,8 @@ multiple commits and retries after a failed run.
   explicit finding, the opening paragraph can also supply an updated summary.
 - A Russian-only edit updates just the Russian copy. When English changes,
   update its `data-ru` in the same edit or the workflow translates the new text.
-- Layout, scripts and raw data changes still trigger deployment. Publish any
-  new conclusion or corrected numbers in the page text to update the summaries.
+- Layout and script changes still trigger deployment without replacing the
+  editorial copy. Changes to registered data also run the replay described below.
 
 Wrangler previews pending changes with the same generator and leaves the
 tracked documents untouched.
@@ -112,6 +112,44 @@ Omit `--translate` to disallow downloads. Run `python3 site/test_readme_entries.
 for offline tests. To test real translation of a new page and a later edit, run
 the workflow manually with `test_translation` enabled. This skips both the
 push and deployment, even if `redeploy` is selected.
+
+### Updating a finding from data alone
+
+For experiments 001–028, commit the corrected public observations in their
+published format. On a push to `main` the sync job checks the file digests in
+`site/experiment_data.json` and replays the offline protocols in order in a
+temporary directory. This includes downstream checks that use earlier studies
+as controls. No model calls, new trials or paid APIs are involved.
+
+Each affected experiment has a specific calculation in `site/findings_*.py`.
+The generator reads the replayed tables, renders the primary result in both
+languages, checks the numbers and updates the finding on the experiment page.
+It also updates known supporting examples and leaves unrelated prose alone.
+Both READMEs and the homepage receive the new finding. The workflow commits
+the pages, derived tables, generated reports and snapshots together. If the
+reported metrics stay the same, a later replay can leave the text unchanged.
+
+For example, correcting a recorded answer in
+`docs/lab/prior/experiment028.jsonl` also requires the matching prediction and
+correctness in that row. Replay verifies those fields against the frozen cases
+and regenerates the scores and split comparisons. Editing just a generated
+score to contradict the observations stops publication. A missing input or a
+broken protocol pin also stops publication. Resolve the evidence or version
+the study instead of changing a frozen checksum to make the check pass.
+
+Individual replay workflows still require a clean diff on pull requests. On
+a push to `main` they allow pending generated files only for verified input
+changes with unedited prior outputs. The 006 transcript embeds a derived
+`selection_hits` count from 005. Only that field may change during a replay
+of corrected 005 responses. To prepare a PR locally, run the normal sync
+command above and include its generated files in the PR.
+
+For a new protocol, add its inputs and outputs to the inventory, register
+the offline commands and a bilingual calculation, and add a regression test.
+Page-based syncing for new numbers remains automatic without a calculation.
+Run `python3 -Es site/test_experiment_data.py` and
+`python3 -Es -m unittest discover -s site -p 'test_findings*.py'` to check
+the data path, including a changed response in a disposable copy.
 
 ### Automatic deployment
 

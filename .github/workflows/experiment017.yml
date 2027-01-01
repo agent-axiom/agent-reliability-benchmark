@@ -20,4 +20,4 @@ jobs:
       - run: python3 -m unittest discover -s experiment017
       - run: python3 experiment017/replay.py
       - run: python3 experiment017/report.py
-      - run: git diff --exit-code -- docs/lab/reserve experiment017/RESULTS.md
+      - run: git diff --quiet -- docs/lab/reserve experiment017/RESULTS.md || python3 -Es site/check_replay.py 017

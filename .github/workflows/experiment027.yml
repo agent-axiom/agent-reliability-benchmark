@@ -12,4 +12,4 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s experiment027
       - run: python3 experiment027/replay.py
-      - run: git diff --exit-code -- docs/lab/bias
+      - run: git diff --quiet -- docs/lab/bias || python3 -Es site/check_replay.py 027

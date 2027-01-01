@@ -9,7 +9,6 @@ from functools import lru_cache
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiment006"))
 from tasks import BANK, LOCAL, CLOUD, ROOT, task, path, sha  # noqa: E402
-from generate import local, hosted, Ledger, credentials, USD  # noqa: E402
 
 ARMS = ["retry", "review", "feedback", "repository"]
 BASE = {
@@ -83,6 +82,9 @@ def prompt(repo, old, m, i, a):
 
 
 if __name__ == "__main__":
+    # Offline replay needs the frozen prompts, never a model backend.
+    from generate import local, hosted, Ledger, credentials, USD
+
     mode, repo, old, out, arg = map(Path, sys.argv[1:])
     out.mkdir(exist_ok=True, parents=True)
     if str(mode) == "cloud":

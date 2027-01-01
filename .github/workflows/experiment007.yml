@@ -12,4 +12,4 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s experiment007
       - run: python3 experiment007/paired_report.py
-      - run: git diff --exit-code -- docs/lab/repair
+      - run: git diff --quiet -- docs/lab/repair || python3 -Es site/check_replay.py 007

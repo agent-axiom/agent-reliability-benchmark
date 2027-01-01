@@ -196,8 +196,11 @@ function compareTemplate(fixed, calls) {
       scored.length +
       " decisions";
   }
+  const fallbacks = (rows) => rows.filter((r) => r.fallback).length;
   $("explain").textContent =
-    "More calls parsed successfully. More wrong answers also got through. The original interface sent every case to the guaranteed verifier.";
+    "The original template sent " + fallbacks(old) + " of " + old.length +
+    " calls to the guaranteed verifier. The revised template sent " +
+    fallbacks(fixed) + " of " + fixed.length + ".";
   const select = $("fixCase");
   for (const r of fixed.filter((r) => r.slot === 0))
     select.add(

@@ -21,4 +21,4 @@ jobs:
       - run: python3 experiment018/replay.py
       - run: python3 experiment018/report.py
       - run: python3 experiment018/stability.py
-      - run: git diff --exit-code -- docs/lab/expert experiment018/RESULTS.md experiment018/STABILITY.md
+      - run: git diff --quiet -- docs/lab/expert experiment018/RESULTS.md experiment018/STABILITY.md || python3 -Es site/check_replay.py 018

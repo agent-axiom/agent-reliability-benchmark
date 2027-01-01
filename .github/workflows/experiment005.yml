@@ -12,4 +12,4 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s experiment005
       - run: python3 experiment005/report.py
-      - run: git diff --exit-code -- docs/lab/real-bugs experiment005/RESULTS.md
+      - run: git diff --quiet -- docs/lab/real-bugs experiment005/RESULTS.md || python3 -Es site/check_replay.py 005

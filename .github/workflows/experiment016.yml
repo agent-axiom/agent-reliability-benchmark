@@ -13,4 +13,4 @@ jobs:
       - run: python3 -m unittest discover -s experiment016
       - run: python3 experiment016/replay.py
       - run: python3 experiment016/report.py
-      - run: git diff --exit-code -- docs/lab/budget experiment016/RESULTS.md
+      - run: git diff --quiet -- docs/lab/budget experiment016/RESULTS.md || python3 -Es site/check_replay.py 016

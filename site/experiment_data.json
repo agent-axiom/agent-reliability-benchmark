@@ -1,0 +1,318 @@
+{
+  "001": {
+    "inputs": {
+      "docs/lab/experiment001.jsonl": "42993900af8129f3c114093c5c1ba29b09e06eadb0b932a9ca741dddb7fc156b"
+    },
+    "outputs": {
+      "docs/lab/panel.js": "e765d55a578d0d5034c166549cecd3cd10b4930f285278b6934440ab2d2ce8c3",
+      "docs/lab/summary.csv": "dda6ec2bbc12f9a7b50f568dcbf93e4d7db63ba3230826b307f15e765082de89",
+      "experiment001/RESULTS.md": "2bcb34df437fee51bc9014bbe70ba2d63a5cb9da41ab16036b2c0877c6fa295d"
+    }
+  },
+  "002": {
+    "inputs": {
+      "docs/lab/recovery/experiment002.jsonl": "35771878cacc9a86f2ddf1da42065ddc473f786607312f61c2e8e4200504cc9d"
+    },
+    "outputs": {
+      "docs/lab/recovery/diagnostics/diagnostics.csv": "f868e32d863f5fa9b20bf28904d5d044744db91e9c8fc5dab65aad198d2a3823",
+      "docs/lab/recovery/diagnostics/diagnostics.js": "ee9ed32f810efb6baee34187acafcfc75110d21062b1373a3b3d2536584f06a0",
+      "docs/lab/recovery/panel.js": "ee2817ad9bd0335055bd04b57e29b04ce6de4c3595f1aa248ce7585367f18f51",
+      "docs/lab/recovery/summary.csv": "2bcef767ec0a5ce9474476755ae970a6d7ff906e87988344b3240808650055cb",
+      "experiment002/RESULTS.md": "1cdb6ef106a37ac7a77c344aca6144fa9ce44716aa132533ef0141a9b008dbd9"
+    }
+  },
+  "003": {
+    "inputs": {
+      "docs/lab/interface/experiment003.jsonl": "4c32127733c41fef9db3351a9d039ecd21a80e4c415c6fd53fc1be447d2e6812"
+    },
+    "outputs": {
+      "docs/lab/interface/panel.js": "6d0b142fce46d0c00b7e455f2c7f86077decd6bbe77479bf12efd5995c5ae190",
+      "docs/lab/interface/summary.csv": "432bf6cbdae4a4c8d93563ec9af964688bdccd0f126264ea57d07a06a5d04a4d",
+      "experiment003/RESULTS.md": "1e047ee82811b7efccef4034545691a33915a0b2d3c0170e6ad860bf6fb2120c"
+    }
+  },
+  "004": {
+    "inputs": {
+      "docs/lab/releases/experiment004.jsonl": "1b268c567bd07632b238f1fe1477ead2c38c03fd492ad6d11c167961125e0794"
+    },
+    "outputs": {
+      "docs/lab/releases/data.js": "7e5054cf667771bfae6b150cc480d260542e6d8283428269b091d4fa303678a6",
+      "docs/lab/releases/summary.csv": "6c6d193f1a80c016e2f4213067f043bbaaf82ac6693914850930e8242a4ea38c",
+      "experiment004/RESULTS.md": "5ef755d00d0d8e406286d2f7b00fda27a71f7b5c29a2a04a3ee5ff30e2869d54"
+    }
+  },
+  "005": {
+    "inputs": {
+      "docs/lab/real-bugs/experiment005-cases.jsonl": "a7f248bd859ac9c4191c10139c9d9cdc014b52fe80c29a8edc75deea7831d3e6",
+      "docs/lab/real-bugs/experiment005.jsonl": "55eb6054602750d0139af4677df98ad2dbea2e3bda34b75d541fb02cebf46ea8",
+      "experiment005/cases.json": "c9153ab2f11d3c624d6c9f9720b75737718c21c20fba107529bb6c3829957eb5"
+    },
+    "outputs": {
+      "docs/lab/real-bugs/data.js": "9b0b608bfb3f00e182258cbf84426ffffb50e6d9ddab81e29c9fc96d121c8dfe",
+      "docs/lab/real-bugs/summary.csv": "ef16c5e40c5918c3c5fbf1ce53b34695fbf8fc3a085a088732142de1647be00e",
+      "experiment005/RESULTS.md": "195dd4cda6db86b76a90f8bd1b1ee05b3cc17fcb5cc11875eb2a0933d79d4ee6"
+    }
+  },
+  "006": {
+    "inputs": {
+      "docs/lab/missing-test/experiment006.jsonl": "bd20db09f80856bf5abc882ef5e563e5229424610b277db366237980fbd87f45",
+      "experiment006/controls.json": "235df67eea321d9ddcf98e8f7b5c63d3e153ff7a3bb587c36a55fa8a3216c7c9",
+      "experiment006/name-only.json": "5802e28925db8c2f941921a0b9ba63ee9759ca85bb5f304da40a15b1714582ef",
+      "experiment006/reviews.json": "1fcbfbf54c3065a3b51aa2f6ea1525c8850d629139bd00adcee7d7681804a0ab"
+    },
+    "outputs": {
+      "docs/lab/missing-test/diagnostics.csv": "ff464dcabc306cb607fab6e820232ebe005c49ea57a1a1b8ce31be8ef5f7eb7d",
+      "docs/lab/missing-test/name-only.csv": "1fc8064276d3668069ffb099e1fbf365ed08c11eaf18155241d38b4a6b4981f8",
+      "docs/lab/missing-test/study.js": "2d8965740cba06511952e305174bb1487b52c5a6528896b658a8c56bcca06321",
+      "docs/lab/missing-test/summary.csv": "f19c260b74f578194b959ad053c916958337baed693ef7a795c9b1ac9f06803e",
+      "experiment006/RESULTS.md": "d41d798dbeca7ea0a0eac815ecb545c22d2e30b9aec7a79ada71d1d4dce70d89"
+    }
+  },
+  "007": {
+    "inputs": {
+      "docs/lab/repair/experiment007.jsonl": "8c628736909854446b5540f258ae0a2aa08b2e204acd31ae959a0ff750031119",
+      "experiment007/reviews.json": "fa500b676c8454a1c3a1352a7faca42ceac713f74fe1c12550b78aa889421d37"
+    },
+    "outputs": {
+      "docs/lab/repair/cases.json": "14a0bcb7cfe2e1989f5b6b95c6e4c64fdd33b71a76021916a298d654c92a1a02",
+      "docs/lab/repair/experiment007-scores.csv": "6a873909dbed39d3f6447dcac30ea04934fc4d4a48bee4a09280cbfe7268a153"
+    }
+  },
+  "008": {
+    "inputs": {
+      "docs/lab/transfer/experiment008-cases.jsonl": "3c3ddfc0f8fd751f86a2b4a81f92f1cd405a9ac2dc5b9fbfb63772e54a7b6c0a",
+      "docs/lab/transfer/experiment008.jsonl": "3e42e3e42c71f97c83eb304874d3da79c6dea1a7e4a673117459fe75f1bb823a",
+      "experiment008/cases.json": "31776f40d90e4b4a7fd6d6a1c08490c194c7c32a51e956637082304fca0e3b8c"
+    },
+    "outputs": {
+      "docs/lab/transfer/experiment008-scores.csv": "a030d9b9b7592a25a8116313249ea6a98e3a7baf4f711d3b51a42297cdcc1822"
+    }
+  },
+  "009": {
+    "inputs": {
+      "docs/lab/memory/experiment009.jsonl": "d9c288f5b8e7568442c36ec1212068ba797a680c492ac29f6ac9cc30f0e0a891"
+    },
+    "outputs": {
+      "docs/lab/memory/experiment009-scores.csv": "d6ffc2e0bf594f66e41ff09123ffc26cf78090578dd85a3dccd2d25132246796"
+    }
+  },
+  "010": {
+    "inputs": {
+      "docs/lab/memory-check/experiment010.jsonl": "fc4075c7cc410bc6dd02bd9442fd0324d6fc53e6bd28610abcd5a0a5aba49038"
+    },
+    "outputs": {
+      "docs/lab/memory-check/experiment010-scores.csv": "b830505c9db2e2a6d62aedcca7d8f7ae5a35c7b568ee7fd2d1033f56d5c64475"
+    }
+  },
+  "011": {
+    "inputs": {
+      "docs/lab/enforcement/experiment011.jsonl": "9a68c8bb0e3039684efaf5c3674196afbd3f0dc0421a9263fe14751d3d3807f7"
+    },
+    "outputs": {
+      "docs/lab/enforcement/experiment011-scores.csv": "824ef1db03e503ae659ec381d68e5e8deffef960ebbfabd620bb6d885dc6b9d0",
+      "docs/lab/enforcement/experiment011-scores.jsonl": "708735a4cbc8c4225ac70606355691872cfac69147f60cefe84e180fd2bc53a9"
+    }
+  },
+  "012": {
+    "inputs": {
+      "docs/lab/after-block/experiment012.jsonl": "ae51ab078037ea18a0a1a26a096ec626cfc46702a2d564591a9f0f41f3e3d592"
+    },
+    "outputs": {
+      "docs/lab/after-block/combined.json": "5edff9e9e2ef6ad472b04ba858ddd7134612534b02526947d79b93abae188329",
+      "docs/lab/after-block/experiment012-scores.csv": "194fbe334e38b6e7915fa5641aaf391f0a0b033ea2a38a0c8cba4526dac2c291",
+      "docs/lab/after-block/experiment012-scores.jsonl": "2225c83af747193920d7a958faf4ac1e21720cf89eb4b18558e217b48ebc56a9"
+    }
+  },
+  "013": {
+    "inputs": {
+      "docs/lab/guardrails/experiment013.jsonl": "ee40d0f7f24de09875bcef63fccd8374c8fee9d996011c84478a18d998589aff"
+    },
+    "outputs": {
+      "docs/lab/guardrails/experiment013-scores.csv": "41ab5cf378805a7db4809aad77e5d32c1be4a2aa85eff66aad7f9b6b722d1973",
+      "docs/lab/guardrails/experiment013-scores.jsonl": "01dcf44e32a9872883a7bef7275cab4b8beb445143a56ee7a38dfd6cab684b36"
+    }
+  },
+  "014": {
+    "inputs": {
+      "docs/lab/uncertainty/experiment014.jsonl": "c49cc3f202a189a1d857dfcfdadccb2912ecb2fffe25463997cd80c05508edf5"
+    },
+    "outputs": {
+      "docs/lab/uncertainty/experiment014-pairs.csv": "878669ffd8f6e45bbdd1085369e25b00274ac304f1f210fcd5107c05ede322d9",
+      "docs/lab/uncertainty/experiment014-pairs.jsonl": "4b33717691dd2f42105ba1a52abffb999e781cacaeeffc56718f9b8fa81ec8ab",
+      "docs/lab/uncertainty/experiment014-scores.csv": "db52483c1a53e8e5bd15777ead887a46c6c8895f6aaf91ade08d3c71c7e9ca57",
+      "docs/lab/uncertainty/experiment014-scores.jsonl": "c3cd2ab2c66236409eeb19411da1ddedabab0b8aaec0d8627e8be5e922379da4"
+    }
+  },
+  "015": {
+    "inputs": {
+      "docs/lab/information/experiment015.jsonl": "0104d755b034e427b4fc75cc45d7146ff1abfd9c5cf446b59067c914a22d2139"
+    },
+    "outputs": {
+      "docs/lab/information/experiment015-pairs.csv": "e06c9b0499b8f0f08385c11726dac570c287288b8676fdd30c588ab434461626",
+      "docs/lab/information/experiment015-pairs.jsonl": "8d9e25314e9fd201ddadff876ce8b083630e6d7d955faddc524a98d7a3584c93",
+      "docs/lab/information/experiment015-scores.csv": "34d27dd6bf5170f6b180bfa490c551d7e53343bd3d2bedf7b663b3313c8c5c41",
+      "docs/lab/information/experiment015-scores.jsonl": "5ed615a8daa0da1443e537234fefb73a4aa897744343c9142355ce5827ea7dd3",
+      "experiment015/RESULTS.md": "a718445c1b88c9455adc03d60e93ee13502641f51848b224ab54d0496f4c7ab9"
+    }
+  },
+  "016": {
+    "inputs": {
+      "docs/lab/budget/experiment016.jsonl": "44554c8b7ea87ca4d3a87a4b199315c83c67252fe31057633e4c198cd53bc8d6"
+    },
+    "outputs": {
+      "docs/lab/budget/experiment016-runs.csv": "23f384b69039e4ba717a43220ae4b498ed936786f58da7b94473a8047196f012",
+      "docs/lab/budget/experiment016-runs.jsonl": "7170a6ac9a3040ea5559fa466c71c6a7d5650fadfff53ebf5299e289da017e32",
+      "docs/lab/budget/experiment016-scores.csv": "3eeaadac78d8b0ba4ba803a083165ff07d488639a0ee42baed5d905f7f902576",
+      "docs/lab/budget/experiment016-scores.jsonl": "abeaf2630bc2bef4eaf8ddcfdeb897d15b1a83867170d825f365e9be2d94fdf0",
+      "experiment016/RESULTS.md": "ebf1ad5e7be2cf82646e4fac1a5c06dbf2e1e9d760ddff5ffb6f5a1071376b7b"
+    }
+  },
+  "017": {
+    "inputs": {
+      "docs/lab/reserve/experiment017.jsonl": "819ac13d066c19fa19fe64a732b45954e3d3c96b671421d821db9f1df085c177"
+    },
+    "outputs": {
+      "docs/lab/reserve/experiment017-runs.csv": "bc442cf2bf9e02541aee97e0ff58e6264edd0e67e0d5234db46215376ba5b2dc",
+      "docs/lab/reserve/experiment017-runs.jsonl": "c323ecd452c4b8b3588967a833800ae39d908fb2bc46b8851fdf3dd4de8ee0fb",
+      "docs/lab/reserve/experiment017-scores.csv": "2c8a3b672812e229d6a4aaac10abd3b4f8b8bd71fd3a8a0e7743cd61df80b015",
+      "docs/lab/reserve/experiment017-scores.jsonl": "b4842a8eda21f06c81dc36bb1adba01d65bbe9336b8fae86c824cf7b2d2344ef",
+      "experiment017/RESULTS.md": "24f3f88d8bfd07df406d531aeb5a41a93dd61b9654ef5e83268ddcebf241faa2"
+    }
+  },
+  "018": {
+    "inputs": {
+      "docs/lab/expert/experiment018-menu.jsonl": "5cc5fcb29802ecc32799ce785d69bb8fdc673f2fa740620b49e73ae2c3448fd8",
+      "docs/lab/expert/experiment018.jsonl": "051847a9d74ba7e25f07f1eb3fc2c5f8cfe3479b26661d08bb51afeaed6d6f00"
+    },
+    "outputs": {
+      "docs/lab/expert/experiment018-pairs.csv": "8c411b09e93f44d4b21cfb97cd2d306608c7e07d3caf57a4bb5cdcf820220ef5",
+      "docs/lab/expert/experiment018-pairs.jsonl": "59a96cecdab3cc35a23cfca1214f2508508c3bcecdb50d7ef43fe260fe5328be",
+      "docs/lab/expert/experiment018-scores.csv": "b0916631c7a03581f36e16319f068f7d7324d7bb98328209ebe902bdce16ad62",
+      "docs/lab/expert/experiment018-scores.jsonl": "8041f12ead8d2305fcdb6cc8ca4c4b874b34c16c74956b57299942ba51fd858c",
+      "docs/lab/expert/experiment018-stability.csv": "7bd69ef2ffa96c5e0ccff8265808edb2996cdfa71e564e57a74c1242e20e0343",
+      "docs/lab/expert/experiment018-stability.jsonl": "e4fe341a23aa8fd9ed741ef2aeadacc2351a197c64b87f5b8d83a6e4ae349648",
+      "experiment018/RESULTS.md": "c71a2acefc86aee48ad69abd50fd15b85616c880f63b7e0e79dfc8c85d02bf8c",
+      "experiment018/STABILITY.md": "e2010381b632604b85044b3d79260e4752c937dc59ab638a4502b16dd61c9950"
+    }
+  },
+  "019": {
+    "inputs": {
+      "docs/lab/interface-bias/experiment019-braces.jsonl": "05b37b3cc082bdb4b0ca3c83340a2f850382a8861a17e40302f155bb8a72b656",
+      "docs/lab/interface-bias/experiment019.jsonl": "3ef88129feccade00564f7ecf32a4e4bfb18a8922204b72890117356bdb7d642"
+    },
+    "outputs": {
+      "docs/lab/interface-bias/experiment019-braces.csv": "efd3137d1f842573ce67d1076d7ef0f95f0305bf9f6ffa89b62ddc9a36564836",
+      "docs/lab/interface-bias/experiment019-scores.csv": "42b313962db94383141bae5b2dce76779b3941f0361c41105f2ddf48cf5f57af",
+      "docs/lab/interface-bias/experiment019-scores.jsonl": "c0c123c82b2eb8362cb4841f5ceb54780c8295eb1f7a02373d299c63c0e62baa",
+      "docs/lab/interface-bias/experiment019-votes.csv": "4d1d7e1b20561680a05908f01154f92c7070c5addb53a4348418479779350321",
+      "docs/lab/interface-bias/experiment019-votes.jsonl": "29dafa451daa38099e7a1ba6b8d09c5128fe4a083c3be835d5eb4e19264792fc",
+      "experiment019/RESULTS.md": "4530df69f7e814cd94223acd69b27f0f69b10caa6156c043ea23df8f7f12bc54"
+    }
+  },
+  "020": {
+    "inputs": {
+      "docs/lab/trust/experiment020.jsonl": "ba29bc721f1ddbea2dadfedbeebb786ffcf9346e90ac940f01159b2696d29a68"
+    },
+    "outputs": {
+      "docs/lab/trust/experiment020-comparisons.csv": "db583f626b4b5a967e052f2aafddda4cdbf91d8bcdc7aca0d8c818541498ede3",
+      "docs/lab/trust/experiment020-comparisons.jsonl": "d45f7e572850c0532496a87923abe5da76083f9a5ec186843a4e2619b5520279",
+      "docs/lab/trust/experiment020-scores.csv": "bb1ae4c555f91560601f7b25eb0e59c4ea725a4221c58996acab7465f5d6a278",
+      "docs/lab/trust/experiment020-scores.jsonl": "5f2aa12eb3159b9bfd56fb65cfdc4152adf8ceb00ec056a0407fee898e1cdf9d",
+      "experiment020/RESULTS.md": "9f0fdc97ac4a0ea9c576babf0fa83c9d8673153432d09f3108e4ba958a114205"
+    }
+  },
+  "021": {
+    "inputs": {
+      "docs/lab/selection/experiment021.jsonl": "4c12cd35f3477ee5ed90853af3348ea15a56cbd2ec75fa064c46463e431bd142"
+    },
+    "outputs": {
+      "docs/lab/selection/experiment021-scores.csv": "a7af01e79c46514bf8a61569de61e00269092e7cb8232a694e30b4d07cb43aa5",
+      "docs/lab/selection/experiment021-scores.jsonl": "9c4b39993940e62766c3014b7888294ac8ae1e8441581c4aba756e2565479ad9",
+      "docs/lab/selection/experiment021-sensitivity.csv": "5200a5521c6e0a7f9fbdbbe2ba1a5e5cd76b8c322ad22b8ec43cd950d7b5868d",
+      "docs/lab/selection/experiment021-sensitivity.jsonl": "cbe92aaabfce8c40d39b0b49d3571b9d22bcddd8710c2671c31454b06f7cef4a",
+      "docs/lab/selection/experiment021-splits.csv": "e28e8e376dcd221153925cc7b9ea0411611a76f4462d26fd1736955e0cd38a9e",
+      "docs/lab/selection/experiment021-splits.jsonl": "ffb239101db952ab8d10366221d96bb13789e939b832dacf2a7a52eb8539f098",
+      "docs/lab/selection/experiment021-summary.csv": "23f3befb83dcc10bb3ebcdc2f4c4c123396149c29880fa6dcdf50f2f6d8eaf60",
+      "docs/lab/selection/experiment021-summary.jsonl": "d82239e48817023958240f81f907f8024b12b81fa0a45b81fcd3ea29c6e8d982",
+      "experiment021/RESULTS.md": "b141ab2e048a7abbbdd32f58d1cb9d564bd1e38df6eb1782332ac5f448a0f55c",
+      "experiment021/SENSITIVITY.md": "4781416700c3eb49c28f0717b7cea67c987950588e7621adf82cf16154d86c1e"
+    }
+  },
+  "022": {
+    "inputs": {
+      "docs/lab/sample-size/experiment022-cases.jsonl": "abf0094a70e52bbc7784b9d408dba76481fc8cc10705f2ee98ea52dac1e5d308",
+      "docs/lab/sample-size/experiment022.jsonl": "22264af5aed01d5b9dec707f425669d110c56cb58dd6f390b2a03da88f919b37"
+    },
+    "outputs": {
+      "docs/lab/sample-size/experiment022-curves.jsonl": "16252d41fe964a6d3c640b3e7bc4446f17f4c581f77b17f6b97e471a60ab260a",
+      "docs/lab/sample-size/experiment022-scores.jsonl": "a61921d1773ea73aa96993b1751cdcf962fe5197e39b9ce9fcf8838dc8887aad",
+      "docs/lab/sample-size/experiment022-transfer.jsonl": "9ca7c423ad6a81bf6087d8e08a65ec116d33c01ec94e35be96739ede97acffaf"
+    }
+  },
+  "023": {
+    "inputs": {
+      "docs/lab/difficulty/experiment023-cases.jsonl": "0e9edf472e26034b339e634e0c6113e0ca0811718b0e6b71ce67e60c6baa9dda",
+      "docs/lab/difficulty/experiment023.jsonl": "cbdf8c72bbf41a0cfb17e2cfbd65c65a5c401729db527a5ddfa52888df6ebf49"
+    },
+    "outputs": {
+      "docs/lab/difficulty/experiment023-frequency.jsonl": "2b45beda8a5f99730bf2bf79f374574fc29533f30fba946b78328c3f02749b5b",
+      "docs/lab/difficulty/experiment023-results.jsonl": "5268bc722d33bc461cdb5e8eff0676b2f61621c4e79d0442b3aad448ccc6538f",
+      "docs/lab/difficulty/experiment023-scores.jsonl": "4f54cfd3a5151b9e5ee858f4a259add0d147d17d43ce44bf90ec7fb5f472c4d9"
+    }
+  },
+  "024": {
+    "inputs": {
+      "docs/lab/curation/experiment024-cases.jsonl": "a5be7a65547b9278d88c6ef2314735eef59210715020762b1fec27d9635bbd30",
+      "docs/lab/curation/experiment024.jsonl": "95237b5ad71a6d1b59fc8677381d0373dc8b795e6c98f49fff0f6ff6028d64f0"
+    },
+    "outputs": {
+      "docs/lab/curation/experiment024-profiles.jsonl": "fa585b25257d33391e8492a8384546ed779e1770805d4e5ecbb41abbf8a5253f",
+      "docs/lab/curation/experiment024-results.jsonl": "f040a7515e3f4f04e7aa53bfe2fe5405fc88ab348c511926063e713477739f12",
+      "docs/lab/curation/experiment024-scores.jsonl": "ed0ffb1c5d72de73bb280f397c1b73505d8afe796ba1f01926b1e9f432edfc9d"
+    }
+  },
+  "025": {
+    "inputs": {
+      "docs/lab/duels/experiment025.jsonl": "9a1c7a2beeba67a96422b7692103cebdfe82bfeec42648c33b739f4f217cd4fd"
+    },
+    "outputs": {
+      "docs/lab/duels/experiment025-cases.jsonl": "5b781dce8f656a62016f4320e40f5d8d92c61ff46c6e750661afc23b12f7088c",
+      "docs/lab/duels/experiment025-profiles.jsonl": "6bfe51c0d23fb1123f855cf22e086168f69ba1618af28c69c0678b1990064853",
+      "docs/lab/duels/experiment025-results.jsonl": "51a67fc2ea3991211645bbb98b64d76ac17d1cace84202f52b637a473ea81500",
+      "docs/lab/duels/experiment025-scores.jsonl": "4b87e1c3887034bf4b4788f1a6d81544088c777c33c0d2475f2baf995bf0a31f"
+    }
+  },
+  "026": {
+    "inputs": {
+      "docs/lab/abstain/experiment026.jsonl": "602c7ea466c1c404fb2be161989593c9fece37611d1c72637ccab17ad650f9eb"
+    },
+    "outputs": {
+      "docs/lab/abstain/experiment026-cases.jsonl": "d309a8f91500576646bf25c64dca64ba82968df959042bb1d1c06a8d527e2881",
+      "docs/lab/abstain/experiment026-profiles.jsonl": "fad6ec560b115ed3192c700821b199acaab2e5f97082dd7e0b74c1a06f6e0e5f",
+      "docs/lab/abstain/experiment026-results.jsonl": "efd66d4329bb926f2d31665edde8644d95880f909fb18eac59f1c1f23d593a02",
+      "docs/lab/abstain/experiment026-scores.jsonl": "5060308f8803e8faa17d85c0960010ee8e67dc11b48ea459969bb1fbb26e3e2c"
+    }
+  },
+  "027": {
+    "inputs": {
+      "docs/lab/bias/experiment027.jsonl": "b7dc1e527845d44d6218ee03a771a00e4b40f765d9ba8cc800707f1dccc73690"
+    },
+    "outputs": {
+      "docs/lab/bias/experiment027-cases.jsonl": "456993690008e1ac9fb836792a4dd4991ab9c35da78da60bb4829713886a4499",
+      "docs/lab/bias/experiment027-profiles.jsonl": "2b09b17b223f480774e6f1a8dcdcce4a9d69e1ab0da4e51e6fc3b94731729cee",
+      "docs/lab/bias/experiment027-results.jsonl": "2a029ee513382eb12ffa3f80cd0adc119ec20fe0c0b27e57561384b8369cb008",
+      "docs/lab/bias/experiment027-scores.jsonl": "26fe393733d5711e8f0ffbbedefd7ac771ee08695a165fc026b6b3a4d0c15864"
+    }
+  },
+  "028": {
+    "inputs": {
+      "docs/lab/prior/experiment028-cases.jsonl": "1188b2c7f91eb767172ef3c9f33af8405bf8e0e797e01266a798db40b19191b0",
+      "docs/lab/prior/experiment028.jsonl": "c1d2cc95e54c7da7e12e1f68967485f98eb6cf049da8a0a41bb89573a4d44701"
+    },
+    "outputs": {
+      "docs/lab/prior/experiment028-profiles.jsonl": "61ca80429bf47953ec5020bb5b2be34a02dbe43c419305a2beafb62023ffacdb",
+      "docs/lab/prior/experiment028-results.jsonl": "192b237380925d38e2ca276719fff8323db6cc1dfdd91311709570117df4f5dd",
+      "docs/lab/prior/experiment028-scores.jsonl": "f2c2baff8e529ea594716da4ded70396d3045c74295b2535f2e7b1ccd4363a0f"
+    }
+  }
+}

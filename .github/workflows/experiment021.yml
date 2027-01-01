@@ -20,4 +20,4 @@ jobs:
       - run: python3 -m unittest discover -s experiment021
       - run: python3 experiment021/replay.py
       - run: python3 experiment021/sensitivity.py
-      - run: git diff --exit-code -- docs/lab/selection experiment021/RESULTS.md experiment021/SENSITIVITY.md
+      - run: git diff --quiet -- docs/lab/selection experiment021/RESULTS.md experiment021/SENSITIVITY.md || python3 -Es site/check_replay.py 021

@@ -13,4 +13,4 @@ jobs:
       - run: python3 -m unittest discover -s experiment006
       - run: python3 experiment006/report.py
       - run: python3 experiment006/sensitivity.py
-      - run: git diff --exit-code -- docs/lab/missing-test experiment006/RESULTS.md experiment006/name-only.json
+      - run: git diff --quiet -- docs/lab/missing-test experiment006/RESULTS.md experiment006/name-only.json || python3 -Es site/check_replay.py 006

@@ -12,4 +12,4 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s experiment009
       - run: python3 experiment009/replay.py
-      - run: git diff --exit-code -- docs/lab/memory
+      - run: git diff --quiet -- docs/lab/memory || python3 -Es site/check_replay.py 009

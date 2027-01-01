@@ -21,4 +21,4 @@ jobs:
       - run: python3 experiment019/replay.py
       - run: python3 experiment019/braces.py
       - run: python3 experiment019/report.py
-      - run: git diff --exit-code -- docs/lab/interface-bias experiment019/RESULTS.md
+      - run: git diff --quiet -- docs/lab/interface-bias experiment019/RESULTS.md || python3 -Es site/check_replay.py 019

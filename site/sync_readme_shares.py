@@ -7,6 +7,7 @@ import tempfile
 from html import escape, unescape
 from pathlib import Path
 
+from experiment_data import DATA, sync_data
 from experiment_index import index_summaries, render_index
 from lab_pages import END, HOME_URL, NUMBER, START, lab_pages, split_index
 from translate_ru import translate, validate
@@ -29,7 +30,14 @@ def source_copy(page):
     for key in SUMMARY_KEYS:
         # After an explicit finding, the next paragraph can be a loading status
         # or a row of counters rather than an introduction.
-        if key == "intro" and "finding" in fields:
+        if (
+            key == "intro"
+            and "finding" in fields
+            and (
+                key not in page.copy
+                or list(page.copy).index(key) > list(page.copy).index("finding")
+            )
+        ):
             continue
         value = page.field(key)
         if value and value != page.title:
@@ -345,6 +353,8 @@ def plan_changes(root, pages, translator):
 
 def sync_readmes(root, translator=None):
     # Validate all documents and translations before advancing the snapshot.
+    if (root / DATA).exists() and sync_data(root.resolve(), translator, plan_changes):
+        return
     changes = plan_changes(root, lab_pages(root / "docs"), translator)
     for path, result in changes.items():
         path.parent.mkdir(parents=True, exist_ok=True)
