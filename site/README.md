@@ -38,6 +38,13 @@ to each lab `index.html` that lacks a profile link, including nested pages.
 The link follows the first header link. Pages without a header get one.
 Existing links, source files and Buffer drafts stay unchanged.
 
+The same build adds a “Share on X” button next to the profile link. Russian
+browsers see “Поделиться в X”. The link opens an editable post with the page
+heading, a complete finding from `p#finding` or a shorter description,
+`@abenchmar` and the public lab URL. Visitor query strings and fragments are
+excluded. The reader chooses whether to post. No X credentials are required
+to build the site.
+
 Use the repository's `wrangler.jsonc` with `npx wrangler dev` or
 `npx wrangler deploy`. Serving `docs/` directly or overriding the assets
 directory with `--assets docs` bypasses the generated pages.

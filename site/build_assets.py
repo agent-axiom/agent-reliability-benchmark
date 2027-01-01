@@ -3,10 +3,14 @@
 import re
 import shutil
 import tempfile
+import unicodedata
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import quote, urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
+SHARE = Path(__file__).with_name("share_x.html").read_text(encoding="utf-8").strip()
 LINK = '<a href="https://x.com/abenchmar" rel="me">@abenchmar on X ↗</a>'
 PROFILE = re.compile(
     r"(?:https?:)?//(?:www\.)?(?:x|twitter)\.com/abenchmar/?(?:[?#].*)?", re.I
@@ -20,7 +24,10 @@ class LabPage(HTMLParser):
         super().__init__()
         self.source = source
         self.lines = [0] + [m.end() for m in re.finditer("\n", source)]
-        self.has_profile = self.in_header = False
+        self.in_header = self.in_profile = self.has_share = False
+        self.profile_end = None
+        self.copy = {}
+        self.capture = None
         self.position = self.fallback = None
         self.inert_depth = 0
         self.feed(source)
@@ -31,12 +38,27 @@ class LabPage(HTMLParser):
         return self.lines[line - 1] + column
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("template", "noscript"):
+        if tag in ("template", "noscript", "script", "style"):
             self.inert_depth += 1
         if self.inert_depth:
             return
-        if tag == "a" and PROFILE.fullmatch((dict(attrs).get("href") or "").strip()):
-            self.has_profile = True
+        attrs = dict(attrs)
+        if tag == "a":
+            self.in_profile = bool(PROFILE.fullmatch((attrs.get("href") or "").strip()))
+            if "data-lab-share" in attrs:
+                self.has_share = True
+        if tag == "meta" and (attrs.get("name") or "").lower() == "description":
+            self.copy["description"] = [attrs.get("content") or ""]
+        if tag in ("h1", "title") and tag not in self.copy:
+            self.capture = tag
+            self.copy[tag] = []
+        if tag == "p" and "h1" in self.copy:
+            key = "finding" if attrs.get("id") == "finding" else "intro"
+            if key not in self.copy:
+                self.capture = key
+                self.copy[key] = []
+        if tag == "br":
+            self.handle_data(" ")
         if tag == "header":
             self.in_header = True
         if self.fallback is None:
@@ -45,11 +67,20 @@ class LabPage(HTMLParser):
             elif tag in ("main", "h1"):
                 self.fallback = self.tag_start()
 
+    def handle_data(self, data):
+        if self.capture and not self.inert_depth:
+            self.copy[self.capture].append(data)
+
     def handle_endtag(self, tag):
         if self.inert_depth:
-            if tag in ("template", "noscript"):
+            if tag in ("template", "noscript", "script", "style"):
                 self.inert_depth -= 1
             return
+        if tag in ("title", "h1", "p"):
+            self.capture = None
+        if tag == "a" and self.in_profile:
+            self.profile_end = self.source.index(">", self.tag_start()) + 1
+            self.in_profile = False
         if self.in_header and self.position is None:
             if tag == "a":  # The first link in the lab header is the brand.
                 self.position = self.source.index(">", self.tag_start()) + 1
@@ -58,14 +89,46 @@ class LabPage(HTMLParser):
         if tag == "header":
             self.in_header = False
 
+    def field(self, key):
+        text = " ".join("".join(self.copy.get(key, [])).split())
+        # Never suggest extra mentions or links pulled from a page.
+        if re.search(r"@|://|www\.", text, re.I):
+            return ""
+        return unicodedata.normalize("NFC", text)
 
-def with_profile(source):
+    def share_button(self, path):
+        # Only share the public directory, never a visitor's query, hash or local URL.
+        url = (
+            "https://reliability.kosarevsky.dev/" + quote(path.parent.as_posix()) + "/"
+        )
+        headline = self.field("h1") or self.field("title")
+        for key in ("finding", "description", "intro", None):
+            detail = self.field(key) if key else ""
+            if key and (not detail or detail == headline):
+                continue
+            text = "\n\n".join(filter(None, (headline, detail, "via @abenchmar")))
+            # Keep whole findings, including caveats. Allow 23 for t.co and a separator.
+            if (headline or detail) and sum(
+                1 if ord(c) <= 0x10FF else 2 for c in text
+            ) + 24 <= 280:
+                break
+        else:
+            text = "Explore this Agent Reliability Benchmark experiment via @abenchmar"
+        params = urlencode({"text": text, "url": url}, quote_via=quote)
+        return SHARE.replace(
+            "{{intent}}", escape("https://x.com/intent/tweet?" + params)
+        )
+
+
+def with_profile(source, path=None):
     page = LabPage(source)
-    if page.has_profile:
-        return source
-    pos, link = page.position, LINK
+    button = page.share_button(path) if path and not page.has_share else ""
+    if page.profile_end is not None:
+        pos = page.profile_end
+        return source[:pos] + button + source[pos:]
+    pos, link = page.position, LINK + button
     if pos is None:
-        pos, link = page.fallback, f"<header>{LINK}</header>"
+        pos, link = page.fallback, f"<header>{link}</header>"
     if pos is None:
         raise ValueError("Lab page needs a header, body, main or h1")
     return source[:pos] + link + source[pos:]
@@ -88,7 +151,7 @@ def build(docs, output):
             dest.parent.mkdir(parents=True, exist_ok=True)
             if relative.parts[0] == "lab" and path.name == "index.html":
                 try:
-                    html = with_profile(path.read_bytes().decode("utf-8"))
+                    html = with_profile(path.read_bytes().decode("utf-8"), relative)
                 except ValueError as exc:
                     raise ValueError(f"{path}: {exc}") from exc
                 dest.write_bytes(html.encode("utf-8"))

@@ -1,0 +1,17 @@
+<a data-lab-share href="{{intent}}" target="_blank" rel="noopener noreferrer" lang="ru"
+   style="display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:8px 14px;background:#113f35;color:#fff;border-radius:999px;font:650 14px/1.35 system-ui;letter-spacing:normal;text-decoration:none;white-space:nowrap;outline-offset:3px">
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 15V3m-5 5 5-5 5 5M5 12H3v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2"/>
+  </svg>
+  <span>Поделиться в X</span>
+</a>
+<script>
+  // The link itself works without JavaScript.
+  (() => {
+    const language = new URLSearchParams(location.search).get("lang") || navigator.language;
+    if (/^ru\b/i.test(language)) return;
+    const link = document.currentScript.previousElementSibling;
+    link.lang = "en";
+    link.querySelector("span").textContent = "Share on X";
+  })();
+</script>

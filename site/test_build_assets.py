@@ -1,6 +1,8 @@
 import tempfile
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from build_assets import build, with_profile
 
@@ -8,7 +10,67 @@ from build_assets import build, with_profile
 LINK = '<a href="https://x.com/abenchmar" rel="me">@abenchmar on X ↗</a>'
 
 
+class Shares(HTMLParser):
+    def __init__(self, page):
+        super().__init__()
+        self.buttons = []
+        self.feed(page)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a" and "data-lab-share" in dict(attrs):
+            self.buttons.append(dict(attrs))
+
+
 class LabLinks(unittest.TestCase):
+    def share(self, page, path="lab/study/index.html"):
+        rendered = with_profile(page, Path(path))
+        self.assertEqual(with_profile(rendered, Path(path)), rendered)
+        (button,) = Shares(rendered).buttons
+        self.assertEqual(button["target"], "_blank")
+        self.assertIn("noopener", button["rel"].split())
+        intent = urlsplit(button["href"])
+        self.assertEqual(
+            (intent.scheme, intent.netloc, intent.path),
+            ("https", "x.com", "/intent/tweet"),
+        )
+        params = parse_qs(intent.query, strict_parsing=True)
+        self.assertEqual(set(params), {"text", "url"})
+        self.assertEqual(
+            params["url"],
+            ["https://reliability.kosarevsky.dev/" + str(Path(path).parent) + "/"],
+        )
+        (text,) = params["text"]
+        self.assertEqual(text.count("@abenchmar"), 1)
+        self.assertLessEqual(len(text) + 24, 280)
+        return text
+
+    def test_share_uses_the_finding_and_preserves_special_characters(self):
+        page = f'<header>{LINK}</header><meta name="description" content="Summary">'
+        page += "<h1>Tests &amp; <span>models</span><br>again?</h1>"
+        page += '<p>Intro</p><p id="finding">C++ gained 4% &amp; "A" lost #1.</p>'
+        self.assertEqual(
+            self.share(page),
+            'Tests & models again?\n\nC++ gained 4% & "A" lost #1.\n\nvia @abenchmar',
+        )
+
+    def test_share_keeps_whole_sentences_and_no_extra_mentions(self):
+        page = '<meta name="description" content="Summary"><main><h1>Study</h1>'
+        page += '<p id="finding">' + "測" * 140 + "</p></main>"
+        self.assertEqual(self.share(page), "Study\n\nSummary\n\nvia @abenchmar")
+        page = (
+            '<h1>Study</h1><p>Intro</p><p id="finding">@other https://example.org</p>'
+        )
+        self.assertEqual(self.share(page), "Study\n\nIntro\n\nvia @abenchmar")
+        self.share("<h1>" + "X" * 300 + "</h1>")
+
+    def test_share_for_lab_root_and_nested_pages(self):
+        page = "<body><h1>Question?</h1><p>Try it.</p></body>"
+        for path in ("lab/index.html", "lab/new/part/index.html"):
+            self.assertEqual(
+                self.share(page, path), "Question?\n\nTry it.\n\nvia @abenchmar"
+            )
+
     def test_insert_after_brand_and_preserve_the_experiment(self):
         brand = '<a href="../../"><img src="../../mark.svg">Agent Axiom</a\n>'
         rest = '<a href="../">Lab</a></header><main><h1>New result</h1></main>'
@@ -55,6 +117,7 @@ class LabLinks(unittest.TestCase):
             build(docs, output)
             for name in ("lab/new/index.html", "lab/new/part/index.html"):
                 self.assertEqual((output / name).read_text().count(LINK), 1)
+                self.assertEqual(len(Shares((output / name).read_text()).buttons), 1)
                 self.assertEqual((docs / name).read_bytes(), page)
             self.assertEqual((output / "index.html").read_bytes(), page)
             self.assertEqual(
