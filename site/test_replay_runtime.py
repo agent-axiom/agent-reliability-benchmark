@@ -85,13 +85,22 @@ class LocalCompletions(unittest.TestCase):
             "[Infinity]",
             "[-Infinity]",
             "[1e999]",
+            "[" * 9 + "]" * 9,
+            '{"x":' * 9 + "0" + "}" * 9,
             "[" * 2000 + "]" * 2000,
             '{"x":',
             "{} {}",
         ):
-            with self.subTest(response=response), self.assertRaises(ValueError):
+            with self.subTest(response=response[:64]), self.assertRaises(ValueError):
                 self.run.return_value.stdout = response
                 self.complete({})
+
+    def test_nesting_limit_counts_containers_only(self):
+        self.run.return_value.stdout = "[" * 8 + '"[[quoted]]"' + "]" * 8
+        result = self.complete({})
+        for _ in range(8):
+            result = result[0]
+        self.assertEqual(result, "[[quoted]]")
 
     def test_subprocess_failures_do_not_print_prompt_or_output(self):
         runtime.prepare(self.directory)

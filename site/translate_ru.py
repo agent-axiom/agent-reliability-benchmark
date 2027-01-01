@@ -181,7 +181,7 @@ def complete_json(system, payload, schema, directory):
     except UnicodeDecodeError:
         raise ValueError("Local model did not return UTF-8") from None
     try:
-        return json.loads(
+        result = json.loads(
             response.stdout.strip().removesuffix("[end of text]"),
             object_pairs_hook=_unique_object,
             parse_constant=_finite_number,
@@ -193,6 +193,18 @@ def complete_json(system, payload, schema, directory):
         ) from None
     except RecursionError:
         raise ValueError("Local model JSON is too deeply nested") from None
+    # Different Python builds accept different nesting depths in json.loads.
+    # Neither translation lists nor metric plans need more than two levels.
+    pending = [(result, 0)]
+    while pending:
+        value, depth = pending.pop()
+        if not isinstance(value, (dict, list)):
+            continue
+        if depth >= 8:
+            raise ValueError("Local model JSON is too deeply nested")
+        items = value.values() if isinstance(value, dict) else value
+        pending.extend((item, depth + 1) for item in items)
+    return result
 
 
 def translate(parts, directory):
