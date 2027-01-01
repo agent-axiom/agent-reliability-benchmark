@@ -53,8 +53,8 @@ to build the site.
 
 ### Experiment links on the homepage and in both READMEs
 
-Publish a numbered `docs/lab/<slug>/index.html` on `main`. The **Sync homepage
-and README experiments** workflow updates `docs/index.html`, `README.md` and
+Publish a numbered `docs/lab/<slug>/index.html` on `main`. The **Sync experiments
+and deploy the benchmark** workflow updates `docs/index.html`, `README.md` and
 `README.ru.md` in one commit. All three show the highest experiment number
 first and keep earlier entries in a collapsed archive. No manual entry is
 required. Include the usual
@@ -75,7 +75,7 @@ The homepage keeps existing short labels in both languages. A new link uses
 the lab heading and its `data-ru` or the Russian title prepared for the README.
 Wrangler builds the same index from the published lab pages, even when run
 before the workflow completes. In that case it translates missing titles
-during the build. The workflow itself does not deploy the Worker.
+during the build.
 
 Only missing Russian text requires translation. The runner downloads SHA-256-pinned
 [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13880) and
@@ -97,7 +97,37 @@ To preview locally, run `python3 site/sync_readme_shares.py --translate`
 (Python 3.11+, Linux x86-64 or macOS arm64) and `python3 site/test_build_assets.py`.
 Omit `--translate` to disallow downloads. Run `python3 site/test_readme_entries.py`
 for offline tests. To also test real translation on a temporary lab page, run
-the workflow manually with `test_translation` enabled. This skips the push.
+the workflow manually with `test_translation` enabled. This skips both the
+push and deployment, even if `redeploy` is selected.
+
+### Automatic deployment
+
+After synchronizing `main`, the workflow compares the numbered experiments
+with the [live homepage](https://reliability.kosarevsky.dev/). It publishes
+the entire tested site once if any number is missing. This also catches a
+batch of additions, a manually updated index or a previous failed upload.
+Edits to existing experiments, README changes and unnumbered tools alone do
+not trigger a deployment.
+
+The deploy job checks out the exact revision after the sync, tests the Worker,
+builds the assets and checks that `main` still points to the tested commit.
+It uploads and activates a Worker version without changing custom domains
+or scheduled triggers. Only this step uses `CLOUDFLARE_API_TOKEN`, an
+Individual Workers Editor token for `agent-reliability-benchmark`. Keep the
+secret and the `CLOUDFLARE_ACCOUNT_ID` variable in the `benchmark-production`
+GitHub environment, restricted to the `main` branch.
+
+After activation, the workflow checks the public homepage and every numbered
+lab page against a fresh build, allowing for CDN propagation and the Cloudflare
+analytics script. If verification fails, inspect the active version before
+retrying. The check does not roll back a live version.
+
+Run `python3 -Es site/test_deploy_experiments.py` for offline tests.
+`python3 -Es site/deploy_experiments.py plan` and
+`python3 -Es site/deploy_experiments.py verify` are read-only checks against
+production. If the planner finds a malformed or newer live index, investigate
+before publishing. To republish the current site with a valid index, run the
+workflow from `main` with `redeploy` enabled.
 
 Use the repository's `wrangler.jsonc` with `npx wrangler dev` or
 `npx wrangler deploy`. Serving `docs/` directly or overriding the assets

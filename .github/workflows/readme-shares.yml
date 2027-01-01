@@ -1,4 +1,4 @@
-name: Sync homepage and README experiments
+name: Sync experiments and deploy the benchmark
 
 on:
   push:
@@ -9,11 +9,15 @@ on:
         description: Test the offline translator on a temporary experiment without pushing
         type: boolean
         default: false
+      redeploy:
+        description: Redeploy the current main even when all experiments are live
+        type: boolean
+        default: false
 
 permissions: {}
 
 concurrency:
-  group: readme-shares-main
+  group: benchmark-main-${{ inputs.test_translation && 'translation-test' || 'publish' }}
   cancel-in-progress: false
 
 jobs:
@@ -25,6 +29,9 @@ jobs:
     timeout-minutes: 25
     permissions:
       contents: write
+    outputs:
+      revision: ${{ steps.plan.outputs.revision }}
+      deploy: ${{ steps.plan.outputs.deploy }}
     steps:
       # A queued run should include any experiments published while it waited.
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -38,6 +45,7 @@ jobs:
           python3 -Es site/sync_readme_shares.py --translate
           python3 -Es site/test_readme_entries.py
           python3 -Es site/test_build_assets.py
+          python3 -Es site/test_deploy_experiments.py
           git diff --check -- docs/index.html README.md README.ru.md
       - name: Publish experiment links, descriptions and buttons
         if: ${{ !inputs.test_translation }}
@@ -52,3 +60,73 @@ jobs:
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit -m "Sync experiment links on the homepage and in both READMEs" -- docs/index.html README.md README.ru.md
           git -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+      - name: Compare synchronized main with published experiments
+        id: plan
+        if: ${{ !inputs.test_translation }}
+        run: |
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          python3 -Es site/deploy_experiments.py plan >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: sync
+    if: >-
+      github.repository == 'agent-axiom/agent-reliability-benchmark' &&
+      github.ref == 'refs/heads/main' && !inputs.test_translation &&
+      (needs.sync.outputs.deploy == 'true' || inputs.redeploy)
+    environment:
+      name: benchmark-production
+      url: https://reliability.kosarevsky.dev/
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      WRANGLER_HIDE_BANNER: 'true'
+    steps:
+      # The sync job can append a commit without triggering a new workflow.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ needs.sync.outputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Test the Worker and prepare static assets without credentials
+        run: |
+          node --test site/worker.test.mjs
+          python3 -Es site/build_assets.py
+          mkdir "$RUNNER_TEMP/benchmark"
+          cp site/deploy/package*.json site/worker.mjs "$RUNNER_TEMP/benchmark/"
+          mv .wrangler/lab-assets "$RUNNER_TEMP/benchmark/assets"
+          # Publish only code, bindings and static files. Keep routes and cron unchanged.
+          jq -e 'select(.name == "agent-reliability-benchmark" and .main == "site/worker.mjs") |
+            {name, compatibility_date, workers_dev, preview_urls, d1_databases, ratelimits,
+             main: "worker.mjs", assets: (.assets | .directory = "./assets")}' \
+            wrangler.jsonc > "$RUNNER_TEMP/benchmark/wrangler.json"
+          cd "$RUNNER_TEMP/benchmark"
+          npm ci --ignore-scripts --no-audit --no-fund
+          node_modules/.bin/wrangler versions upload --dry-run --keep-vars
+      - name: Check that the tested commit is still current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+      - name: Publish the tested version to the benchmark Worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          REVISION: ${{ needs.sync.outputs.revision }}
+        run: |
+          set -eu
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing account ID}" "${CLOUDFLARE_API_TOKEN:?Missing deploy token}"
+          cd "$RUNNER_TEMP/benchmark"
+          message="Benchmark main $REVISION"
+          WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/upload.jsonl" \
+            node_modules/.bin/wrangler versions upload --keep-vars --message "$message"
+          version=$(jq -er 'select(.type == "version-upload" and .worker_name == "agent-reliability-benchmark") |
+            .version_id | strings | select(test("^[0-9a-f-]{36}$"))' "$RUNNER_TEMP/upload.jsonl")
+          node_modules/.bin/wrangler versions deploy "$version@100%" --yes --message "$message"
+      - name: Verify the public homepage and all numbered experiment pages
+        run: python3 -Es site/deploy_experiments.py verify
