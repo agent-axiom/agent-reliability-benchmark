@@ -13,6 +13,7 @@ from pathlib import Path
 from lab_pages import lab_pages
 from replay_finding import finding as replay_finding
 from replay_registry import digest, discover, generate, validate_method, verify
+from replay_sources import description_snapshot
 from translate_ru import validate
 
 
@@ -95,19 +96,27 @@ def changed(root, saved):
         ]
         for n, group in saved.items()
     }
-    # The probe traces reads, so it cannot hash an optional answer key until
-    # the first time it exists. Once used, it becomes a normal tracked input.
+    # Optional declarations and answer keys can arrive after registration.
     for n, group in saved.items():
         if n in BUILTINS or pending[n]:
             continue
         for name in group["outputs"]:
             if not name.endswith(f"/experiment{n}-counts.json"):
                 continue
-            cases = Path(name).with_name(f"experiment{n}-cases.jsonl")
-            if str(cases) in group["inputs"] or not (root / cases).is_file():
-                continue
             summary = json.loads((root / name).read_text(encoding="utf-8"))
-            if isinstance(summary, dict) and summary.get("case_file") is False:
+            if not isinstance(summary, dict):
+                continue
+            if "description_sha256" in summary:
+                folder = (root / name).parent
+                _, current = description_snapshot(folder, root / f"experiment{n}")
+                if current != summary["description_sha256"]:
+                    pending[n].append(f"experiment{n} metric description")
+            cases = Path(name).with_name(f"experiment{n}-cases.jsonl")
+            if (
+                summary.get("case_file") is False
+                and str(cases) not in group["inputs"]
+                and (root / cases).is_file()
+            ):
                 pending[n].append(str(cases))
     return pending
 

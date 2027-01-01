@@ -168,6 +168,62 @@ every record, including IDs repeated across models.
 - Integer `hits` and `calls` on every record yield the sum of each column
   when `0 <= hits <= calls` and `calls > 0`.
 
+#### Metrics from an experiment description
+
+Describe the primary measure on the lab page, in
+`experimentNNN/PROTOCOL.md` or in `experimentNNN/README.md`. The generated
+replay reads English and Russian definitions. Put the population, filter and
+grouping in the same sentence as the measure. Use actual field names, or
+readable names such as “response time” for `response_time` when unambiguous.
+
+For example, a study can record several attempts per model call.
+
+```jsonl
+{"model":"A","attempts":[{"wait_ms":5},{"wait_ms":25}]}
+{"model":"B","attempts":[{"wait_ms":40}]}
+```
+
+Either “We measure the median attempts.wait_ms by model.” or
+“Основная метрика — медиана attempts.wait_ms по моделям.” gives an overall
+median of 25 across three attempts, with medians of 15 and 40 by model.
+A dotted path can address an object or one top-level array of objects.
+Referencing that array in the metric pools its elements, repeating parent
+fields for each element. Each record must then have a nonempty array.
+
+For another study, the experiment README could contain these two sentences.
+
+```text
+Primary metric: percentage of trials where status is "ok" and latency_ms <= 500.
+Secondary metric: mean(cost_usd) where status == "ok" by model.
+```
+
+The percentage uses all trials as its denominator. The cost calculation
+only includes successful trials. One primary metric drives the bilingual
+finding. Up to seven secondary measures are saved alongside it in
+`experimentNNN-counts.json`, with source names, normalized expressions,
+filters, group results and sample sizes. The public summary rounds to
+eight significant digits. The JSON retains the computed numeric values.
+
+The [prose parser](replay_prose.py) also recognizes sums, extrema,
+percentiles, counts, distinct values, shares, weighted averages, ratios of
+sums, MAE and RMSE. For other combinations, write a formula in the metric
+sentence, for example `Primary metric: sqrt(mean((prediction - truth) ** 2)).`
+The [offline interpreter](replay_measure.py) supports arithmetic, squares,
+`abs`, `sqrt`, `where(test, yes, no)`, comparisons, boolean conditions and
+`field("timing.elapsed_ms")`. Aggregates include `count()`, `count(test)`,
+`rate(test)` (0 to 1), `distinct`, `min`, `max`, `sum`, `mean`, `weighted_mean`,
+`median`, `p95` and `quantile(x, q)` with linear interpolation at `(n - 1) * q`.
+Use a decimal point, quote string values and put `where` before `by`.
+
+The sync checks definitions against the data before using the usual schema
+fallback. A definition change alone triggers replay, including a definition
+added later. Generated findings and fenced code blocks are excluded from
+the description fingerprint. Conflicting or unsupported explicit definitions,
+missing fields, empty cohorts, invalid arithmetic and the loss of a registered
+primary metric stop publication. The parser uses a bounded grammar. For
+designs outside it, supply a custom replay. Metric calculation runs locally
+without a model and never executes descriptions or observations as code.
+
 #### Recognized study designs
 
 The generator bundles the reviewed calculations into a standalone script.

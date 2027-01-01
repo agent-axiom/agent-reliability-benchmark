@@ -258,6 +258,101 @@ class Registration(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unverified replay script"):
             self.publish(tracked, previous, str(data.DATA))
 
+    def test_new_event_format_from_bilingual_page_then_data_and_protocol_only_edits(
+        self,
+    ):
+        self.page.write_text(
+            self.page.read_text()
+            + '<p data-ru="Измеряем медиану attempts.wait_ms по моделям.">'
+            "We measure the median attempts.wait_ms by model.</p>"
+        )
+        self.source.write_text(
+            '{"model":"A","correct":true,"attempts":[{"wait_ms":5},{"wait_ms":25}]}\n'
+            '{"model":"B","correct":false,"attempts":[{"wait_ms":40}]}\n'
+        )
+        tracked = self.tracked()
+        previous = (self.root / data.DATA).read_bytes()
+        sync_readmes(self.root)
+        self.assertIn(
+            str(self.method.relative_to(self.root)),
+            self.publish(tracked, previous, str(data.DATA)),
+        )
+        script = self.method.read_bytes()
+        self.assertNotIn(b"attempts.wait_ms", script)
+
+        def check(total, label):
+            counts = json.loads(self.counts.read_text())
+            self.assertEqual(counts["metric"], "described")
+            self.assertEqual(
+                counts["total"],
+                {
+                    "records": 2,
+                    "events": 3,
+                    "included": 3,
+                    "value": total,
+                },
+            )
+            self.assertEqual(counts["calculation"]["events"], "attempts")
+            self.assertEqual(counts["calculation"]["group_by"], ["model"])
+            en, ru = index_summaries(self.home.read_text())[self.number]
+            self.assertIn(label, en)
+            for text, readme in ((en, self.en), (ru, self.ru)):
+                self.assertIn(str(total), text)
+                self.assertIn(text, self.page.read_text())
+                self.assertIn(text.replace("_", "&#95;"), readme.read_text())
+            self.assertEqual(script, self.method.read_bytes())
+            before = self.snapshot()
+            sync_readmes(self.root)
+            self.assertEqual(before, self.snapshot())
+            return counts
+
+        counts = check(25, "Median")
+        self.assertEqual([g["value"] for g in counts["groups"]], [15, 40])
+        self.source.write_text(self.source.read_text().replace("25", "30"))
+        sync_readmes(self.root)
+        check(30, "Median")
+        self.page.write_text(
+            self.page.read_text()
+            .replace("median", "mean")
+            .replace("медиану", "среднее")
+        )
+        sync_readmes(self.root)
+        check(25, "Mean")
+
+    def test_late_metric_sources_and_rollback_on_conflicting_or_removed_definition(
+        self,
+    ):
+        self.source.write_text(
+            '{"cost":2,"correct":false}\n{"cost":8,"correct":true}\n'
+        )
+        sync_readmes(self.root)
+        self.assertEqual(json.loads(self.counts.read_text())["metric"], "correct")
+        protocol = self.method.with_name("PROTOCOL.md")
+        protocol.write_text("## Primary metric\n\nMean cost.\n")
+        sync_readmes(self.root)
+        self.assertIn("Mean cost was 5", self.en.read_text())
+        protocol.write_text("Основная метрика — максимум cost.\n")
+        sync_readmes(self.root)
+        self.assertIn("Maximum cost was 8", self.en.read_text())
+        before = self.snapshot()
+        readme = self.method.with_name("README.md")
+        for description in (
+            "Metric: mean(cost).",
+            "Metric: __import__('os').getcwd().",
+            "Secondary metric: sum(missing).",
+            "Secondary metric: count() where cost < 0.",
+        ):
+            with self.subTest(description=description):
+                readme.write_text(description)
+                with self.assertRaises(ValueError):
+                    sync_readmes(self.root)
+                self.assertEqual(before, self.snapshot())
+        readme.unlink()
+        protocol.unlink()
+        with self.assertRaisesRegex(ValueError, "Lost the declared"):
+            sync_readmes(self.root)
+        self.assertEqual(before, self.snapshot())
+
     def test_bad_input_or_conflicting_finding_leaves_no_script_or_output(self):
         for source in ('{"correct":true,"correct":false}', "", '{"hit":true}'):
             self.source.write_text(source)

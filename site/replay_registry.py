@@ -10,6 +10,7 @@ from pathlib import Path
 
 from lab_pages import lab_pages
 from replay_probe import output_name
+from replay_sources import description_files, description_snapshot
 
 
 LAB_FOLDER = re.compile(r"docs/lab/(?:[a-z0-9-]+/)*[a-z0-9-]+")
@@ -26,18 +27,25 @@ def default_method(folder):
     template = template.replace(marker, folder.as_posix().encode("ascii"))
     # A page may precede the observations. Keep all supported protocols available
     # without importing code from the site or selecting source text from JSONL.
-    for family, imports in (
-        ("early", "_EARLY_CHOICES, early_metrics"),
-        ("late", "late_metrics"),
-        ("mid", "mid_metrics"),
+    for family in (
+        "early",
+        "late",
+        "mid",
+        "sources",
+        "description",
+        "measure",
+        "prose",
     ):
-        statement = f"from replay_{family} import {imports}".encode("ascii")
-        if template.count(statement) != 1:
+        statement = re.compile(
+            rf"(?:^from replay_{family} import [^\n]+\n)+".encode(), re.M
+        )
+        if len(statement.findall(template)) != 1:
             raise ValueError(f"Missing or duplicate {family} protocol import")
         module = Path(__file__).with_name(f"replay_{family}.py")
-        template = template.replace(
-            statement, b"\n" + module.read_bytes().strip() + b"\n"
-        )
+        source = b"\n" + module.read_bytes().strip() + b"\n"
+        template = statement.sub(lambda _: source, template)
+    if b"from replay_" in template:
+        raise ValueError("Unresolved import in the replay template")
     return template
 
 
@@ -134,6 +142,23 @@ def run(stage, n, folder):
         detail = (exc.stderr or b"")[-1500:].decode(errors="replace")
         raise ValueError(f"Offline replay failed for experiment {n}\n{detail}") from exc
     paths = json.loads(result.stdout)
+    # The lab page is also a destination. Track just the authored declarations
+    # via the verified counts file, including protocols that may arrive later.
+    counts = folder / f"experiment{n}-counts.json"
+    if (
+        str(folder / "index.html") in paths["inputs"]
+        and str(counts) in paths["outputs"]
+    ):
+        summary = json.loads((stage / counts).read_text(encoding="utf-8"))
+        experiment = Path(f"experiment{n}")
+        expected = description_snapshot(stage / folder, stage / experiment)[1]
+        if (
+            not isinstance(summary, dict)
+            or summary.get("description_sha256") != expected
+        ):
+            raise ValueError(f"Unverified description inputs for experiment {n}")
+        sources = {str(p) for p in description_files(folder, experiment)}
+        paths["inputs"] = [p for p in paths["inputs"] if p not in sources]
     validate_method(n, folder, paths)
     group = {}
     for kind in ("inputs", "outputs"):
@@ -152,6 +177,13 @@ def verify(root, stage, n, folder, previous):
     group = run(stage, n, folder)
     outputs = group["outputs"]
     prior = previous["outputs"] if previous else {}
+    counts = folder / f"experiment{n}-counts.json"
+    if str(counts) in prior and str(counts) in outputs:
+        old = json.loads((root / counts).read_text(encoding="utf-8"))
+        if isinstance(old, dict) and old.get("metric") == "described":
+            fresh = json.loads((stage / counts).read_text(encoding="utf-8"))
+            if not isinstance(fresh, dict) or fresh.get("metric") != "described":
+                raise ValueError(f"Lost the declared primary metric for experiment {n}")
     if previous and (
         not prior.keys() <= outputs.keys() or outputs.keys() & previous["inputs"].keys()
     ):
