@@ -12,6 +12,7 @@ import check_replay
 import experiment_data as data
 from experiment_index import index_summaries
 from lab_pages import lab_pages
+from replay_registry import default_method
 from sync_readme_shares import ROOT, SOURCES, sync_readmes
 
 
@@ -56,6 +57,7 @@ class Registration(unittest.TestCase):
         self.cases = folder / f"{stem}-cases.jsonl"
         self.results = folder / f"{stem}-results.jsonl"
         self.finding = folder / f"{stem}-finding.json"
+        self.counts = folder / f"{stem}-counts.json"
         self.source.write_text('{"answer": 3}\n')
         self.cases.write_text('{"weight": 2}\n')
         self.home = docs / "index.html"
@@ -74,6 +76,7 @@ class Registration(unittest.TestCase):
             self.cases,
             self.results,
             self.finding,
+            self.counts,
         )
         return {p: data.digest(p) for p in paths if p.exists()}
 
@@ -132,38 +135,149 @@ class Registration(unittest.TestCase):
                     sync_readmes(self.root)
                 self.assertEqual(before, self.snapshot())
 
-    def test_publish_includes_new_outputs_only_from_the_verified_inventory(self):
-        tracked = [
-            name for g in data.inventory(self.root).values() for name in g["outputs"]
-        ]
-        self.method.write_text(self.replay)
-        sync_readmes(self.root)
-        self.results.with_name("scratch.json").write_text("{}")
+    def tracked(self):
+        return {
+            p.relative_to(self.root).as_posix()
+            for p in self.root.rglob("*")
+            if p.is_file()
+        }
+
+    def publish(self, tracked, previous, *changes):
         stdout = io.TextIOWrapper(io.BytesIO())
         with (
             patch.object(check_replay, "ROOT", self.root),
             patch.object(
-                check_replay, "git", side_effect=[b"", "\0".join(tracked).encode()]
+                check_replay,
+                "git",
+                side_effect=[
+                    "\0".join(changes).encode(),
+                    "\0".join(tracked).encode(),
+                    previous,
+                ],
             ),
             patch("sys.stdout", stdout),
         ):
             check_replay.main("--publish")
-        names = stdout.buffer.getvalue().decode().strip("\0").split("\0")
+        return stdout.buffer.getvalue().decode().strip("\0").split("\0")
+
+    def test_publish_includes_new_outputs_only_from_the_verified_inventory(self):
+        self.method.write_text(self.replay)
+        tracked = self.tracked()
+        previous = (self.root / data.DATA).read_bytes()
+        sync_readmes(self.root)
+        self.results.with_name("scratch.json").write_text("{}")
         self.assertEqual(
-            names,
+            self.publish(tracked, previous),
             sorted(str(p.relative_to(self.root)) for p in (self.finding, self.results)),
         )
 
-    def test_page_can_arrive_before_its_replay(self):
+    def test_page_can_arrive_before_its_data(self):
+        self.source.unlink()
+        tracked = self.tracked()
+        previous = (self.root / data.DATA).read_bytes()
         sync_readmes(self.root)
         self.assertNotIn(self.number, data.inventory(self.root))
+        self.assertEqual(
+            self.publish(tracked, previous), [f"experiment{self.number}/replay.py"]
+        )
+        self.assertEqual(
+            self.method.read_bytes(),
+            default_method(self.page.parent.relative_to(self.root)),
+        )
         self.assertEqual(
             index_summaries(self.home.read_text())[self.number],
             ("Score test.", "Проверка балла."),
         )
+        staged = self.root.parent / "with-pending-script"
+        data.copy_inputs(self.root, staged)
+        self.assertEqual(
+            (staged / self.method.relative_to(self.root)).read_bytes(),
+            self.method.read_bytes(),
+        )
+        self.source.write_text('{"answer": 3}\n')
         self.method.write_text(self.replay)
         sync_readmes(self.root)
         self.assert_score(6)
+
+    def test_generate_register_and_replay_with_no_experiment_directory(self):
+        self.method.parent.rmdir()
+        self.source.write_text(
+            '{"model":"first","arm":"test","id":1,"correct":true}\n'
+            '{"model":"second","arm":"test","id":1,"correct":false}\n'
+        )
+        tracked = self.tracked()
+        previous = (self.root / data.DATA).read_bytes()
+        sync_readmes(self.root)
+        script = self.method.read_bytes()
+        self.assertEqual(
+            script, default_method(self.page.parent.relative_to(self.root))
+        )
+        group = data.inventory(self.root)[self.number]
+        self.assertEqual(
+            group["inputs"][f"experiment{self.number}/replay.py"],
+            data.digest(self.method),
+        )
+        summary = json.loads(self.counts.read_text())
+        self.assertEqual(summary["total"], {"records": 2, "true": 1})
+        self.assertEqual([g["true"] for g in summary["groups"]], [1, 0])
+        self.assertIn("1 of 2", self.en.read_text())
+        (self.method.parent / "other.py").write_text("print('unrelated')")
+        self.assertEqual(
+            set(self.publish(tracked, previous, str(data.DATA))),
+            {
+                str(p.relative_to(self.root))
+                for p in (self.method, self.finding, self.counts)
+            }
+            | {str(data.DATA)},
+        )
+        before = self.snapshot()
+        sync_readmes(self.root)
+        self.assertEqual(before, self.snapshot())
+        self.source.write_text(self.source.read_text().replace("false", "true"))
+        sync_readmes(self.root)
+        self.assertEqual(self.method.read_bytes(), script)
+        en, ru = index_summaries(self.home.read_text())[self.number]
+        self.assertIn("2 of 2", en)
+        self.assertIn("2 из 2", ru)
+        self.assertIn(en, self.en.read_text())
+        self.assertIn(ru, self.ru.read_text())
+        self.assertIn(en, self.page.read_text())
+        self.assertIn(ru, self.page.read_text())
+
+    def test_publish_rejects_modified_template_even_with_matching_inventory(self):
+        tracked = self.tracked()
+        previous = (self.root / data.DATA).read_bytes()
+        self.source.write_text('{"passed": true}\n')
+        sync_readmes(self.root)
+        self.method.write_text(self.method.read_text() + "\nprint('extra')\n")
+        saved = data.inventory(self.root)
+        saved[self.number]["inputs"][f"experiment{self.number}/replay.py"] = (
+            data.digest(self.method)
+        )
+        (self.root / data.DATA).write_text(json.dumps(saved))
+        with self.assertRaisesRegex(ValueError, "Unverified replay script"):
+            self.publish(tracked, previous, str(data.DATA))
+
+    def test_bad_input_or_conflicting_finding_leaves_no_script_or_output(self):
+        for source in ('{"correct":true,"correct":false}', "", '{"hit":true}'):
+            self.source.write_text(source)
+            self.finding.write_text('{"en":"Conflicting finding."}\n')
+            before = self.snapshot()
+            with self.assertRaises(ValueError):
+                sync_readmes(self.root)
+            self.assertEqual(self.snapshot(), before)
+            self.assertFalse(self.method.exists())
+
+    def test_ambiguous_metric_counts_records_without_replacing_authored_copy(self):
+        self.source.write_text('{"correct":true,"hit":false}\n')
+        sync_readmes(self.root)
+        self.assertTrue(self.method.is_file())
+        self.assertEqual(json.loads(self.counts.read_text())["total"], {"records": 1})
+        self.assertNotIn('id="finding"', self.page.read_text())
+        self.assertEqual(
+            index_summaries(self.home.read_text())[self.number],
+            ("Score test.", "Проверка балла."),
+        )
 
     def test_follow_up_tracks_an_earlier_result_and_rebuilds_cases(self):
         self.method.write_text(self.replay)

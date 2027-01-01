@@ -146,19 +146,43 @@ command above and include its generated files in the PR.
 
 ### Registering a new experiment automatically
 
-Push the following files together to `main`, using the same number throughout.
-There is no per-experiment workflow or manual registry entry to maintain.
+Push a numbered page and its observations to `main`. The sync creates
+`experimentNNN/replay.py` from the [offline template](replay_template.py)
+if the script is missing. It keeps any script you already supplied.
 
 1. Add the [numbered lab page](#experiment-titles-and-descriptions-on-the-homepage-and-in-both-readmes) at
    `docs/lab/<slug>/index.html` with an experiment badge, an `h1` and a short
    introduction. Use lowercase letters, digits and hyphens in the slug.
-2. Put the recorded responses in `docs/lab/<slug>/experimentNNN.jsonl`.
-   Include any frozen cases and scoring code needed to interpret them.
-3. Provide `experimentNNN/replay.py`. It runs from the repo root without
-   arguments using the Python standard library. Read the recorded responses
-   and write deterministic results next to them. Use
-   `experimentNNN-<name>.jsonl`, `.json`, `.csv` or `summary.csv`. The script
-   may also write `experimentNNN/RESULTS.md`. Never collect new responses.
+2. Put one JSON object per recorded response in
+   `docs/lab/<slug>/experimentNNN.jsonl`. Match the page number, including
+   leading zeros. If the page arrives first, the sync prepares the script
+   and waits for observations before verifying and registering it.
+
+The generated script writes `experimentNNN-counts.json` with overall counts
+and a breakdown by available labels such as `model` and `arm`. It counts every
+record, including repeated IDs across models. It also writes a bilingual
+`experimentNNN-finding.json` when the observations have one clear outcome.
+
+- A single boolean `correct`, `passed` or `hit` field on every record yields
+  the number of true values out of all records.
+- Integer `hits` and `calls` on every record yield the sum of each column
+  when `0 <= hits <= calls` and `calls > 0`.
+
+These are counts of recorded outcomes. A study that scores raw answers,
+compares policies or rebuilds custom tables needs its own calculation.
+For mixed or unknown metrics the default script reports record counts
+and keeps the authored text on first registration. Further data changes
+stop publication until the script supplies a supported finding.
+
+#### Custom calculations
+
+To extend a generated script, edit `finding(summary, rows)` and keep its
+registered output files. To supply a custom protocol from the outset, include
+`experimentNNN/replay.py` with any frozen inputs. It runs from the repo root
+without arguments using the Python standard library. Write deterministic
+results next to the observations as `experimentNNN-<name>.jsonl`, `.json`,
+`.csv` or `summary.csv`. The script may also write `experimentNNN/RESULTS.md`.
+Never collect new responses during replay.
 
 For a study-specific finding, have the replay write
 `experimentNNN-finding.json` from **calculated** values. For example, with
@@ -176,23 +200,22 @@ text = {
 
 The recalculated finding takes precedence over the page description in
 both READMEs and on the homepage. Use plain text with matching numbers.
-With `--translate`, the sync can supply
-missing Russian copy. Without the file, it can summarize a generated
+With `--translate`, the sync can supply missing Russian copy. If a custom
+script omits the finding file, the sync can summarize a generated
 `experimentNNN-scores.jsonl` with one row per model and equal `calls` per
 model, using `hits` and excluding pilots when `role` is present. For a single
 group of responses without that score table, it can count a boolean
-`correct` or `passed` field. For other metrics, initial registration keeps the
-authored page and warns. The next data change stops publication until the
-replay provides a supported finding.
+`correct` or `passed` field.
 
 The sync runs trusted code in a temporary tree, records the files actually
 read and written, removes the generated outputs there and repeats the replay.
-It checks that the results match, including any tables supplied in the push.
+It checks that the results match, including supplied copies of outputs the
+script regenerates. Before committing a new script the sync checks that its
+bytes match the template for this lab. Only the lab path enters the template.
 It records file hashes in `site/experiment_data.json`. Later changes to inputs,
 imported code or earlier controls trigger the affected replays in numeric order.
 A missing registered method, conflicting output or modified raw transcript
-during replay stops publication. Pages can arrive before their method. They
-sync normally and register when the script and data are present.
+during replay stops publication.
 
 Preview with `python3 -Es site/sync_readme_shares.py`. Run
 `python3 -Es -m unittest discover -s site -p 'test_replay*.py'` to exercise new

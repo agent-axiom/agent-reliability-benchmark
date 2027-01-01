@@ -5,6 +5,7 @@ import re
 import unicodedata
 from pathlib import Path
 
+from replay_template import metric_for
 from translate_ru import validate
 
 
@@ -109,11 +110,10 @@ def finding(
     if by_model:
         return scores(rows, candidates)
 
-    metrics = {"correct", "passed"}.intersection(key for row in rows for key in row)
-    if len(metrics) != 1:
-        return None
-    metric = metrics.pop()
-    if not all(type(row.get(metric)) is bool for row in rows):
+    # Keep the raw-data fallback as strict as the generated replay. In
+    # particular, do not pick "correct" if a different outcome is also present.
+    metric = metric_for(rows)
+    if metric not in ("correct", "passed"):
         return None
     total, count = len(rows), sum(row[metric] for row in rows)
     if metric == "correct":

@@ -38,7 +38,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Register new replays and sync bilingual findings
+      - name: Generate missing replays, register methods and sync bilingual findings
         env:
           TEST_TRANSLATION: ${{ inputs.test_translation }}
         run: |
@@ -53,7 +53,7 @@ jobs:
           python3 -Es site/test_deploy_experiments.py
           git diff --check
           python3 -Es site/check_replay.py --publish > "$RUNNER_TEMP/paths"
-      - name: Publish experiment links, descriptions and buttons
+      - name: Publish verified replay scripts, generated results and descriptions
         if: ${{ !inputs.test_translation }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -66,7 +66,7 @@ jobs:
           git diff --cached --check
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m "Sync replayed findings, pages and bilingual descriptions" \
+              commit -m "Sync replay methods, findings, pages and bilingual descriptions" \
               --pathspec-from-file="$RUNNER_TEMP/paths" --pathspec-file-nul
           git -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
       - name: Compare the built homepage and experiments with production

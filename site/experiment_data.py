@@ -12,7 +12,7 @@ from pathlib import Path
 
 from lab_pages import lab_pages
 from replay_finding import finding as replay_finding
-from replay_registry import digest, discover, validate_method, verify
+from replay_registry import digest, discover, generate, validate_method, verify
 from translate_ru import validate
 
 
@@ -45,7 +45,7 @@ def inventory(root, methods=None):
     """Treat the snapshot as data, never as an arbitrary path or command list."""
     saved = json.loads((root / DATA).read_text(encoding="utf-8"))
     if methods is None:
-        methods = discover(root, BUILTINS)
+        methods, _ = discover(root, BUILTINS)
     missing = set(BUILTINS) - saved.keys()
     orphaned = saved.keys() - set(BUILTINS) - methods.keys()
     if missing or orphaned:
@@ -101,12 +101,14 @@ def copy_inputs(root, stage, methods=None):
     # Run the official scripts in a disposable tree. A failing late replay must
     # not leave half a batch of changed tables or findings in the checkout.
     if methods is None:
-        methods = discover(root, BUILTINS)
+        methods, missing = discover(root, BUILTINS)
+        methods = methods | missing
     for name in (
         "bench02",
         "cloud",
         "docs/lab",
-        *("experiment" + n for n in (*BUILTINS, *methods)),
+        *("experiment" + n for n in BUILTINS),
+        *(f"experiment{n}" for n in methods if (root / f"experiment{n}").is_dir()),
     ):
         base = root / name
         if base.is_symlink() or any(p.is_symlink() for p in base.rglob("*")):
@@ -279,18 +281,24 @@ def register(root, stage, methods, saved, files, translator):
 
 def sync_data(root, translator, plan_changes):
     """Sync data, page copy and indexes as a unit. Return False for a text-only edit."""
-    methods = discover(root, BUILTINS)
+    existing, missing = discover(root, BUILTINS)
+    methods = {
+        n: folder
+        for n, folder in existing.items()
+        if (root / folder / f"experiment{n}.jsonl").is_file()
+    }
     saved = inventory(root, methods)
     pending = changed(root, saved)
-    if not any(pending.values()) and methods.keys() <= saved.keys():
+    if not missing and not any(pending.values()) and methods.keys() <= saved.keys():
         return False
-    if new := methods.keys() - saved.keys():
-        print("Registering experiments:", sorted(new, key=int), flush=True)
     if any(pending.values()):
         print("Data changes:", {n: names for n, names in pending.items() if names})
     with tempfile.TemporaryDirectory() as temp:
         stage = Path(temp).resolve() / "replay"
-        copy_inputs(root, stage, methods)
+        copy_inputs(root, stage, existing | missing)
+        scripts = generate(stage, methods, missing)
+        if new := methods.keys() - saved.keys():
+            print("Registering experiments:", sorted(new, key=int), flush=True)
         files = set()
         if any(pending[n] for n in BUILTINS):
             replay(stage)
@@ -306,6 +314,14 @@ def sync_data(root, translator, plan_changes):
         for path, text in updates.items():
             path.write_text(text, encoding="utf-8")
             files.add(path.relative_to(stage))
+        # Never replace a file supplied by the author, even if it appeared during sync.
+        for name in scripts:
+            target = root / name
+            target.parent.mkdir(exist_ok=True)
+            if target.parent.is_symlink():
+                raise ValueError(f"Unsafe replay path: {target}")
+            with target.open("xb") as output:
+                output.write((stage / name).read_bytes())
         for name in [*sorted(files), DATA]:
             if (
                 not (root / name).exists()

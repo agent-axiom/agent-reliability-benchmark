@@ -12,13 +12,28 @@ from lab_pages import lab_pages
 from replay_probe import output_name
 
 
+LAB_FOLDER = re.compile(r"docs/lab/(?:[a-z0-9-]+/)*[a-z0-9-]+")
+
+
+def default_method(folder):
+    """Only a validated relative lab path can enter the checked-in template."""
+    if not LAB_FOLDER.fullmatch(folder.as_posix()):
+        raise ValueError(f"Invalid replay directory: {folder}")
+    template = Path(__file__).with_name("replay_template.py").read_bytes()
+    marker = b"docs/lab/__SLUG__"
+    if template.count(marker) != 1:
+        raise ValueError("Expected exactly one lab path in the replay template")
+    return template.replace(marker, folder.as_posix().encode("ascii"))
+
+
 def digest(path):
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 def discover(root, builtins):
-    methods = {}
+    """Keep missing scripts separate until the existing inventory is validated."""
+    methods, missing = {}, {}
     for page in lab_pages(root / "docs").values():
         n = page.number
         if not n or n in builtins:
@@ -26,25 +41,42 @@ def discover(root, builtins):
         script = root / f"experiment{n}/replay.py"
         if script.parent.is_symlink() or script.is_symlink():
             raise ValueError(f"Unsafe replay path: {script}")
-        if not script.exists():
-            print(
-                f"Experiment {n} has page sync only. Add experiment{n}/replay.py for data replay.",
-                file=sys.stderr,
-            )
-            continue
         folder = page.folder.relative_to(root)
+        raw = page.folder / f"experiment{n}.jsonl"
         if (
             not re.fullmatch("[0-9]{3,}", n)
             or n != f"{int(n):03d}"
-            or not re.fullmatch(r"docs/lab/(?:[a-z0-9-]+/)*[a-z0-9-]+", str(folder))
-            or not script.is_file()
-            or not (page.folder / f"experiment{n}.jsonl").is_file()
+            or not LAB_FOLDER.fullmatch(folder.as_posix())
+            or (script.parent.exists() and not script.parent.is_dir())
+            or (script.exists() and not script.is_file())
+            or raw.is_symlink()
+            or (raw.exists() and not raw.is_file())
         ):
-            raise ValueError(
-                f"Expected a numbered page, replay.py and experiment{n}.jsonl for {n}"
-            )
-        methods[n] = folder
-    return methods
+            raise ValueError(f"Unsafe page, method or data for experiment {n}")
+        if not script.exists():
+            missing[n] = folder
+        else:
+            methods[n] = folder
+    return methods, missing
+
+
+def generate(stage, methods, missing):
+    """Prepare scripts in the same disposable tree as the two verification runs."""
+    scripts = []
+    for n, folder in missing.items():
+        name = Path(f"experiment{n}/replay.py")
+        target = stage / name
+        target.parent.mkdir(exist_ok=True)
+        source = default_method(folder)
+        compile(source, str(name), "exec")
+        with target.open("xb") as f:
+            f.write(source)
+        scripts.append(name)
+        if (stage / folder / f"experiment{n}.jsonl").is_file():
+            methods[n] = folder
+        else:
+            print(f"Prepared {name}. Waiting for experiment{n}.jsonl to register it.")
+    return scripts
 
 
 def validate_method(n, folder, group):
