@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="38" viewBox="0 0 168 38">
+  <title>Поделиться в X</title>
+  <rect x=".5" y=".5" width="167" height="37" rx="18.5" fill="#113f35" stroke="#47736b"/>
+  <path transform="translate(14 11) scale(.6667)" fill="none" stroke="#fff" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"
+        d="M12 15V3m-5 5 5-5 5 5M5 12H3v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2"/>
+  <text x="95.5" y="24" text-anchor="middle" fill="#fff"
+        font-family="system-ui, sans-serif" font-size="14" font-weight="650">Поделиться в X</text>
+</svg>

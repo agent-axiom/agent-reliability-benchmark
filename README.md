@@ -2,6 +2,10 @@
 
 Follow [@abenchmar](https://x.com/abenchmar) on X for new experiments and results.
 
+[![Share on X](.github/share-x.svg)][share-on-x]
+
+[share-on-x]: https://x.com/intent/tweet?text=A%20refund%20goes%20through%2C%20but%20the%20confirmation%20never%20arrives.%20Does%20the%20AI%20agent%20check%20the%20status%20or%20pay%20twice%3F%0A%0AExplore%20tool%20calls%20and%20decisions%20across%20150%20simulated%20store%20scenarios%20in%20the%20Agent%20Reliability%20Benchmark.%0A%0Avia%20%40abenchmar&url=https%3A%2F%2Freliability.kosarevsky.dev%2F
+
 **[028 · Is a Benchmark Better Than a Prior?](https://reliability.kosarevsky.dev/lab/prior/)** · [128 new fixes](https://reliability.kosarevsky.dev/lab/prior/experiment028-cases.jsonl) · [3,584 responses](https://reliability.kosarevsky.dev/lab/prior/experiment028.jsonl) · [Results](https://reliability.kosarevsky.dev/lab/prior/experiment028-results.jsonl)
 
 **The historical pick won on this bank.** Keeping GPT-6.2 Sol from 027 gave 92.22% mean held-out accuracy. A weighted 20-question benchmark scored 91.38% across 4,096 overlapping splits of 128 new fixes. It changed the pick 597 times. Nine switches helped, 576 hurt and 12 tied. Among six pairs, the test beat the historical rule only for GPT-6 Luna vs GLM-5.3 Flash.

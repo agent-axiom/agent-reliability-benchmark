@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from build_assets import build, with_profile
+from build_assets import HOME_POST, HOME_URL, ROOT, build, render_share, with_profile
 
 
 LINK = '<a href="https://x.com/abenchmar" rel="me">@abenchmar on X ↗</a>'
@@ -53,6 +53,18 @@ class SiteLinks(unittest.TestCase):
         text = self.share_text(page, "https://reliability.kosarevsky.dev/")
         self.assertIn("Agent Reliability Benchmark", text)
         self.assertIn('data-ru="Поделиться в X">Share on X</span>', page)
+
+    def test_readme_buttons_match_the_homepage_share_link(self):
+        (button,) = Shares(render_share(HOME_POST, HOME_URL)).buttons
+        for name, image, label in (
+            ("README.md", ".github/share-x.svg", "Share on X"),
+            ("README.ru.md", ".github/share-x.ru.svg", "Поделиться в X"),
+        ):
+            with self.subTest(readme=name):
+                lines = (ROOT / name).read_text(encoding="utf-8").splitlines()
+                self.assertEqual(lines.count(f"[![{label}]({image})][share-on-x]"), 1)
+                self.assertEqual(lines.count(f"[share-on-x]: {button['href']}"), 1)
+                self.assertTrue((ROOT / image).is_file())
 
     def share(self, page, path="lab/study/index.html"):
         rendered = with_profile(page, Path(path))
